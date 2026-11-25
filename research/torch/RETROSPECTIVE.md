@@ -2,6 +2,41 @@
 
 ## Remaining errors isolate bomb preservation — November26 06:29 KST
 
+The full comparison is now complete and independently audited: candidate versus
+its calibrated initializer/control **+25.41 points** (95%14.67..36.20), with both
+seeds improving (+33.87/+16.95) and all behavior guards passing. The candidate
+still trails the same-adapter teacher by18.18 points (95%−31.13..−4.95), so the
+full gate fails and no confirmation or deployment follows. This incremental
+gain must not be added to the earlier study's25.52 to claim a cumulative paired
+estimate across different evaluation decks.
+
+The contribution audit shows the intended effect and a cost. Across3,261 fixed
+training decisions, the new head changes157/169 choices, correcting104/103
+teacher disagreements but introducing23/29. Bomb use falls274→182/288→187, and
+last-bomb destruction96→32/29. Yet21/27 previously correct bomb uses become
+passes. This tradeoff persists in heldout diagnostics (3/6 correct-bomb-to-pass
+regressions), despite net heldout agreement gains2.75/1.80 percentage points.
+It is not evidence that every teacher disagreement is a strategic mistake.
+
+Immediate-finish choices are unchanged on the fixed source decisions. In actual
+games, missed-finish rates increase0.17/1.24 points within the predeclared guard;
+policy changes lead to different trajectories and opportunity sets. Fixed-state
+parity does not establish unchanged behavior on played games. The remaining
+teacher gap cannot be causally attributed to the bomb-to-pass regressions alone.
+
+Most remaining errors have the same teacher/selected reserve bit:712/804 and
+761/866 training disagreements,202/216 and219/240 heldout disagreements. A
+strict inherited-score preference between equal-bit options cannot be reversed
+by tuning this scalar. Preserve the frozen improved initializer; next review
+outcome-based action improvement rather than further teacher-rule accumulation.
+The current outcome pipeline is221-only, so a future experiment must retain
+both learned heads and verify full-policy rollout/adapter compatibility before
+launch. No additional fitting experiment is started by this conclusion.
+
+Private evidence: `bomb-reserve-2026-11-26/independent-launch-audit.json` (47
+checks, all31,086 feature rows) and `study/bomb-contribution-diagnostic.json`.
+The original four long runs and unopened final sets remain unchanged.
+
 The previous scalar improves the learner, but its training-only remaining-error
 analysis finds 935/951 teacher disagreements; 645/651 have exactly equal
 residual-play phi. Further scaling that coefficient cannot distinguish those

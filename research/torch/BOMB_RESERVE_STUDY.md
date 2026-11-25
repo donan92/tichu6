@@ -238,3 +238,46 @@ A nonzero coefficient used only as a formula probe has error zero. Recomputing
 the previous study's 21,743 training coefficients and exact solver result also
 matches the previous committed value. This audit performed no model fitting.
 Private evidence: `bomb-parity-2026-11-26/actual-mps/summary.json`.
+
+## Full outcome — November 26, 2026
+
+The full frozen comparison is complete at
+`.research-private/bomb-reserve-2026-11-26/`. Its final status is
+`needs_revision`; preserve it and do not restart it. The 4,096 fresh groups
+cover 1,025 source rounds, split into 3,261 training and 835 heldout groups.
+All 31,086 rows independently match the engine's bomb presence and the
+unchanged residual-play feature. The learned reserve coefficients are
+0.1055721343 and 0.1009875312; all inherited weights and residual coefficients
+remain exactly unchanged.
+
+| Measure                                                | Seed 84211 | Seed 52793 |
+| ------------------------------------------------------ | ---------: | ---------: |
+| Heldout teacher top-choice agreement, control          |     71.38% |     69.46% |
+| Heldout teacher top-choice agreement, candidate        |     74.13% |     71.26% |
+| Heldout expected hinge, control                        |    0.03337 |    0.03424 |
+| Heldout expected hinge, candidate                      |    0.03086 |    0.03200 |
+| Paired game-score change versus calibrated initializer |     +33.87 |     +16.95 |
+| Partner-overcall rate change                           |   -0.23 pp |   -0.23 pp |
+| Missed-finish rate change                              |   +0.17 pp |   +1.24 pp |
+| Team-first-out rate change                             |   +2.73 pp |   +3.13 pp |
+
+All 4,096 games completed. Against the frozen calibrated initializer and its
+identical zero-head control, the candidate improves **25.41 points**, paired
+95% interval **14.67 to 36.20**. Both seed changes and all behavior guards pass.
+This is a second, separately tested incremental gain. Do not add it to the
+previous study's 25.52-point gain to invent a cumulative paired estimate:
+those experiments use different evaluation decks.
+
+The same-adapter teacher reference still leads by **18.18 points** (candidate
+minus reference 95% **-31.13 to -4.95**; seed changes -11.58/-24.79). The full
+reference gate therefore fails. There is **no confirmation or deployment**.
+This repairs a measured weakness in the learner without establishing teacher
+superiority. Initial/control 1,024 identical game records are duplicate
+integrity checks, not independent observations.
+
+Independent audit passed all 47 checks, including 41 launcher/39 study source
+hashes, exact smoke-source identity, upstream provenance, every binary/phi row,
+frozen inherited tensors, fit/input/split/publication contracts, complete
+records and independently recomputed selection. Evidence:
+`independent-launch-audit.json` in the private study root. Preserve the
+preregistered frozen source and all successful and failed artifacts.
