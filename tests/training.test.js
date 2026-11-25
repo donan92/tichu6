@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { act, deck, newGame, startRound } from '../src/game.js';
+import { act, botAction, deck, newGame, startRound } from '../src/game.js';
 import {
   appendTrainingDecision,
   createTrainingArchive,
@@ -21,6 +21,63 @@ function fixture() {
   state.phase = 'grand';
   return state;
 }
+
+test('starting another six-seat round cannot erase the latest completed export', () => {
+  let state = startRound(newGame(), deck());
+  const archive = createTrainingArchive();
+  const move = (id) => {
+    const seat =
+      state.phase === 'grand'
+        ? state.ready.findIndex((x) => !x)
+        : state.phase === 'exchange'
+          ? state.exchanges.findIndex((x) => !x)
+          : state.phase === 'trick'
+            ? state.last
+            : state.turn;
+    const action = botAction(state, seat);
+    appendTrainingDecision(
+      archive,
+      id,
+      prepareTrainingDecision(state, seat, action, 'human'),
+    );
+    state = act(state, seat, action);
+    assert.ok(
+      new TextEncoder().encode(JSON.stringify(archive)).byteLength <=
+        TRAINING_MAX_BYTES,
+    );
+  };
+  let moves = 0;
+  while (!['roundEnd', 'matchEnd'].includes(state.phase)) {
+    assert.ok(++moves < 2000);
+    move('complete');
+  }
+  finalizeTrainingSession(archive, 'complete', {
+    scores: state.scores,
+    delta: state.delta,
+    finish: state.finish,
+    winner: 0,
+  });
+  assert.equal(exportTrainingArchive(archive).sessions.length, 1);
+  state = startRound(state, deck());
+  for (let i = 0; i < 35; i++) {
+    move('pending');
+    assert.equal(exportTrainingArchive(archive).sessions[0]?.id, 'complete');
+  }
+  const restored = loadTrainingArchive(structuredClone(archive));
+  assert.equal(exportTrainingArchive(restored).sessions[0]?.id, 'complete');
+  assert.ok(
+    restored.sessions.some((s) => s.id === 'pending' && s.events.length),
+  );
+  finalizeTrainingSession(restored, 'pending', {
+    scores: [100, 100],
+    delta: [100, 100],
+    finish: [1, 3, 5],
+    winner: null,
+  });
+  assert.ok(
+    exportTrainingArchive(restored).sessions.some((s) => s.id === 'pending'),
+  );
+});
 
 test('training decision is a private-seat/public-state projection', () => {
   const state = fixture();

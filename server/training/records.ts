@@ -606,15 +606,26 @@ function enforceByteCap(archive: TrainingArchive) {
     archiveBytes(archive) > TRAINING_MAX_BYTES &&
     archive.sessions.length
   ) {
-    if (archive.sessions.length > 1) {
-      archive.sessions.shift();
+    const completed = archive.sessions.filter((session) => session.outcome);
+    const pending = archive.sessions.filter((session) => !session.outcome);
+    // New-round traffic must not evict the only completed, exportable round.
+    // Share the fixed budget between completed and pending records when both
+    // exist; within each pool keep the newest rounds, truncating only as needed.
+    const pool =
+      completed.length && pending.length
+        ? archiveBytes({ sessions: pending }) > TRAINING_MAX_BYTES / 2
+          ? pending
+          : completed
+        : archive.sessions;
+    if (pool.length > 1) {
+      archive.sessions.splice(archive.sessions.indexOf(pool[0]), 1);
       continue;
     }
-    const session = archive.sessions[0];
+    const session = pool[0];
     if (session.events.length) {
       session.events.shift();
       session.truncated = true;
-    } else archive.sessions.shift();
+    } else archive.sessions.splice(archive.sessions.indexOf(session), 1);
   }
 }
 

@@ -147,8 +147,23 @@ try {
     serialized + '\n',
     { mode: 0o600 },
   );
+  const leader = clients.find((c) => c.view?.seat === owner.view.leader);
+  await action(leader, { type: 'next' });
+  for (const c of clients.filter((c) => c.view?.seat >= 0))
+    await action(c, { type: 'grand', call: false });
+  for (const c of clients.filter((c) => c.view?.seat >= 0))
+    await action(c, {
+      type: 'exchange',
+      ids: c.view.hand.slice(0, 2).map((card) => card.id),
+    });
+  const afterNextDeal = await fetch(base + '/training/export', {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  assert.equal(afterNextDeal.status, 200);
+  const retained = await afterNextDeal.json();
+  assert.ok(retained.sessions.some((entry) => entry.id === session.id));
   console.log(
-    `PASS real Worker training: ${moves} accepted decisions, ${session.events.length} retained examples, outcome, non-consenting player excluded, spectator redaction, private authenticated export.`,
+    `PASS real Worker training: ${moves} accepted decisions, ${session.events.length} retained examples, completed round survives next deal, non-consenting player excluded, spectator redaction, private authenticated export.`,
   );
 } finally {
   for (const c of clients) c.ws.close();
