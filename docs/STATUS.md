@@ -1,5 +1,51 @@
 # Project status / resume point
 
+## Continued learning / matched incumbent continuation — November26 07:35 KST
+
+- User asked to continue training. Original four immutable runs remain active
+  until November26 13:46:24 KST.07:26 audit verified29/29 processes,57 source
+  hashes and all checkpoint/best hashes; errors0, RSS7.38GiB, swap0 and no thermal
+  warning. CPU424,665 cycles/model, originalGPU405,087 RL rounds, enhanced174,304,
+  calls185,272. All original final namespaces remain unopened.
+- New originalGPU validation396,946: teacher/student-195.55/-182.50; enhanced
+  validation165,777:-166.64/-74.51. CPU warm mean-8.18 and calls-233.55/-136.97
+  unchanged. No original learner exceeds its preserved initial best. Partial
+  recoveries and lower losses do not establish stronger gameplay.
+- Read-only outcome audit complete:55 action pairs from28 source rounds and
+  seven shared deal clusters per lineage;11 strict continuation preference
+  reversals,26 including ties. Four identical-action repeats,55 hidden-input
+  checks and64 wrapper parity checks pass. This establishes conditional label
+  dependence, not learnability or a causal explanation of prior failures.
+- Preserve failed NumPy summary serialization artifacts and identical technical
+  recovery at private `outcome-signal-2026-11-26/recovery/`. Recovery journaled
+  raw84 events before summaries; independent review recomputed all aggregates
+  and verified source/ancestor hashes and original15-minute deadline. Replay
+  adds no new independent samples and no pilot record enters fitting.
+- New protocol committed687c9c5: `research/torch/INCUMBENT_CONTINUATION_STUDY.md`.
+  Compare teacher vs frozen incumbent continuation on identical first moves,
+  full223 inputs and matched4,096 fresh paired decisions per lineage84211/52793.
+  Separate32,000 fresh incumbent anchors per seed; fixed0.25 preservation,
+  128updates,256batch, original warmMLP Adam. Both learned scalar heads fixed.
+  Four-policy256 mirrored pairs/seed; all old guards plus teacher-reference
+  gate required before unchanged1,000-pair confirmation. No automatic release.
+- Reused fitter has explicit full223 opt-in; default221 path exactly matches
+  previous frozen fitter across17 state/numeric checks. Real CPU+MPS exact
+  interruption/resume tests pass. Fresh anchors, lineage/ancestor/scalar hashes,
+  canonical choices, source-round splits and matched sample draws are verified.
+  Review fixed mislabeled model-seed acceptance and raw validation before
+  float32 conversion. Raw synthetic evidence is fsynced before aggregation;
+  incomplete outputs are preserved and cannot enter fitting.
+- Validation:165Python tests+1 default MPS skip; explicitCPU/MPS resume2passed;
+  211JS+72UI tests, npm check/build/format, Ruff/format/syntax passed. Preserve
+  unrelated audio/UI/server WIP. Frozen source copies reuse the original game
+  engine instead of incorporating concurrent application edits.
+- Small actualMPS end-to-end run completed at private
+  `incumbent-continuation-smoke-2026-11-26/{launcher.json,source,study}`:
+  112paired decisions+112anchors per lineage, four128-step fits,112 evaluation
+  rounds; terminal needs_revision. Smoke checks plumbing, not performance;
+  no settings are changed from those scores. Independent audit pending before
+  full launch. `incumbent_study.py` is the supervisor; original deadline fixed.
+
 ## Continued learning / bomb reserve feature — November26 06:29 KST
 
 - User asked to keep learning. Original four frozen runs remain healthy.06:28

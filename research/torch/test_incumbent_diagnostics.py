@@ -1,0 +1,208 @@
+import copy
+import json
+
+import numpy as np
+import pytest
+import torch
+
+from bomb_model import BombStudent
+from counterfactual_fit import round_split
+from incumbent_diagnostics import diagnostics
+from structure_model import StructureStudent
+from train import digest
+
+
+def write_pairs(path, records):
+    path.write_text("".join(json.dumps(record) + "\n" for record in records))
+
+
+@pytest.fixture
+def inputs(tmp_path):
+    base = StructureStudent("structure-feature")
+    network = BombStudent(base, "bomb-feature")
+    with torch.no_grad():
+        for p in network.parameters():
+            p.zero_()
+        network.base.residual_weight.fill_(-1)
+        network.reserve_weight.fill_(0.25)
+    initial = tmp_path / "initial.pt"
+    candidate = tmp_path / "candidate.pt"
+    torch.save(
+        {"student": network.state_dict(), "featureMode": "bomb-feature"}, initial
+    )
+    with torch.no_grad():
+        for layer in network.base.base:
+            if isinstance(layer, torch.nn.Linear):
+                layer.weight[0, 0] = 1
+    torch.save(
+        {"student": network.state_dict(), "featureMode": "bomb-feature"}, candidate
+    )
+    weights = {"initial": initial, "candidate": candidate}
+    records = []
+    cases = [
+        (0, 1, 0, 0, 1),
+        (1, 0, 1, 0, -1),
+        (0.5, 0.5, 0, 0, 0),
+        (0.5, 0.5, 1, 0, 0.5),
+    ]
+    for source in range(40):
+        for phi_a, phi_b, bomb_a, bomb_b, target in cases:
+            a, b = np.zeros(223), np.zeros(223)
+            a[0], b[0] = 0.2, -0.2
+            a[221:], b[221:] = (phi_a, bomb_a), (phi_b, bomb_b)
+            records.append(
+                {
+                    "roundId": f"outcome-round-{source}",
+                    "scenario": "none",
+                    "seat": source % 6,
+                    "rowA": a.tolist(),
+                    "rowB": b.tolist(),
+                    "returnA": target,
+                    "returnB": 0,
+                }
+            )
+    teacher, incumbent = tmp_path / "teacher.jsonl", tmp_path / "incumbent.jsonl"
+    write_pairs(teacher, records)
+    write_pairs(incumbent, [{**r, "returnA": -r["returnA"]} for r in records])
+    datasets = {"teacher": teacher, "incumbent": incumbent}
+    chosen, other = (
+        np.zeros((8, 223), dtype=np.float32),
+        np.zeros((8, 223), dtype=np.float32),
+    )
+    chosen[:, 0], chosen[:, 222] = 0.2, 1
+    other[:, 0], other[:, 221] = -0.2, 1
+    source = tmp_path / "source.py"
+    source.write_text("# frozen generation source\n")
+    metadata = {
+        "schema": 1,
+        "kind": "frozen-incumbent-anchors",
+        "featureMode": "bomb-feature",
+        "partition": "train",
+        "policyWeightsHash": digest(initial),
+        "pairs": 8,
+        "namespace": "unit-anchor-train",
+        "sourceStatesHash": "a" * 64,
+        "sourceHashes": {str(source): digest(source)},
+    }
+    anchors = tmp_path / "anchors.npz"
+    np.savez(
+        anchors,
+        chosen=chosen,
+        other=other,
+        roundIds=np.asarray([f"unit-anchor-train:{i // 4}" for i in range(8)]),
+        scenarios=np.asarray(["none"] * 8),
+        seats=np.zeros(8, dtype=np.int64),
+        metadata=np.asarray(json.dumps(metadata)),
+    )
+    return weights, datasets, "unit-common-heldout", anchors
+
+
+def test_common_heldout_scores_both_labels_with_full_heads_and_no_mutation(inputs):
+    weights, datasets, _namespace, anchors = inputs
+    paths = [*weights.values(), *datasets.values(), anchors]
+    before = {p: p.read_bytes() for p in paths}
+    threads = torch.get_num_threads()
+    rng = torch.get_rng_state().clone()
+    result = diagnostics(*inputs)
+    assert torch.get_num_threads() == threads
+    assert torch.equal(torch.get_rng_state(), rng)
+    assert all(p.read_bytes() == value for p, value in before.items())
+    assert result["complete"] and result["device"] == "cpu" and result["threads"] == 2
+    assert "full-option claim" in result["scope"]
+    n = result["heldout"]["pairs"]
+    assert n > 0 and n % 4 == 0
+    initial = result["policies"]["initial"]
+    assert initial["residualWeight"] == -1 and initial["reserveWeight"] == 0.25
+    assert initial["predictedGap"]["mean"] == pytest.approx((1 - 0.75 + 0 + 0.25) / 4)
+    assert initial["targets"]["teacher"]["nonTiedSignAccuracy"] == 1
+    assert initial["targets"]["incumbent"]["nonTiedSignAccuracy"] == 0
+    assert initial["targets"]["teacher"]["targetTies"] == n // 4
+    assert initial["targets"]["teacher"]["relativeMSE"] == pytest.approx(0.0078125)
+    assert initial["targets"]["incumbent"]["relativeMSE"] == pytest.approx(
+        (4 + 1.75**2 + 0.75**2) / 16
+    )
+    assert initial["anchors"]["agreement"] == 1
+    assert initial["anchors"]["margin"]["mean"] == 1.25
+    assert "training preservation" in initial["anchors"]["scope"]
+    assert all(p["headsMatchInitial"] for p in result["policies"].values())
+    assert result["policies"]["candidate"]["predictedGap"] != initial["predictedGap"]
+    json.dumps(result, allow_nan=False)
+
+
+def test_training_target_changes_do_not_enter_heldout_metrics(inputs):
+    before = diagnostics(*inputs)
+    _, datasets, namespace, _ = inputs
+    for path in datasets.values():
+        records = [json.loads(line) for line in path.read_text().splitlines()]
+        for r in records:
+            if round_split(namespace, r["roundId"]) == "train":
+                r["returnA"], r["returnB"] = 5, -5
+        write_pairs(path, records)
+    after = diagnostics(*inputs)
+    assert before["policies"] == after["policies"]
+    assert before["labels"] == after["labels"]
+    assert before["heldout"] == after["heldout"]
+    assert before["inputHashes"] != after["inputHashes"]
+
+
+@pytest.mark.parametrize("field", ["seat", "rowA", "roundId"])
+def test_rejects_nonreturn_mismatches_even_when_float32_would_hide_them(inputs, field):
+    _, datasets, _, _ = inputs
+    path = datasets["incumbent"]
+    records = [json.loads(line) for line in path.read_text().splitlines()]
+    if field == "rowA":
+        records[0][field][0] += 1e-12
+    elif field == "seat":
+        records[0][field] = (records[0][field] + 1) % 6
+    else:
+        records[0][field] = "another-round"
+    write_pairs(path, records)
+    with pytest.raises(ValueError, match="only in returns"):
+        diagnostics(*inputs)
+
+
+@pytest.mark.parametrize("head", ["reserve_weight", "base.residual_weight"])
+def test_rejects_changed_inherited_head(inputs, head):
+    weights, _, _, _ = inputs
+    artifact = torch.load(weights["candidate"], weights_only=True)
+    artifact["student"][head] += 0.1
+    torch.save(artifact, weights["candidate"])
+    with pytest.raises(ValueError, match="scalar heads"):
+        diagnostics(*inputs)
+
+
+def test_all_target_ties_have_null_accuracy_and_input_contract_is_strict(inputs):
+    weights, datasets, namespace, anchors = inputs
+    for path in datasets.values():
+        records = [json.loads(line) for line in path.read_text().splitlines()]
+        for r in records:
+            r["returnA"] = r["returnB"] = 0
+        write_pairs(path, records)
+    result = diagnostics(*inputs)
+    for policy in result["policies"].values():
+        for metrics in policy["targets"].values():
+            assert (
+                metrics["nonTiedSignAccuracy"] is None and metrics["nonTiedPairs"] == 0
+            )
+    with pytest.raises(ValueError, match="Require initial"):
+        diagnostics({"candidate": weights["candidate"]}, datasets, namespace, anchors)
+    with pytest.raises(ValueError, match="two named"):
+        diagnostics(weights, {"one": next(iter(datasets.values()))}, namespace, anchors)
+    json.dumps(result, allow_nan=False)
+
+
+def test_rejects_anchor_overlap_and_wrong_provenance(inputs):
+    weights, datasets, namespace, anchors = inputs
+    with np.load(anchors, allow_pickle=False) as archive:
+        original = {k: archive[k].copy() for k in archive.files}
+    overlap = copy.deepcopy(original)
+    overlap["roundIds"][0] = "outcome-round-0"
+    np.savez(anchors, **overlap)
+    with pytest.raises(ValueError, match="source separation"):
+        diagnostics(weights, datasets, namespace, anchors)
+    metadata = json.loads(original["metadata"].item())
+    metadata["policyWeightsHash"] = "0" * 64
+    original["metadata"] = np.asarray(json.dumps(metadata))
+    np.savez(anchors, **original)
+    with pytest.raises(ValueError, match="provenance"):
+        diagnostics(weights, datasets, namespace, anchors)

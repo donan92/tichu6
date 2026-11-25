@@ -1,5 +1,45 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Outcome labels depend on the continuation — November26 07:32 KST
+
+A bounded read-only audit of the complete223 incumbent found11 strict
+preference reversals among55 action pairs when only its three teammates'
+continuation changed between incumbent and same-adapter teacher. Including
+tie changes,26 pairs changed category. There were seven shared deal clusters
+across the two models, not14 independent deals. Teacher-disagreement and
+agreement/random-alternative strata remain separate; five first actions were
+bombs and none finished immediately. This establishes conditional label
+dependence in these synthetic worlds, not a learnable advantage or a causal
+explanation of earlier221-input failures.
+
+The first diagnostic calculation lost its summary to a NumPy integer JSON
+serialization error. The preserved failed run was technically replayed with
+identical namespace, deals, weights and settings before its original15-minute
+deadline. The recovery fsynced raw events before aggregation and cast summary
+scalars explicitly. Independent reconstruction verified84 events,55 distinct
+pairs,224 branches including four identical-action repetitions, hidden-input
+invariance and all ancestor/source hashes. No new independent observations
+were claimed. Evidence is under private `outcome-signal-2026-11-26/recovery`.
+
+The [new registered experiment](INCUMBENT_CONTINUATION_STUDY.md), committed
+before generation as687c9c5, compares those two continuations from the stronger
+full223 initializer. Per lineage it fixes4,096 identical source/action pairs
+and32,000 fresh incumbent-preservation anchors in a separate training namespace.
+Only rollout targets differ. Both previously learned scalars remain fixed;
+the unchanged warm MLP alone resumes its original Adam state. The original
+128updates,256batch and0.25 preservation coefficient remain fixed. In
+particular, the earlier failed weak-anchor study is not repeated as a rescue.
+
+Review found and repaired expected-seed binding and raw-value validation before
+float32 conversion. Independent legacy comparison matched17 numeric/state
+checks exactly. Actual CPU and MPS tests verify exact interruption/resume,
+optimizer/RNG preservation and unchanged scalar heads. Common-heldout
+diagnostics score both models against both target sets and label preservation
+agreement as training evidence. A separate end-to-end smoke must pass before
+the full comparison; smoke scores are not improvement evidence. All previous
+team-behavior, initializer, control and teacher-reference gates still apply.
+Original four runs and13:46:24 deadline remain unchanged; no deployment.
+
 ## Remaining errors isolate bomb preservation — November26 06:29 KST
 
 The full comparison is now complete and independently audited: candidate versus
