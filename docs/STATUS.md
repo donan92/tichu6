@@ -1,5 +1,59 @@
 # Project status / resume point
 
+## Hourly review / mean-negative estimator — November26 04:00 KST
+
+- Original four learners remain healthy.03:59 audit verified29 processes and all
+  source/checkpoint/best hashes, errors0, swap0/no thermal warning. CPU317,700
+  cycles/model, original GPU303,045 RL rounds, enhanced127,512, calls129,522.
+  Latest GPU teacher/student-194.92/-186.35, enhanced-160.66/-76.54: both declined
+  further. Calls latest-223.24/-116.17: teacher worse, student partly recovered
+  from-127.21 but still below initial-62.42. CPU has no newer completed score.
+  Best artifacts remain intact; compare scores only within each frozen protocol.
+- Hard-negative study completed3,072 games and failed: vs initial-14.87
+  (95%-28.56..-0.26), vs random control-19.01 (-32.43..-5.68). Team-first-out
+  declined3.13/3.71 percentage points, failing its guard. Independent audit
+  reproduced source/data/weights/checkpoint/manifest/sampler hashes and selection.
+  Preserve this run; no confirmation or deployment.
+- Common871-group heldout: max hinge improved but expected random hinge and
+  average pairwise ordering worsened in both seeds. Top1 did not improve
+  consistently; immediate-finish choices were slightly better, not the cause of
+  the score decline. This is an objective tradeoff, not universal value collapse.
+  Private `hard-negative-2026-11-26/study/common-imitation-diagnostic.json` records
+  strata and0..128-step trajectories. Random imitation had modest train/heldout
+  gains, so duration conclusions from older counterfactual fitting do not transfer
+  automatically to this protocol. Do not cherry-pick a viewed intermediate model.
+- **Active:** `.research-private/mean-negative-2026-11-26/launcher.json`, frozen
+  `source`, output `study`, pointer `study/study.json`. Supervisor97417,
+  caffeinate97418, initial generator97435 in `childPid`. All28 launcher hashes
+  verified; generation advancing without errors. `--comparison mean-negative`.
+- Same fresh4,096 canonical full-option groups, two warm models/Adam,128 updates,
+  batch256, same source splits/group draws/uniform-negative draws/all-row forwards.
+  Compare one random alternative with the mean of every distinct non-teacher
+  hinge, normalized by each state's candidate count minus one. This equals the
+  random arm's expected objective, reducing conditional negative-sampling noise;
+  it is not a new target or a guarantee of stronger play. No extra anchor loss.
+  Mean negative hash uses a documented-1 sentinel, never an inference index.
+- A training-only16-batch/eight-draw audit found random-gradient squared deviation
+  relative to mean-gradient squared norm0.1918/0.1301. This supports testing the
+  estimator but does not establish lower overall SGD noise or playing gains.
+  See `research/torch/MEAN_NEGATIVE_STUDY.md`; game/behavior/confirmation gates
+  and the original13:46:24 KST deadline remain unchanged.
+- Suit augmentation remains deferred. A separate private audit found mapped
+  actions/features legal/equivariant when preserving physical card order, but
+  canonically sorting the transformed hands changed representative candidate
+  sets16.81% and teacher choices7.79%. Do not claim exact live-teacher label
+  equivariance. Aggregate: `hard-negative-2026-11-26/study/suit-invariance-audit.json`.
+- Independent review passed.77 Python tests,188 JS+72 UI tests, Ruff/syntax,
+  npm check/build and format:check passed. Both old random/hard modes match their
+  frozen versions bitwise after8 CPU updates. Actual mean MPS smoke completed
+  four4-update fits/84 games, common88 train/24 heldout groups, matching sample
+  hashes and correctly distinct negative metadata. Actual MPS8-update run paused
+  at3 resumed with parameter difference0 and identical sample/negative hashes.
+- Continue hourly retrospective-led work before the original deadline, then
+  finish pending evaluations. Keep all original finals/bests and failed studies,
+  preserve concurrent UI/audio/server WIP, and do not deploy candidates automatically.
+  Automation24 remains active until every original final and active study is reviewed.
+
 ## Hourly review / hard-negative imitation — November26 02:55 KST
 
 - Original four learners are healthy:02:42 audit verified29 processes, all source,

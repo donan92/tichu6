@@ -1,5 +1,6 @@
 import copy
 import hashlib
+import itertools
 import json
 import time
 from dataclasses import replace
@@ -172,7 +173,7 @@ def test_matched_arms_have_same_groups_and_draws_but_different_negatives(config)
     assert any(not torch.equal(a[key], b[key]) for key in a)
 
 
-@pytest.mark.parametrize("negative", ["random", "hard"])
+@pytest.mark.parametrize("negative", ["random", "hard", "mean"])
 def test_resume_restores_exact_weights_optimizer_rng_and_both_schedules(
     config, negative
 ):
@@ -266,3 +267,67 @@ def test_config_bounds_rejected_before_output(config):
         with pytest.raises(ValueError):
             fit(changed)
     assert not config.out.exists()
+
+
+def test_mean_is_exact_state_normalized_random_expectation_and_gradient():
+    # Ragged counts 2/4/3, different teacher positions and huge padded logits.
+    # Unequal state sizes catch accidental global negative-row normalization.
+    scores = torch.tensor(
+        [
+            [0.0, 0.2, float("inf"), -1000.0],
+            [0.0, 0.43, 0.5, -0.1],
+            [-0.2, 0.1, 0.3, float("inf")],
+        ],
+        requires_grad=True,
+    )
+    valid = torch.tensor(
+        [[True, True, False, False], [True] * 4, [True, True, True, False]]
+    )
+    teacher = torch.tensor([1, 2, 0])
+    mean, selected = group_ranking_loss(
+        scores, valid, teacher, [0.1, 0.2, 0.3], "mean", return_indices=True
+    )
+    assert selected.tolist() == [-1, -1, -1]
+    alternatives = [1, 3, 2]
+    random_losses = [
+        group_ranking_loss(
+            scores,
+            valid,
+            teacher,
+            [(index + 0.5) / count for index, count in zip(indices, alternatives)],
+            "random",
+        )
+        for indices in itertools.product(*(range(n) for n in alternatives))
+    ]
+    expected = torch.stack(random_losses).mean()
+    torch.testing.assert_close(mean, expected)
+    torch.testing.assert_close(mean, torch.tensor(0.17))
+    gm = torch.autograd.grad(mean, scores, retain_graph=True)[0]
+    gr = torch.autograd.grad(expected, scores)[0]
+    torch.testing.assert_close(gm, gr)
+    assert torch.isfinite(gm).all()
+    assert torch.equal(gm[~valid], torch.zeros_like(gm[~valid]))
+
+
+def test_mean_keeps_common_draws_and_hashes_all_negative_sentinel(config):
+    control = fit(config)
+    mean_config = replace(config, negative="mean", out=config.out.parent / "mean")
+    mean = fit(mean_config)
+    assert mean["sampleScheduleHash"] == control["sampleScheduleHash"]
+    assert mean["splitIndicesHash"] == control["splitIndicesHash"]
+    assert mean["actualNegativeScheduleHash"] != control["actualNegativeScheduleHash"]
+    assert "-1 per-group sentinel" in mean["negativeScheduleMeaning"]
+    data = load_dataset(config.dataset, config.namespace)
+    rng = np.random.default_rng(config.seed)
+    expected = "0" * 64
+    for _ in range(config.steps):
+        ids = data["train"][rng.integers(len(data["train"]), size=config.batch)]
+        rng.random(config.batch)
+        expected = hashlib.sha256(
+            bytes.fromhex(expected)
+            + ids.astype("<i8").tobytes()
+            + np.full(config.batch, -1, dtype="<i8").tobytes()
+        ).hexdigest()
+    assert mean["actualNegativeScheduleHash"] == expected
+    with pytest.raises(ValueError, match="contract/checksum"):
+        fit(replace(mean_config, negative="random", resume=True))

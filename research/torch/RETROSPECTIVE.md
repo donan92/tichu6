@@ -1,5 +1,33 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Hard-negative tradeoff and the full mean — November26 03:50 KST
+
+The max-negative imitation experiment failed both score and team-first-out
+criteria. Versus random-negative control it lost19.01 points (paired95%
+−32.43..−5.68), and versus initializer14.87 points (−28.56..−0.26). All3,072 games
+and artifact/sampler hashes were independently verified. The failed study is
+preserved; no confirmation or deployment followed.
+
+The common-heldout audit identified a tradeoff: maximum-negative hinge improved,
+but average pairwise teacher ordering fell in both seeds and expected random
+hinge rose. Top-choice agreement did not improve consistently. This was not
+simply failure to train, nor universal score collapse. Focus on the current worst
+alternative allowed other alternatives' ordering to deteriorate. Improved
+immediate-finish choices did not translate into team-first-out or game score.
+
+The next experiment compares one uniformly sampled negative with the arithmetic
+mean of hinge losses over every distinct non-teacher candidate, normalized per
+state. The latter is exactly the former's conditional expectation; it changes
+the negative-gradient estimator without introducing a new target, temperature or
+loss coefficient. Both arms already score all options. State sampling remains
+stochastic, and a lower-variance estimator does not guarantee better generalization
+or gameplay. Use fresh data/decks and the unchanged score/behavior gates.
+
+Suit-permutation augmentation is separately being audited as a possible later
+structural intervention. It is not part of this comparison: representative move
+ordering and heuristic tie preferences need careful treatment before assuming
+teacher-label equivariance. Do not combine multiple fixes into this experiment.
+
 ## Fixed-compute data diversity and multi-option decisions — November26 02:42 KST
 
 The focused-pair study improved over its initializer by35.36 points but only5.59

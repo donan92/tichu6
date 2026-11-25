@@ -2,7 +2,7 @@ import copy
 
 import pytest
 
-from imitation_study import ARMS, verify_matched_fits
+from imitation_study import ARMS, COMPARISONS, parser, verify_matched_fits
 
 
 def fits():
@@ -60,3 +60,21 @@ def test_incomplete_or_unmatched_samples_are_rejected():
             verify_matched_fits(reports)
     with pytest.raises(ValueError, match="Two complete"):
         verify_matched_fits(fits()[:1])
+
+
+def test_mean_study_binds_changed_estimator_and_keeps_other_conditions():
+    arms = COMPARISONS["mean-negative"]
+    assert list(arms.values()) == ["random", "mean"]
+    reports = fits()
+    reports[1]["contract"]["negative"] = "mean"
+    verify_matched_fits(reports, arms)
+    with pytest.raises(ValueError, match="Only negative"):
+        verify_matched_fits(reports, ARMS)
+    reports[1]["contract"]["batch"] = 128
+    with pytest.raises(ValueError, match="Only negative"):
+        verify_matched_fits(reports, arms)
+    cli = parser()
+    args = cli.parse_args(
+        ["--out", "output", "--initial-root", "initial", "--deadline", "1795668384.678"]
+    )
+    assert args.comparison == "hard-negative"

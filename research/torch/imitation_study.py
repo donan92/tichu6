@@ -1,4 +1,4 @@
-"""Random versus hardest alternative imitation; fixed teacher states, not DAgger."""
+"""Matched alternative-selection imitation; fixed teacher states, not DAgger."""
 
 import argparse
 import asyncio
@@ -19,6 +19,10 @@ from imitation_fit import FitConfig, fit
 from train import CALL_SCENARIOS, atomic, digest
 
 ARMS = {"random-negative": "random", "hard-negative": "hard"}
+COMPARISONS = {
+    "hard-negative": ARMS,
+    "mean-negative": {"random-negative": "random", "mean-negative": "mean"},
+}
 SOURCES = (
     *BASE_SOURCES,
     "research/torch/imitation-data.mjs",
@@ -32,7 +36,8 @@ FINISHED = {
 }
 
 
-def verify_matched_fits(reports):
+def verify_matched_fits(reports, arms=None):
+    arms = ARMS if arms is None else arms
     if len(reports) != 2 or any(not r["complete"] for r in reports):
         raise ValueError("Two complete imitation arms required")
     for key in (
@@ -49,7 +54,7 @@ def verify_matched_fits(reports):
     ]
     if contracts[0] != contracts[1] or [
         r["contract"]["negative"] for r in reports
-    ] != list(ARMS.values()):
+    ] != list(arms.values()):
         raise ValueError("Only negative selection may differ between arms")
 
 
@@ -72,6 +77,7 @@ async def run_locked(args, out):
         atomic(pointer, state)
 
     try:
+        arms = COMPARISONS[args.comparison]
         initial = {
             str(seed): verify_initial(
                 args.initial_root / f"seed-{seed}-control/initial.json", seed
@@ -85,8 +91,8 @@ async def run_locked(args, out):
         if node.returncode:
             raise ValueError("Node version check failed")
         settings = {
-            "comparison": "hard-negative-imitation",
-            "arms": ARMS,
+            "comparison": args.comparison + "-imitation",
+            "arms": arms,
             "initial": initial,
             "groups": args.groups,
             "steps": args.steps,
@@ -120,7 +126,7 @@ async def run_locked(args, out):
         progress(
             namespace=namespace,
             deadline=args.deadline,
-            arms=ARMS,
+            arms=arms,
             manifestHash=digest(manifest_path),
         )
         dataset, dataset_manifest = out / "data.jsonl", out / "data-manifest.json"
@@ -178,7 +184,7 @@ async def run_locked(args, out):
                 "initial": Path(read_json(Path(initial[str(seed)]["path"]))["weights"])
             }
             fits = []
-            for label, negative in ARMS.items():
+            for label, negative in arms.items():
                 directory = out / f"seed-{seed}-{label}"
                 progress(phase=f"fit-{seed}-{label}")
                 report = fit(
@@ -206,7 +212,7 @@ async def run_locked(args, out):
                     raise ValueError("Missing declaration contexts")
                 fits.append(report)
                 weights[label] = Path(report["weights"])
-            verify_matched_fits(fits)
+            verify_matched_fits(fits, arms)
             progress(phase=f"development-{seed}")
             reports.append(
                 await evaluate(
@@ -218,7 +224,7 @@ async def run_locked(args, out):
                 )
             )
             weight_sets.append(weights)
-        selected = selection(reports, *ARMS)
+        selected = selection(reports, *arms)
         atomic(out / "selection.json", selected)
         progress(selection=selected)
         if not selected["eligible"]:
@@ -236,7 +242,7 @@ async def run_locked(args, out):
                     args.node,
                 )
             )
-        confirmed = selection(confirmations, *ARMS)
+        confirmed = selection(confirmations, *arms)
         atomic(out / "confirmation.json", confirmed)
         progress(
             status="confirmation_passed_review_required"
@@ -257,6 +263,7 @@ def parser():
     p.add_argument("--deadline", required=True, type=float)
     p.add_argument("--node", default="node")
     p.add_argument("--device", choices=("cpu", "mps"), default="mps")
+    p.add_argument("--comparison", choices=tuple(COMPARISONS), default="hard-negative")
     p.add_argument("--groups", type=int, default=4096)
     p.add_argument("--steps", type=int, default=128)
     p.add_argument("--batch", type=int, default=256)

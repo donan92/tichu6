@@ -165,3 +165,32 @@ three of eight updates, then resumed to exactly the uninterrupted parameters
 (maximum difference0) and both schedule hashes.73 Python tests,188 JS+72 UI
 tests, Ruff, syntax, npm check/build and formatting passed. These are engineering
 results, not evidence of better imitation or game performance.
+
+## Completed outcome — November26 03:50 KST
+
+All3,072 development games completed and source, dataset, initializer, fitted
+weights, checkpoints, manifests and common sampling schedules passed independent
+verification. Hard-negative minus initializer was **−14.87** (95%−28.56..−0.26),
+and minus random-negative control was **−19.01** (−32.43..−5.68). Team-first-out
+declined by3.13/3.71 percentage points from initial, failing the behavioral guard
+as well. Status is `needs_revision`; no confirmation or deployment occurred.
+
+On the same871 heldout decision groups, random versus hard top-choice agreement
+was64.64→64.98% for seed84211 and64.06→62.46% for seed52793. Average pairwise
+agreement fell in both seeds:84.61→83.69% and83.81→81.99%. Worst-alternative
+hinge decreased from0.0800/0.0814 to0.0686/0.0680, while expected random-alternative
+hinge increased from0.0376/0.0387 to0.0467/0.0481. Optimizing the worst comparison
+did not preserve the ordering of the remaining alternatives.
+
+Hard-fit score spread was lower than the random control but still above initial
+overall, so this is not a universal prediction-collapse finding. For102 heldout
+groups with more than16 choices, hard pairwise agreement77.27/76.66% was below
+control80.26/78.83%. The44 immediate-finish situations were slightly better under
+hard training (39/38 chosen finishes versus38/37); that diagnostic does not
+explain the overall game decline and must not override the score/first-out gate.
+
+The next isolated comparison retains the safer random-negative control and uses
+the exact per-state mean over all distinguishable alternatives. Its expected
+objective equals uniform random-negative hinge; it removes only that conditional
+sampling component rather than imposing the maximum-error objective. It still
+needs actual game validation: [mean-negative protocol](MEAN_NEGATIVE_STUDY.md).

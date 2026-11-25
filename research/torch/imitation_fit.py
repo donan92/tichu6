@@ -134,8 +134,8 @@ def _batch(data, indices, device):
 def group_ranking_loss(
     scores, valid_mask, teacher, uniform_draws, negative, *, return_indices=False
 ):
-    """Both arms score every option; only the selected negative changes."""
-    if negative not in ("random", "hard"):
+    """Every arm scores all options; only the negative estimator changes."""
+    if negative not in ("random", "hard", "mean"):
         raise ValueError("Unknown negative selection")
     if (
         scores.ndim != 2
@@ -172,10 +172,22 @@ def group_ranking_loss(
     hard_scores, hard_ids = scores.masked_fill(~eligible, -torch.inf).max(dim=1)
     random_scores = scores.gather(1, random_ids[:, None]).squeeze(1)
     teacher_scores = scores.gather(1, teacher[:, None]).squeeze(1)
-    other = random_scores if negative == "random" else hard_scores
-    loss = torch.relu(0.1 - teacher_scores + other).mean()
+    if negative == "mean":
+        # Exact conditional expectation of uniform random-negative hinge.
+        # Normalize each source state before averaging states, so large choice
+        # sets do not gain extra weight. The uniform draws are still consumed.
+        penalties = torch.relu(0.1 - teacher_scores[:, None] + scores)
+        loss = (
+            penalties.masked_fill(~eligible, 0).sum(dim=1) / eligible.sum(dim=1)
+        ).mean()
+        # All alternatives contribute; -1 is an audit sentinel, never an action.
+        selected_ids = torch.full_like(teacher, -1)
+    else:
+        other = random_scores if negative == "random" else hard_scores
+        loss = torch.relu(0.1 - teacher_scores + other).mean()
+        selected_ids = random_ids if negative == "random" else hard_ids
     if return_indices:
-        return loss, random_ids if negative == "random" else hard_ids
+        return loss, selected_ids
     return loss
 
 
@@ -234,7 +246,10 @@ def _anchor_agreement(network, anchors, device):
 
 
 def _validate(config):
-    if config.negative not in ("random", "hard") or config.device not in ("cpu", "mps"):
+    if config.negative not in ("random", "hard", "mean") or config.device not in (
+        "cpu",
+        "mps",
+    ):
         raise ValueError("Invalid negative selection or device")
     if (
         not config.namespace
@@ -430,6 +445,11 @@ def _fit_locked(config, out, stop_after):
         "initialHash": digest(config.initial),
         "sampleScheduleHash": schedule_hash,
         "actualNegativeScheduleHash": negative_hash,
+        "negativeScheduleMeaning": (
+            "all alternatives; -1 per-group sentinel, not a selected action"
+            if config.negative == "mean"
+            else "one selected non-teacher option index per group"
+        ),
         "sourceGroups": len(data["rows"]),
         "sourceRounds": len({json.dumps(r) for r in data["roundIds"]}),
         "scenarios": data["scenarios"],
@@ -458,7 +478,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("dataset", "initial", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--negative", choices=("random", "hard"), required=True)
+    parser.add_argument("--negative", choices=("random", "hard", "mean"), required=True)
     parser.add_argument("--namespace", required=True)
     parser.add_argument("--deadline", type=float, required=True)
     parser.add_argument("--steps", type=int, default=128)
