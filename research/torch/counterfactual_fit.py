@@ -1,0 +1,412 @@
+"""Matched, fixed-data student loss ablation; no online games or promotion."""
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import platform
+import tempfile
+import time
+import uuid
+from collections import Counter
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from experience import Anchors, ranking_loss
+from models import FEATURES, model
+from train import CALL_SCENARIOS, atomic, digest
+
+
+@dataclass(frozen=True)
+class FitConfig:
+    dataset: Path
+    initial: Path
+    out: Path
+    objective: str
+    namespace: str
+    deadline: float
+    steps: int = 128
+    batch: int = 256
+    anchor_strength: float = 0.25
+    device: str = "mps"
+    seed: int = 917
+    resume: bool = False
+
+
+def paired_loss(qa, qb, ga, gb, objective):
+    """Absolute = relative + squared common error, with equal scaling."""
+    ea, eb = qa - ga, qb - gb
+    if objective == "absolute":
+        return (ea.square() + eb.square()).mean() / 2
+    if objective == "relative":
+        return (ea - eb).square().mean() / 4
+    raise ValueError("Unknown paired objective")
+
+
+def round_split(namespace, round_id):
+    """Assign complete source rounds, never individual decisions, to one split."""
+    key = json.dumps([namespace, round_id], separators=(",", ":"))
+    return (
+        "heldout"
+        if int(hashlib.sha256(key.encode()).hexdigest(), 16) % 5 == 0
+        else "train"
+    )
+
+
+def load_dataset(path, namespace):
+    path = Path(path)
+    if path.stat().st_size > 512 * 1024 * 1024:
+        raise ValueError("Dataset exceeds size bound")
+    rows, ids, scenarios = [], [], []
+    counts = Counter()
+    with path.open() as stream:
+        for line in stream:
+            if len(rows) >= 100_000 or len(line) > 100_000:
+                raise ValueError("Dataset exceeds row bound")
+            item = json.loads(line)
+            if not isinstance(item, dict) or set(item) != {
+                "roundId",
+                "scenario",
+                "seat",
+                "rowA",
+                "rowB",
+                "returnA",
+                "returnB",
+            }:
+                raise ValueError("Invalid paired dataset record")
+            round_id = item["roundId"]
+            if (
+                type(round_id) not in (str, int)
+                or not str(round_id)
+                or len(str(round_id)) > 256
+            ):
+                raise ValueError("Invalid source round identifier")
+            key = json.dumps(round_id)
+            counts[key] += 1
+            if counts[key] > 4:
+                raise ValueError("More than four samples from a source round")
+            if (
+                item["scenario"] not in CALL_SCENARIOS
+                or type(item["seat"]) is not int
+                or not 0 <= item["seat"] < 6
+            ):
+                raise ValueError("Invalid declaration scenario or seat")
+            vectors = np.asarray([item["rowA"], item["rowB"]], dtype=np.float32)
+            targets = np.asarray([item["returnA"], item["returnB"]], dtype=np.float32)
+            if (
+                vectors.shape != (2, FEATURES)
+                or not np.isfinite(vectors).all()
+                or np.abs(vectors).max() > 10_000
+            ):
+                raise ValueError("Invalid paired features")
+            if (
+                targets.shape != (2,)
+                or not np.isfinite(targets).all()
+                or np.abs(targets).max() > 10
+            ):
+                raise ValueError("Invalid paired rewards")
+            rows.append((vectors, targets))
+            ids.append(round_id)
+            scenarios.append(item["scenario"])
+    if not rows:
+        raise ValueError("Empty paired dataset")
+    train = np.asarray(
+        [i for i, r in enumerate(ids) if round_split(namespace, r) == "train"],
+        dtype=np.int64,
+    )
+    heldout = np.asarray(
+        [i for i, r in enumerate(ids) if round_split(namespace, r) == "heldout"],
+        dtype=np.int64,
+    )
+    if not len(train) or not len(heldout):
+        raise ValueError("Both source-round data splits must be nonempty")
+    return {
+        "features": np.stack([r[0] for r in rows]),
+        "targets": np.stack([r[1] for r in rows]),
+        "train": train,
+        "heldout": heldout,
+        "roundIds": ids,
+        "rowScenarios": scenarios,
+        "scenarios": dict(Counter(scenarios)),
+        "hash": digest(path),
+    }
+
+
+def _save_torch(path, value):
+    """Commit one immutable payload before publishing a checksummed pointer."""
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        temp = Path(stream.name)
+    try:
+        torch.save(value, temp)
+        os.chmod(temp, 0o600)
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def _validate(config):
+    if config.objective not in ("absolute", "relative") or config.device not in (
+        "cpu",
+        "mps",
+    ):
+        raise ValueError("Invalid objective or device")
+    if (
+        not config.namespace
+        or len(config.namespace) > 256
+        or not math.isfinite(config.deadline)
+    ):
+        raise ValueError("Invalid experiment namespace or deadline")
+    if (
+        type(config.steps) is not int
+        or not 1 <= config.steps <= 100_000
+        or type(config.batch) is not int
+        or not 1 <= config.batch <= 4096
+    ):
+        raise ValueError("Invalid update or batch bound")
+    if (
+        not math.isfinite(config.anchor_strength)
+        or not 0 <= config.anchor_strength <= 10
+        or type(config.seed) is not int
+        or not 0 <= config.seed < 2**32
+    ):
+        raise ValueError("Invalid anchor strength or sampler seed")
+    if config.device == "mps" and not torch.backends.mps.is_available():
+        raise RuntimeError("Metal GPU unavailable; refusing silent fallback")
+
+
+def _diagnostics(network, data, device):
+    """Fit diagnostics only, not game-performance or model-selection evidence."""
+    result = {}
+    network.eval()
+    with torch.no_grad():
+        for split in ("train", "heldout"):
+            total_abs = total_relative = 0.0
+            for start in range(0, len(data[split]), 256):
+                ids = data[split][start : start + 256]
+                x = torch.from_numpy(data["features"][ids]).to(device)
+                y = torch.from_numpy(data["targets"][ids]).to(device)
+                q = network(x.reshape(-1, FEATURES)).reshape(-1, 2)
+                total_abs += float(
+                    paired_loss(q[:, 0], q[:, 1], y[:, 0], y[:, 1], "absolute")
+                ) * len(ids)
+                total_relative += float(
+                    paired_loss(q[:, 0], q[:, 1], y[:, 0], y[:, 1], "relative")
+                ) * len(ids)
+            result[split] = {
+                "pairs": len(data[split]),
+                "absoluteMSE": total_abs / len(data[split]),
+                "relativeMSE": total_relative / len(data[split]),
+            }
+    network.train()
+    return result
+
+
+def fit(config, *, stop_after=None):
+    """Return a report; resume checks all inputs and restores sampler/Adam state.
+
+    stop_after is a test/preemption hook, measured in total committed updates.
+    It never changes the planned steps. A stale lock requires operator inspection.
+    """
+    _validate(config)
+    if stop_after is not None and (
+        type(stop_after) is not int or not 0 <= stop_after <= config.steps
+    ):
+        raise ValueError("Invalid stop point")
+    out = Path(config.out).resolve()
+    out.mkdir(parents=True, exist_ok=True, mode=0o700)
+    lock = out / "fit.lock"
+    with lock.open("x") as stream:
+        stream.write(str(os.getpid()))
+    try:
+        return _fit_locked(config, out, stop_after)
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def _fit_locked(config, out, stop_after):
+    torch.set_num_threads(2)
+    data = load_dataset(config.dataset, config.namespace)
+    initial = json.loads(Path(config.initial).read_text())
+    for name in ("weights", "anchors"):
+        if digest(initial[name]) != initial[name + "Hash"]:
+            raise ValueError("Initial artifact checksum mismatch")
+    contract = {
+        k: str(v.resolve()) if isinstance(v, Path) else v
+        for k, v in asdict(config).items()
+        if k not in ("out", "resume")
+    }
+    contract.update(
+        datasetHash=data["hash"],
+        initialHash=digest(config.initial),
+        sources={
+            p.name: digest(p)
+            for p in (
+                Path(__file__),
+                Path(__file__).with_name("models.py"),
+                Path(__file__).with_name("experience.py"),
+                Path(__file__).with_name("train.py"),
+            )
+        },
+        runtime={
+            "python": platform.python_version(),
+            "torch": torch.__version__,
+            "numpy": np.__version__,
+        },
+    )
+    network = model(False).to(config.device)
+    optimizer = torch.optim.Adam(network.parameters(), lr=0.0003)
+    saved = torch.load(
+        initial["weights"], map_location=config.device, weights_only=True
+    )
+    network.load_state_dict(saved["models"]["student"])
+    optimizer.load_state_dict(saved["optimizers"]["student"])
+    torch.set_rng_state(saved["rng"].cpu())
+    anchors = Anchors()
+    with np.load(initial["anchors"], allow_pickle=False) as archive:
+        anchors.restore(archive)
+    if not anchors.frozen or not anchors.size:
+        raise ValueError("Nonempty frozen strategy anchors required")
+    rng = np.random.default_rng(config.seed)
+    step, schedule_hash = 0, "0" * 64
+    pointer = out / "checkpoint.json"
+    if pointer.exists():
+        if not config.resume:
+            raise ValueError("Existing fit requires explicit resume")
+        checkpoint = json.loads(pointer.read_text())
+        if (
+            checkpoint["contract"] != contract
+            or digest(checkpoint["path"]) != checkpoint["hash"]
+        ):
+            raise ValueError("Fit checkpoint contract/checksum mismatch")
+        state = torch.load(
+            checkpoint["path"], map_location=config.device, weights_only=True
+        )
+        network.load_state_dict(state["student"])
+        optimizer.load_state_dict(state["optimizer"])
+        torch.set_rng_state(state["torchRng"].cpu())
+        if config.device == "mps":
+            torch.mps.set_rng_state(state["mpsRng"].cpu())
+        rng.bit_generator.state = checkpoint["rng"]
+        step, schedule_hash = checkpoint["step"], checkpoint["scheduleHash"]
+        if not 0 <= step <= config.steps:
+            raise ValueError("Invalid checkpoint update count")
+        if step == config.steps and "report" in checkpoint:
+            if digest(checkpoint["report"]) != checkpoint["reportHash"]:
+                raise ValueError("Completed fit report checksum mismatch")
+            report = json.loads(Path(checkpoint["report"]).read_text())
+            if (
+                report["contract"] != contract
+                or not report["complete"]
+                or report["steps"] != step
+                or digest(report["weights"]) != report["weightsHash"]
+            ):
+                raise ValueError("Completed fit report/weights mismatch")
+            return report
+    elif config.resume:
+        raise ValueError("No checkpoint to resume")
+
+    def checkpoint():
+        path = out / f"checkpoint-{step}-{uuid.uuid4().hex}.pt"
+        payload = {
+            "student": network.state_dict(),
+            "optimizer": optimizer.state_dict(),
+            "torchRng": torch.get_rng_state(),
+        }
+        if config.device == "mps":
+            payload["mpsRng"] = torch.mps.get_rng_state()
+        _save_torch(path, payload)
+        atomic(
+            pointer,
+            {
+                "contract": contract,
+                "path": str(path),
+                "hash": digest(path),
+                "step": step,
+                "rng": rng.bit_generator.state,
+                "scheduleHash": schedule_hash,
+            },
+        )
+
+    if not pointer.exists():
+        checkpoint()
+    limit = config.steps if stop_after is None else stop_after
+    while step < limit and time.time() < config.deadline:
+        ids = data["train"][rng.integers(len(data["train"]), size=config.batch)]
+        anchor_ids = rng.integers(anchors.size, size=config.batch)
+        x = torch.from_numpy(data["features"][ids]).to(config.device)
+        y = torch.from_numpy(data["targets"][ids]).to(config.device)
+        chosen = torch.from_numpy(anchors.chosen[anchor_ids]).to(config.device)
+        other = torch.from_numpy(anchors.other[anchor_ids]).to(config.device)
+        optimizer.zero_grad(set_to_none=True)
+        q = network(x.reshape(-1, FEATURES)).reshape(-1, 2)
+        loss = paired_loss(q[:, 0], q[:, 1], y[:, 0], y[:, 1], config.objective)
+        loss = loss + config.anchor_strength * ranking_loss(network, chosen, other)
+        if not torch.isfinite(loss):
+            raise ValueError("Non-finite paired training loss")
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(network.parameters(), 5, error_if_nonfinite=True)
+        optimizer.step()
+        step += 1
+        schedule_hash = hashlib.sha256(
+            bytes.fromhex(schedule_hash)
+            + ids.astype("<i8").tobytes()
+            + anchor_ids.astype("<i8").tobytes()
+        ).hexdigest()
+        if step % 16 == 0:
+            checkpoint()
+    checkpoint()
+    weights = out / "weights.pt"
+    _save_torch(weights, {"student": network.state_dict()})
+    report = {
+        "status": "complete"
+        if step == config.steps
+        else "deadline_reached"
+        if time.time() >= config.deadline
+        else "paused",
+        "complete": step == config.steps,
+        "kind": "fixed-rollout-fit-not-game-evaluation",
+        "objective": config.objective,
+        "steps": step,
+        "plannedSteps": config.steps,
+        "weights": str(weights),
+        "weightsHash": digest(weights),
+        "datasetHash": data["hash"],
+        "initialHash": digest(config.initial),
+        "sampleScheduleHash": schedule_hash,
+        "anchorPairs": anchors.size,
+        "sourceRounds": len({json.dumps(r) for r in data["roundIds"]}),
+        "scenarios": data["scenarios"],
+        "splitScenarios": {
+            split: dict(Counter(data["rowScenarios"][i] for i in data[split]))
+            for split in ("train", "heldout")
+        },
+        "diagnostics": _diagnostics(network, data, config.device),
+        "contract": contract,
+    }
+    atomic(out / "report.json", report)
+    committed = json.loads(pointer.read_text())
+    committed.update(
+        report=str(out / "report.json"), reportHash=digest(out / "report.json")
+    )
+    atomic(pointer, committed)
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("dataset", "initial", "out"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--objective", choices=("absolute", "relative"), required=True)
+    parser.add_argument("--namespace", required=True)
+    parser.add_argument("--deadline", type=float, required=True)
+    parser.add_argument("--steps", type=int, default=128)
+    parser.add_argument("--batch", type=int, default=256)
+    parser.add_argument("--anchor-strength", type=float, default=0.25)
+    parser.add_argument("--device", choices=("cpu", "mps"), default="mps")
+    parser.add_argument("--seed", type=int, default=917)
+    parser.add_argument("--resume", action="store_true")
+    fit(FitConfig(**vars(parser.parse_args())))

@@ -1,9 +1,9 @@
 # Contingent follow-up: action-relative rollout targets
 
-Design reviewed November25 22:42 KST. **Not implemented or launched.** First
-finish the active update-ratio comparison; consider this only if its completed
-development results require another revision before the original deadline.
-Never change the existing frozen learners or reuse sealed final results to tune.
+Implemented and reviewed November26 00:03 KST after all six update-ratio arms
+completed without a qualifying student. The separate fixed-source study is
+running; this is not evidence of a stronger playing model. Existing learners,
+weights and sealed final namespaces remain unchanged.
 
 ## Hypothesis and matched intervention
 
@@ -61,3 +61,68 @@ Conceptual motivation: [Dueling Networks](https://proceedings.mlr.press/v48/wang
 separates state value and action advantage; [COMA](https://arxiv.org/abs/1705.08926)
 uses a counterfactual baseline for multi-agent credit assignment. This proposed
 fixed-rollout loss ablation is neither paper's implementation or claimed result.
+
+## Implemented protocol and operation
+
+- Generator: `counterfactual-data.mjs`, fixed deterministic continuation,
+  4,096 synthetic pairs, at most4 sampled decisions per original round. Focal
+  acting seat is0 or1 so own/partner call labels are accurate; other seats are
+  represented in the full continuation but not as focal training seats.
+- `counterfactual_fit.py`: warm student initializers84211/52793 from the completed
+  recovery controls, immutable Adam state and32,000 strategy anchors. Per arm,
+  128updates, batch256, original student learning rate0.0003, anchor coefficient
+  0.25. Exactly the absolute/relative loss changes. Sampling hashes must match.
+  Source-round80/20 split is fixed by hash; heldout fit errors are descriptive and
+  never select hyperparameters. Both split scenario counts are recorded.
+- `counterfactual_eval.py`: CPU inference-only actors, all seven declaration
+  contexts, mixed production/baseline/calls opponents, three learned teammates,
+  256 mirrored deck pairs per model and initializer. Each model seed has its own
+  fresh deck namespace; the three arms within that seed share decks.
+- `counterfactual_study.py`: requires relative-vs-initial mean improvement≥5 and
+  paired95%lower>0, relative-vs-absolute lower>0, nonnegative initial improvement
+  on each seed, partner-overcall/missed-finish increases≤0.02 and team-first-out
+  decline≤0.02 per seed. Failure records`needs_revision`, never forces a winner.
+- A qualifier is tested unchanged on1,000 fresh mirrored pairs per seed with the
+  same score/behavior gates. This is independent deck confirmation of the two
+  trained seeds, **not a third independent training seed**. No automatic deploy.
+- PID79110, caffeinate79111, launcher/source/study under
+  `.research-private/counterfactual-2026-11-25/`. Active source is`source-v2`, output`study-v2`; follow`study-v2/study.json` and the
+  launcher command. Source, settings, dataset, weights and results are bound by
+  hashes. Resume requires unchanged settings and`--resume`; kernel locks reject
+  duplicate writers. Completed experiments are not resumed. A failed partial
+  dataset is preserved for audit, never silently overwritten.
+- Original deadline remains November26 13:46:24 KST. Dataset generation and new
+  gradient updates stop by the deadline; already prepared evaluations may finish.
+
+## Review and engineering evidence
+
+- A real MPS smoke caught a final-result/normal-actor-exit polling race. Fixed by
+  rechecking completion after the poll wait; true early exits still fail. The
+  failed first smoke remains preserved, not reused for strength claims.
+- Fixed completed-fit resume to preserve exact artifact bytes/hashes. Reject
+  changed data, initializer, runtime, sources, checkpoint or report. Replaced
+  stale-PID deletion in the supervisor with a kernel lock. Verify expected model
+  seeds and model/engine input semantics before loading prior initializers.
+- Distinct model-seed evaluation namespaces prevent treating repeated deck
+  samples as independent. The older recovery study was separately checked and
+  already used distinct namespaces; its confidence intervals need no correction
+  on this basis. Intervals remain conditional on two trained models.
+- MPS`smoke-v2` completed all four4-update arms and84 games covering seven
+  contexts. `mps-resume-check` stopped at3 of8 updates; resumed and uninterrupted
+  runs had identical sample hashes and maximum weight difference0. Independent
+  CPU evaluator integration completed28 games and read-only resume.
+  -53 Python tests and177 JavaScript+57 UI tests pass, including branch isolation,
+  hidden-hand input privacy, actual call scoring, special cards, loss invariance,
+  optimizer/RNG resume, hash failures and duplicate-report rejection. These are
+  engineering checks, not performance evidence. Root sources passed Ruff,
+  ESLint/types and build; no server protocol or deployment change.
+
+A later forced-timeout integration exposed shutdown waiting for active clients
+before terminating them. Close clients and owned actors before waiting for server
+closure. The first study was aborted during generation before any gradient
+updates; its source/partial data remain archived. The final frozen`source-v2`
+passed another full MPS`smoke-v3` before launching`study-v2`. Actual partial eval
+stopped after26 of256 games in2.13seconds; resume completed256 and preserved all26
+records. Do not restart archived`source`/`study`. Both active paths are recorded
+in the current launcher. Models still learn play/pass only; declaration and
+exchange decisions remain heuristic.

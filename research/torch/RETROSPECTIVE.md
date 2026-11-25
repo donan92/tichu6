@@ -184,3 +184,26 @@ Private snapshot manifests, hashes and per-game counters are under
 `.research-private/retrospective-2026-11-25/`; no human records are involved. Run
 `research/torch/.venv/bin/python research/torch/diagnose.py PRIVATE_SNAPSHOT_DIR`
 only with a new prepared snapshot directory. It refuses an already opened audit.
+
+## Completed reuse study and next isolated intervention — November26 00:03 KST
+
+All six2048-round development arms completed without errors. Student quarter
+changed+40.98 points versus initializer (95%27.91..54.36), but only+11.68 versus
+control (-1.46..25.15). Sixteenth changed+39.26 (26.78..51.47), versuscontrol+9.96
+(-2.85..22.48). Neither passes the preregistered student control comparison.
+Both passed the behavior guards, but cards per play declined and individual
+call/tactical subsets were inconsistent. Teacher improvements cannot substitute
+for the student primary endpoint. This does not prove reuse caused the failure.
+
+Independent review reproduced raw paired results and hashes. Actual frozen
+manifests show distinct evaluation deck namespaces per initial model seed;
+there is no repeated-deck pooling correction to apply to this recovery study.
+The new counterfactual driver's initial draft did share namespaces; that was
+corrected before its live experiment, with matched arms inside each seed.
+
+The next falsifiable hypothesis separates learning action ordering from fitting
+a common terminal outcome level. `COUNTERFACTUAL_PLAN.md` records the implemented
+fixed-heuristic rollout absolute/relative loss ablation, independent development
+and confirmation decks, preserved initial strategy and remaining limitations.
+It has started separately; neither training fit nor smoke success establishes
+playing improvement. Original four long runs, bests and final sets are unchanged.

@@ -1,5 +1,61 @@
 # Project status / resume point
 
+## Recovery review and action-relative study — November26 00:03 KST
+
+- Recovery comparison is complete: all six arms / two initial seeds reached
+  2,048 RL rounds, errors0; `needs_revision`, no confirmation. Student quarter
+  vs initial +40.98 (95%27.91..54.36), vs control +11.68 (-1.46..25.15);
+  sixteenth +39.26 (26.78..51.47), vs control +9.96 (-2.85..22.48).
+  Independent raw-score/hash review reproduced selection. Neither qualifies;
+  teacher gains do not override the student endpoint. Recovery seed namespaces
+  were verified distinct, so no repeated-deck CI correction is needed. Behavior
+  guards pass but tactics are not uniformly better.
+- Implemented the contingent fixed-rollout experiment. **Active supervisor79110,
+  caffeinate79111, generator79115**. Exact launcher:
+  `.research-private/counterfactual-2026-11-25/launcher.json`; frozen `source-v2`,
+  output `study-v2`, pointer `study-v2/study.json`. Latest check: all24 source
+  hashes match, parent/child alive,1,532 of4,096 pairs generated. Follow actual
+  pointer; do not assume later stages still use that generator PID.
+- Compare two legal actions from the same pre-action state with fixed heuristic
+  continuation and true terminal team rewards. Public inputs only; no human
+  records. Two warm initial seeds, absolute versus relative loss,128 updates,
+  batch256, matched optimizer/anchors/data. See COUNTERFACTUAL_PLAN.md.
+- Review fixes: separate evaluation decks per model seed, byte-preserving
+  completed-fit resume, kernel supervisor lock, initializer seed/warm/model
+  contract checks, all-seven scenario coverage, duplicate-report rejection.
+  Evaluator persists indexed partial results, validates owned tasks and performs
+  inference only. Declaration/exchange choices remain heuristic.
+- Actual smoke caught a final-result/normal-exit polling race. A forced-timeout
+  test then caught shutdown waiting for clients before closing them. Both are
+  fixed and tested. First `source`/`study` was stopped during data generation,
+  **before gradient updates**; partial data/source remain archived. Never resume
+  it; see `launcher-before-timeout-fix.json` and `study/aborted-review.json`.
+- Final frozen `source-v2` passed `smoke-v3`: four4-update MPS arms and84 games.
+  A separate MPS test stopped at3/resumed to8 updates with exactly matching
+  uninterrupted weights (max difference0) and batch hashes. Actual evaluator
+  timeout stopped at26/256 games in2.13seconds, then resumed to256 preserving all
+  prior results. Smoke performance is not strength evidence.
+- Checks:53 Python,177 JS and57 UI tests pass; Ruff check/format, npm check,
+  format:check and build pass. No protocol change or extra Worker integration.
+  No version bump, push or deployment. Preserve unrelated UI/server/engine WIP;
+  private outputs remain untracked.
+- Original four runs at23:45 healthy/errors0: all29 expected processes and source,
+  checkpoint/best hashes verified. CPU186,258 cycles/model; GPU179,174 RL /
+  720,692 updates; enhanced70,482/285,924; calls62,428/253,708. New original GPU
+  validation at162,410 rounds: teacher-199.14/student-184.59, much worse than
+  preserved initial-25.04/-17.62. Enhanced/calls validation unchanged at that
+  audit. Evidence: `.research-private/monitor/2026-11-25-2345.json`.
+- Next: verify frozen data and arm hashes, matched schedules and256 paired game
+  evaluations per model/seed. Only a candidate passing both score and behavior
+  gates gets1,000 fresh confirmation pairs per seed. This is fresh-deck
+  confirmation of the same two trained seeds, not a third training seed.
+  If it needs revision before the original deadline, diagnose and implement
+  another isolated, reviewed experiment. Never change active frozen sources or
+  tune on final data. Automation24 has the new paths and recovery instructions.
+- Deadline remains **November26 13:46:24 KST**. Stop new learning then and finish
+  pending evaluations. Delete hourly automation24 only after all original finals
+  and active improvements finish and are reviewed.
+
 ## Hourly learning / independent review — November25 22:45 KST
 
 - Original four runs healthy/errors0. At22:38 CPU152,705 cycles/model, original
