@@ -10,6 +10,7 @@ export default [
       'dist/**',
       'node_modules/**',
       '.wrangler/**',
+      '.research-private/**',
     ],
   },
   js.configs.recommended,

@@ -1,5 +1,49 @@
 # Project status / resume point
 
+## 24-hour current-rule learning — running (2026-11-25)
+
+- User requested 24 hours of learning after the rule fixes, then asked to use
+  yesterday's human play as reference. This authorizes this new run; older
+  notes saying no new training was authorized are superseded for this run only.
+- Branch `research/day-training-current-rules`, base `6269cc2` (v0.8.11).
+  Protocol and recovery instructions: `research/day/README.md`.
+- Started **2026-11-25 13:46:24 KST**, training deadline
+  **2026-11-26 13:46:24 KST** (24-hour budget includes warm-up/validation).
+  Final validation and sealed evaluation continue afterward. Not completed.
+- Detached low-priority Node PID **80214**; process-scoped caffeinate PID
+  **80215**. Source frozen under `.research-private/day-2026-11-25/source`;
+  output under `.research-private/day-2026-11-25/output`; process.log and
+  launcher.json are in the parent directory. Use absolute paths when resuming.
+  Do not modify frozen source or start another writer.
+- Six DMC models (three seeds × random/warm arms), fresh namespaces and decks;
+  warm-up uses 1,000 production-bot rounds. RL updates are paired across arms.
+  256-pair validation, immutable best weights, 1,000 sealed pairs per final
+  configuration; no model promotion or production deployment authorized here.
+- Checkpoint includes Adam moments, weights, counters and hashes. Two atomic
+  slots allow resume from the last committed generation at the original
+  deadline. See README before recovery; an opened final test cannot be rerun.
+- Confirmed warm-up advanced beyond 230 rounds, all three warm models changed
+  weights, checkpoint generation 10, errors 0, RSS about 327 MB. Full smoke and
+  interrupted-checkpoint resume both completed through final evaluation.
+- Automated heartbeat **24**, every two hours, 13 occurrences; checks this run,
+  can recover a stopped pre-deadline run after verifying source/checkpoint,
+  and reports final results without deploying. Stop it once the run is done.
+- Human export: 1 completed round, 69 human decisions; anonymous match-group
+  split yielded train=69/validation=0/test=0. All 57 play/pass decisions legal;
+  17/18 plays in representative model candidates. Small sample and absent
+  pile/history inputs make it a reference only, not neural training data.
+  Export has no timestamps: cannot assert all or only yesterday's games.
+- Configured operator export authentication (previously absent) as required to
+  retrieve requested records. Credential and raw files are owner-only in ignored
+  `.research-private/`; never output or commit them. Secret-only Worker version
+  `7bbfb946-06b5-4c28-bed3-3a7d5f6c0593` active; health OK, unauthenticated export
+  returns403. Game code and v0.8.11 frontend unchanged.
+- Checks: lint/types/release check, 197 tests (143 unit + 54 UI), format/build
+  passed. Research-only source changes; no application protocol modifications.
+- Next: inspect live status/heartbeat, preserve sealed evaluations, summarize
+  final-report.json only after complete=true. Keep the machine powered on;
+  idle sleep is prevented during this process, shutdown/reboot is not.
+
 ## v0.8.11 mobile labels and reconnect grace — deployed
 
 - Exchange recipients now sit above fixed-size preview cards without overlap.

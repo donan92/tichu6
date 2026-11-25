@@ -11,3 +11,5 @@ research/bots/endurance/
 research/dmc/run/
 research/dmc/smoke-run/
 research/dmc/final-evaluation/
+
+.research-private/
