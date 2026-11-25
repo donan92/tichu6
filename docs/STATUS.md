@@ -1,11 +1,11 @@
 # Project status / resume point
 
-## Continued learning / residual-hand feature — November26 04:25 KST
+## Continued learning / residual-hand feature — November26 04:36 KST
 
 - User asked to continue. Original four frozen learners remain healthy and
-  unchanged.04:11 audit verified29 processes, all source/checkpoint/best hashes,
-  errors0, swap0/no thermal warning: CPU323,524 cycles/model, GPU308,868 RL rounds,
-  enhanced130,229, calls132,720. Latest validation scores are unchanged from the
+  unchanged.04:36 audit verified29 processes, all source/checkpoint/best hashes,
+  errors0, swap0/no thermal warning: CPU336,367 cycles/model, GPU320,994 RL rounds,
+  enhanced135,839, calls139,360. Latest validation scores are unchanged from the
   preceding04:00 review; preserved initial/best models have not been overwritten.
 - Mean-negative study is now **complete**, `needs_revision`,3,072 games. Versus
   initial+11.93 (95%−1.49..25.83), versus random control+1.56 (−9.30..12.50).
@@ -21,11 +21,30 @@
   lead-only counts9/7 are too small. The metric is teacher-aligned, not causal
   game-performance evidence. Private `learner-structure-audit-2026-11-26/` holds
   source manifests, aggregate summaries and exact replay checks.
-- **Active new study:** `.research-private/structure-feature-2026-11-26/`,
+- **Completed new study:** `.research-private/structure-feature-2026-11-26/`,
   `launcher.json`, frozen `source`, output `study`, pointer `study/study.json`.
-  Supervisor9634/caffeinate9635, initial generator9641 in `childPid`. All33
-  launcher hashes match; generation advances without errors. See
+  Former supervisor9634/caffeinate9635, initial generator9641. All33
+  launcher hashes match. `needs_revision`; do not restart. See
   `research/torch/STRUCTURE_FEATURE_STUDY.md` and the retrospective.
+- All4,096 games completed. Candidate versus initial+13.78 (95%0.04..27.67),
+  versus control−0.67 (−6.61..5.43), versus teacher reference−52.01
+  (−65.69..−38.34). Per-seed initial changes−2.27/+29.82 fail consistency;
+  behavior guards pass. No confirmed feature advantage, confirmation or deployment.
+  Independent29-check audit reproduced all source/data/fit/sampler/selection
+  contracts and all31,002 feature values (zero mismatches). Dataset3,227 train/
+  869 heldout groups; candidate scalar≈−0.0337, control0. Existing four long
+  runs continue under their frozen settings.
+- Read-only `study/head-contribution-diagnostic.json`: removing the head from
+  the same jointly trained base changes only6/869 heldout choices per seed
+  (0.69%), correcting3/3 teacher choices and worsening0/1. Median head span
+  0.00187 versus base top-two gaps0.08544/0.07415. About half the wrong-base
+  choices have equal teacher/selected phi and cannot be resolved by this scalar.
+  This is not a causal retraining ablation or proof the feature is useless.
+  Next hypothesis, **not launched**: keep the warm base fixed and fit only the
+  scalar using a fresh training-only convex hinge objective, deterministic1D
+  minimization and minimum-|w| tie rule. Review/validate a separate protocol
+  before execution; no manually chosen scaling or tuning on opened game/heldout
+  results. Do not blindly lengthen whole-network training.
 - Fresh4,096 teacher groups, same221 base rows/labels/whole-round split, two
   warm initializers/Adam,128 updates/batch256/random-negative hinge. The candidate
   receives one canonical greedy residual-play-count scalar through a learned

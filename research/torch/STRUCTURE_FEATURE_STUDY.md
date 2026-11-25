@@ -230,3 +230,38 @@ An isolated fresh200-decision benchmark measured additional feature calculation
 at mean1.062ms/p954.310ms, with mean8.1/max62 options. Total original-feature plus
 additional-feature calculation was mean1.313ms/p955.115ms. These are local
 research timings under concurrent training, not production Worker latency.
+
+## Completed development outcome
+
+All four128-update fits and4,096 development games completed. The candidate
+failed selection: versus initializer+13.78 points (95%0.04..27.67), versus
+zero-feature control−0.67 (−6.61..5.43), and versus teacher reference−52.01
+(−65.69..−38.34). Initial-relative changes were−2.27/+29.82 on the two seeds;
+the negative first-seed change fails consistency even though the pooled
+initial-relative interval is slightly positive. All behavior guards passed.
+There is no established feature advantage and no confirmation or deployment.
+
+The dataset contains4,096 groups from1,026 rounds, with3,227 training and869
+heldout groups. Independent audit reproduced all hashes, fit contracts, source
+splits and both128-step sampling/negative schedules. Recomputing every one of
+the31,002 scalar feature values with the frozen implementation found zero
+mismatches. The control scalar stayed zero; both candidates learned approximately
+−0.0337. Heldout teacher top-choice agreement control→candidate was64.56→65.02%
+and64.21→64.21%, not a consistent substantial gain.
+
+Preserve `independent-launch-audit.json` and `independent-feature-audit.json`
+beside the study. The completed read-only `study/head-contribution-diagnostic.json`
+shows that removing the head from the same jointly trained base changes only
+six of869 heldout choices per seed (0.69%). The head corrects3/3 teacher choices
+and worsens0/1. Median within-state head span is0.00187 versus base top-two gaps
+0.08544/0.07415. Its direct effect at this fixed endpoint is small. This is not
+a causal retraining ablation: the candidate's jointly trained base differs from
+the control. Approximately half the wrong-base choices have identical teacher
+and selected-action phi, limiting what this scalar alone can distinguish.
+
+One next hypothesis is to preserve a common warm base and fit only the scalar
+on a fresh training-only convex hinge objective, using deterministic one-dimensional
+minimization with a minimum-absolute-weight tie rule. That is a separately
+reviewed experiment, not a manual rescaling or an update to this completed
+protocol. No such follow-up has been launched. Do not tune a coefficient on
+opened evaluation games or reinterpret the structural metric as playing gain.

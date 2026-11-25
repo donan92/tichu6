@@ -1,5 +1,36 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Residual feature did not establish a gain — November26 04:30 KST
+
+The isolated residual-hand feature comparison completed4,096 games and failed.
+Against its matched zero-feature control the change was−0.67 points
+(95%−6.61..5.43); against the same-adapter teacher reference−52.01
+(−65.69..−38.34). The pooled+13.78 versus initial is not enough: one seed lost
+2.27 points, the other gained29.82, and the control also improved. Team-behavior
+guards passed, but control superiority, seed consistency and reference strength
+did not. No confirmation or deployment followed.
+
+All33 launcher/31 study source hashes, four fit contracts and128-step sample/
+negative schedules were independently verified. All31,002 generated feature
+values recomputed exactly. This result is not explained by a mismatched action
+adapter, missing feature at inference or changed initial optimizer. Both learned
+scalar weights were approximately−0.0337; common heldout top-choice changes were
+small and inconsistent. An inference-only zero-head audit found just6/869
+heldout decisions changed per seed (0.69%), correcting3/3 teacher choices and
+worsening0/1. Median head span0.00187 is small beside base top-two gaps
+0.08544/0.07415. This is diagnostic: the candidate base was jointly trained,
+so it is not a causal replacement for the matched control or a new game trial.
+
+The scalar's movement after128 Adam updates at0.0003 is close to the scale of
+128 times that step size; its one-estimated-play effect is only about0.00187.
+This motivates separating scalar fitting from base-network drift rather than
+blindly extending all-network training. A possible next protocol freezes the
+warm base and minimizes only the scalar's training-only convex hinge objective
+with a deterministic minimum-|w| tie rule. It has not been launched and must
+use fresh training/evaluation data and independent review. No manual coefficient
+is selected from opened outcomes. About half of current wrong-base choices have
+equal teacher/selected phi, so this scalar also has a representational ceiling.
+
 ## Mean-negative result and residual-hand audit — November26 04:15 KST
 
 Exact mean-negative imitation also failed selection: versus initializer+11.93
