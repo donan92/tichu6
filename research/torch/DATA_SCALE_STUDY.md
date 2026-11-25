@@ -140,3 +140,32 @@ schedule hashes. Direct CPU comparison with the previous frozen fitter confirmed
 unchanged legacy weights, actual sampling and diagnostics after eight updates.
 The complete Python suite has62 passing tests; Ruff, syntax and formatting pass.
 These checks establish execution integrity, not a playing-strength improvement.
+
+## Completed outcome — November26 02:42 KST
+
+All3,072 development games completed; independent review reproduced source,
+dataset, initial weights, fitted weights, checkpoints, manifest and sampler
+hashes. Larger-data minus initial was+20.63 (95%8.93..32.52), but larger-data
+minus small-data control was+0.20 (-10.04..10.61). Both seeds passed the behavioral
+guards. Status is `needs_revision`; no confirmation or deployment occurred.
+
+The intervention did increase actual exposure: each arm drew32,768 training
+groups. Control reached3,288 unique decisions from822 source rounds; the larger
+pool reached12,020/12,026 unique decisions from3,264/3,263 rounds, while the anchor
+draws matched. The master had16,384 decisions from4,098 rounds. The control's
+complete prefix contained4,096 decisions/1,024 rounds. Both excluded the same
+3,334 heldout decisions from834 rounds.
+
+Common heldout non-tied ordering changed from54.93% to55.24% for seed84211 and
+55.45% to55.19% for seed52793. The average change was+0.022 percentage points
+(source-round block bootstrap95% -0.472..0.508). Relative MSE decreased slightly,
+but even650 large-return-gap pairs showed no consistent ordering improvement.
+The train-versus-heldout accuracy gap narrowed without established game benefit.
+Saved update trajectories also plateaued; do not extend training or select a
+convenient earlier checkpoint based on these opened diagnostics.
+
+Private `study/common-outcome-diagnostic.json` records actual sampling coverage
+and common metrics. This rules out "the larger pool was never sampled" as the
+explanation, but does not prove data scale can never help. Preserve the completed
+study and shift the next isolated hypothesis toward multi-option decision
+learning: [hard-negative imitation comparison](HARD_NEGATIVE_STUDY.md).

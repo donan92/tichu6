@@ -1,5 +1,44 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Fixed-compute data diversity and multi-option decisions — November26 02:42 KST
+
+The focused-pair study improved over its initializer by35.36 points but only5.59
+versus its uniform-pair control (95% -5.35..16.72). Its next matched data-diversity
+comparison increased actually sampled independent examples about3.66-fold, yet
+produced only+0.20 versus small-data control (-10.04..10.61). Both completed
+3,072 games with independently verified hashes and no promotion. See their
+protocol documents for exact settings and limitations.
+
+More data slightly lowered regression error and narrowed a train/heldout gap,
+but did not consistently improve common heldout ordering or actual team score.
+Longer fitting also had no sustained heldout-ranking gain. These results do not
+prove classic overfitting or a universal failure of scaling. They show that
+further scaling alone is not the most supported next intervention here.
+
+A training-only audit reconstructed528 source decisions from132 complete rounds
+of the last study. It found186 duplicate feature rows; after removing aliases,
+527 decisions had distinguishable alternatives. Initial model top-choice
+agreement with the heuristic was62.62%/60.72%, falling to38.52%/35.56% when more
+than eight distinct options existed. Data-scale candidates remained63.95%/59.58%
+overall and37.04%/28.89% for that larger-choice subset. Pair-anchor agreement
+near83% does not mean that the correct move wins the deployed multi-option argmax.
+
+A sampled random alternative can already satisfy the0.1 margin while another
+distinct action incorrectly outranks the teacher. This occurs with expected
+probability about4.8–6.2% across these training states, and up to13.35% in the
+larger-choice subset. This directly motivates comparing a random negative with
+the model's highest-scored distinct negative. It does not establish that the
+heuristic is optimal or that following it more faithfully will win more games.
+
+The next protocol uses fresh fixed teacher states and pure imitation in both
+arms, retaining the same initial weights/Adam, steps, data, full candidate scoring
+and sampler draws. It is a better-learned-baseline hypothesis, not a continuation
+of the previous outcome-regression objective or a claim of self-improvement
+beyond the teacher. Deduplicate equal feature rows before training so the max
+loss never demands an impossible distinction between identical inputs. Keep
+actual game and team-behavior gates. No hard-coded immediate-finish override is
+introduced: a teammate's pending declaration can make that action strategic.
+
 ## Follow-up at22:45 KST: first rate comparison, still provisional
 
 Seed84211's matched2,048-round control/quarter arms both completed. Small student

@@ -1,5 +1,55 @@
 # Project status / resume point
 
+## Hourly review / hard-negative imitation — November26 02:55 KST
+
+- Original four learners are healthy:02:42 audit verified29 processes, all source,
+  checkpoint and best hashes, errors0, swap0/no thermal warning. CPU277,179
+  cycles/model; original GPU264,687 RL rounds, enhanced109,988, calls108,808.
+  Latest CPU validation at256,724: warm mean-21.57 versus previous-16.53;
+  individual-18.26/-29.34/-17.11. Random mean-16.74. These are descriptive
+  three-seed averages, not independent algorithm trials. GPU latest evaluations
+  unchanged since the previous review; best artifacts remain preserved.
+- Data-scale study finished3,072 games: diverse vs initial+20.63 (95%8.93..32.52),
+  vs control+0.20 (-10.04..10.61), both behavior guards pass, `needs_revision`.
+  Independent audit reproduced hashes, selection, source splits and sampling.
+  Actual unique rows increased3,288→12,020/12,026, but common heldout ranking
+  barely changed (+0.022 percentage points, round-block95%-0.472..0.508).
+  Lower MSE and a smaller train/heldout gap did not establish stronger play.
+  Preserve this completed run; no confirmation or deployment.
+- A training-only full-choice audit found527 usable decisions after collapsing
+  indistinguishable feature rows. Initial teacher top-choice agreement62.62/60.72%,
+  falling to38.52/35.56% for more than eight options. Random-negative hinge can
+  be zero despite a wrong top choice in about4.8–6.2% of all states. This motivates
+  an isolated full-choice imitation comparison, not a claim that the teacher is
+  optimal. See `research/torch/RETROSPECTIVE.md` and `HARD_NEGATIVE_STUDY.md`.
+- **Active:** `.research-private/hard-negative-2026-11-26/launcher.json`, frozen
+  `source`, output `study`, pointer `study/study.json`. Supervisor73519,
+  caffeinate73520, initial generator73524 in `childPid`. All28 launcher hashes
+  verified, generation advancing with no errors. Old sources/runs remain intact.
+- Fresh4,096 full-choice teacher groups; same warm initializers/Adam, source-round
+  splits,128 updates/batch256 and all-option forward computation in both arms.
+  Compare random distinct alternative versus highest-scored distinct alternative
+  using0.1 margin hinge. Both consume the same group/uniform draws; actual selected
+  negative hashes intentionally differ. No outcome-regression or extra anchor
+  objective; this tests learning the teacher policy, not self-improvement beyond
+  it. Deduplicate float32-equal rows, skip singleton groups, exclude teacher and
+  padding from negatives. Existing play adapters and game rules are unchanged.
+- Same fresh256 mirrored pairs/model/seed and score/team-behavior gates. Only
+  qualifiers continue unchanged to1,000 fresh confirmation pairs/seed. Built-in
+  fit reports give top1/margin/anchor diagnostics; shared-heldout candidate-count,
+  expected random-hinge and finish-strata audits remain required retrospectively.
+- Independent final review passed.73 Python tests,188 JS+72 UI tests, Ruff,
+  syntax, npm check/build and format:check passed. Actual MPS smoke: four4-update
+  fits/84 games, shared104 train/8 heldout groups, matching group/draw hashes and
+  different negatives. Actual MPS8-update run interrupted after3 resumed with
+  maximum parameter difference0 and identical sampling/negative hashes.
+  Sandbox Wrangler log-write warnings did not prevent successful type/build checks.
+- New training still stops November26 13:46:24 KST; finish pending evaluations.
+  Continue hourly retrospective-led improvements before that deadline, preserve
+  original final sets/bests, and do not deploy research candidates automatically.
+  Automation24 stays active until all original finals and active studies are
+  complete and reviewed. Preserve concurrent audio/UI/server WIP; research only.
+
 ## Continued training / data-diversity comparison — November26 02:00 KST
 
 - User asked to continue training. Original four runs remain active and unchanged.
