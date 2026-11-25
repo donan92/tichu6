@@ -131,3 +131,34 @@ pairs from28 identical source rounds, split88/24, and identical source hashes.
 Within each model seed the batch hashes matched and the objectives/anchor0.25
 were identical. Uniform default output matched the older frozen generator in all
 seven declaration contexts. These are engineering checks, not playing evidence.
+
+## Completed review — November 26, 01:55 KST
+
+All 3,072 development games completed. Independent review reproduced source,
+initializer, weights, checkpoint, dataset and schedule hashes and the selection
+decision. Focused minus initial was **+35.36** (95% interval 22.40 to 48.66), but
+focused minus uniform control was **+5.59** (−5.35 to 16.72). All team-behavior
+guards passed. Status is `needs_revision`; no confirmation or deployment occurred.
+Focused absolute game margin was −37.95, so this is not evidence of superiority
+over the evaluation opponents. All seven scenario-specific differences from
+control had intervals containing zero; none warrants targeted tuning.
+
+On the same 760 uniform heldout rows, non-tied ordering accuracy for seed84211
+was initial53.28%, control54.87%, focused54.87%; for seed52793 it was54.47%,
+53.08%,53.88%. The focused datasets had834 training and190 heldout source rounds
+with no overlap. Comparing saved checkpoints on the same focused heldout rows:
+
+- Seed52793, step16 to128: training ordering56.93% to57.88%, heldout54.02% to52.61%,
+  heldout relative MSE0.00669 to0.00680.
+- Seed84211, step32 to128: training56.72% to57.37%, heldout54.82% to54.62%,
+  heldout relative MSE0.00649 to0.00660.
+
+These are retrospective diagnostics, not an instruction to select an earlier
+checkpoint. They suggest a generalization plateau; they do not prove classic
+overfitting. Strategy-anchor agreement remained83.59%/83.07%, above the
+initial83.21%/82.49%, and predicted gaps showed mild shrinkage, not collapse.
+The private `study/common-outcome-diagnostic.json` preserves aggregates and
+trajectories. No further updates or evaluation expansion will reuse this study.
+
+The next isolated hypothesis is more independent source situations at fixed
+optimizer exposure: [data diversity comparison](DATA_SCALE_STUDY.md).

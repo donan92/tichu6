@@ -5,7 +5,13 @@ import numpy as np
 import pytest
 
 import counterfactual_study
-from counterfactual_study import COMPARISONS, selection, verify_pairing_alignment
+from counterfactual_study import (
+    COMPARISONS,
+    selection,
+    verify_data_scale_alignment,
+    verify_pairing_alignment,
+    whole_round_prefix,
+)
 
 
 def report(initial=0, absolute=2, relative=20):
@@ -111,3 +117,65 @@ def test_pair_study_changes_only_pairing_and_requires_matched_states(monkeypatch
 def test_pair_dataset_fingerprints_must_match():
     with pytest.raises(ValueError, match="fingerprints"):
         verify_pairing_alignment([], "shared", ["a" * 64, "b" * 64])
+
+
+def test_data_scale_uses_complete_nested_source_groups():
+    # Some source rounds emit fewer than four choices; count groups, not rows.
+    groups = ["a"] * 3 + ["b"] * 4 + ["c"] * 2 + ["d"] * 4
+    assert whole_round_prefix(groups, 0.25) == 3
+    assert whole_round_prefix(groups, 1.0) is None
+    with pytest.raises(ValueError, match="contiguous"):
+        whole_round_prefix(["a", "b", "a", "c", "d"], 0.25)
+    with pytest.raises(ValueError, match="Too few"):
+        whole_round_prefix(["a", "b", "c"], 0.25)
+    with pytest.raises(ValueError, match="fraction"):
+        whole_round_prefix(groups, 0.5)
+
+
+def test_data_scale_rejects_unmatched_holdout_random_draws_and_other_changes():
+    arms = list(COMPARISONS["data-scale"].values())
+    assert arms[0] | {"source_fraction": 1.0} == arms[1]
+    base = {
+        "datasetHash": "master",
+        "initialHash": "initial",
+        "steps": 128,
+        "quantileScheduleHash": "same-draws",
+        "anchorScheduleHash": "same-anchors",
+        "sampleScheduleHash": "different-actual-indices",
+        "trainingSubset": {
+            "masterPairs": 112,
+            "heldoutPairs": 24,
+            "heldoutIndicesHash": "same-holdout",
+            "trainRounds": 5,
+        },
+        "contract": {
+            "objective": "relative",
+            "anchor_strength": 0.25,
+            "batch": 256,
+            "sampling": "quantile",
+            "dataset_prefix_pairs": 28,
+            "namespace": "same-split",
+            "seed": 84211,
+        },
+    }
+    large = copy.deepcopy(base)
+    large["trainingSubset"]["trainRounds"] = 22
+    large["contract"]["dataset_prefix_pairs"] = None
+    large["sampleScheduleHash"] = "intentionally-different"
+    assert verify_data_scale_alignment([base, large])["aligned"]
+    for field, key, value in (
+        (None, "quantileScheduleHash", "changed"),
+        (None, "anchorScheduleHash", "changed"),
+        (None, "datasetHash", "changed"),
+        (None, "initialHash", "changed"),
+        ("trainingSubset", "heldoutIndicesHash", "changed"),
+        ("trainingSubset", "trainRounds", 5),
+        ("contract", "anchor_strength", 0.0625),
+        ("contract", "namespace", "changed"),
+        ("contract", "seed", 52793),
+        ("contract", "dataset_prefix_pairs", 112),
+    ):
+        bad = copy.deepcopy(large)
+        (bad if field is None else bad[field])[key] = value
+        with pytest.raises(ValueError):
+            verify_data_scale_alignment([base, bad])

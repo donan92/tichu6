@@ -154,13 +154,19 @@ def test_matched_arms_share_batches_but_learn_different_values(config):
         }
 
 
-def test_resume_restores_optimizer_rng_and_exact_update_schedule(config):
+@pytest.mark.parametrize(("sampling", "prefix"), [("legacy", None), ("quantile", 40)])
+def test_resume_restores_optimizer_rng_and_exact_update_schedule(
+    config, sampling, prefix
+):
+    config = replace(config, sampling=sampling, dataset_prefix_pairs=prefix)
     full = fit(replace(config, out=config.out.parent / "full"))
     paused = fit(config, stop_after=3)
     assert paused["status"] == "paused" and paused["steps"] == 3
     resumed = fit(replace(config, resume=True))
     assert resumed["complete"] and resumed["steps"] == 8
     assert resumed["sampleScheduleHash"] == full["sampleScheduleHash"]
+    assert resumed["quantileScheduleHash"] == full["quantileScheduleHash"]
+    assert resumed["anchorScheduleHash"] == full["anchorScheduleHash"]
     for key in ("train", "heldout"):
         assert resumed["diagnostics"][key] == full["diagnostics"][key]
     a, b = [
@@ -225,3 +231,81 @@ def test_complete_resume_is_read_only_and_checks_report(config):
     report.write_text(report.read_text() + " ")
     with pytest.raises(ValueError, match="report checksum"):
         fit(replace(config, resume=True))
+
+
+def test_prefix_restricts_training_but_keeps_common_master_holdout(config):
+    master = load_dataset(config.dataset, config.namespace)
+    prefix = load_dataset(config.dataset, config.namespace, 40)
+    np.testing.assert_array_equal(prefix["heldout"], master["heldout"])
+    np.testing.assert_array_equal(
+        prefix["train"], master["train"][master["train"] < 40]
+    )
+    assert prefix["hash"] == master["hash"]
+    assert prefix["trainingSubset"]["masterPairs"] == 80
+    assert prefix["trainingSubset"]["prefixPairs"] == 40
+    assert prefix["trainingSubset"]["prefixRounds"] == 20
+    assert (
+        prefix["trainingSubset"]["heldoutIndicesHash"]
+        == master["trainingSubset"]["heldoutIndicesHash"]
+    )
+    train_rounds = {prefix["roundIds"][i] for i in prefix["train"]}
+    holdout_rounds = {prefix["roundIds"][i] for i in prefix["heldout"]}
+    assert not train_rounds.intersection(holdout_rounds)
+    for invalid in (0, True, 81, 39):
+        with pytest.raises(ValueError, match="prefix"):
+            load_dataset(config.dataset, config.namespace, invalid)
+    rows = make_dataset(config.dataset)
+    rows[1], rows[2] = rows[2], rows[1]
+    config.dataset.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    with pytest.raises(ValueError, match="contiguous"):
+        load_dataset(config.dataset, config.namespace, 40)
+
+
+def test_quantile_sampling_matches_draws_and_anchors_across_dataset_sizes(config):
+    small = fit(replace(config, sampling="quantile", dataset_prefix_pairs=40))
+    large = fit(replace(config, sampling="quantile", out=config.out.parent / "large"))
+    assert small["complete"] and large["complete"]
+    assert small["datasetHash"] == large["datasetHash"]
+    assert small["quantileScheduleHash"] == large["quantileScheduleHash"]
+    assert small["anchorScheduleHash"] == large["anchorScheduleHash"]
+    assert small["sampleScheduleHash"] != large["sampleScheduleHash"]
+    assert (
+        small["diagnostics"]["train"]["pairs"] < large["diagnostics"]["train"]["pairs"]
+    )
+    assert (
+        small["diagnostics"]["heldout"]["pairs"]
+        == large["diagnostics"]["heldout"]["pairs"]
+    )
+    for report in (small, large):
+        assert (
+            report["trainingSubset"]["trainPairs"]
+            == report["diagnostics"]["train"]["pairs"]
+        )
+        assert (
+            report["trainingSubset"]["heldoutPairs"]
+            == report["diagnostics"]["heldout"]["pairs"]
+        )
+        assert (
+            report["splitScenarios"]["train"]["none"]
+            == report["trainingSubset"]["trainPairs"]
+        )
+    # The completed small arm must remain read-only, including its schedule hashes.
+    assert (
+        fit(replace(config, sampling="quantile", dataset_prefix_pairs=40, resume=True))
+        == small
+    )
+    with pytest.raises(ValueError, match="contract/checksum"):
+        fit(replace(config, sampling="quantile", dataset_prefix_pairs=42, resume=True))
+    with pytest.raises(ValueError, match="contract/checksum"):
+        fit(replace(config, dataset_prefix_pairs=40, resume=True))
+
+
+def test_fit_rejects_invalid_sampling_and_prefix_before_creating_output(config):
+    for changed in (
+        replace(config, sampling="unknown"),
+        replace(config, dataset_prefix_pairs=True),
+        replace(config, dataset_prefix_pairs=0),
+    ):
+        with pytest.raises(ValueError):
+            fit(changed)
+    assert not config.out.exists()

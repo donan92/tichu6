@@ -24,7 +24,7 @@ import { callScenario, scenarioDeclaration } from './call-scenarios.mjs';
 
 const TERMINAL = new Set(['roundEnd', 'matchEnd']);
 const MAX_MOVES = 2000;
-const MAX_PAIRS = 4096;
+const MAX_PAIRS = 16384;
 const PAIRINGS = new Set(['uniform', 'teacher-random']);
 
 function checkDeadline(deadline) {

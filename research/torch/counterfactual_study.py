@@ -39,6 +39,22 @@ COMPARISONS = {
             "pairing": "teacher-random",
         },
     },
+    "data-scale": {
+        "data-control": {
+            "objective": "relative",
+            "anchor_strength": 0.25,
+            "pairing": "teacher-random",
+            "source_fraction": 0.25,
+            "sampling": "quantile",
+        },
+        "data-diverse": {
+            "objective": "relative",
+            "anchor_strength": 0.25,
+            "pairing": "teacher-random",
+            "source_fraction": 1.0,
+            "sampling": "quantile",
+        },
+    },
 }
 SOURCE_FILES = (
     "src/game.js",
@@ -127,6 +143,70 @@ def selection(reports, control="absolute", candidate="relative"):
 
 def read_json(path):
     return json.loads(path.read_text())
+
+
+def whole_round_prefix(round_ids, fraction):
+    """Choose nested complete source rounds, even when a round emits <4 rows."""
+    if fraction == 1.0:
+        return None
+    if fraction != 0.25 or not round_ids:
+        raise ValueError("Invalid source-round fraction")
+    starts, seen, previous = [], set(), None
+    for index, round_id in enumerate(round_ids):
+        key = json.dumps(round_id)
+        if key != previous:
+            if key in seen:
+                raise ValueError("Source rounds must be contiguous")
+            seen.add(key)
+            starts.append(index)
+            previous = key
+    count = len(starts) // 4
+    if count < 1:
+        raise ValueError("Too few source rounds for diversity comparison")
+    return starts[count]
+
+
+def verify_data_scale_alignment(reports):
+    """Different training pools share heldout groups, exposure and anchor draws."""
+    if len(reports) != 2:
+        raise ValueError("Two data-scale arms required")
+    control, candidate = reports
+    for key in (
+        "datasetHash",
+        "initialHash",
+        "steps",
+        "quantileScheduleHash",
+        "anchorScheduleHash",
+    ):
+        if not control.get(key) or control[key] != candidate.get(key):
+            raise ValueError("Data-scale fit contract or random draws differ")
+    subsets = [r["trainingSubset"] for r in reports]
+    if any(
+        subsets[0][key] != subsets[1][key]
+        for key in ("masterPairs", "heldoutPairs", "heldoutIndicesHash")
+    ) or not (0 < subsets[0]["trainRounds"] < subsets[1]["trainRounds"]):
+        raise ValueError("Data-scale pools or common heldout differ")
+    contracts = [
+        {
+            key: value
+            for key, value in r["contract"].items()
+            if key != "dataset_prefix_pairs"
+        }
+        for r in reports
+    ]
+    if contracts[0] != contracts[1] or (
+        control["contract"]["sampling"] != "quantile"
+        or not control["contract"]["dataset_prefix_pairs"]
+        or candidate["contract"]["dataset_prefix_pairs"] is not None
+    ):
+        raise ValueError("Data-scale comparison changes more than data coverage")
+    return {
+        "aligned": True,
+        "datasetHash": control["datasetHash"],
+        "quantileScheduleHash": control["quantileScheduleHash"],
+        "subsets": subsets,
+        "note": "Actual sample indices intentionally differ; uniform draws and anchor indices match.",
+    }
 
 
 def verify_initial(path, seed):
@@ -370,6 +450,14 @@ async def run_locked(args, out):
             atomic(out / "data-alignment.json", alignment)
             progress(dataAlignment=alignment)
         reports, weight_sets = [], []
+        prefixes = {}
+        if args.comparison == "data-scale":
+            master = load_dataset(datasets[modes[0]], namespace + ":fit")
+            prefixes = {
+                label: whole_round_prefix(master["roundIds"], arm["source_fraction"])
+                for label, arm in arms.items()
+            }
+            atomic(out / "data-prefixes.json", prefixes)
         for seed in SEEDS:
             weights = {
                 "initial": Path(read_json(Path(initial[str(seed)]["path"]))["weights"])
@@ -393,6 +481,8 @@ async def run_locked(args, out):
                         deadline=args.deadline,
                         seed=seed,
                         resume=(directory / "checkpoint.json").exists(),
+                        dataset_prefix_pairs=prefixes.get(label),
+                        sampling=arm.get("sampling", "legacy"),
                     )
                 )
                 if result is None:
@@ -408,7 +498,11 @@ async def run_locked(args, out):
                     raise ValueError("Training split is missing declaration contexts")
                 fit_reports.append(result)
                 weights[label] = directory / "weights.pt"
-            if (
+            if args.comparison == "data-scale":
+                alignment = verify_data_scale_alignment(fit_reports)
+                atomic(out / f"seed-{seed}-data-alignment.json", alignment)
+                progress(dataAlignment=alignment)
+            elif (
                 fit_reports[0]["sampleScheduleHash"]
                 != fit_reports[1]["sampleScheduleHash"]
             ):
@@ -480,7 +574,9 @@ if __name__ == "__main__":
     cli = parser()
     args = cli.parse_args()
     if not (
-        28 <= args.data_pairs <= 4096
+        (112 if args.comparison == "data-scale" else 28)
+        <= args.data_pairs
+        <= (16384 if args.comparison == "data-scale" else 4096)
         and 1 <= args.steps <= 4096
         and 2 <= args.batch <= 2048
         and 7 <= args.pairs <= 1000

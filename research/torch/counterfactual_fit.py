@@ -35,6 +35,8 @@ class FitConfig:
     device: str = "mps"
     seed: int = 917
     resume: bool = False
+    dataset_prefix_pairs: int | None = None
+    sampling: str = "legacy"
 
 
 def paired_loss(qa, qb, ga, gb, objective):
@@ -57,7 +59,7 @@ def round_split(namespace, round_id):
     )
 
 
-def load_dataset(path, namespace):
+def load_dataset(path, namespace, prefix_pairs=None):
     path = Path(path)
     if path.stat().st_size > 512 * 1024 * 1024:
         raise ValueError("Dataset exceeds size bound")
@@ -114,8 +116,28 @@ def load_dataset(path, namespace):
             scenarios.append(item["scenario"])
     if not rows:
         raise ValueError("Empty paired dataset")
+    prefix = len(rows) if prefix_pairs is None else prefix_pairs
+    if type(prefix) is not int or not 1 <= prefix <= len(rows):
+        raise ValueError("Invalid whole-round dataset prefix")
+    keys = [json.dumps(round_id) for round_id in ids]
+    if prefix_pairs is not None:
+        # The scale study chooses leading complete source rounds. Reject a
+        # reordered master rather than silently treating recurring IDs as groups.
+        visited, previous = set(), None
+        for key in keys:
+            if key != previous:
+                if key in visited:
+                    raise ValueError("Dataset prefix requires contiguous source rounds")
+                visited.add(key)
+                previous = key
+        if set(keys[:prefix]).intersection(keys[prefix:]):
+            raise ValueError("Dataset prefix cuts a source round")
     train = np.asarray(
-        [i for i, r in enumerate(ids) if round_split(namespace, r) == "train"],
+        [
+            i
+            for i, r in enumerate(ids)
+            if i < prefix and round_split(namespace, r) == "train"
+        ],
         dtype=np.int64,
     )
     heldout = np.asarray(
@@ -133,6 +155,22 @@ def load_dataset(path, namespace):
         "rowScenarios": scenarios,
         "scenarios": dict(Counter(scenarios)),
         "hash": digest(path),
+        "trainingSubset": {
+            "masterPairs": len(rows),
+            "prefixPairs": prefix,
+            "prefixRounds": len(set(keys[:prefix])),
+            "trainPairs": len(train),
+            "trainRounds": len({keys[i] for i in train}),
+            "trainIndicesHash": hashlib.sha256(
+                train.astype("<i8").tobytes()
+            ).hexdigest(),
+            # Both scale arms are diagnosed on this entire common master holdout.
+            # Extra master training rows outside the prefix enter neither metric.
+            "heldoutPairs": len(heldout),
+            "heldoutIndicesHash": hashlib.sha256(
+                heldout.astype("<i8").tobytes()
+            ).hexdigest(),
+        },
     }
 
 
@@ -149,6 +187,13 @@ def _save_torch(path, value):
 
 
 def _validate(config):
+    if config.sampling not in ("legacy", "quantile"):
+        raise ValueError("Invalid sampling mode")
+    if config.dataset_prefix_pairs is not None and (
+        type(config.dataset_prefix_pairs) is not int
+        or not 1 <= config.dataset_prefix_pairs <= 100_000
+    ):
+        raise ValueError("Invalid whole-round dataset prefix")
     if config.objective not in ("absolute", "relative") or config.device not in (
         "cpu",
         "mps",
@@ -229,7 +274,7 @@ def fit(config, *, stop_after=None):
 
 def _fit_locked(config, out, stop_after):
     torch.set_num_threads(2)
-    data = load_dataset(config.dataset, config.namespace)
+    data = load_dataset(config.dataset, config.namespace, config.dataset_prefix_pairs)
     initial = json.loads(Path(config.initial).read_text())
     for name in ("weights", "anchors"):
         if digest(initial[name]) != initial[name + "Hash"]:
@@ -272,6 +317,8 @@ def _fit_locked(config, out, stop_after):
         raise ValueError("Nonempty frozen strategy anchors required")
     rng = np.random.default_rng(config.seed)
     step, schedule_hash = 0, "0" * 64
+    quantile_hash = "0" * 64 if config.sampling == "quantile" else None
+    anchor_hash = "0" * 64
     pointer = out / "checkpoint.json"
     if pointer.exists():
         if not config.resume:
@@ -292,6 +339,8 @@ def _fit_locked(config, out, stop_after):
             torch.mps.set_rng_state(state["mpsRng"].cpu())
         rng.bit_generator.state = checkpoint["rng"]
         step, schedule_hash = checkpoint["step"], checkpoint["scheduleHash"]
+        quantile_hash = checkpoint["quantileScheduleHash"]
+        anchor_hash = checkpoint["anchorScheduleHash"]
         if not 0 <= step <= config.steps:
             raise ValueError("Invalid checkpoint update count")
         if step == config.steps and "report" in checkpoint:
@@ -328,6 +377,8 @@ def _fit_locked(config, out, stop_after):
                 "step": step,
                 "rng": rng.bit_generator.state,
                 "scheduleHash": schedule_hash,
+                "quantileScheduleHash": quantile_hash,
+                "anchorScheduleHash": anchor_hash,
             },
         )
 
@@ -335,7 +386,12 @@ def _fit_locked(config, out, stop_after):
         checkpoint()
     limit = config.steps if stop_after is None else stop_after
     while step < limit and time.time() < config.deadline:
-        ids = data["train"][rng.integers(len(data["train"]), size=config.batch)]
+        if config.sampling == "quantile":
+            quantiles = rng.random(config.batch)
+            offsets = np.floor(quantiles * len(data["train"])).astype(np.int64)
+        else:
+            offsets = rng.integers(len(data["train"]), size=config.batch)
+        ids = data["train"][offsets]
         anchor_ids = rng.integers(anchors.size, size=config.batch)
         x = torch.from_numpy(data["features"][ids]).to(config.device)
         y = torch.from_numpy(data["targets"][ids]).to(config.device)
@@ -356,6 +412,15 @@ def _fit_locked(config, out, stop_after):
             + ids.astype("<i8").tobytes()
             + anchor_ids.astype("<i8").tobytes()
         ).hexdigest()
+        anchor_hash = hashlib.sha256(
+            bytes.fromhex(anchor_hash) + anchor_ids.astype("<i8").tobytes()
+        ).hexdigest()
+        if config.sampling == "quantile":
+            quantile_hash = hashlib.sha256(
+                bytes.fromhex(quantile_hash)
+                + quantiles.astype("<f8").tobytes()
+                + anchor_ids.astype("<i8").tobytes()
+            ).hexdigest()
         if step % 16 == 0:
             checkpoint()
     checkpoint()
@@ -377,6 +442,9 @@ def _fit_locked(config, out, stop_after):
         "datasetHash": data["hash"],
         "initialHash": digest(config.initial),
         "sampleScheduleHash": schedule_hash,
+        "quantileScheduleHash": quantile_hash,
+        "anchorScheduleHash": anchor_hash,
+        "trainingSubset": data["trainingSubset"],
         "anchorPairs": anchors.size,
         "sourceRounds": len({json.dumps(r) for r in data["roundIds"]}),
         "scenarios": data["scenarios"],
@@ -409,4 +477,6 @@ if __name__ == "__main__":
     parser.add_argument("--device", choices=("cpu", "mps"), default="mps")
     parser.add_argument("--seed", type=int, default=917)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--dataset-prefix-pairs", type=int)
+    parser.add_argument("--sampling", choices=("legacy", "quantile"), default="legacy")
     fit(FitConfig(**vars(parser.parse_args())))

@@ -1,5 +1,54 @@
 # Project status / resume point
 
+## Continued training / data-diversity comparison — November26 02:00 KST
+
+- User asked to continue training. Original four runs remain active and unchanged.
+  Private audit `monitor/2026-11-26-0158.json` verified29 expected processes,
+  all source/checkpoint/best hashes, errors0, swap0 and no thermal warning.
+  CPU254,657 cycles/model, original GPU243,199 RL rounds, enhanced100,009,
+  declarations97,030. Reported process RSS7.45GiB covers those original runs only.
+- Latest original GPU validation at218,261 rounds: teacher-189.28/student-173.38,
+  slightly less negative than before, still far behind preserved initial bests.
+  Declaration validation at95,098: teacher-201.25/student-127.21; student worsened
+  from-110.47. No original best was replaced by these worse latest weights.
+- Pair-selection study completed3,072 games, independently verified hashes and
+  selection. Focused vs initial+35.36 (95%22.40..48.66), vs control+5.59
+  (-5.35..16.72), guards pass, `needs_revision`, no confirmation or deployment.
+  Its absolute margin-37.95 is still below the evaluation opponents. See
+  `research/torch/PAIR_SELECTION_STUDY.md` and private common-outcome-diagnostic.
+- Common heldout ranking did not improve consistently. Focused seed52793
+  step16→128 increased training accuracy56.93→57.88% but heldout fell54.02→52.61%;
+  seed84211 plateaued. These are generalization concerns, not proof of classic
+  overfitting. Do not select a favorable intermediate checkpoint retrospectively.
+- **Active new comparison:** `.research-private/data-scale-2026-11-26/launcher.json`,
+  frozen `source`, output `study`, pointer `study/study.json`. Supervisor51975,
+  caffeinate51976, initial generator51982 in `childPids.teacher-random`.
+  All25 frozen source hashes verified; generation is advancing without errors.
+  Only generator/fit/study and the new protocol differ from the prior source.
+- `--comparison data-scale`: generate a fresh master16,384 focused action pairs;
+  small-data control uses the first quarter of complete source-round groups,
+  larger candidate uses all training groups. Record actual row/group counts.
+  Same full-master heldout is excluded from both. Keep128 updates, batch256,
+  two warm initializers/Adam/32,000 anchors, relative MSE and anchor0.25 fixed.
+  Match quantile draws and anchor hashes; actual row indices differ intentionally.
+  Contract equality permits only the dataset prefix to differ. See
+  `research/torch/DATA_SCALE_STUDY.md` for gates, limitations and preregistration.
+- Independent code/design reviews found no remaining blocker. Actual MPS smoke
+  completed four4-update fits and84 games: common28 heldout rows, training16 vs84
+  rows, matched quantile/anchor hashes and different actual sample hashes.
+  Actual MPS8-update interrupted-after3 resume matched uninterrupted weights
+  exactly (maximum difference0). Old frozen/default legacy fitting was also
+  compared directly: weights, schedule and diagnostics identical after8 CPU steps.
+- Checks:62 Python tests, Ruff/compile/format, npm check,180 JS+71 UI tests,
+  build and format:check passed. A sandbox Wrangler log-write warning did not
+  prevent type generation or build. Research-only changes; no release or deploy.
+  Preserve all concurrent audio/UI/server WIP and other STATUS sections.
+- Continue hourly review of four originals plus active data-scale study. Failure
+  triggers another evidence-led isolated intervention before the unchanged
+  November26 13:46:24 KST deadline; no new training afterward, finish pending
+  evaluations. Preserve all prior failures and final sets. Automation24 remains
+  active until original finals and every active improvement study are reviewed.
+
 ## Hourly review / decision-pair comparison — November26 01:02 KST
 
 - Anchor comparison completed all3,072 games, hashes verified independently.

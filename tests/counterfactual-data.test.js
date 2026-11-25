@@ -195,7 +195,7 @@ test('generation is deterministic, capped per source round and covers all declar
   const groups = Map.groupBy(rows, (row) => row.roundId);
   assert.ok([...groups.values()].every((group) => group.length <= 4));
   assert.throws(
-    () => generateDataset({ namespace: 'test', pairs: 4097 }, () => {}),
+    () => generateDataset({ namespace: 'test', pairs: 16385 }, () => {}),
     /size/,
   );
   assert.throws(
