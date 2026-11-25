@@ -8,6 +8,7 @@ import {
 import readline from 'node:readline';
 import { act, botAction, newGame, startRound, team } from '../../src/game.js';
 import { optionsFor, features } from '../dmc/policy.mjs';
+import { strategyMetrics, recordStrategy } from './strategy-metrics.mjs';
 import {
   deal,
   random,
@@ -47,6 +48,7 @@ async function play(task) {
     predictionCalls: 0,
   };
   const agreement = { same: 0, total: 0 };
+  const behavior = strategyMetrics();
   const scenario = task.callScenarios
     ? callScenario(task.seed, task.modelTeam)
     : null;
@@ -118,6 +120,8 @@ async function play(task) {
       if (task.kind === 'train' && rng() < 0.1)
         index = Math.floor(rng() * options.length);
       const o = options[index];
+      if (task.behaviorMetrics && task.kind === 'evaluation')
+        recordStrategy(behavior, v, seat, options, index);
       action =
         o.play.kind === 'pass'
           ? { type: 'pass' }
@@ -186,6 +190,9 @@ async function play(task) {
     rows: rows.length ? encode(rows) : null,
     targets,
     agreement,
+    ...(task.behaviorMetrics
+      ? { behavior, firstOut: team(s.finish[0]) === task.modelTeam }
+      : {}),
     callCoverage,
     callScenario: scenario?.name ?? 'none',
     callOutcomes: s.callResults.map(({ seat, call, success }) => ({

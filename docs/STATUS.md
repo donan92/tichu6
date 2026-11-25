@@ -1,5 +1,103 @@
 # Project status / resume point
 
+## Autonomous recovery study / review fixes — November25 22:14 KST
+
+- User authorized autonomous model improvements until the original deadline,
+  then requested review and feedback implementation. Added an isolated matched
+  update-reuse study; existing four frozen learners remain untouched/running.
+  Their source/checkpoint/best hashes all passed at22:14, errors0,29 expected
+  original processes alive. Audit: .research-private/monitor/2026-11-25-2214.json.
+- New supervisor PID23652, caffeinate23653; launcher/source/command in
+  .research-private/recovery-2026-11-25/launcher.json. Active frozen source is
+  source, output study, pointer study/study.json. First child23668, actors
+  23676–23679; warm243/1,000 at22:14:33, errors0, all processes/source hashes
+  verified. Always follow current pointer, not these initial PID assumptions.
+- Compare4 updates/round,1/round,1/4 rounds, batch2,048, two model seeds, same
+  per-seed warm initializer/optimizers/decks/conditions,2,048 RL rounds per arm.
+  Development validation0/1,024/2,048 rounds,256 mirrored pairs/network, tactical
+  counters and call scenarios. Exact protocol/gates: research/torch/RECOVERY.md.
+  No new playing-strength result yet; successful smoke is not performance proof.
+- Lower reuse must beat initial and control with paired evidence, avoid declines
+  on either model seed and pass teammate-overcall/missed-finish/team-first-out
+  guards. Only qualifying settings start a fresh third-seed independent long
+  confirmation; no forced winner. Failed selection writes needs_revision, which
+  automation24 is instructed to analyze and follow with another isolated tested
+  improvement before the original November26 13:46:24 KST deadline. No automatic
+  production deployment. Development evaluation never opens sealed final decks.
+- Review/actual GPU test found a missing subclass actor acknowledgement return:
+  worker receivednull and exited. Fixed and added zero-gradient/ack regression.
+  Pinned Node26.10.0 for supervisor/actors and runtime-checked resume; protected
+  sources, seeds, weights/results, exposure and duplicate-writer conditions.
+  Initial failed source-smoke/smoke is preserved as engineering evidence only.
+- Fixed source-smoke-v2/smoke-v2: all six actual MPS arms completed4 RL rounds,
+  errors0 and identical per-seed initial validation. Resume check stopped at21,
+  restored exactly to56 RL rounds, errors0,70 teacher/student updates each; all
+  seven call scenarios present in warm/train/evaluation. Separate final-path
+  smoke completed with behavior reports for all10 teacher/student configurations.
+  Do not restart any completed smoke/diagnostic or interpret its scores as strength.
+- Checks:24 Python tests,172 JS unit+57 UI; Ruff check/format, targeted syntax,
+  ESLint/strict types/release checks, formatting and build passed. Build emitted
+  a sandbox Wrangler log-file warning while types/build succeeded. No transport
+  change, so no additional Worker integration needed. Prior unrelated UI/server/
+  engine/locale changes remain unstaged. No release/version bump or deployment.
+- Automation24 remains hourly but now explicitly performs retrospective-driven
+  development, not just status polling. Preserve original four runs and any
+  current recovery child; continue until deadline and pending evaluations finish.
+
+## Performance trend / retrospective update — November25 21:56 KST
+
+- User requested the time series and confirmation of substantive retrospectives.
+  Re-read actual four run statuses and validation histories. All running/errors0;
+  CPU131,531 cycles/model, original132,480 RL rounds, enhanced48,839, calls35,913.
+- Declaration first post-RL validation completed21:48 at33,590 rounds: teacher
+  -166.76 (95% -184.47..-149.09), student -70.45 (-88.13..-52.28), versus initial
+  -76.02/-62.42. Student own-team Small successes24→27/148 and Large34→52/146,
+  while opposing Large successes27→34/73. Overall score did not improve; individual
+  call metrics are insufficient. Best initial teacher/student remain selected.
+- Updated research/torch/RETROSPECTIVE.md with within-run time series, the CPU
+  seed averages, new declaration outcome and explicit limits. Hourly status
+  checks differ from roughly two-hour validation; no interpolated hourly scores.
+  Retention/diversity and declaration coverage did not resolve teacher regression.
+  Next proposed causal studies: update-to-new-data ratio, then credit assignment;
+  these are not launched and no ongoing run was changed. No production deploy.
+- Documentation-only update; Prettier and diff checks. Existing unrelated changes
+  and the original November26 13:46:24 KST deadline are preserved.
+
+## Hourly learning check — November25 21:47 KST
+
+- All four learners remain active, errors0;29 expected processes present. All
+  frozen-source, committed-checkpoint and best-model hashes passed. Status ages
+  0–4s, checkpoints1–280s. No restart, source/condition/weight change, final-set
+  opening or deployment. Original November26 13:46:24 KST deadline unchanged.
+  Private audit: .research-private/monitor/2026-11-25-2146.json.
+- CPU126,111 cycles/model (+41,312 since20:28), latest validation unchanged.
+  Original GPU127,279 RL rounds /513,112 updates per network (+38,475 rounds).
+  New256-pair validation at107,970 rounds: teacher -201.15 (95% -211.15..-191.21),
+  student -191.17 (-200.86..-181.23). Previous -202.30/-197.32: small point-estimate
+  recovery, not established improvement; initial best -25.04/-17.62 preserved.
+- Enhanced46,415 RL rounds /189,656 updates each (+17,813 rounds). First post-RL
+  validation at31,415: teacher -113.73 (-124.96..-102.66), student -40.45
+  (-50.00..-30.98), versus initial -20.86/-20.04. Diversified replay plus frozen
+  strategy anchors have not prevented deterioration. Heuristic action agreement
+  67.46%→41.86% teacher,67.80%→63.12% student; disagreement alone is not an error.
+  Best initial models remain intact. This reinforces, but does not isolate, the
+  retention/credit-assignment concerns in RETROSPECTIVE.md; no single-cause claim.
+- Calls33,590 RL rounds /138,356 updates each entered first post-RL validation
+  at21:46;201/1,024 evaluation rounds completed at21:46:55. No complete new score
+  yet. At the audit, seven scenarios each4,786–4,787 rounds; own-call neural
+  decisions461,076, partner1,033,745. Checkpoint32,280 actual recent replay has
+  524,288 rows: self100/20045,929/43,282; partner93,745/97,127;
+  opponent86,045/85,609. Historical reservoir overlap excluded. Own/partner
+  Small/Large contexts are present. Declaration choice itself remains heuristic.
+- Enhanced/calls buffers each1,048,576 occupied slots and32,000 anchors; opponent
+  sampling remains balanced. Mean update35.59/28.37ms, inference1.66/1.81ms,
+  queue3.99/3.39ms. Actor wait91.5%/90.6% overlaps across workers and is not GPU
+  utilization. Selected-process RSS7.34GiB, swap0, no thermal/performance warning.
+- Completed human candidate remains separate, with no reliable strength gain.
+  Retention fix46d866e still not deployed by this task. Continue hourly checks;
+  no user action needed. Documentation-only update: diff/format checks, no
+  application tests rerun or modification to ongoing training sources.
+
 ## Recent six-human game — captured and adapted (November25 21:36 KST)
 
 - User explicitly requested recent human logs and confirmed a round had ended.

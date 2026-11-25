@@ -78,8 +78,9 @@ class Learner:
         if self.device == "mps" and not torch.backends.mps.is_available():
             raise RuntimeError("Metal GPU unavailable; refusing silent CPU fallback")
         torch.set_num_threads(2)
-        torch.manual_seed(84211)
-        self.rng = np.random.default_rng(84211)
+        model_seed = getattr(args, "model_seed", 84211)
+        torch.manual_seed(model_seed)
+        self.rng = np.random.default_rng(model_seed)
         self.models = {
             "teacher": model(True).to(self.device),
             "student": model(False).to(self.device),
@@ -140,11 +141,13 @@ class Learner:
                 "validationSeconds": args.validation_seconds,
                 "inferenceBatchMs": args.inference_batch_ms,
                 "callScenarios": args.call_scenarios,
+                **getattr(args, "experiment_options", {}),
             },
             "runtime": {
                 "python": platform.python_version(),
                 "torch": torch.__version__,
                 "numpy": np.__version__,
+                **getattr(args, "runtime_extra", {}),
             },
             "parameters": {
                 key: sum(p.numel() for p in m.parameters())
@@ -166,9 +169,11 @@ class Learner:
                     "research/torch/telemetry.py",
                     "research/torch/train.py",
                     "research/torch/actor.mjs",
+                    "research/torch/strategy-metrics.mjs",
                     "research/torch/call-scenarios.mjs",
                     "research/torch/uv.lock",
                     "package-lock.json",
+                    *getattr(args, "extra_sources", []),
                 ]
             },
             "protocol": "Profile ablation: bounded replay, optional immutable warm-up ranking anchor, instrumented actors; no human gradients; no deployment",
@@ -225,6 +230,8 @@ class Learner:
                 raise ValueError("Initial warm-up size mismatch")
             if initial.get("callScenarios", False) != args.call_scenarios:
                 raise ValueError("Initial declaration curriculum mismatch")
+            if initial.get("modelSeed", 84211) != model_seed:
+                raise ValueError("Initial model seed mismatch")
             for name in ["weights", "anchors"]:
                 if digest(initial[name]) != initial[name + "Hash"]:
                     raise ValueError("Initial checkpoint checksum mismatch")
@@ -304,6 +311,7 @@ class Learner:
                 "sourceHashes": self.state["sourceHashes"],
                 "runtime": self.state["runtime"],
                 "warmRounds": self.state["warmRounds"],
+                "modelSeed": getattr(self.args, "model_seed", 84211),
                 "callScenarios": self.state["experiment"]["callScenarios"],
                 "teacherUpdates": self.state["teacherUpdates"],
                 "studentUpdates": self.state["studentUpdates"],
@@ -378,11 +386,14 @@ class Learner:
         self.timings.add("checkpoint", time.perf_counter() - started)
         self.progress()
 
+    def update_batches(self):
+        return 4
+
     def update(self):
         if self.replay.size < 32:
             return
         phase = self.state["stage"]
-        for _ in range(4):
+        for _ in range(self.update_batches()):
             with self.timings.measure(phase + ".sample"):
                 rows, targets = self.replay.sample(
                     self.rng, self.state["experiment"]["batch"]
@@ -575,13 +586,16 @@ class Learner:
                     **result,
                 }
         if time.time() >= self.args.deadline or (self.training_limit_reached()):
-            self.begin_evaluation(final=True)
+            self.finish_training()
         else:
             self.state["stage"] = "train"
             self.state["nextValidation"] = (
                 time.time() + self.state["experiment"]["validationSeconds"]
             )
             self.save()
+
+    def finish_training(self):
+        self.begin_evaluation(final=True)
 
     def training_limit_reached(self, pending=False):
         limit = self.state["experiment"]["trainLimit"]
@@ -907,7 +921,7 @@ class Learner:
             raise RuntimeError(self.state["error"])
 
 
-if __name__ == "__main__":
+def argument_parser():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
     parser.add_argument("--deadline", type=float, required=True)
@@ -947,7 +961,10 @@ if __name__ == "__main__":
     parser.add_argument("--validation-seconds", type=float, default=7200)
     parser.add_argument("--batch", type=int, default=2048)
     parser.add_argument("--inference-batch-ms", type=float, default=1)
-    args = parser.parse_args()
+    return parser
+
+
+def validate_args(parser, args):
     if not 1 <= args.actors <= 12:
         parser.error("actors must be between 1 and 12")
     if not 4 <= args.warm_rounds <= 10000 or not 0 <= args.train_rounds <= 10000000:
@@ -960,4 +977,10 @@ if __name__ == "__main__":
         or args.validation_seconds < 1
     ):
         parser.error("Invalid batch or interval")
+
+
+if __name__ == "__main__":
+    parser = argument_parser()
+    args = parser.parse_args()
+    validate_args(parser, args)
     asyncio.run(Learner(args).run())

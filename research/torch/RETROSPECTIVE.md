@@ -1,5 +1,66 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Follow-up at21:56 KST: improvement did not resolve the decline
+
+The first post-RL declaration evaluation is now complete. This changes the earlier
+21:47 status, which was still waiting for it. Values below are mean team score
+margins per round against each run's validation opponent mix, not win rates.
+Each network uses256 mirrored pairs/512 rounds. Validation repeats approximately
+every two hours; hourly monitoring does not produce a new independent score.
+Compare changes within a run, not absolute scores between different protocols.
+
+| Run                    | Validation time, KST | Large teacher | Small student |
+| ---------------------- | -------------------- | ------------: | ------------: |
+| Original               | Initial              |        -25.04 |        -17.62 |
+| Original               | 17-hour check        |       -173.34 |       -158.87 |
+| Original               | 19:06                |       -202.30 |       -197.32 |
+| Original               | 21:07                |       -201.15 |       -191.17 |
+| Diverse/anchored       | Initial,18:40        |        -20.86 |        -20.04 |
+| Diverse/anchored       | 20:41                |       -113.73 |        -40.45 |
+| Declaration curriculum | Initial,19:46        |        -76.02 |        -62.42 |
+| Declaration curriculum | 21:48                |       -166.76 |        -70.45 |
+
+Exact completion minutes were recovered from recorded `nextValidation` minus the
+configured7,200s interval, as set at completion by `finish_evaluation`. The older
+17-hour result has only the recorded check time here; do not invent its minute.
+Latest original validation used107,970 RL rounds, diverse/anchored31,415 and
+declaration33,590. Their current counters are higher because training continues.
+
+Declaration teacher95% interval is[-184.47,-149.09], student[-88.13,-52.28].
+The teacher clearly loses its initial level; the student's small negative change
+does not establish a general improvement or a precise causal effect. Student
+own-team call successes rose24→27 of148 Small calls and34→52 of146 Large calls,
+but opposing Large successes also rose27→34 of73. Overall team score still fell.
+Selected call-success improvements alone cannot support promotion; contexts are
+deliberately forced, including weak hands, and scenario groups have36–37 pairs.
+All seven teacher scenario means declined; student scenario directions are mixed.
+
+CPU three-seed mean margins across its four validations are:
+warm-start -23.87→-67.50→-74.08→-39.10; random-start -255.37→-100.72→-79.97→-43.38.
+These are descriptive averages, not confidence intervals or six independent
+algorithm trials. Recovery from random initialization is real progress within that
+arm, but it does not establish an advantage over the comparator. Warm arms remain
+below their initial average. Latest completed CPU validation was20:00:57.
+
+The original own/partner declaration coverage defect has been repaired in the
+separate curriculum: actual retained recent replay contains all four contexts.
+The new decline means missing declarations were not a sufficient explanation or
+remedy. The new run also changes rule/teammate behavior, so this is not a clean
+causal ablation. Diversification/anchors similarly did not solve teacher drift.
+
+Next experiments should prioritize a matched update-to-new-data-ratio ablation,
+then test how terminal outcomes assign credit to individual choices. Track score,
+team first-out, nonfinishing partner overcalls and missed immediate finishes as
+separate outcomes. Use immutable initializers, new development seeds, multiple
+training seeds, and an independent final gate. Existing live conditions, best
+weights, deadline and sealed final sets remain untouched. These next experiments
+are proposed, not launched; more compute or parameters alone is not the remedy.
+
+The early mistake was scaling compute before diagnosing the observed decline.
+The subsequent behavior audit and coverage fixes are concrete, but have not yet
+produced a validated stronger model. Best checkpoints are preserved; none of
+these candidates has replaced the deployed heuristic.
+
 The earlier hourly checks detected declining scores and retained the best weights,
 but did not adequately diagnose the failure before scaling compute. Preserving a
 checkpoint is containment, not an explanation. The original run continues under
