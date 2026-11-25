@@ -1,5 +1,57 @@
 # Project status / resume point
 
+## Continued learning / frozen-base scalar calibration — November26 06:18 KST
+
+- User asked to continue. Original four frozen learners remain healthy and
+  unchanged.06:13 audit verified29 processes,57 source hashes and all checkpoint/
+  best hashes, errors0, RSS7.28GiB, swap0/no thermal warning: CPU387,136 cycles/model,
+  GPU369,441 RL rounds, enhanced158,053, calls165,573. Original deadline remains
+  November26 13:46:24 KST; no extension or automatic deployment.
+- **Completed study:** `.research-private/structure-calibration-2026-11-26/`,
+  `launcher.json`, frozen `source`, output `study`, pointer `study/study.json`.
+  Former supervisor46488/caffeinate46489. Final `needs_revision`; do not restart.
+  Fresh4,096 groups/1,026 source rounds,3,288 train/808 heldout, all7 declaration
+  contexts,31,646 feature rows independently recomputed with zero mismatches.
+  Frozen warm bases84211/52793, scalar coefficients-1.064022/-1.079313 fitted by
+  exact training-only expected-hinge minimization. No base-network updates.
+- All4,096 development games completed. Candidate versus initial/control
+  **+25.52 points (paired95%+11.41..+40.00)**, seeds+31.76/+19.28. Missed finishes
+  improve6.14/3.75pp, team-first-out improves14.26/12.50pp; partner-overcall rises
+  0.72/0.55pp within2pp guards. Learning gate passes. Initial/control1,024 records
+  are exactly equal: duplicate integrity checks, not independent baselines.
+- Same-adapter teacher reference remains **42.59 points better** (candidate
+  minus reference95%-55.82..-28.91), both seeds negative. Reference gate fails:
+  **no confirmation or deployment**. Heldout teacher-choice agreement improved
+  59.16/58.91% to71.41/70.30%, but imitation gains do not prove teacher/human
+  superiority. Preserve all original bests and completed failed studies.
+- Independent44-check full audit verifies36 launcher/34 study source hashes,
+  source splits, coefficients/base/weights/completion and reproduced selection.
+  Solver oracle:1,000 random exact-rational cases plus analytic edges. Actual
+  MPS smoke112games/four fits and separate28-game parity audit:2,238 decisions/
+  7,930 candidate rows, initial/control and candidate-formula errors0. See
+  `research/torch/STRUCTURE_CALIBRATION_STUDY.md` and `RETROSPECTIVE.md`.
+- 109 Python,198 JS+72 UI tests, Ruff/syntax/format, npm check/build/format passed.
+  Models/sources are frozen private copies; concurrent UI/audio/server WIP is
+  preserved. Research source is not a service release or deployment candidate.
+- Monitoring correction: compact stdout omitted CPU validations although JSON
+  had them.04:36's unchanged-CPU statement was stale. Latest warm mean-8.18 at
+  cycle382,184 versus immediate previous-11.67 at319,477; -21.57 was older256,724.
+  Latest warm arms+0.41/-16.78/-8.18; these are descriptive, not significant wins.
+  Private `audit-hourly.py` now prints per-model cycle/score and same-cycle means;
+  mixed/incomplete cycles yield null means. Verified by
+  `.research-private/monitor/cpu-stdout-fix-verification.json`. Read
+  `runs.cpu.latestEvaluations` in timestamped audits. Frozen learners unchanged.
+- Latest other validations: GPU teacher/student-188.22/-186.25, enhanced
+  -168.81/-71.02, calls-233.55/-136.97. All remain below preserved initial bests;
+  compare only within each protocol. Loss/volume/occupancy are not playing gains.
+- Next: read-only remaining-choice diagnosis, separating training-only evidence
+  from heldout diagnostics, for equal-phi alternatives, public tactical context
+  and high-card/control preservation. Do not refit using opened game scores,
+  weaken gates or extend evaluation until significant. A further experiment
+  requires a supported single hypothesis, fresh namespace/data/decks and review.
+  Original four runs continue; automation24 remains active until their finals
+  and all active studies finish and are reviewed.
+
 ## Continued learning / residual-hand feature — November26 04:36 KST
 
 - User asked to continue. Original four frozen learners remain healthy and

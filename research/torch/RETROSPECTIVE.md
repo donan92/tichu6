@@ -1,5 +1,51 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Frozen-base calibration improves learning, still trails reference — November26 06:12 KST
+
+The training-only scalar experiment completed all 4,096 games. Keeping the warm
+network fixed and fitting its residual coefficient gives +25.52 points against
+the identical initial/zero-head control (paired 95% +11.41..+40.00). Both seeds
+improve (+31.76/+19.28). Missed finishes fall 6.14/3.75 percentage points and
+team-first-out rises 14.26/12.50 points. Partner-overcalls rise 0.72/0.55 points,
+within the fixed two-point guards. This is a verified learner-relative gain.
+
+It remains -42.59 points behind the frozen same-adapter teacher reference
+(95% -55.82..-28.91), so the full gate fails. There is no confirmation or
+production promotion. Learning a better approximation of the teacher does not
+establish superiority to it. The identical initial/control games must not be
+counted as independent replications. These are two fixed warm models, not a
+broad sample of training seeds or human teams.
+
+The exact training-only minimizers are approximately -1.0640/-1.0793, with all
+base tensors preserved. Heldout teacher top-choice agreement improves from
+59.16/58.91% to 71.41/70.30%; expected hinge also falls. This validates a useful
+coefficient on the frozen representations. It does not prove that the prior
+joint fit failed solely because of its scalar learning rate: datasets, base
+trajectories and evaluation decks differ between studies. The protocol and
+full validation evidence are in [STRUCTURE_CALIBRATION_STUDY.md](STRUCTURE_CALIBRATION_STUDY.md).
+
+Next, diagnose remaining disagreements using only existing source decisions,
+separating training-only exploratory evidence from heldout diagnostics. In
+particular, equal residual-play values cannot distinguish alternative moves
+with this head. Examine public tactical context and high-card/control costs
+before preregistering one fresh intervention. Do not manually rescale this
+coefficient, weaken reference gates, or tune on the completed game results.
+
+The original four long runs continue unchanged. The 06:05 audit verifies all
+29 processes and source/checkpoint/best hashes, zero errors, 7.41 GiB process
+RSS, no swap and no thermal warning. Latest original teacher/student margins
+are -188.22/-186.25; enhanced -168.81/-71.02; declaration -233.55/-136.97.
+Small recoveries in some arms do not restore their preserved initial bests.
+
+A reporting gap was found: the private monitoring JSON contained newer CPU
+validations while its compact stdout omitted them. The earlier 04:36 statement
+that CPU scores were unchanged was stale. CPU warm mean is now -8.18 at cycle
+382,184, versus the immediately preceding -11.67 at cycle 319,477; -21.57 was
+an older cycle 256,724, not the immediate comparator. Individual latest warm
+margins are +0.41/-16.78/-8.18. These descriptive three-seed means are not a
+significance test; independent per-arm best pointers remain preserved. Future
+reports must inspect `runs.cpu.latestEvaluations` directly.
+
 ## Residual feature did not establish a gain — November26 04:30 KST
 
 The isolated residual-hand feature comparison completed4,096 games and failed.
