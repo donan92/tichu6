@@ -1,5 +1,79 @@
 # Project status / resume point
 
+## Recent six-human game — captured and adapted (November25 21:36 KST)
+
+- User explicitly requested recent human logs and confirmed a round had ended.
+  Authenticated export at21:14 returned0 completed rounds. Bounded capture later
+  obtained a newly completed six-human-seat round at21:35:45:94 records,92 human
+  and2 automatic. Original earlier rounds were not recovered. Raw export is
+  truncated; do not describe it as every round or a full-match replay.
+- Private artifacts: .research-private/human-live-capture-2026-11-25/ contains
+  captured.json, examples.json, model/training-report.json and evaluation-report.
+  Capture PID96495 exited successfully. Tokens/raw hands/anonymous grouping IDs
+  remain ignored and owner-only; no production rollback or room-state edits.
+- Actual human training:41 legal choices,1 anonymous match/round,3 passes,
+  18 Adam steps (1e-5). Excluded2 bot records,11 unsupported-stage decisions,
+  1 out-of-turn play and39 forced choices. One legal human choice was added to
+  representative candidates. All41 examples are truncated records; current-pile
+  and public-history63 input columns are permanently disconnected in this
+  separate projected student, not fabricated. Synthetic64,000-row prior anchor
+  limits drift. Human validation/test partitions empty; no heldout strength claim.
+- Training-set action agreement21/41→23/41, actual parameter change verified.
+  Fresh matched synthetic audit completed1,536 rounds: no-call adapted margin
+  -62.62 vs projected prior -63.28, paired change+0.66 (95% -11.99..13.09);
+  declaration curriculum -88.98 vs -88.09, change-0.90 (-19.11..17.54).
+  No reliable strength improvement. Retain candidate privately, do not deploy.
+  This human round contains no own/partner Small/Large examples; existing frozen
+  declaration learner continues. All four long learners remain separate.
+- Retention bug reproduced: after126 moves, completed round87 retained records;
+  next round's first action evicted the only completed export. Fixed locally by
+  sharing unchanged80KiB bound between completed/pending pools. Same schema,
+  expiry, consent and authentication. Not a complete replay store; truncation
+  still possible. **Server fix is NOT deployed.** Files: server/training/records.ts,
+  tests/training.test.js, scripts/check-training.mjs. Promote these separately
+  onto current main if releasing; do not deploy this old research branch or its
+  unrelated UI/rule/server edits. Current origin/main is v0.8.13/5d527f3.
+- Checks:171 JS unit+57 UI,17 Python tests; ESLint/types, Ruff/syntax/format/build.
+  Actual local Worker training test153 moves passed, including non-consent,
+  spectator secrecy, authenticated export and retaining outcome after next deal.
+  Synthetic pipeline smoke60 choices/24 updates and84 diagnostic rounds passed;
+  explicitly tagged synthetic-smoke, distinct from the real human candidate.
+  More evidence/commands/limitations: research/human/README.md.
+
+## Hourly learning check — November25 20:28 KST
+
+- All four learners remain active/errors0;29 expected learner/actor/supervisor/
+  caffeinate processes present. Frozen-source, committed-checkpoint and best
+  hashes passed for every run; no restart, condition change, or final set opened.
+  Original November26 13:46:24 KST deadline unchanged. Audit snapshot:
+  .research-private/monitor/2026-11-25-2026.json.
+- CPU84,799 cycles/model (+34,502 since19:21). New256-pair validation at70,592:
+  random411 -23.79, random522 -47.58, random633 -58.77; warm411 -45.47,
+  warm522 -25.72, warm633 -46.11. All recovered from their previous validation
+  means but remain negative; initial warm best -17.66/-22.17/-31.78 retained.
+  Random-arm bests improved, not evidence of superiority over the comparator.
+- Original GPU88,804 RL rounds /359,212 updates each (+34,865 rounds since19:21).
+  No new validation; last teacher/student -202.30/-197.32, best -25.04/-17.62.
+  Next validation scheduled21:06:35 KST. Enhanced28,602 RL rounds /118,404 updates
+  each;1,048,576 replay slots now full,32,000 anchors. Still only initial validation
+  -20.86/-20.04; next20:39:57. Do not treat full replay as unique experiences or
+  claim retention solved the observed diagnostic decline.
+- Calls11,763 RL rounds /51,048 updates each, including4,000 warm-up updates.
+  Seven scenarios each1,680–1,681 rounds; neural decisions under own calls154,721,
+  partner347,495. Actual checkpoint replay at11,405 rounds:284,078 recent rows,
+  self100/200=24,269/22,373, partner100/200=49,728/52,061,
+  opponent100/200=47,252/47,674; history overlap excluded. Coverage verified.
+- Calls initial256-pair validation completed: teacher -76.02, student -62.42.
+  Own-team Small success14/148 vs24/148; Large42/146 vs34/146, teacher/student.
+  These include deliberately forced calls on weak hands; they are INITIAL values,
+  not post-RL deterioration or a direct comparison with other experiments.
+  First post-RL validation scheduled21:46:33 KST; scenario-specific score reports
+  exist for all seven cases. Both best initial checkpoints preserved.
+- Enhanced/calls mean update33.73/28.51ms, inference1.56/1.81ms, queue3.83/3.42ms.
+  Actor wait91.2%/90.7% is summed overlapping round time, not GPU utilization.
+  Selected process RSS7.46GiB, swap0, no thermal/performance warning. Continue
+  hourly monitoring; no production deployment and no new user action needed.
+
 ## Score-decline retrospective / declaration curriculum — November25
 
 - Completed a fresh read-only comparison of eight initial/latest frozen models:
