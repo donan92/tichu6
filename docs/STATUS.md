@@ -1,5 +1,49 @@
 # Project status / resume point
 
+## Hourly learning / independent review — November25 22:45 KST
+
+- Original four runs healthy/errors0. At22:38 CPU152,705 cycles/model, original
+  GPU150,703 RL rounds /606,808 updates per network, enhanced57,408 /233,628,
+  calls46,240 /188,956. All29 expected original processes, frozen-source,
+  committed-checkpoint and best hashes passed. Private audit:
+  .research-private/monitor/2026-11-25-2238.json. No recovery/restart/deployment.
+- New CPU validation at133,808: random411/522/633=-18.52/-34.82/-36.31;
+  warm411/522/633=-27.97/-22.38/-28.67. Warm mean -39.10→-26.34, random mean
+  -43.38→-29.88, still below comparator. Original GPU latest unchanged
+  -201.15/-191.17. New enhanced validation at57,967 rounds completed by22:44:
+  teacher -139.49 (95% -150.47..-128.93), student -55.04 (-64.04..-46.19),
+  worse point estimates than -113.73/-40.45. Best initial models preserved.
+- Calls latest unchanged -166.76/-70.45. Seven training scenarios each6,605–6,606
+  rounds, own-call decisions644,961, partner1,444,909. Enhanced/calls buffers
+  remain opponent-balanced; anchors32,000 each. Update37.01/29.22ms,
+  inference1.73/1.87ms, queue4.11/3.46ms; overlapping timings are not utilization.
+  Original-process RSS8.47GiB excludes the new recovery family; swap0, no warning.
+- Recovery supervisor23652 is healthy. Seed84211 control and quarter completed
+  2,048 rounds each, no final sets opened. Control student -76.02→-43.13;
+  quarter student -76.02→-26.60. Quarter vs initial paired+49.41 (95%31.99..66.82),
+  vs control+16.52 (-3.73..36.27): superiority over control is NOT established.
+  Quarter teacher -48.79→-35.21, vs control+48.48 (27.36..69.75).
+  Quarter student team first-out34.77%→44.14%, missed finish14.20%→11.10%,
+  nonfinishing partner overcall0%→0.056%. Initializer/weight/replay/best hashes
+  verified; private review-2239.json and paired-quarter-84211-review.json.
+- At22:44 the first-seed sixteenth arm(child36325) was validating at1,024 rounds.
+  Second seed pending; no candidate chosen and no new experiment launched from
+  partial results. Preserve original conditions/deadline and complete the study.
+- Independent code review found no current invalidation, but a hard-crash window:
+  report could exist before its completion checkpoint. Fixed ROOT recovery.py
+  only: identical canonical report is reused without rewrite; changed content,
+  types, extra fields or duplicate keys fail closed. Regressions simulate that
+  exact window and confirm one completion, unchanged weights/no gradients/replay.
+  Active frozen source remains unchanged; never silently patch it or delete its
+  report to recover. Future source snapshots can use the tested correction.
+- Added explicit independent final behavior audit requirement: screening guards
+  do not certify the later score-selected confirmation checkpoint. Prepared
+  COUNTERFACTUAL_PLAN.md for a matched fixed-rollout absolute-vs-relative target
+  study ONLY IF completed recovery results require it. Proposed, not launched.
+- Checks:29 Python tests,172 JS+57 UI; Ruff, formatting, ESLint/types and build
+  pass. Wrangler sandbox log warning did not block types/build. No server protocol
+  change or new Worker integration. Original November26 13:46:24 KST unchanged.
+
 ## Autonomous recovery study / review fixes — November25 22:14 KST
 
 - User authorized autonomous model improvements until the original deadline,

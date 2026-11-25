@@ -1,5 +1,31 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Follow-up at22:45 KST: first rate comparison, still provisional
+
+Seed84211's matched2,048-round control/quarter arms both completed. Small student
+means: initial-76.02, control-43.13, quarter-26.60. Quarter minus initial is+49.41
+(paired95%31.99..66.82); quarter minus control is+16.52 (-3.73..36.27). Thus the
+quarter student improved against its initializer, but does not yet establish
+an advantage over the control. Second seed and sixteenth arm are unfinished.
+Do not select from this partial result or infer long-run stability.
+
+Quarter student first-out34.77%→44.14%, missed immediate finish14.20%→11.10%,
+nonfinishing partner overcalls0%→0.056%. Quarter teacher initial-48.79→-35.21;
+its+13.57 initial-relative interval[-3.30,30.26] includes0, while versus control
+its+48.48 interval[27.36,69.75] is positive. This is evidence against assuming
+that more updates always help, not proof that update reuse is the sole cause.
+
+Meanwhile the older enhanced run declined further at57,967 rounds: teacher
+-139.49/student-55.04, from-113.73/-40.45. CPU warm arms recovered on average
+from-39.10 to-26.34 but still trail the comparator. Preserve all results/best
+weights and the original frozen protocols; failed longer runs remain evidence.
+
+Review also found a recoverability bug in development-report checkpoint ordering
+and the need to recheck behavior after long confirmation. The former is patched
+in root source only with crash-window tests; neither finding invalidates healthy
+completed scores. See RECOVERY.md. COUNTERFACTUAL_PLAN.md specifies a contingent
+next controlled target-loss experiment; it has not been implemented/launched.
+
 ## Follow-up at21:56 KST: improvement did not resolve the decline
 
 The first post-RL declaration evaluation is now complete. This changes the earlier

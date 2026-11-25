@@ -38,6 +38,31 @@ def behavior_summary(games):
     }
 
 
+def record_development(path, report):
+    """Reconcile a report written before its completion checkpoint was committed."""
+
+    def unique_object(pairs):
+        value = dict(pairs)
+        if len(value) != len(pairs):
+            raise ValueError("Existing development evaluation contains duplicate keys")
+        return value
+
+    canonical = json.dumps(
+        report, sort_keys=True, separators=(",", ":"), allow_nan=False
+    )
+    if path.exists():
+        existing = json.dumps(
+            json.loads(path.read_text(), object_pairs_hook=unique_object),
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False,
+        )
+        if existing != canonical:
+            raise ValueError("Existing development evaluation differs")
+        return
+    atomic(path, report)
+
+
 class RecoveryLearner(Learner):
     def __init__(self, args):
         args.extra_sources = [
@@ -117,9 +142,7 @@ class RecoveryLearner(Learner):
         if not evaluation["final"]:
             number = len(self.state["validations"])
             path = self.out / f"development-{number}.json"
-            if path.exists():
-                raise ValueError("Development evaluation already recorded")
-            atomic(
+            record_development(
                 path,
                 {
                     "kind": "development",

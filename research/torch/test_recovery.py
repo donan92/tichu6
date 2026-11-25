@@ -4,11 +4,11 @@ import json
 import pytest
 import torch
 
-from recovery import COUNTERS, RecoveryLearner
+from recovery import COUNTERS, RecoveryLearner, record_development
 from recovery_study import RATIOS, select_candidate
 from test_experience import args as base_args
 from test_experience import rows
-from train import digest
+from train import Learner, digest
 
 
 def arguments(path, updates=1, every=4, **changes):
@@ -116,6 +116,121 @@ def test_evaluation_returns_actor_ack_and_never_trains(tmp_path):
         )
     finally:
         learner.lock.unlink(missing_ok=True)
+
+
+def crash_after_development_report(path, monkeypatch):
+    learner = RecoveryLearner(arguments(path))
+    before = {
+        key: copy.deepcopy(net.state_dict()) for key, net in learner.models.items()
+    }
+    try:
+        learner.state["stage"] = "train"
+        learner.begin_evaluation()
+        total = learner.state["evaluation"]["total"]
+        for index in range(total):
+            task = learner.task()
+            message = {
+                "task": task["id"],
+                "delta": [100, 0],
+                "behavior": dict.fromkeys(COUNTERS, 0),
+                "firstOut": True,
+                "rows": None,
+                "targets": [],
+                "moves": 1,
+            }
+            if index < total - 1:
+                assert learner.result(message) == {"ok": True}
+                continue
+            # The pending final result is saved, but its report is not yet known.
+            learner.save()
+
+            def crash_before_completion(_):
+                raise RuntimeError("simulated crash before completion checkpoint")
+
+            with monkeypatch.context() as patch:
+                patch.setattr(Learner, "finish_evaluation", crash_before_completion)
+                with pytest.raises(RuntimeError, match="simulated crash"):
+                    learner.result(message)
+            checkpoint = json.loads((path / "checkpoint.json").read_text())
+            assert checkpoint["state"]["validations"] == []
+            assert not checkpoint["state"].get("behaviorHistory")
+            assert (path / "development-0.json").exists()
+            return message, before
+    finally:
+        # Simulate a dead writer without running its graceful final checkpoint.
+        learner.lock.unlink(missing_ok=True)
+
+
+def test_resume_reconciles_identical_report_without_duplicate_completion(
+    tmp_path, monkeypatch
+):
+    message, before = crash_after_development_report(tmp_path, monkeypatch)
+    path = tmp_path / "development-0.json"
+    report = json.loads(path.read_text())
+    # Whitespace and object-key ordering do not change the report's full content.
+    path.write_text(
+        json.dumps(dict(reversed(list(report.items()))), separators=(",", ":"))
+    )
+    original_bytes = path.read_bytes()
+    resumed = RecoveryLearner(arguments(tmp_path, resume=True))
+    try:
+        assert resumed.task()["id"] == message["task"]
+        assert resumed.result(message) == {"ok": True}
+        assert path.read_bytes() == original_bytes
+        assert resumed.state["lastDevelopmentEvaluation"]["hash"] == digest(path)
+        assert len(resumed.state["validations"]) == 1
+        assert len(resumed.state["behaviorHistory"]) == 1
+        assert resumed.state["teacherUpdates"] == resumed.state["studentUpdates"] == 0
+        assert resumed.replay.size == resumed.anchors.size == 0
+        for key, net in resumed.models.items():
+            for name, value in net.state_dict().items():
+                torch.testing.assert_close(value, before[key][name], rtol=0, atol=0)
+            assert all(parameter.grad is None for parameter in net.parameters())
+        saved = json.loads((tmp_path / "checkpoint.json").read_text())["state"]
+        assert len(saved["validations"]) == len(saved["behaviorHistory"]) == 1
+    finally:
+        resumed.lock.unlink(missing_ok=True)
+
+
+@pytest.mark.parametrize("change", ["score", "extra", "type"])
+def test_resume_rejects_changed_report_without_overwrite(tmp_path, monkeypatch, change):
+    message, _ = crash_after_development_report(tmp_path, monkeypatch)
+    path = tmp_path / "development-0.json"
+    report = json.loads(path.read_text())
+    if change == "score":
+        report["results"]["teacher-mixed-3"][0] += 1
+    elif change == "extra":
+        report["unexpected"] = True
+    else:
+        # Python equality would consider True == 1; canonical JSON must not.
+        report["complete"] = 1
+    path.write_text(json.dumps(report))
+    original_bytes = path.read_bytes()
+    resumed = RecoveryLearner(arguments(tmp_path, resume=True))
+    try:
+        assert resumed.task()["id"] == message["task"]
+        with pytest.raises(ValueError, match="Existing development evaluation differs"):
+            resumed.result(message)
+        assert path.read_bytes() == original_bytes
+        assert not resumed.state["validations"]
+        assert not resumed.state.get("behaviorHistory")
+        assert resumed.state["teacherUpdates"] == resumed.state["studentUpdates"] == 0
+        assert all(
+            parameter.grad is None
+            for net in resumed.models.values()
+            for parameter in net.parameters()
+        )
+    finally:
+        resumed.lock.unlink(missing_ok=True)
+
+
+def test_duplicate_json_keys_cannot_hide_conflicting_report_content(tmp_path):
+    path = tmp_path / "development-0.json"
+    path.write_text('{"complete":false,"complete":true}')
+    original_bytes = path.read_bytes()
+    with pytest.raises(ValueError, match="duplicate keys"):
+        record_development(path, {"complete": True})
+    assert path.read_bytes() == original_bytes
 
 
 def test_seed_changes_initial_weights_and_mismatched_initial_rejected(tmp_path):

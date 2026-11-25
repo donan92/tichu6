@@ -50,6 +50,14 @@ validation namespaces until the original deadline. Only then does its selected
 best model open an independent sealed final evaluation (1,000 pairs per opponent/
 mixed-team configuration). No automatic production promotion follows.
 
+Confirmation best-checkpoint selection is score-based. Screening behavior guards
+do not certify a later checkpoint. Before any promotion claim, freeze the selected
+candidate and initializer, then compare them in a new independent paired behavior
+audit with identical opponents, declaration scenarios and learned-seat counts.
+Include score, first-out, partner overcalls and missed immediate finishes. Do not
+compare a mixed-opponent initial rate with a production-only final rate. A final
+score-gate field alone is insufficient evidence of improved team play.
+
 If none qualify, the supervisor writes `needs_revision`, with no forced winner.
 Hourly automation24 must perform the next retrospective and a new isolated,
 tested development experiment before the remaining deadline without requesting
@@ -75,6 +83,20 @@ evaluations, and report whether any model actually passed independent checks.
 - Supervisor/child locks prevent duplicate writers. Completed studies cannot be
   restarted; a live orphan child blocks a second supervisor until reviewed.
   Latest weights, best weights, initial weights and selection reports stay distinct.
+
+A second review at22:41 found no reason to invalidate the healthy active study,
+but identified a hard-crash window between writing a development report and
+committing the incremented validation checkpoint. Future source reconciles an
+exactly identical existing report; conflicting contents still fail closed. This
+resilience fix must not be patched into the active frozen source. A graceful
+SIGTERM/resume smoke alone does not cover this hard-crash window.
+
+The first-seed quarter arm completed2,048 rounds: student -76.02→-26.60,
+paired change+49.41 (95%31.99..66.82), but versus matched control its+16.52
+interval[-3.73,36.27] includes0. Team first-out34.77%→44.14%, missed immediate
+finish14.20%→11.10%, partner overcalls0%→0.056%. This is promising development
+evidence for one initializer, not an established advantage over control or a
+qualified candidate. Wait for both seeds and every predeclared guard.
 
 ## Running and artifacts
 
