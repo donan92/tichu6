@@ -3,7 +3,7 @@ import uuid
 
 import pytest
 
-from counterfactual_study import selection
+from counterfactual_study import COMPARISONS, selection
 
 
 def report(initial=0, absolute=2, relative=20):
@@ -53,3 +53,22 @@ def test_duplicate_evaluation_cannot_supply_two_seeds():
     item = report()
     with pytest.raises(ValueError, match="Duplicate evaluation"):
         selection([item, item])
+
+
+def test_anchor_study_changes_only_preservation_strength():
+    control, candidate = COMPARISONS["anchor-strength"].values()
+    assert control["objective"] == candidate["objective"] == "relative"
+    assert control["anchor_strength"] == 0.25
+    assert candidate["anchor_strength"] == 0.0625
+    values = [report(), report()]
+    for item in values:
+        for field in ("results", "behavior"):
+            item[field]["anchor-control"] = item[field].pop("absolute")
+            item[field]["anchor-quarter"] = item[field].pop("relative")
+    outcome = selection(values, "anchor-control", "anchor-quarter")
+    assert outcome["eligible"]
+    assert outcome["vsControl"]["mean"] == 18
+    values[0]["behavior"]["anchor-quarter"]["rates"]["firstOut"] -= 0.021
+    assert not selection(values, "anchor-control", "anchor-quarter")["eligible"]
+    with pytest.raises(ValueError, match="Distinct"):
+        selection(values, "anchor-quarter", "anchor-quarter")

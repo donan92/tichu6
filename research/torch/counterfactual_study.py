@@ -17,6 +17,16 @@ from counterfactual_fit import FitConfig, fit
 from train import CALL_SCENARIOS, atomic, digest, summary
 
 SEEDS = (84211, 52793)
+COMPARISONS = {
+    "absolute-relative": {
+        "absolute": {"objective": "absolute", "anchor_strength": 0.25},
+        "relative": {"objective": "relative", "anchor_strength": 0.25},
+    },
+    "anchor-strength": {
+        "anchor-control": {"objective": "relative", "anchor_strength": 0.25},
+        "anchor-quarter": {"objective": "relative", "anchor_strength": 0.0625},
+    },
+}
 SOURCE_FILES = (
     "src/game.js",
     "src/messages.js",
@@ -43,8 +53,10 @@ SOURCE_FILES = (
 )
 
 
-def selection(reports):
+def selection(reports, control="absolute", candidate="relative"):
     """Preregistered two-seed paired score and team-behavior screening."""
+    if control == candidate or "initial" in (control, candidate):
+        raise ValueError("Distinct control and candidate are required")
     if len(reports) != 2:
         raise ValueError("Two independent initial seeds are required")
     if len({r["manifestHash"] for r in reports}) != 2:
@@ -55,19 +67,17 @@ def selection(reports):
             raise ValueError("Incomplete evaluation")
         values = {
             key: np.asarray(report["results"][key], dtype=float).reshape(-1, 2)
-            for key in ("initial", "absolute", "relative")
+            for key in ("initial", control, candidate)
         }
         if len({v.shape for v in values.values()}) != 1 or any(
             not np.isfinite(v).all() for v in values.values()
         ):
             raise ValueError("Unmatched or nonfinite paired evaluation")
-        delta = values["relative"] - values["initial"]
+        delta = values[candidate] - values["initial"]
         initial_changes.append(delta)
-        control_changes.append(values["relative"] - values["absolute"])
+        control_changes.append(values[candidate] - values[control])
         means.append(float(delta.mean()))
-        before, after = (
-            report["behavior"][k]["rates"] for k in ("initial", "relative")
-        )
+        before, after = (report["behavior"][k]["rates"] for k in ("initial", candidate))
         guards.append(
             {
                 "overcallChange": after["overcallPartner"] - before["overcallPartner"],
@@ -75,19 +85,19 @@ def selection(reports):
                 "firstOutChange": after["firstOut"] - before["firstOut"],
             }
         )
-    if len(reports) != 2:
-        raise ValueError("Two independent initial seeds are required")
     prior = summary(np.concatenate(initial_changes))
-    control = summary(np.concatenate(control_changes))
+    versus_control = summary(np.concatenate(control_changes))
     return {
+        "control": control,
+        "candidate": candidate,
         "vsInitial": prior,
-        "vsAbsolute": control,
+        "vsControl": versus_control,
         "seedMeanChanges": means,
         "behaviorGuards": guards,
         "eligible": bool(
             prior["mean"] >= 5
             and prior["interval95"][0] > 0
-            and control["interval95"][0] > 0
+            and versus_control["interval95"][0] > 0
             and min(means) >= 0
             and all(
                 g["overcallChange"] <= 0.02
@@ -144,6 +154,8 @@ async def run_locked(args, out):
         atomic(pointer, state)
 
     try:
+        arms = COMPARISONS[args.comparison]
+        control, candidate = arms
         initial = {
             str(seed): verify_initial(
                 args.initial_root / f"seed-{seed}-control/initial.json", seed
@@ -157,6 +169,8 @@ async def run_locked(args, out):
         if node_version.returncode:
             raise ValueError("Node version check failed")
         settings = {
+            "comparison": args.comparison,
+            "arms": arms,
             "deadline": args.deadline,
             "initial": initial,
             "dataPairs": args.data_pairs,
@@ -196,6 +210,8 @@ async def run_locked(args, out):
             atomic(manifest_path, manifest)
         namespace = manifest["namespace"]
         progress(
+            comparison=args.comparison,
+            arms=arms,
             namespace=namespace,
             deadline=args.deadline,
             manifestHash=digest(manifest_path),
@@ -254,20 +270,20 @@ async def run_locked(args, out):
                 "initial": Path(read_json(Path(initial[str(seed)]["path"]))["weights"])
             }
             fit_reports = []
-            for objective in ("absolute", "relative"):
-                directory = out / f"seed-{seed}-{objective}"
+            for label, arm in arms.items():
+                directory = out / f"seed-{seed}-{label}"
                 result_path = directory / "report.json"
-                progress(phase=f"fit-{seed}-{objective}", childPid=None)
+                progress(phase=f"fit-{seed}-{label}", childPid=None)
                 result = fit(
                     FitConfig(
                         dataset=dataset,
                         initial=Path(initial[str(seed)]["path"]),
                         out=directory,
-                        objective=objective,
+                        objective=arm["objective"],
                         namespace=namespace + ":fit",
                         steps=args.steps,
                         batch=args.batch,
-                        anchor_strength=0.25,
+                        anchor_strength=arm["anchor_strength"],
                         device=args.device,
                         deadline=args.deadline,
                         seed=seed,
@@ -277,7 +293,7 @@ async def run_locked(args, out):
                 if result is None:
                     result = read_json(result_path)
                 if not result["complete"]:
-                    progress(status="deadline_reached", phase=f"fit-{seed}-{objective}")
+                    progress(status="deadline_reached", phase=f"fit-{seed}-{label}")
                     return
                 if set(result["scenarios"]) != set(CALL_SCENARIOS):
                     raise ValueError("Rollout data is missing declaration contexts")
@@ -286,12 +302,12 @@ async def run_locked(args, out):
                 ) != set(CALL_SCENARIOS):
                     raise ValueError("Training split is missing declaration contexts")
                 fit_reports.append(result)
-                weights[objective] = directory / "weights.pt"
+                weights[label] = directory / "weights.pt"
             if (
                 fit_reports[0]["sampleScheduleHash"]
                 != fit_reports[1]["sampleScheduleHash"]
             ):
-                raise ValueError("Absolute and relative minibatch schedules differ")
+                raise ValueError("Matched arms have different minibatch schedules")
             progress(phase=f"development-{seed}")
             reports.append(
                 await evaluate(
@@ -303,7 +319,7 @@ async def run_locked(args, out):
                 )
             )
             weight_sets.append(weights)
-        selected = selection(reports)
+        selected = selection(reports, control, candidate)
         atomic(out / "selection.json", selected)
         progress(selection=selected)
         if not selected["eligible"]:
@@ -322,7 +338,7 @@ async def run_locked(args, out):
                     args.node,
                 )
             )
-        confirmed = selection(confirmations)
+        confirmed = selection(confirmations, control, candidate)
         atomic(out / "confirmation.json", confirmed)
         progress(
             status="confirmation_passed_review_required"
@@ -343,6 +359,9 @@ def parser():
     p.add_argument("--deadline", required=True, type=float)
     p.add_argument("--node", default="node")
     p.add_argument("--device", choices=("cpu", "mps"), default="mps")
+    p.add_argument(
+        "--comparison", choices=tuple(COMPARISONS), default="absolute-relative"
+    )
     p.add_argument("--data-pairs", type=int, default=4096)
     p.add_argument("--steps", type=int, default=128)
     p.add_argument("--batch", type=int, default=256)

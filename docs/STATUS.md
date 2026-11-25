@@ -1,5 +1,49 @@
 # Project status / resume point
 
+## Continued training / anchor comparison — November26 00:28 KST
+
+- User asked to continue learning. Original four runs remain active and unchanged;
+  audit `.research-private/monitor/2026-11-26-0021.json` verified all29 processes,
+  source/checkpoint/best hashes, errors0, swap0 and no thermal/performance warning.
+  CPU204,280 cycles/model; original GPU195,954 RL; enhanced78,305; calls71,320.
+- New calls validation at63,185 rounds is worse: teacher-207.89, student-110.47
+  versus previous-166.76/-70.45 and preserved initial-76.02/-62.42. Do not replace
+  bests with latest. Original GPU/enhanced latest validation unchanged.
+- Counterfactual `source-v2/study-v2` is complete, `needs_revision`: two seeds,
+  3,072 evaluation games, all source/data/weight/manifest hashes independently
+  verified. Relative candidate vs initial +7.54 (95% -5.57..21.66), vs absolute
+  control -2.45 (-16.01..10.81). Both intervals include0; no confirmation or deploy.
+- Its4,096 pairs include1,282 ties. Heldout non-tied ordering accuracy changed
+  51.99/52.16% to51.64/51.81%, despite lower relative MSE. Cards per play declined
+  in both seeds. Error reduction did not establish better choices or team play.
+- Training-only16-batch gradient diagnostic: value/weighted-anchor norm means
+  .02099/.04047 and .01643/.02506, cosine-.807/-.811. This shows opposing learning
+  signals, not proof that weakening preservation improves performance. Evidence:
+  `counterfactual-2026-11-25/study-v2/gradient-diagnostic.json` under private outputs.
+- Launched the next single-factor comparison: retain relative MSE, reduce anchor
+  coefficient0.25 to0.0625. Fresh4,096 pairs shared between arms, identical two
+  warm initializers/Adam/32,000 anchors/128 updates/batch256/sample schedule.
+  Read `research/torch/ANCHOR_STUDY.md`. No objective or optimizer change.
+- **Active:** `.research-private/anchor-2026-11-26/launcher.json`, frozen `source`,
+  output `study`, pointer `study/study.json`. Supervisor96640/caffeinate96641,
+  initial generator96647. Latest verification: all25 source hashes match, both
+  parent and child alive,456 pairs generated. Follow actual pointer afterward.
+- Root driver adds `--comparison anchor-strength`; manifest records exact arms,
+  fits use those coefficients, selection names control/candidate and `vsControl`.
+  Independent review found no blocker. Same score and team-behavior gates,256
+  mirrored pairs/model/seed; qualifying fixed candidates receive1,000 new pairs
+  per seed. Nonzero anchor is not a guarantee that prior strategy is preserved.
+- Actual MPS smoke completed four4-update arms and84 games; per-seed schedules
+  match and reports show intended coefficients.54 Python tests,177 JS+57 UI,
+  Ruff check/format, npm check, format:check and build passed.
+  No transport change, release, push or deployment; unrelated WIP preserved.
+- Automation24 now follows the active anchor study and reviews ordered-choice
+  accuracy, gradient conflict, anchor agreement, game scores and team behavior.
+  Earlier counterfactual/recovery studies and smoke are completed, not restarted.
+  If the new candidate fails, continue a separate evidence-led intervention before
+  the unchanged **November26 13:46:24 KST** deadline. Then stop new training and
+  finish pending evaluations; delete automation only after all runs are reviewed.
+
 ## Recovery review and action-relative study — November26 00:03 KST
 
 - Recovery comparison is complete: all six arms / two initial seeds reached

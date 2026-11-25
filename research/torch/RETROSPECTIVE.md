@@ -207,3 +207,29 @@ fixed-heuristic rollout absolute/relative loss ablation, independent development
 and confirmation decks, preserved initial strategy and remaining limitations.
 It has started separately; neither training fit nor smoke success establishes
 playing improvement. Original four long runs, bests and final sets are unchanged.
+
+## Action-relative outcome and preservation ablation — November26 00:28 KST
+
+The completed two-seed fixed-rollout comparison did not qualify: candidate versus
+initializer +7.54 points (95% -5.57..21.66), versus absolute control -2.45
+(-16.01..10.81). Independent raw-score and source/weight checks reproduce this.
+The seven declaration contexts and both data splits were present; no engineering
+error explains the lack of established benefit.
+
+The dataset had1,282 ties in4,096 pairs. Relative MSE improved, but heldout
+non-tied order accuracy changed from51.99/52.16% to51.64/51.81%, and predicted
+value differences shrank. Fitting return differences is not enough evidence of
+learning which move is better. Cards per play also fell in both candidate seeds.
+
+A train-only16-batch gradient audit found weighted preservation gradients larger
+than value gradients in15/16 and16/16 batches and opposing them (mean cosine
+-0.807/-0.811). Preservation may be preventing harmful drift; these diagnostics
+cannot decide whether it is excessive. Therefore keep the relative objective,
+initial models, optimizer, updates and sampling fixed and compare anchor0.25
+versus0.0625 on fresh matched data and game evaluation. Do not remove preservation
+entirely or weaken score/team-play gates. See [the protocol](ANCHOR_STUDY.md).
+
+A preference-classification objective was considered because ordering did not
+improve, but its reweighting of tiny versus large rollout gains introduces another
+untested change. The directly observed gradient conflict makes the anchor-only
+comparison the next isolated hypothesis. No claim of better playing strength yet.
