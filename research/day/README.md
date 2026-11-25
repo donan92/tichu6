@@ -34,7 +34,8 @@ turns resolve immediately, and server reconnect transport is not learned.
 - The 24-hour wall-clock window includes imitation and periodic validation.
   Finish the current six-model cycle at the deadline, then final validation and
   sealed evaluation. Consequently the process can finish after 24 hours.
-  Local CPU, one process, no paid/cloud training, no per-turn LLM calls.
+  Local CPU, six model worker threads after the resource upgrade, no paid/cloud
+  training and no per-turn LLM calls.
 
 ## Human reference
 
@@ -88,3 +89,27 @@ metrics and final-report.complete=true before reporting a result. Do not restart
 completed runs, extend the deadline, alter frozen hyperparameters or deploy
 weights without a new decision. The computer must remain powered on; a
 process-scoped caffeinate assertion prevents idle sleep, not shutdown/reboot.
+
+## Resource upgrade (November25)
+
+The user subsequently requested full local resource use and allowed Python and
+large teacher models. The original serial run stopped gracefully at cycle2536.
+Model weights, Adam moments, RNG namespaces, validation history and deadline were
+migrated into a new output, with a source-hash audit. The old source/output remain
+archival and MUST NOT be restarted. Two full rounds of serial/worker updates
+matched bit-for-bit, including Adam data (local variable names differ).
+
+Active paths: `.research-private/day-2026-11-25/source-parallel` and
+`output-parallel`. Use `--resume --parallel`, never the old source. Six persistent
+workers own independent models and optimizers; complete cycles remain synchronized
+before committing checkpoints. The main process maintains weight mirrors for
+existing artifact/evaluation compatibility. Independent validation runs in parallel.
+Observed throughput increased from1.99 to5.00 six-model cycles/second in separate
+local intervals (about2.5×, not a controlled hardware benchmark). The new GPU job
+can reduce these rates through shared CPU/memory contention.
+
+A separate large-model GPU experiment is described in `research/torch/README.md`.
+It has new namespaces and its own validation/final sets; its single-seed,
+asynchronous learning results must not be represented as the original paired
+ablation. Both stop training at the original November26 13:46:24 KST deadline,
+then perform their final evaluation. No new24-hour window was silently added.

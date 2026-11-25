@@ -1,5 +1,49 @@
 # Project status / resume point
 
+## CPU/GPU resource expansion — running (2026-11-25)
+
+- User explicitly requested maximum useful local compute, allowed Python/other
+  libraries, then authorized a larger teacher with small-model distillation.
+- Hardware: M4 Max,16 CPU cores (12P+4E),40 GPU cores,64GiB RAM. Original run
+  used roughly one CPU core/350MB; no swap-out or thermal warning observed.
+- **Do not restart the old serial PID80214/output/source.** Stopped cleanly at
+  cycle2536 and preserved as an archive. Active CPU run is PID**87842**, with
+  caffeinate PID87843, frozen `source-parallel`, `output-parallel`, and
+  `launcher-parallel.json` under `.research-private/day-2026-11-25/`.
+  Resume using `--resume --parallel` there. Six worker threads own six models;
+  migration.json audits old checkpoint/hash and unchanged learning sources.
+  Adam/weights match serial execution exactly in two-round regression test.
+  Observed separate-interval throughput1.99→5.00 cycles/sec (~2.5×).
+- **GPU teacher PID91365**, caffeinate91366,12 Node actors. Frozen source,
+  output, process.log and launcher.json in `.research-private/teacher-2026-11-25/`.
+  Full recovery command is in launcher.json; use that source plus `--resume`.
+  Started November25 14:46:24 KST. Both runs retain the original deadline
+  November26 13:46:24 KST; final evaluation follows. Neither is complete yet.
+- PyTorch2.15.0/Python3.14.3, Metal GPU confirmed available. Teacher6,750,209
+  parameters; student53,249. Large2048-row updates measured45.6ms CPU vs8.3ms
+  MPS (~5.5× kernel speedup); small model favored CPU. GPU experiment uses a
+  separate namespace, synthetic games only, bounded replay, validation-selected
+  checkpoints, sealed final tests, no automatic production replacement.
+- GPU smoke completed imitation, RL, real student gradients, separate teacher/
+  student evaluation and TF.js student export; prediction parity error1.49e-8.
+  Fixed orderly-stop socket shutdown ordering; subsequent interrupted-checkpoint
+  smoke resumed through complete final evaluation/export. GPU runs save Adam,
+  RNG, replay and unfinished tasks; async restart is not bitwise reproducible.
+- Source/docs: research/day/README.md and research/torch/README.md. Python uv
+  manifest/lock, Ruff/pytest/syntax CI and daily uv Dependabot entry added locally;
+  configurations are not active on GitHub until merged. Frontend/Worker unchanged.
+- Resource check after GPU launch:14 active training/actor processes, about
+  3.55GiB summed RSS; machine-wide GPU utilization snapshot64%, MPS driver
+  allocation about1.04GiB, no thermal warning. Snapshot is not sustained load.
+  GPU warm-up advanced beyond820 rounds/3,280 updates for both teacher/student,
+  CPU run beyond6,300 cycles, errors0 on both.
+- Final checks:198 JS tests (144 unit+54 UI),5 Python tests, ESLint/types, Ruff,
+  Python syntax, format and build passed. GPU full-pipeline and stop/resume
+  smoke passed. No application deployment or model-strength claim.
+- Heartbeat24 updated to inspect both active paths and never restart the old
+  serial archive. Review final-report.json only after complete=true; compare
+  teacher and distilled student strength separately, not training loss.
+
 ## 24-hour current-rule learning — running (2026-11-25)
 
 - User requested 24 hours of learning after the rule fixes, then asked to use

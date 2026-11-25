@@ -20,9 +20,11 @@ import {
   optimizerState,
   restoreOptimizer,
 } from './experiment.mjs';
+import { ModelWorker, exportWeights, importWeights } from './parallel.mjs';
 import { pairedStatistics } from '../bots/paired-statistics.mjs';
 
 const args = process.argv.slice(2);
+const parallel = args.includes('--parallel');
 const smoke = args.includes('--smoke'),
   resume = args.includes('--resume');
 const value = (name, fallback) =>
@@ -48,6 +50,8 @@ const sourceFiles = [
   'research/bots/paired-statistics.mjs',
   'research/day/experiment.mjs',
   'research/day/train.mjs',
+  'research/day/parallel.mjs',
+  'research/day/model-worker.mjs',
   'package-lock.json',
 ];
 const sourceHashes = Object.fromEntries(
@@ -138,6 +142,7 @@ function progress() {
   status.memory = {
     rss: process.memoryUsage().rss,
     tensors: tf.memory().numTensors,
+    workerTensors: models.map((m) => m.state.workerTensors ?? null),
   };
   atomic(file('status.json'), status);
 }
@@ -155,7 +160,12 @@ async function checkpoint() {
     await saveModel(m.model, modelPath);
     m.state.weightHash = weightHash(m.model);
     const optimizerPath = file(`${m.state.id}-adam-slot${slot}.json`);
-    atomic(optimizerPath, await optimizerState(m.optimizer));
+    atomic(
+      optimizerPath,
+      m.worker
+        ? await m.worker.call('optimizer')
+        : await optimizerState(m.optimizer),
+    );
     m.state.checkpoint = {
       model: modelPath,
       optimizer: optimizerPath,
@@ -175,6 +185,21 @@ async function evaluate(
   modelSeats = 3,
   rawPath = null,
 ) {
+  if (m.worker) {
+    const results = await m.worker.call('evaluate', {
+      namespace,
+      start: 0,
+      end: pairs,
+      opponent,
+      modelSeats,
+    });
+    if (rawPath)
+      for (const [pair, margins] of results.entries())
+        appendFileSync(rawPath, JSON.stringify({ pair, margins }) + '\n', {
+          mode: 0o600,
+        });
+    return pairedStatistics(results, { resamples: smoke ? 100 : 2000 });
+  }
   const results = [];
   for (let seed = 0; seed < pairs; seed++) {
     if (stop) throw Error('Evaluation interrupted');
@@ -211,7 +236,7 @@ async function evaluate(
 async function validate() {
   status.stage = 'validation';
   progress();
-  for (const m of models) {
+  const validateModel = async (m) => {
     const result = await evaluate(
       m,
       `${status.namespace}:validation`,
@@ -229,7 +254,10 @@ async function validate() {
       };
     }
     progress();
-  }
+  };
+  if (parallel && models.every((m) => m.worker))
+    await Promise.all(models.map(validateModel));
+  else for (const m of models) await validateModel(m);
   status.nextValidation = Date.now() + config.validationIntervalMs;
   status.stage = 'training';
   await checkpoint();
@@ -351,6 +379,27 @@ try {
     }
     await validate();
   }
+  if (parallel && !stop) {
+    await Promise.all(
+      models.map(async (m) => {
+        m.worker = new ModelWorker((p) => {
+          status.evaluationProgress = { id: m.state.id, ...p };
+          progress();
+        });
+        await m.worker.call('init', {
+          seed: m.state.seed,
+          learningRate: config.learningRate,
+          weights: exportWeights(m.model),
+          optimizer: await optimizerState(m.optimizer),
+        });
+      }),
+    );
+  }
+  status.execution = {
+    modelWorkers: parallel ? models.length : 0,
+    backend: 'tensorflowjs-cpu',
+    migratedAt: status.execution?.migratedAt,
+  };
   let lastCheckpoint = Date.now();
   while (
     !stop &&
@@ -359,22 +408,37 @@ try {
   ) {
     status.stage = 'training';
     // Finish a six-model cycle atomically; same decks/opponents per seed/arm.
-    for (const m of models) {
+    const update = async (m) => {
       const cycle = status.cycle;
       const selfPlay = cycle % 4 === 0;
-      const data = round({
+      const request = {
         namespace: `${status.namespace}:rl:${m.state.seed}`,
         seed: cycle,
-        model: m.model,
         modelTeam: selfPlay ? null : cycle % 2,
         opponent: ['production', 'baseline', 'calls'][cycle % 3],
         epsilon: config.epsilon,
-      });
-      m.state.loss = trainBatch(m.model, m.optimizer, data.samples, data.delta);
+      };
+      let data;
+      if (m.worker) {
+        data = await m.worker.call('train', request);
+        importWeights(m.model, data.weights);
+        m.state.loss = data.loss;
+        m.state.workerTensors = data.tensors;
+      } else {
+        data = round({ ...request, model: m.model });
+        m.state.loss = trainBatch(
+          m.model,
+          m.optimizer,
+          data.samples,
+          data.delta,
+        );
+      }
       if (!Number.isFinite(m.state.loss)) throw Error('Non-finite DMC loss');
       m.state.updates++;
       m.state.moves += data.moves;
-    }
+    };
+    if (parallel) await Promise.all(models.map(update));
+    else for (const m of models) await update(m);
     status.cycle++;
     if (Date.now() >= status.nextValidation) await validate();
     else if (Date.now() - lastCheckpoint >= 60000 || status.cycle % 25 === 0) {
@@ -415,6 +479,7 @@ try {
   if (!stop) process.exitCode = 1;
 } finally {
   for (const m of models) {
+    if (m.worker) await m.worker.close();
     m.optimizer.dispose();
     m.model.dispose();
   }

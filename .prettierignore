@@ -13,3 +13,7 @@ research/dmc/smoke-run/
 research/dmc/final-evaluation/
 
 .research-private/
+
+research/torch/.venv/
+research/torch/.pytest_cache/
+research/torch/.ruff_cache/

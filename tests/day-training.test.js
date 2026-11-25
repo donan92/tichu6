@@ -88,3 +88,44 @@ test('Adam checkpoint restores the next update and does not leak moment tensors'
     b.dispose();
   }
 });
+
+test('parallel worker preserves serial DMC weights and Adam updates', async () => {
+  const { ModelWorker, exportWeights } =
+    await import('../research/day/parallel.mjs');
+  const model = makeModel(411),
+    optimizer = tf.train.adam(0.0003);
+  const worker = new ModelWorker();
+  try {
+    await worker.call('init', {
+      seed: 411,
+      learningRate: 0.0003,
+      weights: exportWeights(model),
+      optimizer: await optimizerState(optimizer),
+    });
+    for (let seed = 0; seed < 2; seed++) {
+      const args = {
+        namespace: 'worker-parity',
+        seed,
+        modelTeam: seed % 2,
+        opponent: 'production',
+        epsilon: 0.1,
+      };
+      const game = round({ ...args, model });
+      const loss = trainBatch(model, optimizer, game.samples, game.delta);
+      const actual = await worker.call('train', args);
+      assert.equal(actual.moves, game.moves);
+      assert.equal(actual.loss, loss);
+      assert.deepEqual(actual.weights, exportWeights(model));
+    }
+    const moments = (entries) =>
+      entries.map(({ shape, dtype, data }) => ({ shape, dtype, data }));
+    assert.deepEqual(
+      moments(await worker.call('optimizer')),
+      moments(await optimizerState(optimizer)),
+    );
+  } finally {
+    await worker.close();
+    optimizer.dispose();
+    model.dispose();
+  }
+});

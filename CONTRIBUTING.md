@@ -38,7 +38,7 @@ Include the visible version, browser, the action that failed, expected/actual be
 
 - Keep JavaScript and Python libraries on the latest stable releases, including major versions. Do not use prereleases or floating CDN/latest URLs in production.
 - Dependabot checks npm and GitHub Actions daily and opens update PRs. Commit manifest and lockfile updates together; require tests, syntax checks, build, and applicable Worker integration checks before merging. Failed upgrades must be repaired, not silently ignored or pinned indefinitely.
-- Python currently has no dependency manifest in this project. When adding Python dependencies, add a managed manifest/lockfile, Python CI checks, and a matching pip or uv Dependabot entry in the same change. Do not add an empty Python environment merely for the updater.
+- Python training uses `research/torch/pyproject.toml` and `uv.lock`, a dedicated Python CI job and daily uv Dependabot checks. Run `uv sync --project research/torch --locked`, Ruff and pytest as documented in `research/torch/README.md`. Keep manifests and locks together; do not commit environments, checkpoints or private records.
 - Automated update PRs are not automatic production releases. Do not claim updates are active until the configuration is on the default branch.
 
 ## Languages
