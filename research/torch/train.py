@@ -17,7 +17,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from experience import Anchors, DiverseReplay, dump_buffer, load_buffer, ranking_loss
 from models import Replay, decode_rows, export_student, model
+from telemetry import Timings
 
 
 def atomic(path, data):
@@ -63,6 +65,11 @@ class Learner:
             )
             for key, m in self.models.items()
         }
+        self.diverse = args.profile in ["diverse", "combined"]
+        self.anchored = args.profile in ["anchored", "combined"]
+        self.timings = Timings()
+        self.anchors = Anchors(128 if args.smoke else 32768)
+        self.anchor_rng = np.random.default_rng(7331)
         self.replay = Replay(65536)
         self.pending = {}
         self.todo = deque()
@@ -72,13 +79,13 @@ class Learner:
         self.processes = []
         self.writers = set()
         self.state = {
-            "schema": 1,
+            "schema": 2,
             "status": "running",
             "stage": "warm",
             "pid": os.getpid(),
             "startedAt": datetime.now(UTC).isoformat(),
             "deadline": args.deadline,
-            "namespace": "six-t-gpu-" + str(uuid.uuid4()),
+            "namespace": args.namespace or "six-t-gpu-" + str(uuid.uuid4()),
             "nextTask": 0,
             "warmRounds": 0,
             "trainingRounds": 0,
@@ -89,13 +96,25 @@ class Learner:
             "generation": 0,
             "validations": [],
             "best": {},
-            "warmTarget": 4 if args.smoke else 1000,
-            "validationPairs": 2 if args.smoke else 256,
-            "finalPairs": 2 if args.smoke else 1000,
-            "nextValidation": time.time() + 7200,
+            "warmTarget": 4 if args.smoke else args.warm_rounds,
+            "validationPairs": 2 if args.smoke else args.validation_pairs,
+            "finalPairs": 2 if args.smoke else args.final_pairs,
+            "nextValidation": time.time() + args.validation_seconds,
             "actors": args.actors,
             "device": args.device,
             "smoke": args.smoke,
+            "experiment": {
+                "profile": args.profile,
+                "replayCapacity": 1024
+                if args.smoke and self.diverse
+                else (1048576 if self.diverse else 65536),
+                "anchorStrength": 0.25 if self.anchored else 0.0,
+                "batch": args.batch,
+                "updatesPerRound": 4,
+                "trainLimit": 4 if args.smoke else args.train_rounds,
+                "validationSeconds": args.validation_seconds,
+                "inferenceBatchMs": args.inference_batch_ms,
+            },
             "runtime": {
                 "python": platform.python_version(),
                 "torch": torch.__version__,
@@ -117,13 +136,15 @@ class Learner:
                     "research/bots/candidate.js",
                     "research/day/experiment.mjs",
                     "research/torch/models.py",
+                    "research/torch/experience.py",
+                    "research/torch/telemetry.py",
                     "research/torch/train.py",
                     "research/torch/actor.mjs",
                     "research/torch/uv.lock",
                     "package-lock.json",
                 ]
             },
-            "protocol": "Separate exploratory teacher, 65536-row replay, batch2048, four teacher/student updates per training round; no human gradients; no deployment",
+            "protocol": "Profile ablation: bounded replay, optional immutable warm-up ranking anchor, instrumented actors; no human gradients; no deployment",
         }
         if (self.out / "checkpoint.json").exists():
             if not args.resume:
@@ -140,6 +161,8 @@ class Learner:
                 raise ValueError(
                     "Runtime version changed; restore the locked environment"
                 )
+            if checkpoint["state"]["experiment"] != self.state["experiment"]:
+                raise ValueError("Experiment settings changed on resume")
             self.state = checkpoint["state"]
             self.state.update(pid=os.getpid(), status="running")
             self.args.deadline = self.state["deadline"]
@@ -152,13 +175,58 @@ class Learner:
             torch.set_rng_state(saved["rng"].cpu())
             self.rng.bit_generator.state = checkpoint["rng"]
             data = np.load(checkpoint["replay"], allow_pickle=False)
-            self.replay.size = int(data["size"])
-            self.replay.cursor = int(data["cursor"])
-            self.replay.rows[: self.replay.size] = data["rows"]
-            self.replay.targets[: self.replay.size] = data["targets"]
+            if bool(data["diverse"]):
+                self.replay = DiverseReplay(self.state["experiment"]["replayCapacity"])
+                self.replay.restore(data)
+            else:
+                load_buffer(self.replay, data, "plain_")
+            self.anchors.restore(data)
+            self.anchor_rng.bit_generator.state = checkpoint["anchorRng"]
+            self.timings.values = checkpoint.get("timings", {})
             self.todo = deque(checkpoint["todo"] + checkpoint["pending"])
         elif args.resume:
             raise ValueError("No checkpoint available")
+        self.start_from_initial = False
+        if args.initial and not args.resume:
+            initial = json.loads(Path(args.initial).read_text())
+            if (
+                initial["sourceHashes"] != self.state["sourceHashes"]
+                or initial["runtime"] != self.state["runtime"]
+            ):
+                raise ValueError("Initial checkpoint source/runtime mismatch")
+            if initial["warmRounds"] != self.state["warmTarget"]:
+                raise ValueError("Initial warm-up size mismatch")
+            for name in ["weights", "anchors"]:
+                if digest(initial[name]) != initial[name + "Hash"]:
+                    raise ValueError("Initial checkpoint checksum mismatch")
+            saved = torch.load(
+                initial["weights"], map_location=self.device, weights_only=True
+            )
+            for key in self.models:
+                self.models[key].load_state_dict(saved["models"][key])
+                self.optimizers[key].load_state_dict(saved["optimizers"][key])
+            torch.set_rng_state(saved["rng"].cpu())
+            self.rng.bit_generator.state = initial["rng"]
+            self.anchor_rng.bit_generator.state = initial["anchorRng"]
+            with np.load(initial["anchors"], allow_pickle=False) as data:
+                self.anchors.restore(data)
+            if not self.anchors.frozen:
+                raise ValueError("Initial anchors not frozen")
+            self.replay = (
+                DiverseReplay(self.state["experiment"]["replayCapacity"])
+                if self.diverse
+                else Replay(65536)
+            )
+            self.state.update(
+                warmRounds=initial["warmRounds"],
+                teacherUpdates=initial["teacherUpdates"],
+                studentUpdates=initial["studentUpdates"],
+            )
+            self.state["initial"] = {
+                "path": str(Path(args.initial).resolve()),
+                "hash": digest(args.initial),
+            }
+            self.start_from_initial = True
         self.last_checkpoint = time.monotonic()
         self.last_progress = time.monotonic()
         self.lock = self.out / "lock.json"
@@ -181,6 +249,7 @@ class Learner:
                     "deadline",
                     "sourceHashes",
                     "protocol",
+                    "experiment",
                     "parameters",
                     "actors",
                     "device",
@@ -188,10 +257,43 @@ class Learner:
             },
         )
 
+    def save_initial(self):
+        weights = self.out / "initial.pt"
+        anchors = self.out / "initial-anchors.npz"
+        torch.save(
+            {
+                "models": {k: m.state_dict() for k, m in self.models.items()},
+                "optimizers": {k: o.state_dict() for k, o in self.optimizers.items()},
+                "rng": torch.get_rng_state(),
+            },
+            weights,
+        )
+        np.savez(anchors, **self.anchors.pack())
+        atomic(
+            self.out / "initial.json",
+            {
+                "sourceHashes": self.state["sourceHashes"],
+                "runtime": self.state["runtime"],
+                "warmRounds": self.state["warmRounds"],
+                "teacherUpdates": self.state["teacherUpdates"],
+                "studentUpdates": self.state["studentUpdates"],
+                "rng": self.rng.bit_generator.state,
+                "anchorRng": self.anchor_rng.bit_generator.state,
+                "weights": str(weights),
+                "weightsHash": digest(weights),
+                "anchors": str(anchors),
+                "anchorsHash": digest(anchors),
+            },
+        )
+
     def progress(self):
         self.state["updatedAt"] = datetime.now(UTC).isoformat()
         self.state["replayRows"] = self.replay.size
         self.state["activeGames"] = len(self.pending)
+        self.state["timings"] = self.timings.report()
+        self.state["anchorPairs"] = self.anchors.size
+        if isinstance(self.replay, DiverseReplay):
+            self.state["replayCoverage"] = self.replay.coverage()
         if self.device == "mps":
             self.state["gpuAllocatedBytes"] = torch.mps.current_allocated_memory()
             self.state["gpuDriverBytes"] = torch.mps.driver_allocated_memory()
@@ -199,6 +301,7 @@ class Learner:
         self.last_progress = time.monotonic()
 
     def save(self):
+        started = time.perf_counter()
         self.state["generation"] += 1
         slot = self.state["generation"] % 2
         weights = self.out / f"weights-{slot}.pt"
@@ -214,12 +317,16 @@ class Learner:
         temporary.replace(weights)
         replay = self.out / f"replay-{slot}.npz"
         with replay.with_suffix(".tmp").open("wb") as stream:
+            data = (
+                self.replay.pack()
+                if isinstance(self.replay, DiverseReplay)
+                else dump_buffer(self.replay, "plain_")
+            )
             np.savez(
                 stream,
-                rows=self.replay.rows[: self.replay.size],
-                targets=self.replay.targets[: self.replay.size],
-                size=self.replay.size,
-                cursor=self.replay.cursor,
+                diverse=isinstance(self.replay, DiverseReplay),
+                **data,
+                **self.anchors.pack(),
             )
         replay.with_suffix(".tmp").replace(replay)
         atomic(
@@ -227,6 +334,8 @@ class Learner:
             {
                 "state": self.state,
                 "rng": self.rng.bit_generator.state,
+                "anchorRng": self.anchor_rng.bit_generator.state,
+                "timings": self.timings.values,
                 "weights": str(weights),
                 "weightsHash": digest(weights),
                 "replay": str(replay),
@@ -236,34 +345,68 @@ class Learner:
             },
         )
         self.last_checkpoint = time.monotonic()
+        self.timings.add("checkpoint", time.perf_counter() - started)
         self.progress()
 
     def update(self):
         if self.replay.size < 32:
             return
+        phase = self.state["stage"]
         for _ in range(4):
-            rows, targets = self.replay.sample(self.rng, 2048)
-            x = torch.from_numpy(rows).to(self.device)
-            y = torch.from_numpy(targets).to(self.device)
-            self.optimizers["teacher"].zero_grad(set_to_none=True)
-            prediction = self.models["teacher"](x)
-            loss = (prediction - y).square().mean()
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(self.models["teacher"].parameters(), 5.0)
-            self.optimizers["teacher"].step()
-            self.optimizers["student"].zero_grad(set_to_none=True)
-            with torch.no_grad():
-                target = self.models["teacher"](x)
-            student_loss = (self.models["student"](x) - target).square().mean()
-            student_loss.backward()
-            torch.nn.utils.clip_grad_norm_(self.models["student"].parameters(), 5.0)
-            self.optimizers["student"].step()
-            losses = [float(loss.detach().cpu()), float(student_loss.detach().cpu())]
-            if not all(np.isfinite(losses)):
-                raise RuntimeError("Non-finite GPU loss")
-            self.state["teacherUpdates"] += 1
-            self.state["studentUpdates"] += 1
-            self.state["loss"], self.state["distillationLoss"] = losses
+            with self.timings.measure(phase + ".sample"):
+                rows, targets = self.replay.sample(
+                    self.rng, self.state["experiment"]["batch"]
+                )
+                x = torch.from_numpy(rows).to(self.device)
+                y = torch.from_numpy(targets).to(self.device)
+                anchor = None
+                if self.anchored and phase == "train":
+                    chosen, other = self.anchors.sample(self.anchor_rng, 256)
+                    anchor = tuple(
+                        torch.from_numpy(a).to(self.device) for a in [chosen, other]
+                    )
+            with self.timings.measure(phase + ".update"):
+                self.optimizers["teacher"].zero_grad(set_to_none=True)
+                prediction = self.models["teacher"](x)
+                value_loss = (prediction - y).square().mean()
+                regularizer = (
+                    ranking_loss(self.models["teacher"], *anchor)
+                    if anchor is not None
+                    else torch.zeros((), device=self.device)
+                )
+                loss = (
+                    value_loss
+                    + self.state["experiment"]["anchorStrength"] * regularizer
+                )
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(self.models["teacher"].parameters(), 5.0)
+                self.optimizers["teacher"].step()
+                self.optimizers["student"].zero_grad(set_to_none=True)
+                with torch.no_grad():
+                    target = self.models["teacher"](x)
+                student_loss = (self.models["student"](x) - target).square().mean()
+                if anchor is not None:
+                    student_loss = student_loss + self.state["experiment"][
+                        "anchorStrength"
+                    ] * ranking_loss(self.models["student"], *anchor)
+                student_loss.backward()
+                torch.nn.utils.clip_grad_norm_(self.models["student"].parameters(), 5.0)
+                self.optimizers["student"].step()
+                # CPU read synchronizes MPS: timings include completed GPU work.
+                losses = [
+                    float(t.detach().cpu())
+                    for t in (loss, student_loss, value_loss, regularizer)
+                ]
+                if not all(np.isfinite(losses)):
+                    raise RuntimeError("Non-finite GPU loss")
+                self.state["teacherUpdates"] += 1
+                self.state["studentUpdates"] += 1
+                (
+                    self.state["loss"],
+                    self.state["distillationLoss"],
+                    self.state["valueLoss"],
+                    self.state["anchorLoss"],
+                ) = losses
 
     def make_task(self, **fields):
         ident = self.state["nextTask"]
@@ -314,6 +457,7 @@ class Learner:
             "results": {},
             "completed": 0,
             "total": len(configs) * pairs * 4,
+            "agreement": {},
         }
         for key in self.models:
             for opponent, seats in configs:
@@ -358,6 +502,8 @@ class Learner:
                     >= 10
                     and reports["student-production-3"]["interval95"][0] > 0,
                     "unit": "score-margin-per-round; not match win rate",
+                    "agreement": evaluation["agreement"],
+                    "timings": self.timings.report(),
                     "warning": "Exploratory single teacher seed; student imitation loss is not playing strength",
                 },
             )
@@ -371,7 +517,11 @@ class Learner:
             self.progress()
             return
         self.state["validations"].append(
-            {"rounds": self.state["trainingRounds"], "reports": reports}
+            {
+                "rounds": self.state["trainingRounds"],
+                "reports": reports,
+                "agreement": evaluation["agreement"],
+            }
         )
         for key in self.models:
             result = reports[f"{key}-mixed-3"]
@@ -386,14 +536,22 @@ class Learner:
                     "hash": digest(path),
                     **result,
                 }
-        if time.time() >= self.args.deadline or (
-            self.args.smoke and self.state["trainingRounds"] >= 4
-        ):
+        if time.time() >= self.args.deadline or (self.training_limit_reached()):
             self.begin_evaluation(final=True)
         else:
             self.state["stage"] = "train"
-            self.state["nextValidation"] = time.time() + 7200
+            self.state["nextValidation"] = (
+                time.time() + self.state["experiment"]["validationSeconds"]
+            )
             self.save()
+
+    def training_limit_reached(self, pending=False):
+        limit = self.state["experiment"]["trainLimit"]
+        return (
+            limit > 0
+            and self.state["trainingRounds"] + (len(self.pending) if pending else 0)
+            >= limit
+        )
 
     def task(self):
         if self.stopping:
@@ -420,7 +578,7 @@ class Learner:
             due = (
                 time.time() >= self.args.deadline
                 or time.time() >= self.state["nextValidation"]
-                or (self.args.smoke and self.state["trainingRounds"] >= 4)
+                or self.training_limit_reached(pending=True)
             )
             if due:
                 if not self.pending:
@@ -433,21 +591,38 @@ class Learner:
                 seed=seed,
                 namespace=self.state["namespace"] + ":training",
                 model="teacher",
-                modelTeam=None if seed % 4 == 0 else seed % 2,
-                modelSeats=3,
-                opponent=["production", "baseline", "calls"][seed % 3],
+                modelTeam=None if seed % 4 == 0 else (seed // 4) % 2,
+                modelSeats=1 + (seed // 8) % 3 if self.diverse and seed % 4 else 3,
+                opponent=["production", "baseline", "calls"][(seed % 4 - 1) % 3],
             )
+        task["profileTiming"] = True
         self.pending[task["id"]] = task
         return task
 
     def result(self, message):
         task = self.pending.pop(message["task"])
+        for name, milliseconds in message.get("timings", {}).items():
+            if name not in {
+                "roundMs",
+                "featuresMs",
+                "inferenceWaitMs",
+                "engineMs",
+                "predictionCalls",
+            }:
+                raise ValueError("Unknown actor timing")
+            if name != "predictionCalls":
+                self.timings.add(task["kind"] + ".actor." + name, milliseconds / 1000)
         delta = message["delta"]
         if len(delta) != 2 or not all(np.isfinite(delta)):
             raise ValueError("Invalid reward")
         if task["kind"] == "evaluation":
             margin = delta[task["modelTeam"]] - delta[1 - task["modelTeam"]]
             evaluation = self.state["evaluation"]
+            agreement = evaluation["agreement"].setdefault(
+                task["condition"], {"same": 0, "total": 0}
+            )
+            for key in agreement:
+                agreement[key] += message.get("agreement", {}).get(key, 0)
             values = evaluation["results"][task["condition"]]
             if values[task["index"]] is not None:
                 raise ValueError("Duplicate evaluation")
@@ -470,7 +645,13 @@ class Learner:
         else:
             if message["rows"]:
                 rows = decode_rows(message["rows"], 64)
-                self.replay.add(rows, message["targets"])
+                if task["kind"] == "warm":
+                    self.anchors.add(rows, message["targets"], self.anchor_rng)
+                if isinstance(self.replay, DiverseReplay):
+                    group = "self" if task["modelTeam"] is None else task["opponent"]
+                    self.replay.add(rows, message["targets"], group, self.rng)
+                else:
+                    self.replay.add(rows, message["targets"])
                 self.update()
             self.state["moves"] += message["moves"]
             counter = "warmRounds" if task["kind"] == "warm" else "trainingRounds"
@@ -479,9 +660,13 @@ class Learner:
                 self.state["stage"] == "warm"
                 and self.state["warmRounds"] == self.state["warmTarget"]
             ):
-                self.replay = Replay(
-                    65536
-                )  # never mix imitation labels with MC rewards
+                self.anchors.frozen = True
+                self.save_initial()
+                self.replay = (
+                    DiverseReplay(self.state["experiment"]["replayCapacity"])
+                    if self.diverse
+                    else Replay(65536)
+                )
                 self.begin_evaluation()
         if time.monotonic() - self.last_checkpoint > 300 and self.state[
             "stage"
@@ -496,13 +681,18 @@ class Learner:
             while not self.stopping:
                 first = await self.predictions.get()
                 batch = [first]
-                await asyncio.sleep(0.001)
+                await asyncio.sleep(self.state["experiment"]["inferenceBatchMs"] / 1000)
                 while not self.predictions.empty() and len(batch) < self.args.actors:
                     batch.append(self.predictions.get_nowait())
                 for key in self.models:
                     group = [item for item in batch if item[0] == key]
                     if not group:
                         continue
+                    started = time.perf_counter()
+                    for item in group:
+                        self.timings.add(
+                            self.state["stage"] + ".queue", started - item[3]
+                        )
                     x = torch.from_numpy(
                         np.concatenate([item[1] for item in group])
                     ).to(self.device)
@@ -510,8 +700,15 @@ class Learner:
                         scores = self.models[key](x).reshape(-1).cpu().numpy()
                     if not np.isfinite(scores).all():
                         raise RuntimeError("Non-finite model prediction")
+                    self.timings.add(
+                        self.state["stage"] + ".inference",
+                        time.perf_counter() - started,
+                    )
+                    self.timings.add(
+                        self.state["stage"] + ".inferenceRequests", 0, len(group)
+                    )
                     offset = 0
-                    for _, rows, future in group:
+                    for _, rows, future, _ in group:
                         future.set_result(
                             {
                                 "index": int(
@@ -541,7 +738,12 @@ class Learner:
                         raise ValueError("Unknown model")
                     future = asyncio.get_running_loop().create_future()
                     await self.predictions.put(
-                        (message["model"], decode_rows(message["rows"]), future)
+                        (
+                            message["model"],
+                            decode_rows(message["rows"]),
+                            future,
+                            time.perf_counter(),
+                        )
                     )
                     response = await future
                 else:
@@ -569,6 +771,8 @@ class Learner:
         os.chmod(socket, 0o600)
         batcher = asyncio.create_task(self.batcher())
         try:
+            if self.start_from_initial:
+                self.begin_evaluation()
             self.save()
             with (self.out / "actors.log").open("ab") as log:
                 for index in range(self.args.actors):
@@ -589,7 +793,12 @@ class Learner:
                         p.returncode is not None for p in self.processes
                     ):
                         raise RuntimeError("Actor exited unexpectedly")
-                    if time.monotonic() - self.last_progress > 10:
+                    if (
+                        time.monotonic() - self.last_checkpoint > 300
+                        and self.state["stage"] != "final"
+                    ):
+                        self.save()
+                    elif time.monotonic() - self.last_progress > 10:
                         self.progress()
                 if self.failure:
                     raise self.failure
@@ -630,7 +839,42 @@ if __name__ == "__main__":
     parser.add_argument("--device", choices=["cpu", "mps"], default="mps")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--initial",
+        help="Shared immutable warm-up weights/anchors for matched profile comparisons",
+    )
+    parser.add_argument(
+        "--profile",
+        choices=["control", "diverse", "anchored", "combined"],
+        default="control",
+    )
+    parser.add_argument(
+        "--namespace",
+        help="Explicit shared development decks; never reuse a final namespace for tuning",
+    )
+    parser.add_argument("--warm-rounds", type=int, default=1000)
+    parser.add_argument(
+        "--train-rounds",
+        type=int,
+        default=0,
+        help="0 means original wall-clock deadline",
+    )
+    parser.add_argument("--validation-pairs", type=int, default=256)
+    parser.add_argument("--final-pairs", type=int, default=1000)
+    parser.add_argument("--validation-seconds", type=float, default=7200)
+    parser.add_argument("--batch", type=int, default=2048)
+    parser.add_argument("--inference-batch-ms", type=float, default=1)
     args = parser.parse_args()
     if not 1 <= args.actors <= 12:
         parser.error("actors must be between 1 and 12")
+    if not 4 <= args.warm_rounds <= 10000 or not 0 <= args.train_rounds <= 10000000:
+        parser.error("Invalid round limits")
+    if not 2 <= args.validation_pairs <= 1000 or not 2 <= args.final_pairs <= 1000:
+        parser.error("Invalid evaluation sizes")
+    if (
+        not 32 <= args.batch <= 8192
+        or not 0 <= args.inference_batch_ms <= 10
+        or args.validation_seconds < 1
+    ):
+        parser.error("Invalid batch or interval")
     asyncio.run(Learner(args).run())

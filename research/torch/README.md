@@ -1,5 +1,10 @@
 # PyTorch GPU teacher and small-policy distillation
 
+New profiles and matched comparison: [IMPROVEMENT.md](IMPROVEMENT.md).
+The protocol below describes the original frozen experiment; schema-2 defaults
+are instrumented and have an explicit opponent schedule. Resume each live run
+from its recorded frozen source, never from an edited checkout.
+
 Separate exploratory experiment, explicitly authorized after the original
 six-model comparison started. This does not modify that comparison's hypotheses,
 checkpoints or sealed test decks. No production deployment is performed.

@@ -34,6 +34,14 @@ const rpc = (message) =>
 const encode = (rows) =>
   Buffer.from(Float32Array.from(rows.flat()).buffer).toString('base64');
 async function play(task) {
+  const roundStarted = performance.now();
+  const timings = {
+    featuresMs: 0,
+    inferenceWaitMs: 0,
+    engineMs: 0,
+    predictionCalls: 0,
+  };
+  const agreement = { same: 0, total: 0 };
   let s = startRound(newGame(), deal(task.namespace + ':deck', task.seed));
   const rng = random(task.namespace + ':policy', task.seed),
     history = [],
@@ -69,16 +77,34 @@ async function play(task) {
           Math.floor(seat / 2) < task.modelSeats));
     let action;
     if (learned && s.phase === 'play') {
+      const featureStarted = performance.now();
       const v = observation(s, seat),
         options = optionsFor(v, seat),
         rows = options.map((o) => features(v, seat, o, history));
       if (!options.length) throw Error('No legal model actions');
+      timings.featuresMs += performance.now() - featureStarted;
+      const inferenceStarted = performance.now();
       const reply = await rpc({
         type: 'predict',
         model: task.model,
         rows: encode(rows),
       });
+      timings.inferenceWaitMs += performance.now() - inferenceStarted;
+      timings.predictionCalls++;
+      if (
+        !Number.isSafeInteger(reply.index) ||
+        reply.index < 0 ||
+        reply.index >= options.length
+      )
+        throw Error('Invalid model action index');
       let index = reply.index;
+      if (task.kind === 'evaluation') {
+        const d = imitationExample(s, seat, botAction(s, seat), history);
+        if (d && d.rows.length === options.length) {
+          agreement.total++;
+          if (d.index === index) agreement.same++;
+        }
+      }
       if (task.kind === 'train' && rng() < 0.1)
         index = Math.floor(rng() * options.length);
       const o = options[index];
@@ -109,7 +135,9 @@ async function play(task) {
         demoSeen,
       );
     const before = s;
+    const engineStarted = performance.now();
     s = act(s, seat, action);
+    timings.engineMs += performance.now() - engineStarted;
     if (action.type !== 'exchange') {
       const entry = { seat, type: action.type };
       if (action.type === 'play')
@@ -147,6 +175,8 @@ async function play(task) {
     moves,
     rows: rows.length ? encode(rows) : null,
     targets,
+    agreement,
+    timings: { ...timings, roundMs: performance.now() - roundStarted },
   };
 }
 try {

@@ -1,5 +1,66 @@
 # Project status / resume point
 
+## Experience diversity / strategy retention / profiling — running (2026-11-25)
+
+- User authorized implementing all three improvements with more careful validation.
+  See `research/torch/IMPROVEMENT.md` for exact profiles and limitations. Added
+  1,048,576-slot opponent-balanced recent/reservoir replay, frozen warm-up pair
+  ranking loss for teacher/student, and phase-scoped timing/coverage metrics.
+  No private human records or production model changes.
+- New schema2 handles complete replay/anchor/RNG/optimizer recovery. Thirteen
+  Python tests passed. All four actual MPS smoke profiles completed; a separate
+  combined stop/resume run restored at22 RL rounds and completed exactly24,
+  errors0. Evaluation rows never enter replay/anchors (explicit regression test).
+- New detached study parent PID26261, caffeinate26262. Launcher at
+  `.research-private/enhanced-2026-11-25/launcher.json`; frozen `source-v2`;
+  pointer `study/study.json` gives current child/profile/command. Four pilot arms
+  share exact initial weights/optimizers/examples and deck namespace; 256 RL
+  rounds/arm,32 validation pairs,8 final diagnostic pairs/configuration.
+  Combined is predeclared primary, not picked from pilot scores. It then starts
+  fresh replay under an independent namespace,256 validation/1000 final pairs,
+  at the original November26 13:46:24 KST deadline. Do not restart active writers.
+- All four pilot arms completed256 RL rounds/errors0. Verified identical initial
+  validation and initializer hashes. Latest teacher/student mean margins:
+  control -107.03/-35.00, diverse -128.12/-86.56, anchored -14.06/+14.84,
+  combined +2.97/-13.59. Both anchored/combined confidence intervals include0;
+  no established superiority. Short pilot does not fill the expanded buffer.
+  Full intervals/provenance are in IMPROVEMENT.md and private pilot-summary.json.
+- Extension child PID29652 started under `study/extended-combined` with32,000
+  frozen anchor pairs and shared initial weights. At18:39 KST it is performing
+  independent256-pair initial validation before further RL; errors0.
+  Never treat its inherited4,000 warm-up updates as newly completed RL updates.
+- Control timings: actor inference wait136.90s / summed actor round153.87s
+  (~89%); synchronized updates20.24s/1024 batches, inference9.92s/7240 batches,
+  replay sample/transfer enqueue0.88s. Parallel actor waits overlap; these
+  totals cannot be summed to infer GPU utilization. Profile before tuning.
+- Existing CPU/GPU frozen sources and deadline unchanged; automation24 now
+  monitors all three runs hourly and stops only once all final reports complete.
+  No swap use or thermal warning at18:36 KST. No process restart was needed.
+- Application checks: npm check,154 unit+57 UI tests, formatting and build passed.
+  Fixed only attribute ordering in concurrently edited GameControls.vue to clear
+  its lint warning; preserve all other UI/server/locale/user changes. Research
+  does not change transport; no new Worker integration was needed for this task.
+
+## User tactical guidance — research candidate (2026-11-25)
+
+- Added isolated `research/strategy/` policy/evaluator and six tactical/privacy
+  regression tests. Covers exchange support, preserving combinations/control,
+  weak public teammate evidence and avoiding Phoenix-over-K except necessary
+  situations. See its README for assumptions and limitations.
+- Initial fixed candidate loses to production on 256 mirrored pairs/512 rounds:
+  mean round margin -70.04 (95% -80.31..-60.27), win rate24.61%; baseline margin
+  -53.42. Do not promote or use as an unquestioned teacher. Evaluation complete:768 mirrored pairs/1,536 rounds, errors0; calls-opponent
+  margin -67.73. Private report: `.research-private/user-strategy-2026-11-25/report.json`.
+  No tuning on this run.
+- Six new tests pass; check, formatting and build passed (Wrangler emitted a
+  sandbox log-file warning but generated types successfully). Initial full tests had two dog/dragon UI failures while separate UI work was
+  changing; a later full npm test passed (152 unit and55 UI tests). Preserve all
+  unrelated UI/engine/locale changes; they are not part of this research change.
+  No production deployment.
+- Both frozen 24-hour training sources remain unchanged. Next: ablate tactical
+  preferences on fresh seeds; validate before producing supervised/ranking data.
+  A training anchor is proposed, not implemented in the running learners.
+
 ## CPU/GPU resource expansion — running (2026-11-25)
 
 - User check-in November25 17:08 KST: CPU13,565 updates/model (81,390 total),
@@ -873,3 +934,11 @@ Release verification:
   were not targeted. Research artifacts and local synthetic test records remain.
 - Final model/strategy decision and exact comparison intervals are in
   research/RESULTS.md. No further training, merge or deployment performed.
+
+## Special-card confirmation, wished-bomb priority and spectator hands — local work
+
+- User replaced the earlier automatic-bomb request: no new automatic submission. On the current player's turn, UI announces a required beating bomb containing the wish. Engine rejects out-of-turn interruptions while that legal response exists; missing/weaker wished bombs do not reserve priority. Rejection preserves state, and fulfillment clears the restriction. Existing turn/trick timeout behavior remains.
+- Mahjong wish now uses a three-column button modal; Dog/Mahjong/Dragon play and Dragon recipient/collection require explicit confirmation. Cancel/Escape preserve choices, focus returns, and revision/phase/turn/selection changes invalidate pending confirmation.
+- User explicitly changed spectator policy: authenticated room spectators receive six dealt hands through `spectatorHands`; grand shows only the first ten. Player snapshots do not contain opponents' hands. Exchange receipts/choices, credentials and identities remain private, and spectator actions remain forbidden. Updated AGENTS/README accordingly.
+- Local real Worker18949 passed capacity, seat races, spectator hand exposure/player isolation, authorization, reconnect, bots, exchange and forfeit checks. Browser375x667 verified wish grid fits without overflow, selection closes, confirmation opens and cancellation restores focus. Actual iPhone/Samsung hardware not tested.
+- No merge, version bump or deployment in this task. Preserve unrelated research/strategy changes and concurrent status entries. Final `npm run check`, all 211 tests (154 unit + 57 UI), `npm run format:check`, and `npm run build` passed.
