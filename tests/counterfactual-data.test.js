@@ -4,14 +4,16 @@ import { mkdtempSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { deck, newGame, startRound, classify } from '../src/game.js';
-import { observation } from '../research/day/experiment.mjs';
-import { optionsFor } from '../research/dmc/policy.mjs';
+import { deck, newGame, startRound, classify, botAction } from '../src/game.js';
+import { imitationExample, observation } from '../research/day/experiment.mjs';
+import { features, optionsFor } from '../research/dmc/policy.mjs';
 import {
   counterfactualPair,
   generateDataset,
   generateRound,
+  pairOptions,
   rolloutBranch,
+  sampleRound,
 } from '../research/torch/counterfactual-data.mjs';
 
 const cards = deck();
@@ -224,4 +226,189 @@ test('CLI publishes private completed data exclusively and refuses overwrite', (
   assert.equal(existsSync(`${file}.partial`), false);
   assert.notEqual(spawnSync(process.execPath, args).status, 0);
   assert.equal(readFileSync(file, 'utf8'), original);
+});
+
+test('teacher pairing preserves sampled states, group IDs, draw count and actual teacher rows', () => {
+  const namespace = 'matched-teacher-pairs';
+  for (const seed of [0, 1, 3]) {
+    const { samples, seat, scenario, rng } = sampleRound({ namespace, seed });
+    const original = structuredClone(samples);
+    const uniform = generateRound({ namespace, seed });
+    const focused = generateRound({
+      namespace,
+      seed,
+      pairing: 'teacher-random',
+    });
+    assert.deepEqual(
+      uniform,
+      generateRound({ namespace, seed, pairing: 'uniform' }),
+    );
+    assert.deepEqual(
+      focused,
+      generateRound({ namespace, seed, pairing: 'teacher-random' }),
+    );
+    assert.deepEqual(
+      focused.map(({ roundId, seat, scenario }) => ({
+        roundId,
+        seat,
+        scenario,
+      })),
+      uniform.map(({ roundId, seat, scenario }) => ({
+        roundId,
+        seat,
+        scenario,
+      })),
+    );
+    for (const [index, sample] of samples.entries()) {
+      const example = imitationExample(
+        sample.state,
+        seat,
+        botAction(sample.state, seat),
+        sample.history,
+      );
+      const teacherRow = example.rows[example.index];
+      const drawA = rng(),
+        drawB = rng();
+      const chosen = pairOptions({
+        ...sample,
+        seat,
+        pairing: 'teacher-random',
+        drawA,
+        drawB,
+      });
+      assert.notEqual(chosen.optionA, chosen.optionB);
+      assert.deepEqual(
+        focused[index],
+        counterfactualPair({
+          ...sample,
+          ...chosen,
+          seat,
+          scenario,
+          roundId: `${namespace}:${seed}`,
+        }),
+      );
+      assert.deepEqual(
+        drawA < 0.5 ? focused[index].rowA : focused[index].rowB,
+        teacherRow,
+      );
+      const legacyA = Math.floor(drawA * sample.options.length);
+      const legacyB =
+        (legacyA + 1 + Math.floor(drawB * (sample.options.length - 1))) %
+        sample.options.length;
+      const legacy = pairOptions({ ...sample, seat, drawA, drawB });
+      assert.equal(legacy.optionA, sample.options[legacyA]);
+      assert.equal(legacy.optionB, sample.options[legacyB]);
+    }
+    assert.deepEqual(samples, original);
+  }
+  const config = { namespace, seed: 1, pairs: 7 };
+  const control = generateDataset(config, () => {});
+  const candidate = generateDataset(
+    { ...config, pairing: 'teacher-random' },
+    () => {},
+  );
+  assert.match(control.sourceStatesHash, /^[a-f0-9]{64}$/);
+  assert.deepEqual(candidate, control);
+  const otherState = generateDataset({ ...config, seed: 2 }, () => {});
+  assert.notEqual(otherState.sourceStatesHash, control.sourceStatesHash);
+});
+
+test('focused pairing canonicalizes Phoenix and preserves teacher-losing returns', () => {
+  const state = playing([...rank(7, 2), special('phoenix')]);
+  const choices = options(state);
+  const selected = pairOptions({
+    state,
+    seat: 0,
+    options: choices,
+    pairing: 'teacher-random',
+    drawA: 0.1,
+    drawB: 0.7,
+  });
+  const example = imitationExample(state, 0, botAction(state, 0), []);
+  assert.ok(selected.optionA.cards.some((card) => card.special === 'phoenix'));
+  assert.deepEqual(
+    features(observation(state, 0), 0, selected.optionA, []),
+    example.rows[example.index],
+  );
+  assert.notEqual(selected.optionA, selected.optionB);
+
+  const namespace = 'teacher-counterexample',
+    seed = 1;
+  const { samples, seat } = sampleRound({ namespace, seed });
+  const teacher = imitationExample(
+    samples[0].state,
+    seat,
+    botAction(samples[0].state, seat),
+    samples[0].history,
+  );
+  const row = generateRound({ namespace, seed, pairing: 'teacher-random' })[0];
+  assert.deepEqual(row.rowA, teacher.rows[teacher.index]);
+  assert.ok(
+    row.returnA < row.returnB,
+    'Real continuation may favor the alternative',
+  );
+});
+
+test('pairing mode validation and focused CLI retain private, exclusive publication', () => {
+  assert.throws(
+    () => generateRound({ namespace: 'pairing', seed: 0, pairing: 'unknown' }),
+    /pairing/,
+  );
+  assert.throws(
+    () =>
+      generateDataset(
+        { namespace: 'pairing', pairs: 1, pairing: 'unknown' },
+        () => {},
+      ),
+    /pairing/,
+  );
+  const state = playing([...rank(7, 2), ...rank(14)]);
+  assert.throws(
+    () =>
+      pairOptions({
+        state,
+        seat: 0,
+        options: options(state),
+        drawA: 1,
+        drawB: 0,
+      }),
+    /draws/,
+  );
+  const directory = mkdtempSync(join(tmpdir(), 'six-t-teacher-pairing-'));
+  const file = join(directory, 'data.jsonl');
+  const args = [
+    'research/torch/counterfactual-data.mjs',
+    '--out',
+    file,
+    '--namespace',
+    'pairing-cli',
+    '--pairs',
+    '2',
+    '--pairing',
+    'teacher-random',
+  ];
+  const result = spawnSync(process.execPath, args, { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const rows = readFileSync(file, 'utf8')
+    .trim()
+    .split('\n')
+    .map((line) => JSON.parse(line));
+  const expected = [];
+  generateDataset(
+    { namespace: 'pairing-cli', pairs: 2, pairing: 'teacher-random' },
+    (row) => expected.push(row),
+  );
+  assert.deepEqual(rows, expected);
+  assert.equal(statSync(file).mode & 0o777, 0o600);
+  assert.notEqual(spawnSync(process.execPath, args).status, 0);
+  const invalid = join(directory, 'invalid.jsonl');
+  const rejected = spawnSync(process.execPath, [
+    ...args.slice(0, 2),
+    invalid,
+    ...args.slice(3, -1),
+    'unknown',
+  ]);
+  assert.notEqual(rejected.status, 0);
+  assert.equal(existsSync(invalid), false);
+  assert.equal(existsSync(`${invalid}.partial`), false);
 });

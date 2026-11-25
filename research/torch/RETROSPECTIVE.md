@@ -233,3 +233,37 @@ A preference-classification objective was considered because ordering did not
 improve, but its reweighting of tiny versus large rollout gains introduces another
 untested change. The directly observed gradient conflict makes the anchor-only
 comparison the next isolated hypothesis. No claim of better playing strength yet.
+
+## Preservation result and decision-pair coverage — November26 01:00 KST
+
+Reducing the anchor from0.25 to0.0625 failed. Candidate minus control was-14.82
+points (paired95% -27.25..-2.66), versus initializer-1.88 (-14.70..11.05).
+Two seeds disagreed versus their initializers (-11.29/+7.52). All3,072 evaluation
+games and source/data/model hashes passed an independent audit. Preserve the
+stronger anchor; opposing gradients were not sufficient evidence to weaken it.
+
+Weak preservation reduced relative MSE but also predicted value gaps and anchor
+margins. Heldout non-tied ordering was53.66/56.10% versus control54.03/57.41%.
+Cards per play rose while actual score fell. Neither lower loss nor larger plays
+alone establishes a stronger team policy. Exact private evidence is under
+`anchor-2026-11-26/study/{outcome-diagnostic,order-by-gap-diagnostic}.json`.
+
+A training-only source audit examined528 sampled states: uniform pairs contained
+the heuristic choice in283 (53.6%), and only19 of153 states with more than eight
+legal candidates (12.4%). Mean option count was7.59. This motivates changing
+which alternatives are compared, rather than weakening preservation again.
+The new comparison retains relative MSE and anchor0.25, comparing uniform pairs
+with heuristic-choice versus random-alternative pairs on identical source states.
+True rollout outcomes remain labels, including alternatives that beat the
+heuristic. See [PAIR_SELECTION_STUDY.md](PAIR_SELECTION_STUDY.md).
+
+A shared adapter gap was also found: learned play uses a fewest-cards Dog target
+and Mahjong wish14, unlike some heuristic ancillary choices. Small sampled counts
+were Dog5/recipient mismatch4 and Mahjong7/wish mismatch5. This is not evidence
+that it explains the score decline. Keep it unchanged in both new arms; isolate
+any later adapter experiment instead of silently changing the comparison.
+
+CPU warm-model mean at194,552 updates improved from-26.34 to-16.53; individual
+means-24.28/-6.86/-18.46. This is recovery within that frozen protocol, not proof
+of advantage over the comparator. Original GPU/enhanced/calls latest validation
+was unchanged in the00:40 audit; all29 original processes and hashes were healthy.

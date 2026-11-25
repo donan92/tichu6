@@ -1,5 +1,53 @@
 # Project status / resume point
 
+## Hourly review / decision-pair comparison — November26 01:02 KST
+
+- Anchor comparison completed all3,072 games, hashes verified independently.
+  Weaker preservation failed: candidate minus control-14.82 (95% -27.25..-2.66),
+  minus initial-1.88 (-14.70..11.05). Lower fit error and larger plays did not
+  improve game score. Keep anchor0.25. Archived study is not restarted.
+- A training-only audit of528 sampled source states found uniform pairs included
+  the heuristic's choice in53.6%; with more than8 candidates, only19/153=12.4%.
+  This supports testing pair selection, not a claim that focusing it will help.
+  See `research/torch/PAIR_SELECTION_STUDY.md` and the private anchor diagnostics.
+- **Active:** `.research-private/pair-selection-2026-11-26/launcher.json`, frozen
+  `source`, output `study`, pointer `study/study.json`. Supervisor15968 and
+  caffeinate15969; generation initially15973/15974 in `childPids` (a map).
+  All25 source hashes and owned PIDs verified. Original four learners unchanged.
+- `--comparison pair-selection` compares uniform pairs against heuristic choice
+  plus a random alternative, retaining true outcomes/ties/negative effects. Same
+  source namespace/states/splits, initial weights/Adam, relative MSE, anchor0.25,
+  128 updates, batch256. Generate4,096 pairs per arm with two owned CPU workers.
+  Match full state/history fingerprints, public context, special presence and
+  source-round splits before fitting; match batch hashes. No hidden model inputs.
+- Existing score/team-behavior gates remain:256 matched deck pairs/model/seed,
+  qualifying fixed candidates get1,000 fresh pairs/seed. Compare both models on
+  the same heldout rows for fit diagnostics; their own differing pair-distribution
+  errors are not directly comparable. Dog/Mahjong ancillary policy differences
+  from the heuristic remain identical in both arms and are an unresolved limit.
+- Actual MPS smoke passed all four4-update arms and84 games.112 pairs/28 source
+  rounds in each dataset matched full fingerprints, with common88/24 splits;
+  weights used expected relative loss and anchor0.25, same sample hashes.
+  Uniform generation exactly matched the old implementation in seven contexts.
+- Checks:56 Python,180 JS and66 UI tests; Ruff, npm check and build pass.
+  First full test hit an unrelated, concurrently edited audio-dialog unmount
+  failure; its owner fixed it and the repeat passed. No audio/UI edits by this
+  research task. Keep the sound section and other unrelated WIP intact.
+  No release, push or production deployment.
+- Original00:40 audit:29 processes, all source/checkpoint/best hashes pass,
+  errors0, swap0/no thermal warning. CPU214,146 cycles/model; original205,020 RL,
+  enhanced82,538, calls76,346. New CPU warm mean-26.34 to-16.53, individual
+  -24.28/-6.86/-18.46: recovery, not established advantage over the comparator.
+  GPU/calls latest unchanged then. Later enhanced validation at83,133 rounds
+  declined to teacher-143.91/student-62.66; initial bests remain preserved.
+  Audit `monitor/2026-11-26-0040.json` is private.
+- Next: monitor active pair comparison, diagnose matched game results and common
+  heldout ordering. If rejected before the original deadline, continue a new
+  isolated, reviewed intervention. No tuning on opened confirmation/final sets.
+  All new training stops November26 13:46:24 KST; pending evaluations finish.
+  Automation24 continues hourly until every original final and active study is
+  complete and reviewed. Preserve all prior failures and immutable best models.
+
 ## Continued training / anchor comparison — November26 00:28 KST
 
 - User asked to continue learning. Original four runs remain active and unchanged;

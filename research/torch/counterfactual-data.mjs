@@ -1,4 +1,5 @@
 // Fixed synthetic action comparisons. This module never reads production records.
+import { createHash } from 'node:crypto';
 import {
   openSync,
   closeSync,
@@ -12,13 +13,19 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { act, botAction, newGame, startRound, team } from '../../src/game.js';
-import { deal, observation, random } from '../day/experiment.mjs';
+import {
+  deal,
+  imitationExample,
+  observation,
+  random,
+} from '../day/experiment.mjs';
 import { features, optionsFor } from '../dmc/policy.mjs';
 import { callScenario, scenarioDeclaration } from './call-scenarios.mjs';
 
 const TERMINAL = new Set(['roundEnd', 'matchEnd']);
 const MAX_MOVES = 2000;
 const MAX_PAIRS = 4096;
+const PAIRINGS = new Set(['uniform', 'teacher-random']);
 
 function checkDeadline(deadline) {
   if (Date.now() / 1000 >= deadline) throw Error('Generation deadline reached');
@@ -129,9 +136,47 @@ export function counterfactualPair({
   };
 }
 
-/** Reservoir-sample at most four focal-seat decisions from one complete round. */
-export function generateRound({ namespace, seed, deadline = Infinity }) {
-  validateConfig({ namespace, seed, pairs: 1, deadline });
+/** Exactly two draws in either mode; only the compared action pair changes. */
+export function pairOptions({
+  state,
+  seat,
+  options,
+  history = [],
+  pairing = 'uniform',
+  drawA,
+  drawB,
+}) {
+  if (!PAIRINGS.has(pairing)) throw Error('Invalid pairing mode');
+  if (
+    options.length < 2 ||
+    ![drawA, drawB].every(
+      (draw) => Number.isFinite(draw) && draw >= 0 && draw < 1,
+    )
+  )
+    throw Error('Invalid pair options or draws');
+  let a = Math.floor(drawA * options.length);
+  if (pairing === 'teacher-random') {
+    // The existing adapter canonicalizes Phoenix rank before locating the legal
+    // option. Keep target/wish execution in optionAction unchanged for both arms.
+    const example = imitationExample(
+      state,
+      seat,
+      botAction(state, seat),
+      history,
+    );
+    if (!example || example.rows.length !== options.length)
+      throw Error('Teacher choice is unavailable in sampled decision');
+    a = example.index;
+  }
+  const b = (a + 1 + Math.floor(drawB * (options.length - 1))) % options.length;
+  const indices =
+    pairing === 'teacher-random' && drawA >= 0.5 ? [b, a] : [a, b];
+  return { optionA: options[indices[0]], optionB: options[indices[1]] };
+}
+
+/** Sample states before selecting pairs so both arms visit identical decisions. */
+export function sampleRound({ namespace, seed, deadline = Infinity }) {
+  validateConfig({ namespace, seed, pairs: 1, deadline, pairing: 'uniform' });
   const seat = seed % 2;
   const scenario = callScenario(seed, seat);
   const rng = random(`${namespace}:sampling`, seed);
@@ -162,16 +207,45 @@ export function generateRound({ namespace, seed, deadline = Infinity }) {
     appendHistory(history, state, next, action);
     state = act(state, next, action);
   }
-  return samples.map((sample) => {
-    const a = Math.floor(rng() * sample.options.length);
-    const b =
-      (a + 1 + Math.floor(rng() * (sample.options.length - 1))) %
-      sample.options.length;
+  return { seat, scenario, samples, rng };
+}
+
+/** Reservoir-sample at most four focal-seat decisions from one complete round. */
+export function generateRound({
+  namespace,
+  seed,
+  deadline = Infinity,
+  pairing = 'uniform',
+  onSample,
+}) {
+  validateConfig({ namespace, seed, pairs: 1, deadline, pairing });
+  const { seat, scenario, samples, rng } = sampleRound({
+    namespace,
+    seed,
+    deadline,
+  });
+  return samples.map((sample, index) => {
+    onSample?.(
+      {
+        state: sample.state,
+        history: sample.history,
+        seat,
+        scenario,
+        roundId: `${namespace}:${seed}`,
+      },
+      index,
+    );
+    const chosen = pairOptions({
+      ...sample,
+      seat,
+      pairing,
+      drawA: rng(),
+      drawB: rng(),
+    });
     return counterfactualPair({
       ...sample,
       seat,
-      optionA: sample.options[a],
-      optionB: sample.options[b],
+      ...chosen,
       scenario,
       roundId: `${namespace}:${seed}`,
       deadline,
@@ -179,7 +253,14 @@ export function generateRound({ namespace, seed, deadline = Infinity }) {
   });
 }
 
-function validateConfig({ namespace, seed, pairs, deadline }) {
+function validateConfig({
+  namespace,
+  seed,
+  pairs,
+  deadline,
+  pairing = 'uniform',
+}) {
+  if (!PAIRINGS.has(pairing)) throw Error('Invalid pairing mode');
   if (
     typeof namespace !== 'string' ||
     namespace.length < 1 ||
@@ -197,15 +278,31 @@ function validateConfig({ namespace, seed, pairs, deadline }) {
 
 /** Whole source rounds retain one roundId, allowing leakage-free group splits. */
 export function generateDataset(config, emit) {
-  const { namespace, seed = 0, pairs, deadline = Infinity } = config;
-  validateConfig({ namespace, seed, pairs, deadline });
+  const {
+    namespace,
+    seed = 0,
+    pairs,
+    deadline = Infinity,
+    pairing = 'uniform',
+  } = config;
+  validateConfig({ namespace, seed, pairs, deadline, pairing });
   const counts = {};
+  const sourceHash = createHash('sha256');
   let produced = 0,
     rounds = 0;
   while (produced < pairs) {
     if (rounds >= pairs * 8 + 14)
       throw Error('Dataset exhausted source-round bound');
-    const batch = generateRound({ namespace, seed: seed + rounds++, deadline });
+    const remaining = pairs - produced;
+    const batch = generateRound({
+      namespace,
+      seed: seed + rounds++,
+      deadline,
+      pairing,
+      onSample: (sample, index) => {
+        if (index < remaining) sourceHash.update(`${JSON.stringify(sample)}\n`);
+      },
+    });
     for (const row of batch) {
       if (produced === pairs) break;
       emit(row);
@@ -213,7 +310,14 @@ export function generateDataset(config, emit) {
       produced++;
     }
   }
-  return { pairs: produced, rounds, scenarios: counts };
+  return {
+    pairs: produced,
+    rounds,
+    scenarios: counts,
+    // Fingerprint of each emitted row's source state/history before action choice.
+    // Synthetic hidden cards stay internal; only the digest leaves this module.
+    sourceStatesHash: sourceHash.digest('hex'),
+  };
 }
 
 function main() {
@@ -224,6 +328,7 @@ function main() {
       pairs: { type: 'string' },
       seed: { type: 'string', default: '0' },
       deadline: { type: 'string' },
+      pairing: { type: 'string', default: 'uniform' },
     },
   });
   if (!values.out) throw Error('--out is required');
@@ -231,6 +336,7 @@ function main() {
     namespace: values.namespace,
     pairs: Number(values.pairs),
     seed: Number(values.seed),
+    pairing: values.pairing,
     deadline:
       values.deadline === undefined ? Infinity : Number(values.deadline),
   };

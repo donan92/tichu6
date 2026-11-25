@@ -13,7 +13,8 @@ import numpy as np
 import torch
 
 from counterfactual_eval import evaluate, output_lock
-from counterfactual_fit import FitConfig, fit
+from counterfactual_fit import FitConfig, fit, load_dataset
+from models import FEATURES
 from train import CALL_SCENARIOS, atomic, digest, summary
 
 SEEDS = (84211, 52793)
@@ -25,6 +26,18 @@ COMPARISONS = {
     "anchor-strength": {
         "anchor-control": {"objective": "relative", "anchor_strength": 0.25},
         "anchor-quarter": {"objective": "relative", "anchor_strength": 0.0625},
+    },
+    "pair-selection": {
+        "pair-control": {
+            "objective": "relative",
+            "anchor_strength": 0.25,
+            "pairing": "uniform",
+        },
+        "pair-focused": {
+            "objective": "relative",
+            "anchor_strength": 0.25,
+            "pairing": "teacher-random",
+        },
     },
 }
 SOURCE_FILES = (
@@ -130,6 +143,60 @@ def verify_initial(path, seed):
     return {"path": str(path), "hash": digest(path)}
 
 
+def verify_pairing_alignment(paths, namespace, source_hashes):
+    """Different actions/returns must originate from the same visible situations."""
+    if (
+        len(source_hashes) != 2
+        or source_hashes[0] != source_hashes[1]
+        or any(
+            len(h) != 64 or any(c not in "0123456789abcdef" for c in h)
+            for h in source_hashes
+        )
+    ):
+        raise ValueError("Source-state fingerprints do not match")
+    datasets = [load_dataset(path, namespace) for path in paths]
+    if len(datasets) != 2:
+        raise ValueError("Pair selection requires two datasets")
+    first, second = datasets
+    # Current 221-feature contract: own hand [0:52], remaining hand [52:104],
+    # special retention [104:108], public state [108:208], action [208:221].
+    state_columns = [*range(52), *range(108, FEATURES - 13)]
+    if (
+        first["roundIds"] != second["roundIds"]
+        or first["rowScenarios"] != second["rowScenarios"]
+        or any(not np.array_equal(first[s], second[s]) for s in ("train", "heldout"))
+        or first["features"].shape != second["features"].shape
+        or not np.array_equal(
+            first["features"][:, 0, state_columns],
+            second["features"][:, 0, state_columns],
+        )
+        or not np.array_equal(
+            first["features"][:, :, 104:108] > 0, second["features"][:, :, 104:108] > 0
+        )
+        or any(
+            not np.array_equal(
+                data["features"][:, 0, state_columns],
+                data["features"][:, 1, state_columns],
+            )
+            or not np.array_equal(
+                data["features"][:, 0, 104:108] > 0,
+                data["features"][:, 1, 104:108] > 0,
+            )
+            for data in datasets
+        )
+    ):
+        raise ValueError("Paired datasets do not share source states and splits")
+    return {
+        "aligned": True,
+        "sourceStatesHash": source_hashes[0],
+        "datasetHashes": [data["hash"] for data in datasets],
+        "pairs": len(first["roundIds"]),
+        "sourceRounds": len(set(first["roundIds"])),
+        "trainingPairs": len(first["train"]),
+        "heldoutPairs": len(first["heldout"]),
+    }
+
+
 async def run(args):
     os.umask(0o077)
     out = args.out.resolve()
@@ -216,18 +283,29 @@ async def run_locked(args, out):
             deadline=args.deadline,
             manifestHash=digest(manifest_path),
         )
-        dataset = out / "data.jsonl"
-        data_manifest = out / "data-manifest.json"
-        if data_manifest.exists():
-            if digest(dataset) != read_json(data_manifest)["hash"]:
-                raise ValueError("Frozen rollout dataset changed")
-        else:
+        modes = list(
+            dict.fromkeys(arm.get("pairing", "uniform") for arm in arms.values())
+        )
+        datasets = {}
+        data_manifests = {}
+        data_workers = {}
+
+        async def prepare_data(mode):
+            stem = "data" if len(modes) == 1 else f"data-{mode}"
+            dataset = out / f"{stem}.jsonl"
+            data_manifest = out / f"{stem}-manifest.json"
+            datasets[mode] = dataset
+            data_manifests[mode] = data_manifest
+            if data_manifest.exists():
+                saved = read_json(data_manifest)
+                if digest(dataset) != saved["hash"] or saved["pairing"] != mode:
+                    raise ValueError("Frozen rollout dataset changed")
+                return
             if dataset.exists() or Path(str(dataset) + ".partial").exists():
                 raise ValueError(
                     "Uncommitted dataset exists; audit rather than overwrite"
                 )
             if time.time() >= args.deadline:
-                progress(status="deadline_reached")
                 return
             command = [
                 args.node,
@@ -242,28 +320,55 @@ async def run_locked(args, out):
                 "0",
                 "--deadline",
                 str(args.deadline),
+                "--pairing",
+                mode,
             ]
-            with (out / "data.log").open("ab") as log:
+            with (out / f"{stem}.log").open("ab") as log:
                 child = await asyncio.create_subprocess_exec(
                     *command, stdout=log, stderr=log
                 )
-                progress(phase="generating-fixed-data", childPid=child.pid)
+                data_workers[mode] = child.pid
+                progress(phase="generating-fixed-data", childPids=dict(data_workers))
                 try:
                     result = await child.wait()
                 finally:
                     if child.returncode is None:
                         child.terminate()
                         await child.wait()
+                    data_workers.pop(mode, None)
+                    progress(childPids=dict(data_workers))
             if result:
-                raise RuntimeError("Counterfactual generation failed; inspect data.log")
+                raise RuntimeError(
+                    f"Counterfactual generation failed; inspect {stem}.log"
+                )
+            generated = json.loads((out / f"{stem}.log").read_text().splitlines()[-1])
+            if generated["pairs"] != args.data_pairs:
+                raise ValueError("Generated dataset has the wrong pair count")
             atomic(
                 data_manifest,
                 {
                     "path": str(dataset),
                     "hash": digest(dataset),
                     "pairs": args.data_pairs,
+                    "pairing": mode,
+                    "sourceStatesHash": generated["sourceStatesHash"],
                 },
             )
+
+        async with asyncio.TaskGroup() as group:
+            for mode in modes:
+                group.create_task(prepare_data(mode))
+        if any(not path.exists() for path in datasets.values()):
+            progress(status="deadline_reached")
+            return
+        if len(modes) == 2:
+            alignment = verify_pairing_alignment(
+                [datasets[mode] for mode in modes],
+                namespace + ":fit",
+                [read_json(data_manifests[mode])["sourceStatesHash"] for mode in modes],
+            )
+            atomic(out / "data-alignment.json", alignment)
+            progress(dataAlignment=alignment)
         reports, weight_sets = [], []
         for seed in SEEDS:
             weights = {
@@ -276,7 +381,7 @@ async def run_locked(args, out):
                 progress(phase=f"fit-{seed}-{label}", childPid=None)
                 result = fit(
                     FitConfig(
-                        dataset=dataset,
+                        dataset=datasets[arm.get("pairing", "uniform")],
                         initial=Path(initial[str(seed)]["path"]),
                         out=directory,
                         objective=arm["objective"],

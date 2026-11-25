@@ -1,9 +1,11 @@
 import copy
 import uuid
 
+import numpy as np
 import pytest
 
-from counterfactual_study import COMPARISONS, selection
+import counterfactual_study
+from counterfactual_study import COMPARISONS, selection, verify_pairing_alignment
 
 
 def report(initial=0, absolute=2, relative=20):
@@ -72,3 +74,40 @@ def test_anchor_study_changes_only_preservation_strength():
     assert not selection(values, "anchor-control", "anchor-quarter")["eligible"]
     with pytest.raises(ValueError, match="Distinct"):
         selection(values, "anchor-quarter", "anchor-quarter")
+
+
+def test_pair_study_changes_only_pairing_and_requires_matched_states(monkeypatch):
+    control, focused = COMPARISONS["pair-selection"].values()
+    assert control["objective"] == focused["objective"] == "relative"
+    assert control["anchor_strength"] == focused["anchor_strength"] == 0.25
+    assert (control["pairing"], focused["pairing"]) == ("uniform", "teacher-random")
+    base = {
+        "roundIds": ["round0", "round0", "round1", "round1"],
+        "rowScenarios": ["none"] * 4,
+        "train": np.array([0, 1]),
+        "heldout": np.array([2, 3]),
+        "features": np.zeros((4, 2, 221)),
+        "hash": "control",
+    }
+    changed = copy.deepcopy(base)
+    changed["hash"] = "focused"
+    # Different selected cards/actions are intended, but the source state is fixed.
+    changed["features"][:, 0, 52] = 0.5
+    changed["features"][:, 1, 208] = 1
+    data = {"a": base, "b": changed}
+    monkeypatch.setattr(
+        counterfactual_study, "load_dataset", lambda path, _: data[path]
+    )
+    assert verify_pairing_alignment(["a", "b"], "shared", ["a" * 64] * 2)["aligned"]
+    changed["features"][0, 0, 0] = 0.5
+    with pytest.raises(ValueError, match="source states"):
+        verify_pairing_alignment(["a", "b"], "shared", ["a" * 64] * 2)
+    changed["features"][0, 0, 0] = 0
+    changed["train"] = np.array([2, 3])
+    with pytest.raises(ValueError, match="splits"):
+        verify_pairing_alignment(["a", "b"], "shared", ["a" * 64] * 2)
+
+
+def test_pair_dataset_fingerprints_must_match():
+    with pytest.raises(ValueError, match="fingerprints"):
+        verify_pairing_alignment([], "shared", ["a" * 64, "b" * 64])
