@@ -160,7 +160,7 @@ test('complete bot rounds terminate with only legal actions', () => {
     assert.equal(s.phase, 'roundEnd');
   }
 });
-test('production actions match the frozen evaluated gentle policy throughout a round', () => {
+test('without teammate calls the evaluated gentle policy is unchanged throughout a round', () => {
   let s = startRound(newGame(), deck());
   let moves = 0;
   while (!['roundEnd', 'matchEnd'].includes(s.phase) && moves++ < 1500) {

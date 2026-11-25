@@ -1,5 +1,31 @@
 # Project status / resume point
 
+## Bomb timing / caller support — local fix, not deployed (2026-11-25)
+
+- User emphasized team control, helping a calling teammate, and fewer plays to
+  finish. Existing ten-point pile threshold explains the reported K→bomb path.
+  Implemented `structure-gentle-caller-support-v2`: before first-out, an uncalled
+  bot preserves response bombs for a calling teammate who has not passed;
+  mandatory wishes, immediate finishing and opponents <=2 cards keep priority.
+  Caller priority ends after passing or after first-out. General no-call
+  decisions and the previously evaluated combination scorer are unchanged.
+- Rejected two broader variants after full evaluation. Strict two-play/urgent
+  variant: match margin -180.94, win26.6%. Opening-restraint variant: match margin
+  -25.04 (95% -47.66..-2.54), win44.5%. Both used new seed namespaces and fixed
+  conditions;8,540 total rounds across their round/match evaluations, errors0.
+  Do not describe their results as measurements of the narrower final guard.
+- Evidence, limits and reproduction: `research/bomb-timing/README.md` and evaluator.
+  Final guard has no human-team win-rate evidence. No-call gentle-policy parity
+  remains exact. Ten targeted regression tests include caller opportunity/pass,
+  failed calls, teammate Dragon control, urgent defense, legal made-hand exit,
+  wishes, finishing, ordinary responses and hidden-hand access rejection.
+- Checks:164 unit+57 UI tests passed; ESLint/types, formatting, build and actual
+  local Worker flow checks passed. Frozen CPU/GPU/extended training sources,
+  deadlines and weights were not altered; this policy is not in those runs.
+- Stage/commit only the bot-policy hunks in src/game.js. Its separate uncommitted
+  wish-priority rule belongs to other work and must be preserved, as must the
+  other UI/server/locale edits. No app version bump, push or deployment here.
+
 ## Experience diversity / strategy retention / profiling — running (2026-11-25)
 
 - User authorized implementing all three improvements with more careful validation.
