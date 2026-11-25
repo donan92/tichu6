@@ -45,6 +45,13 @@ SOURCES = (
     "package-lock.json",
 )
 
+STRUCTURE_SOURCES = (
+    "research/torch/counterfactual-data.mjs",
+    "research/torch/structure-feature.mjs",
+    "research/torch/structure-actor.mjs",
+    "research/torch/structure_model.py",
+)
+
 
 def checksum(value):
     return hashlib.sha256(
@@ -257,8 +264,13 @@ class EvaluationState:
         }
 
 
-def predict(net, encoded):
-    rows = decode_rows(encoded)
+def predict(net, encoded, *, structure=False):
+    if structure:
+        from structure_model import decode_structure_rows
+
+        rows = decode_structure_rows(encoded)
+    else:
+        rows = decode_rows(encoded)
     with torch.inference_mode():
         scores = net(torch.from_numpy(rows)).reshape(-1)
     if not torch.isfinite(scores).all():
@@ -293,10 +305,27 @@ async def evaluate(
     actors=4,
     *,
     timeout=1800.0,
+    structure_modes=None,
+    teacher_reference=False,
 ):
     """Evaluate fixed students on paired development decks; resume identical inputs."""
     if not weights or any(not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", n) for n in weights):
         raise ValueError("Invalid evaluation model names")
+    if type(teacher_reference) is not bool:
+        raise ValueError("Invalid teacher reference flag")
+    if structure_modes is not None:
+        if (
+            not isinstance(structure_modes, dict)
+            or set(structure_modes) != set(weights)
+            or any(
+                mode not in ("structure-control", "structure-feature")
+                for mode in structure_modes.values()
+            )
+            or "teacher-reference" in weights
+        ):
+            raise ValueError("Structure evaluation requires an explicit mode per model")
+    elif teacher_reference:
+        raise ValueError("Teacher reference requires the shared structure actor")
     if not namespace or any(
         word in namespace.lower() for word in ("final", "test", "holdout", "sealed")
     ):
@@ -327,7 +356,13 @@ async def evaluate(
                 name: {"path": str(Path(path).resolve()), "hash": digest(path)}
                 for name, path in sorted(weights.items())
             },
-            "sourceHashes": {name: digest(name) for name in SOURCES},
+            "sourceHashes": {
+                name: digest(name)
+                for name in (
+                    *SOURCES,
+                    *(STRUCTURE_SOURCES if structure_modes is not None else ()),
+                )
+            },
             "runtime": {
                 "python": platform.python_version(),
                 "torch": torch.__version__,
@@ -339,13 +374,32 @@ async def evaluate(
             "opponents": ["baseline", "production", "calls"],
             "callScenarios": list(CALL_SCENARIOS),
         }
-        state = EvaluationState(out, manifest, build_tasks(weights, namespace, pairs))
+        if structure_modes is not None:
+            manifest["structureModes"] = structure_modes
+            manifest["teacherReference"] = teacher_reference
+        if teacher_reference:
+            manifest["weights"]["teacher-reference"] = {
+                "kind": "frozen-teacher-choice-with-common-learner-action-adapter"
+            }
+        tasks = build_tasks(manifest["weights"], namespace, pairs)
+        if structure_modes is not None:
+            for task in tasks:
+                task["teacherReference"] = task["model"] == "teacher-reference"
+        state = EvaluationState(out, manifest, tasks)
         if state.completed == len(state.tasks):
             report = state.report()
             atomic(out / "evaluation-report.json", report)
             return report
         torch.set_num_threads(2)
-        nets = {name: load_student(path) for name, path in weights.items()}
+        if structure_modes is not None:
+            from structure_model import load_structure_student
+
+            nets = {
+                name: load_structure_student(path, structure_modes[name])
+                for name, path in weights.items()
+            }
+        else:
+            nets = {name: load_student(path) for name, path in weights.items()}
         if any(
             digest(path) != manifest["weights"][name]["hash"]
             for name, path in weights.items()
@@ -376,9 +430,17 @@ async def evaluate(
                         answer = state.assign(writer)
                     elif kind == "predict":
                         task = state.pending.get(writer)
-                        if task is None or message.get("model") != task["model"]:
+                        if (
+                            task is None
+                            or message.get("model") != task["model"]
+                            or task.get("teacherReference", False)
+                        ):
                             raise ValueError("Prediction has no matching owned task")
-                        answer = predict(nets[task["model"]], message["rows"])
+                        answer = predict(
+                            nets[task["model"]],
+                            message["rows"],
+                            structure=structure_modes is not None,
+                        )
                     elif kind == "result":
                         state.accept(writer, message)
                         answer = {"ok": True}
@@ -409,7 +471,9 @@ async def evaluate(
                         processes.append(
                             await asyncio.create_subprocess_exec(
                                 node,
-                                "research/torch/actor.mjs",
+                                "research/torch/structure-actor.mjs"
+                                if structure_modes is not None
+                                else "research/torch/actor.mjs",
                                 socket,
                                 str(index),
                                 stdout=log,

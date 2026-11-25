@@ -27,6 +27,7 @@ SOURCES = (
     *BASE_SOURCES,
     "research/torch/imitation-data.mjs",
     "research/torch/imitation_fit.py",
+    "research/torch/structure_model.py",
     "research/torch/imitation_study.py",
 )
 FINISHED = {

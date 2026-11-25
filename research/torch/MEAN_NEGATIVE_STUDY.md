@@ -174,3 +174,33 @@ choices7.79%. Its teacher-label assumptions require a separate protocol. Likewis
 older counterfactual fitting curves do not establish the appropriate duration
 for this new imitation objective; evaluate its own training/heldout trajectories
 before any future, separately preregistered duration comparison.
+
+## Completed development outcome
+
+The study completed all four128-update fits and3,072 development games. It did
+not qualify: candidate versus initializer was+11.93 points (paired95% interval
+−1.49..25.83), and versus the random-negative control+1.56 (−9.30..12.50).
+Per-seed missed-immediate-finish rates increased2.21 and2.05 percentage points,
+both above the existing two-point guard. No confirmation or deployment followed.
+Independent review reproduced source/data/weight/checkpoint/manifest hashes,
+sampling alignment, aggregation metadata and the selection result.
+
+The fresh dataset contains4,096 groups from1,025 source rounds:3,287 training
+and809 heldout groups, with1,083 duplicate rows collapsed and no singleton skip.
+On the common heldout, random→mean top-choice agreement was65.51→66.01% and
+65.51→65.39%; pairwise agreement85.15→85.37% and85.00→84.89%. Neither metric
+shows a consistent advantage. Reducing conditional gradient noise did not
+establish stronger play.
+
+The random control's training objective continued improving from64 to128 steps,
+while heldout expected hinge slightly worsened in both seeds
+(0.03578→0.03620 and0.03721→0.03783). This is a generalization warning, not proof
+of classic overfitting or a justified choice of an earlier checkpoint. More
+duration is therefore not assumed to fix the result. Teacher-heldout finish
+choices improved despite worsening finish behavior in actual games; this
+motivated a separate trajectory/hand-structure audit rather than another blind
+update increase. See [the structural-feature protocol](STRUCTURE_FEATURE_STUDY.md).
+
+Preserve the completed output and its common-imitation-diagnostic.json. The
+learner-state audit is separate exploratory evidence, not additional samples
+added to this evaluation or a revision of this study's decision rule.

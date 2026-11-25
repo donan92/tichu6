@@ -1,5 +1,42 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Mean-negative result and residual-hand audit — November26 04:15 KST
+
+Exact mean-negative imitation also failed selection: versus initializer+11.93
+points (95%−1.49..25.83), versus random-negative control+1.56 (−9.30..12.50).
+Both missed-finish guards failed. All3,072 games and independent integrity checks
+completed; preserve the result without confirmation or deployment. Common
+heldout top-choice/pairwise accuracy showed no consistent estimator advantage.
+The random control's64→128-step heldout hinge slightly worsened while training
+continued improving, so simply extending fitting is not the strongest next step.
+
+A fresh, bounded14-deal-seed mirrored audit did not support the claim that
+learner-owned states were harder to imitate. The two initial models agreed with
+the teacher about six percentage points more often on their own trajectories
+than on teacher-choice trajectories using the same ancillary adapter. Instead,
+their trajectories rarely reached the teacher's opportunities to finish a large
+remaining hand. This is not evidence that DAgger is ineffective in general; it
+rejects the proposed explanation for this particular audit.
+
+The more specific problem is consistent with earlier combination destruction.
+On same-state disagreements where both teacher and initializer play exactly the
+same number of cards, the initializer left0.902/0.921 more estimated residual
+plays (95%0.772..1.044/0.813..1.032;205/227 decisions). Hand≥8 differences were
+1.074/1.073. Intervals resample14 original deal clusters, preserving mirrored
+sides and correlated decisions. Most examples were responses; lead counts9/7
+cannot support a strong lead-specific claim. The greedy metric partly defines
+the teacher, so this is a representation hypothesis, not causal game-score proof.
+
+The221-input network already receives remaining card counts. The issue is not
+missing those cards, but the burden of deriving a combination-cover estimate
+from raw counts. [The next protocol](STRUCTURE_FEATURE_STUDY.md) tests one
+canonical residual-play-count feature through a zero-initialized learned scalar
+head, versus the same head receiving zero. Both start from exactly the same
+warm policy and Adam state. It changes no teacher labels, rules, action adapter,
+training objective or fixed strategy coefficient. A frozen teacher-choice
+reference is added to actual-game evaluation so improvement over a weak learner
+alone cannot be advertised as superiority to the heuristic.
+
 ## Hard-negative tradeoff and the full mean — November26 03:50 KST
 
 The max-negative imitation experiment failed both score and team-first-out

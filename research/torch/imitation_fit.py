@@ -17,7 +17,13 @@ import torch
 
 from counterfactual_fit import _save_torch, round_split
 from experience import Anchors
-from models import FEATURES, model
+from models import FEATURES
+from structure_model import (
+    FEATURE_MODES,
+    STRUCTURE_FEATURES,
+    validate_feature_mode,
+    warm_student,
+)
 from train import CALL_SCENARIOS, atomic, digest
 
 MAX_GROUPS = 4096
@@ -37,10 +43,13 @@ class FitConfig:
     device: str = "mps"
     seed: int = 917
     resume: bool = False
+    feature_mode: str = "base"
 
 
-def load_dataset(path, namespace):
+def load_dataset(path, namespace, feature_mode="base"):
     """Keep each complete option set and split only by original source round."""
+    validate_feature_mode(feature_mode)
+    dimension = FEATURES if feature_mode == "base" else STRUCTURE_FEATURES
     path = Path(path)
     if path.stat().st_size > 500 * 1024 * 1024:
         raise ValueError("Imitation dataset exceeds size bound")
@@ -77,7 +86,7 @@ def load_dataset(path, namespace):
             teacher = item["teacher"]
             if (
                 rows.ndim != 2
-                or rows.shape[1] != FEATURES
+                or rows.shape[1] != dimension
                 or not 2 <= len(rows) <= MAX_OPTIONS
                 or not np.isfinite(rows).all()
                 or np.abs(rows).max() > 10_000
@@ -85,11 +94,21 @@ def load_dataset(path, namespace):
                 or not 0 <= teacher < len(rows)
             ):
                 raise ValueError("Invalid imitation options or teacher index")
+            if feature_mode != "base":
+                phi = np.asarray([row[-1] for row in item["rows"]], dtype=np.float64)
+                if np.any((phi < 0) | (phi > 1)):
+                    raise ValueError("Residual cost must be in [0, 1]")
             # Physical duplicate cards must be canonicalized before labelling.
             # Identical model inputs cannot carry opposing teacher/negative labels.
             rows[rows == 0] = 0.0  # Treat +0 and -0 as the same model input.
-            if len({row.tobytes() for row in rows}) != len(rows):
-                raise ValueError("Duplicate option features must be canonicalized")
+            seen = {}
+            for row in rows:
+                key = row[:FEATURES].tobytes()
+                if key in seen:
+                    if feature_mode != "base" and seen[key] != row[-1]:
+                        raise ValueError("Inconsistent residual cost for base aliases")
+                    raise ValueError("Duplicate option features must be canonicalized")
+                seen[key] = row[-1]
             groups.append(rows)
             teachers.append(teacher)
             ids.append(round_id)
@@ -119,7 +138,7 @@ def load_dataset(path, namespace):
 def _batch(data, indices, device):
     groups = [data["rows"][i] for i in indices]
     width = max(len(rows) for rows in groups)
-    rows = np.zeros((len(groups), width, FEATURES), dtype=np.float32)
+    rows = np.zeros((len(groups), width, groups[0].shape[1]), dtype=np.float32)
     valid = np.zeros((len(groups), width), dtype=bool)
     for i, group in enumerate(groups):
         rows[i, : len(group)] = group
@@ -200,7 +219,7 @@ def _diagnostics(network, data, device):
             for start in range(0, len(data[split]), 64):
                 ids = data[split][start : start + 64]
                 rows, valid, teacher = _batch(data, ids, device)
-                q = network(rows.reshape(-1, FEATURES)).reshape(rows.shape[:2])
+                q = network(rows.reshape(-1, rows.shape[-1])).reshape(rows.shape[:2])
                 top1 += int(
                     (q.masked_fill(~valid, -torch.inf).argmax(dim=1) == teacher).sum()
                 )
@@ -246,6 +265,7 @@ def _anchor_agreement(network, anchors, device):
 
 
 def _validate(config):
+    validate_feature_mode(config.feature_mode)
     if config.negative not in ("random", "hard", "mean") or config.device not in (
         "cpu",
         "mps",
@@ -289,7 +309,7 @@ def fit(config, *, stop_after=None):
 
 def _fit_locked(config, out, stop_after):
     torch.set_num_threads(2)
-    data = load_dataset(config.dataset, config.namespace)
+    data = load_dataset(config.dataset, config.namespace, config.feature_mode)
     initial = json.loads(Path(config.initial).read_text())
     for name in ("weights", "anchors"):
         if digest(initial[name]) != initial[name + "Hash"]:
@@ -308,6 +328,7 @@ def _fit_locked(config, out, stop_after):
                 "imitation_fit.py",
                 "counterfactual_fit.py",
                 "models.py",
+                "structure_model.py",
                 "experience.py",
                 "train.py",
             )
@@ -318,13 +339,10 @@ def _fit_locked(config, out, stop_after):
             "numpy": np.__version__,
         },
     )
-    network = model(False).to(config.device)
-    optimizer = torch.optim.Adam(network.parameters(), lr=0.0003)
     saved = torch.load(
         initial["weights"], map_location=config.device, weights_only=True
     )
-    network.load_state_dict(saved["models"]["student"])
-    optimizer.load_state_dict(saved["optimizers"]["student"])
+    network, optimizer = warm_student(saved, config.feature_mode, config.device)
     torch.set_rng_state(saved["rng"].cpu())
     anchors = Anchors()
     with np.load(initial["anchors"], allow_pickle=False) as archive:
@@ -403,7 +421,7 @@ def _fit_locked(config, out, stop_after):
         draws = rng.random(config.batch)
         rows, valid, teacher = _batch(data, ids, config.device)
         optimizer.zero_grad(set_to_none=True)
-        scores = network(rows.reshape(-1, FEATURES)).reshape(rows.shape[:2])
+        scores = network(rows.reshape(-1, rows.shape[-1])).reshape(rows.shape[:2])
         loss, negative_ids = group_ranking_loss(
             scores, valid, teacher, draws, config.negative, return_indices=True
         )
@@ -427,7 +445,10 @@ def _fit_locked(config, out, stop_after):
             checkpoint()
     checkpoint()
     weights = out / "weights.pt"
-    _save_torch(weights, {"student": network.state_dict()})
+    _save_torch(
+        weights,
+        {"student": network.state_dict(), "featureMode": config.feature_mode},
+    )
     report = {
         "status": "complete"
         if step == config.steps
@@ -437,6 +458,12 @@ def _fit_locked(config, out, stop_after):
         "complete": step == config.steps,
         "kind": "fixed-teacher-imitation-not-game-evaluation",
         "negative": config.negative,
+        "featureMode": config.feature_mode,
+        "residualWeight": (
+            None
+            if config.feature_mode == "base"
+            else float(network.residual_weight.detach().cpu())
+        ),
         "steps": step,
         "plannedSteps": config.steps,
         "weights": str(weights),
@@ -462,7 +489,14 @@ def _fit_locked(config, out, stop_after):
             for split in ("train", "heldout")
         },
         "diagnostics": _diagnostics(network, data, config.device),
-        "anchors": _anchor_agreement(network, anchors, config.device),
+        "anchors": {
+            **_anchor_agreement(network, anchors, config.device),
+            "scope": (
+                "original 221-feature inputs"
+                if config.feature_mode == "base"
+                else "base-only compatibility: missing residual cost is zero; not full-feature policy preservation"
+            ),
+        },
         "contract": contract,
     }
     atomic(out / "report.json", report)
@@ -486,4 +520,5 @@ if __name__ == "__main__":
     parser.add_argument("--device", choices=("cpu", "mps"), default="mps")
     parser.add_argument("--seed", type=int, default=917)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--feature-mode", choices=FEATURE_MODES, default="base")
     fit(FitConfig(**vars(parser.parse_args())))

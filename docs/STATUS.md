@@ -1,5 +1,62 @@
 # Project status / resume point
 
+## Continued learning / residual-hand feature — November26 04:25 KST
+
+- User asked to continue. Original four frozen learners remain healthy and
+  unchanged.04:11 audit verified29 processes, all source/checkpoint/best hashes,
+  errors0, swap0/no thermal warning: CPU323,524 cycles/model, GPU308,868 RL rounds,
+  enhanced130,229, calls132,720. Latest validation scores are unchanged from the
+  preceding04:00 review; preserved initial/best models have not been overwritten.
+- Mean-negative study is now **complete**, `needs_revision`,3,072 games. Versus
+  initial+11.93 (95%−1.49..25.83), versus random control+1.56 (−9.30..12.50).
+  Missed-finish increases2.21/2.05 percentage points fail both guards. All hashes
+  and selection were independently reproduced. Preserve it; no confirmation or
+  deployment. Common heldout accuracy did not consistently improve. Late
+  random-control training loss improved while heldout hinge slightly worsened;
+  do not assume longer fitting fixes this or select a viewed earlier checkpoint.
+- Fresh learner-state audits rejected the simple harder-on-own-states hypothesis:
+  initial teacher agreement is about six percentage points higher on own states.
+  Instead, same-card-count disagreements left0.902/0.921 more estimated residual
+  plays,95%0.772..1.044/0.813..1.032.14 mirrored-deal clusters/205 and227 decisions;
+  lead-only counts9/7 are too small. The metric is teacher-aligned, not causal
+  game-performance evidence. Private `learner-structure-audit-2026-11-26/` holds
+  source manifests, aggregate summaries and exact replay checks.
+- **Active new study:** `.research-private/structure-feature-2026-11-26/`,
+  `launcher.json`, frozen `source`, output `study`, pointer `study/study.json`.
+  Supervisor9634/caffeinate9635, initial generator9641 in `childPid`. All33
+  launcher hashes match; generation advances without errors. See
+  `research/torch/STRUCTURE_FEATURE_STUDY.md` and the retrospective.
+- Fresh4,096 teacher groups, same221 base rows/labels/whole-round split, two
+  warm initializers/Adam,128 updates/batch256/random-negative hinge. The candidate
+  receives one canonical greedy residual-play-count scalar through a learned
+  zero-initialized head; identical control feeds zero. Existing rows already
+  encode remaining cards; this tests computational/sample-efficiency assistance,
+  not recovering missing information. No fixed strategy penalty or rule change.
+- Development now includes initial/control/candidate and a frozen teacher-choice
+  reference using the same target/wish adapter:256 fresh mirrored pairs per
+  initial seed. All prior score/team guards remain, plus positive paired95%
+  improvement versus the reference and nonnegative reference change per seed.
+  Passing only the learner comparison is insufficient for stronger-than-reference
+  claims or confirmation. All gates are required before unchanged-candidate
+  1,000-pair/seed confirmation. The reference is not the native ancillary policy.
+- 88 Python,198 JS+72 UI tests, Ruff/syntax, npm check/build/format passed. The
+  socket actor regression required local socket permission; it then passed.
+  Independent reviews passed. Actual MPS smoke: four4-update fits,112 games,
+  common88 train/24 heldout groups, identical group/negative hashes. Actual
+  8-update MPS audit: frozen legacy equals new base; zero-feature control base
+  parameters/Adam equal exactly; candidate paused3/resumed8 equals uninterrupted
+  weights, optimizer, RNG and diagnostics. Completed smoke/audit are not training
+  runs to restart. Private base: `structure-feature-smoke-2026-11-26/`, subpaths
+  `study/` and `mps-resume-check/`. Original and zero-feature actor trajectories match.
+- Local200-decision benchmark: extra feature calculation mean1.062ms/p954.310ms;
+  this is not production Worker latency. Explicit feature/mode/source hashes
+  prevent loading a candidate without its extra head. Old221-anchor diagnostics
+  are marked base-only compatibility, not full-feature strategy preservation.
+- Continue hourly evidence-led improvements until the original November26
+  13:46:24 KST deadline. No automatic deployment. Preserve all failures/final sets,
+  concurrent UI/audio/server WIP and existing healthy runs. Automation24 remains
+  active until original finals and all active studies are complete and reviewed.
+
 ## Hourly review / mean-negative estimator — November26 04:00 KST
 
 - Original four learners remain healthy.03:59 audit verified29 processes and all
