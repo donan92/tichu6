@@ -21,6 +21,31 @@ from experience import Anchors, DiverseReplay, dump_buffer, load_buffer, ranking
 from models import Replay, decode_rows, export_student, model
 from telemetry import Timings
 
+CALL_SCENARIOS = (
+    "none",
+    "self-small",
+    "partner-small",
+    "self-large",
+    "partner-large",
+    "opponent-small",
+    "opponent-large",
+)
+
+
+def scenario_reports(results, scenarios):
+    """Keep both mirrored sides together; never report individual games as pairs."""
+    reports = {}
+    for condition, values in results.items():
+        groups = {}
+        labels = scenarios[condition]
+        for index in range(0, len(values), 2):
+            name = labels[index]
+            if name not in CALL_SCENARIOS or labels[index + 1] != name:
+                raise ValueError("Mismatched declaration scenario in mirrored pair")
+            groups.setdefault(name, []).append(values[index : index + 2])
+        reports[condition] = {name: summary(pairs) for name, pairs in groups.items()}
+    return reports
+
 
 def atomic(path, data):
     temp = path.with_suffix(path.suffix + ".tmp")
@@ -114,6 +139,7 @@ class Learner:
                 "trainLimit": 4 if args.smoke else args.train_rounds,
                 "validationSeconds": args.validation_seconds,
                 "inferenceBatchMs": args.inference_batch_ms,
+                "callScenarios": args.call_scenarios,
             },
             "runtime": {
                 "python": platform.python_version(),
@@ -140,6 +166,7 @@ class Learner:
                     "research/torch/telemetry.py",
                     "research/torch/train.py",
                     "research/torch/actor.mjs",
+                    "research/torch/call-scenarios.mjs",
                     "research/torch/uv.lock",
                     "package-lock.json",
                 ]
@@ -196,6 +223,8 @@ class Learner:
                 raise ValueError("Initial checkpoint source/runtime mismatch")
             if initial["warmRounds"] != self.state["warmTarget"]:
                 raise ValueError("Initial warm-up size mismatch")
+            if initial.get("callScenarios", False) != args.call_scenarios:
+                raise ValueError("Initial declaration curriculum mismatch")
             for name in ["weights", "anchors"]:
                 if digest(initial[name]) != initial[name + "Hash"]:
                     raise ValueError("Initial checkpoint checksum mismatch")
@@ -275,6 +304,7 @@ class Learner:
                 "sourceHashes": self.state["sourceHashes"],
                 "runtime": self.state["runtime"],
                 "warmRounds": self.state["warmRounds"],
+                "callScenarios": self.state["experiment"]["callScenarios"],
                 "teacherUpdates": self.state["teacherUpdates"],
                 "studentUpdates": self.state["studentUpdates"],
                 "rng": self.rng.bit_generator.state,
@@ -458,11 +488,14 @@ class Learner:
             "completed": 0,
             "total": len(configs) * pairs * 4,
             "agreement": {},
+            "scenarios": {},
+            "callOutcomes": {},
         }
         for key in self.models:
             for opponent, seats in configs:
                 condition = f"{key}-{opponent or 'mixed'}-{seats}"
                 self.state["evaluation"]["results"][condition] = [None] * (pairs * 2)
+                self.state["evaluation"]["scenarios"][condition] = [None] * (pairs * 2)
                 for seed in range(pairs):
                     for model_team in [0, 1]:
                         self.todo.append(
@@ -488,12 +521,15 @@ class Learner:
             k: summary(np.asarray(values).reshape(-1, 2))
             for k, values in evaluation["results"].items()
         }
+        calls = scenario_reports(evaluation["results"], evaluation["scenarios"])
         if evaluation["final"]:
             atomic(
                 self.out / "final-report.json",
                 {
                     "complete": True,
                     "reports": reports,
+                    "scenarioReports": calls,
+                    "callOutcomes": evaluation["callOutcomes"],
                     "deployed": False,
                     "teacherPassesPrimaryGate": reports["teacher-production-3"]["mean"]
                     >= 10
@@ -520,6 +556,8 @@ class Learner:
             {
                 "rounds": self.state["trainingRounds"],
                 "reports": reports,
+                "scenarioReports": calls,
+                "callOutcomes": evaluation["callOutcomes"],
                 "agreement": evaluation["agreement"],
             }
         )
@@ -596,6 +634,7 @@ class Learner:
                 opponent=["production", "baseline", "calls"][(seed % 4 - 1) % 3],
             )
         task["profileTiming"] = True
+        task["callScenarios"] = self.state["experiment"]["callScenarios"]
         self.pending[task["id"]] = task
         return task
 
@@ -612,6 +651,27 @@ class Learner:
                 raise ValueError("Unknown actor timing")
             if name != "predictionCalls":
                 self.timings.add(task["kind"] + ".actor." + name, milliseconds / 1000)
+        coverage = self.state.setdefault("callCoverage", {}).setdefault(
+            task["kind"], dict.fromkeys(["self", "partner", "opponent", "none"], 0)
+        )
+        for key, count in message.get("callCoverage", {}).items():
+            if key not in coverage or not isinstance(count, int) or count < 0:
+                raise ValueError("Invalid call coverage")
+            coverage[key] += count
+        scenarios = self.state.setdefault("callScenarioRounds", {}).setdefault(
+            task["kind"], {}
+        )
+        scenario = message.get("callScenario", "none")
+        if scenario not in CALL_SCENARIOS:
+            raise ValueError("Invalid call scenario")
+        expected = (
+            CALL_SCENARIOS[task["seed"] % len(CALL_SCENARIOS)]
+            if task.get("callScenarios")
+            else "none"
+        )
+        if scenario != expected:
+            raise ValueError("Actor returned the wrong declaration scenario")
+        scenarios[scenario] = scenarios.get(scenario, 0) + 1
         delta = message["delta"]
         if len(delta) != 2 or not all(np.isfinite(delta)):
             raise ValueError("Invalid reward")
@@ -627,6 +687,24 @@ class Learner:
             if values[task["index"]] is not None:
                 raise ValueError("Duplicate evaluation")
             values[task["index"]] = margin
+            evaluation["scenarios"][task["condition"]][task["index"]] = scenario
+            outcomes = evaluation["callOutcomes"].setdefault(task["condition"], {})
+            for outcome in message.get("callOutcomes", []):
+                seat, points, success = (
+                    outcome[k] for k in ["seat", "points", "success"]
+                )
+                if (
+                    seat not in range(6)
+                    or points not in [100, 200]
+                    or not isinstance(success, bool)
+                ):
+                    raise ValueError("Invalid call outcome")
+                role = "ownTeam" if seat % 2 == task["modelTeam"] else "opponent"
+                bucket = outcomes.setdefault(
+                    f"{role}-{points}", {"calls": 0, "successes": 0}
+                )
+                bucket["calls"] += 1
+                bucket["successes"] += int(success)
             evaluation["completed"] += 1
             if evaluation["final"]:
                 with (self.out / "final-pairs.jsonl").open("a") as stream:
@@ -839,6 +917,11 @@ if __name__ == "__main__":
     parser.add_argument("--device", choices=["cpu", "mps"], default="mps")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--call-scenarios",
+        action="store_true",
+        help="Balanced own/partner/opponent Small/Large call contexts; does not learn whether to declare",
+    )
     parser.add_argument(
         "--initial",
         help="Shared immutable warm-up weights/anchors for matched profile comparisons",

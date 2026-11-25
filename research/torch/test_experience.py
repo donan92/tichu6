@@ -12,7 +12,7 @@ import torch
 from experience import GROUPS, Anchors, DiverseReplay, ranking_loss
 from models import FEATURES
 from telemetry import Timings
-from train import Learner
+from train import CALL_SCENARIOS, Learner, scenario_reports
 
 
 def rows(n, value=0):
@@ -29,6 +29,7 @@ def args(tmp_path, profile="combined", resume=False):
         resume=resume,
         profile=profile,
         initial=None,
+        call_scenarios=False,
         namespace="unit-test-only",
         warm_rounds=4,
         train_rounds=4,
@@ -157,6 +158,8 @@ def test_evaluation_never_enters_replay_or_updates_weights(tmp_path):
             "completed": 0,
             "total": 4,
             "final": False,
+            "scenarios": {"test": [None] * 4},
+            "callOutcomes": {},
         }
         learner.pending[1] = {
             "kind": "evaluation",
@@ -213,6 +216,88 @@ def test_schedule_covers_sides_opponents_mixed_partners_and_exact_limit(tmp_path
         learner.lock.unlink(missing_ok=True)
 
 
+def test_call_schedule_covers_each_scenario_with_each_opponent_and_side(tmp_path):
+    config = args(tmp_path)
+    config.call_scenarios = True
+    learner = Learner(config)
+    try:
+        learner.state["stage"] = "train"
+        learner.state["experiment"]["trainLimit"] = 168
+        groups = {}
+        for _ in range(168):
+            task = learner.task()
+            name = CALL_SCENARIOS[task["seed"] % 7]
+            assert task["callScenarios"]
+            groups.setdefault(name, set()).add((task["opponent"], task["modelTeam"]))
+            learner.pending.pop(task["id"])
+            learner.state["trainingRounds"] += 1
+        assert len(groups) == 7
+        assert all(len(group) == 7 for group in groups.values())
+        assert groups["self-small"] == groups["partner-large"]
+    finally:
+        learner.lock.unlink(missing_ok=True)
+
+
+def test_call_reports_keep_mirrors_and_do_not_learn_evaluation_rows(tmp_path):
+    report = scenario_reports(
+        {"teacher": [100, 200, -50, -50, 0, 0]},
+        {"teacher": ["self-small"] * 2 + ["partner-large"] * 2 + ["self-small"] * 2},
+    )["teacher"]
+    assert report["self-small"]["pairs"] == 2
+    assert report["self-small"]["mean"] == 75
+    assert report["partner-large"]["mean"] == -50
+    with pytest.raises(ValueError, match="mirrored pair"):
+        scenario_reports({"x": [1, 2]}, {"x": ["self-small", "self-large"]})
+    config = args(tmp_path)
+    config.call_scenarios = True
+    learner = Learner(config)
+    try:
+        learner.state["stage"] = "validation"
+        learner.state["evaluation"] = {
+            "results": {"test": [None] * 4},
+            "scenarios": {"test": [None] * 4},
+            "agreement": {},
+            "callOutcomes": {},
+            "completed": 0,
+            "total": 4,
+            "final": False,
+        }
+        learner.pending[1] = {
+            "kind": "evaluation",
+            "modelTeam": 1,
+            "condition": "test",
+            "index": 0,
+            "seed": 4,
+            "callScenarios": True,
+        }
+        learner.result(
+            {
+                "task": 1,
+                "delta": [0, 200],
+                "rows": None,
+                "callScenario": "partner-large",
+                "callCoverage": {"partner": 3},
+                "callOutcomes": [{"seat": 5, "points": 200, "success": True}],
+            }
+        )
+        evaluation = learner.state["evaluation"]
+        assert evaluation["scenarios"]["test"][0] == "partner-large"
+        assert evaluation["results"]["test"][0] == 200
+        assert evaluation["callOutcomes"]["test"]["ownTeam-200"] == {
+            "calls": 1,
+            "successes": 1,
+        }
+        assert learner.state["callCoverage"]["evaluation"]["partner"] == 3
+        assert (
+            learner.replay.size
+            == learner.anchors.size
+            == learner.state["teacherUpdates"]
+            == 0
+        )
+    finally:
+        learner.lock.unlink(missing_ok=True)
+
+
 def test_profile_arms_start_from_identical_models_optimizers_and_anchors(tmp_path):
     origin = tmp_path / "origin"
     first = Learner(args(origin, profile="control"))
@@ -238,3 +323,8 @@ def test_profile_arms_start_from_identical_models_optimizers_and_anchors(tmp_pat
             torch.testing.assert_close(value, expected[key], rtol=0, atol=0)
     finally:
         second.lock.unlink(missing_ok=True)
+    mismatch = args(tmp_path / "mismatched-curriculum")
+    mismatch.initial = str(origin / "initial.json")
+    mismatch.call_scenarios = True
+    with pytest.raises(ValueError, match="curriculum mismatch"):
+        Learner(mismatch)

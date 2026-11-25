@@ -1,5 +1,10 @@
 // Synthetic trajectories only. No production server or human records are read.
 import net from 'node:net';
+import {
+  callScenario,
+  scenarioDeclaration,
+  callRole,
+} from './call-scenarios.mjs';
 import readline from 'node:readline';
 import { act, botAction, newGame, startRound, team } from '../../src/game.js';
 import { optionsFor, features } from '../dmc/policy.mjs';
@@ -42,6 +47,10 @@ async function play(task) {
     predictionCalls: 0,
   };
   const agreement = { same: 0, total: 0 };
+  const scenario = task.callScenarios
+    ? callScenario(task.seed, task.modelTeam)
+    : null;
+  const callCoverage = { self: 0, partner: 0, opponent: 0, none: 0 };
   let s = startRound(newGame(), deal(task.namespace + ':deck', task.seed));
   const rng = random(task.namespace + ':policy', task.seed),
     history = [],
@@ -75,8 +84,9 @@ async function play(task) {
       (task.modelTeam === null ||
         (team(seat) === task.modelTeam &&
           Math.floor(seat / 2) < task.modelSeats));
-    let action;
-    if (learned && s.phase === 'play') {
+    let action = scenarioDeclaration(s, seat, scenario);
+    if (!action && learned && s.phase === 'play') {
+      callCoverage[callRole(s, seat)]++;
       const featureStarted = performance.now();
       const v = observation(s, seat),
         options = optionsFor(v, seat),
@@ -124,7 +134,7 @@ async function play(task) {
             };
       if (task.kind === 'train' && options.length > 1)
         seen = retain(samples, { row: rows[index], team: team(seat) }, seen);
-    } else
+    } else if (!action)
       action = (
         learned || task.kind === 'warm' ? botAction : opponents[task.opponent]
       )(s, seat);
@@ -176,6 +186,13 @@ async function play(task) {
     rows: rows.length ? encode(rows) : null,
     targets,
     agreement,
+    callCoverage,
+    callScenario: scenario?.name ?? 'none',
+    callOutcomes: s.callResults.map(({ seat, call, success }) => ({
+      seat,
+      points: call,
+      success,
+    })),
     timings: { ...timings, roundMs: performance.now() - roundStarted },
   };
 }

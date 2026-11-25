@@ -1,5 +1,67 @@
 # Project status / resume point
 
+## Score-decline retrospective / declaration curriculum — November25
+
+- Completed a fresh read-only comparison of eight initial/latest frozen models:
+  64 mirrored pairs each,1,024 rounds. Original teacher/student paired declines
+  -158.52/-182.50 points; enhanced teacher -45.86, student +2.42 with CI crossing0.
+  Original teacher nonfinishing partner-overcall rate0%→16.1%, team first-out
+  28.1%→6.3%. These are behavioral findings, not a proven single causal mechanism.
+  Detailed report/limits: research/torch/RETROSPECTIVE.md and committed aggregate
+  research/diagnostics/retrospective-2026-11-25.json. Private snapshots under
+  .research-private/retrospective-2026-11-25; no final-test namespaces opened.
+- Audited65,536 original replay rows: own-call0, partner-call0, opponent-call1,033.
+  Added optional seven-scenario curriculum for own/partner/opponent Small/Large
+  calls and no forced call. Actor applies real legal declarations, uses public
+  call features, scores actual caller-only ±100/±200, and reports scenario scores
+  plus call success. Learns play/pass after calls, NOT whether to declare.
+  Own/partner labels are relative to the first controlled seat; no-forced-call
+  still allows natural opponent calls. See research/torch/CALL_SCENARIOS.md.
+- Full actual MPS pipeline passed14 warm+28 RL rounds, all scenarios; separate
+  interrupted/resumed execution saved at34 and completed exactly168 RL rounds,
+  errors0. Actual recent replay audit837 retained rows: self100/200=73/72,
+  partner100/200=143/143, opponent100/200=166/132. Reservoir overlap excluded.
+  Evaluation cannot enter replay/anchors; new settings/initializers are guarded.
+- New detached learner PID61101, caffeinate61102, four actors61124–61127.
+  .research-private/calls-2026-11-25/launcher.json records exact command; frozen
+  source-v2; output/status.json and checksummed checkpoint.json. The source
+  directory named source is the completed first engineering smoke, NOT the live
+  learner. Never restart it. New run uses1,000 warm rounds, combined replay/anchor,
+  256 validation/1,000 final pairs and original November26 13:46:24 KST deadline.
+  Current local rules/caller-support heuristic also differ from older frozen
+  sources; this is not a single-factor causal comparison or evidence of strength.
+- Latest new-run snapshot: validation, 1000 warm, 0 RL, errors0 (2026-11-25T10:45:12.277681+00:00). Continue initial validation and RL;
+  preserve best weights. Automation24 now monitors all four active experiments
+  hourly, including declaration coverage/scenario scores. Do not repeat final
+  tests or stop the monitor until all four runs finish. Old CPU/GPU/enhanced
+  source and best hashes verified; no existing learner was restarted or changed.
+- Checks passed:168 JS unit+57 UI tests,15 Python tests, ESLint/strict types,
+  Ruff/format/syntax, project formatting and build. No protocol/UI changes in
+  this research patch; no additional Worker integration needed. No deployment.
+  Preserve unrelated UI/server/rule/locale edits and research/strategy files.
+
+## Hourly learning check — November25 19:21 KST
+
+- All three learners and16 actors plus supervisors/caffeinate are alive (23
+  expected processes present). Status timestamps fresh, errors0, no recovery.
+  All frozen-source, committed-checkpoint and best-model hashes verified.
+  No final sets opened; original November26 13:46:24 KST deadline unchanged.
+- CPU cycle50,297/model, +32,759 since18:18 report. Latest validation unchanged;
+  best warm model remains initial -17.66. Old GPU53,939 RL rounds /219,752 updates
+  each, +38,904 rounds /155,616 updates since18:18. New256-pair validation at
+  round45,165 deteriorated further: teacher -202.30 (95% -212.11..-193.20),
+  student -197.32 (95% -206.92..-187.56); best initial -25.04/-17.62 preserved.
+- Enhanced12,082 RL rounds /52,324 updates each (includes4,000 initial warm-up
+  updates), +11,617 rounds since18:41 snapshot. Replay599,208 occupied slots;
+  recent/history overlap, not599,208 unique experiences. Four opponent groups
+  sampled nearly equally;32,000 anchors retained, current anchor loss0.000394.
+  No post-RL validation yet; only initial -20.86/-20.04. Do not infer strength
+  from low anchor loss, slot count or the earlier32-pair pilot.
+- Enhanced timing averages: update30.66ms, inference batch1.40ms, queue3.58ms;
+  actor wait90.7% of summed round time. Parallel waits overlap. Total selected
+  process RSS5.82GiB; swap0 and no thermal/performance warning. No deployment,
+  hyperparameter change or experiment restart. Continue hourly monitoring.
+
 ## Bomb timing / caller support — local fix, not deployed (2026-11-25)
 
 - User emphasized team control, helping a calling teammate, and fewer plays to
