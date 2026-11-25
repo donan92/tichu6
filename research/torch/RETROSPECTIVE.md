@@ -38,7 +38,9 @@ diagnostics score both models against both target sets and label preservation
 agreement as training evidence. A separate end-to-end smoke must pass before
 the full comparison; smoke scores are not improvement evidence. All previous
 team-behavior, initializer, control and teacher-reference gates still apply.
-Original four runs and13:46:24 deadline remain unchanged; no deployment.
+Original four runs and13:46:24 deadline remain unchanged; no deployment. The smoke completed
+with54 independent checks passing, and the unchanged full comparison started
+at07:35 under `incumbent-continuation-2026-11-26`. Its results are pending.
 
 ## Remaining errors isolate bomb preservation — November26 06:29 KST
 

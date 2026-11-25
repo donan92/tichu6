@@ -43,8 +43,20 @@
   `incumbent-continuation-smoke-2026-11-26/{launcher.json,source,study}`:
   112paired decisions+112anchors per lineage, four128-step fits,112 evaluation
   rounds; terminal needs_revision. Smoke checks plumbing, not performance;
-  no settings are changed from those scores. Independent audit pending before
-  full launch. `incumbent_study.py` is the supervisor; original deadline fixed.
+  no settings are changed from those scores. Independent54-check audit passed,
+  47launcher/45study hashes and all model/data/evaluation contracts verified.
+  Derived-feature audits found zero mismatches across1,344 stored rows (896
+  unique pair/anchor rows when repeated labels are counted once).
+- **Full study launched07:35:** private
+  `incumbent-continuation-2026-11-26/{launcher.json,source,study/study.json}`;
+  supervisor87381/caffeinate87382, phase data-84211. Verified running with
+  retained completed source pairs and no log errors. `launch-verification.json`
+  confirms fresh namespace, full4,096/32,000/256/1,000 counts, frozen47/45hashes,
+  identical source to verified smoke, valid two model lineages and deadline.
+  Automation24 updated and ACTIVE for hourly reporting and final review.
+  Next: monitor generation/fit/evaluation from its frozen source, independently
+  audit completed full outputs and reproduce selection. Preserve failed/partial
+  artifacts and all old runs. Do not tune from smoke or interim game results.
 
 ## Continued learning / bomb reserve feature — November26 06:29 KST
 
