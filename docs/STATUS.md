@@ -2,6 +2,13 @@
 
 ## CPU/GPU resource expansion — running (2026-11-25)
 
+- Heartbeat24, November25 15:51 KST: CPU cycle8920 and GPU3,185 RL rounds /
+  16,736 teacher+student updates; both running, errors0. Status timestamps fresh,
+  checkpoint ages7s/20s; all checkpoint and frozen-source hashes verified.
+  Both learners,12 GPU actors and caffeinate processes alive; no thermal warning.
+  Final sets unopened; original deadline unchanged. No recovery or user action
+  needed. Counters are progress, not playing-strength evidence.
+
 - User explicitly requested maximum useful local compute, allowed Python/other
   libraries, then authorized a larger teacher with small-model distillation.
 - Hardware: M4 Max,16 CPU cores (12P+4E),40 GPU cores,64GiB RAM. Original run
