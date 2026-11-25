@@ -11,7 +11,6 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from structure_calibrate import Config, calibrate
 
 from counterfactual_eval import (
     build_tasks,
@@ -22,6 +21,7 @@ from counterfactual_eval import (
 )
 from counterfactual_study import SEEDS, read_json, verify_initial
 from counterfactual_study import SOURCE_FILES as BASE_SOURCES
+from structure_calibrate import Config, calibrate
 from structure_study import select_structure
 from train import CALL_SCENARIOS, atomic, digest
 
@@ -51,7 +51,7 @@ FINISHED = {
 }
 
 
-def verify_matched_calibrations(reports):
+def verify_matched_calibrations(reports, arms=ARMS):
     if len(reports) != 2 or any(not r["complete"] for r in reports):
         raise ValueError("Two complete calibration arms required")
     for key in (
@@ -71,17 +71,20 @@ def verify_matched_calibrations(reports):
         {k: v for k, v in r["contract"].items() if k != "mode"} for r in reports
     ]
     if contracts[0] != contracts[1] or [r["contract"]["mode"] for r in reports] != list(
-        ARMS.values()
+        arms.values()
     ):
         raise ValueError("Only use of the fitted scalar may differ between arms")
-    if reports[0]["residualWeight"] != 0:
+    scalar_key = (
+        "reserveWeight" if next(iter(arms)).startswith("bomb-") else "residualWeight"
+    )
+    if reports[0][scalar_key] != 0:
         raise ValueError("Frozen control must keep a zero residual head")
 
 
-def verify_fixed_control(report, directory):
+def verify_fixed_control(report, directory, control="structure-control"):
     """Duplicate zero-head control is an integrity check, never another sample."""
     for key in ("results", "behaviorGames"):
-        if report[key]["initial"] != report[key]["structure-control"]:
+        if report[key]["initial"] != report[key][control]:
             raise ValueError("Frozen initial and zero-head control differ")
     manifest = read_json(directory / "evaluation-manifest.json")
     snapshot = read_json(directory / "evaluation-snapshot.json")
@@ -95,20 +98,70 @@ def verify_fixed_control(report, directory):
     tasks = build_tasks(manifest["weights"], manifest["namespace"], manifest["pairs"])
     if len(body["records"]) != len(tasks):
         raise ValueError("Incomplete calibration evaluation snapshot")
-    records = {name: [] for name in ("initial", "structure-control")}
+    records = {name: [] for name in ("initial", control)}
     for task, record in zip(tasks, body["records"], strict=True):
         checked = validate_result(record, task)
         if task["model"] in records:
             records[task["model"]].append(
                 {k: v for k, v in checked.items() if k != "task"}
             )
-    if records["initial"] != records["structure-control"]:
+    if records["initial"] != records[control]:
         raise ValueError("Initial and frozen control round records differ")
     return {
         "identical": True,
         "rounds": len(records["initial"]),
         "independentObservations": False,
     }
+
+
+BOMB_SOURCES = (
+    "research/torch/bomb-feature.mjs",
+    "research/torch/bomb-data.mjs",
+    "research/torch/bomb-actor.mjs",
+    "research/torch/bomb_model.py",
+    "research/torch/BOMB_RESERVE_STUDY.md",
+)
+
+
+def calibrated_initial(root, seed, out):
+    """Bind a completed scalar fit without altering it or its warm ancestor."""
+    path = root / f"seed-{seed}-structure-feature/report.json"
+    report = read_json(path)
+    completion = read_json(path.with_name("completion.json"))
+    if (
+        digest(path) != completion["reportHash"]
+        or digest(report["weights"]) != completion["weightsHash"]
+        or report["weightsHash"] != completion["weightsHash"]
+        or report.get("complete") is not True
+        or report.get("baseUnchanged") is not True
+        or report.get("featureMode") != "structure-feature"
+        or report.get("kind") != "frozen-base-training-only-scalar-calibration"
+    ):
+        raise ValueError("Expected an intact completed residual calibration")
+    warm_path = Path(report["contract"]["initial"])
+    if digest(warm_path) != report["initialHash"]:
+        raise ValueError("Calibrated initializer ancestor changed")
+    verify_initial(warm_path, seed)
+    warm = read_json(warm_path)
+    # The old engine and feature mapping must match; the new feature exporter
+    # is allowed to evolve with its own source manifest and parity checks.
+    initial = {
+        **warm,
+        "weights": report["weights"],
+        "weightsHash": report["weightsHash"],
+        "calibrationReport": str(path),
+        "calibrationReportHash": digest(path),
+        "calibrationCompletionHash": digest(path.with_name("completion.json")),
+        "warmInitial": str(warm_path),
+        "warmInitialHash": digest(warm_path),
+    }
+    target = out / f"initial-{seed}.json"
+    if target.exists():
+        if read_json(target) != initial:
+            raise ValueError("Frozen calibrated initializer contract changed")
+    else:
+        atomic(target, initial)
+    return {"path": str(target), "hash": digest(target)}
 
 
 async def run(args):
@@ -130,13 +183,25 @@ async def run_locked(args, out):
         atomic(pointer, state)
 
     try:
-        arms = ARMS
+        bomb = args.family == "bomb"
+        arms = (
+            {f"bomb-{suffix}": f"bomb-{suffix}" for suffix in ("control", "feature")}
+            if bomb
+            else ARMS
+        )
+        control, candidate = arms
+        sources = (*SOURCES, *BOMB_SOURCES) if bomb else SOURCES
         initial = {
-            str(seed): verify_initial(
+            str(seed): calibrated_initial(args.initial_root, seed, out)
+            if bomb
+            else verify_initial(
                 args.initial_root / f"seed-{seed}-control/initial.json", seed
             )
             for seed in SEEDS
         }
+        modes = {"initial": control, **arms}
+        evaluation_options = {"reserve_modes" if bomb else "structure_modes": modes}
+
         node = await asyncio.create_subprocess_exec(
             args.node, "--version", stdout=asyncio.subprocess.PIPE
         )
@@ -144,7 +209,9 @@ async def run_locked(args, out):
         if node.returncode:
             raise ValueError("Node version check failed")
         settings = {
-            "comparison": "frozen-base-residual-calibration",
+            "comparison": "frozen-calibrated-bomb-reserve"
+            if bomb
+            else "frozen-base-residual-calibration",
             "arms": arms,
             "initial": initial,
             "groups": args.groups,
@@ -152,7 +219,7 @@ async def run_locked(args, out):
             "confirmationPairs": args.confirmation_pairs,
             "device": args.device,
             "deadline": args.deadline,
-            "sourceHashes": {p: digest(p) for p in SOURCES},
+            "sourceHashes": {p: digest(p) for p in sources},
             "runtime": {
                 "python": platform.python_version(),
                 "torch": torch.__version__,
@@ -169,7 +236,8 @@ async def run_locked(args, out):
             if args.resume:
                 raise ValueError("No study to resume")
             manifest = {
-                "namespace": "six-t-calibration-" + str(uuid.uuid4()),
+                "namespace": ("six-t-bomb-reserve-" if bomb else "six-t-calibration-")
+                + str(uuid.uuid4()),
                 "settings": settings,
             }
             atomic(manifest_path, manifest)
@@ -193,7 +261,9 @@ async def run_locked(args, out):
                 return
             command = [
                 args.node,
-                "research/torch/structure-data.mjs",
+                "research/torch/bomb-data.mjs"
+                if bomb
+                else "research/torch/structure-data.mjs",
                 "--out",
                 str(dataset),
                 "--namespace",
@@ -260,7 +330,7 @@ async def run_locked(args, out):
                     raise ValueError("Missing declaration contexts")
                 fits.append(report)
                 weights[label] = Path(report["weights"])
-            verify_matched_calibrations(fits)
+            verify_matched_calibrations(fits, arms)
             progress(phase=f"development-{seed}")
             reports.append(
                 await evaluate(
@@ -269,7 +339,7 @@ async def run_locked(args, out):
                     namespace + f":development:{seed}",
                     args.pairs,
                     args.node,
-                    structure_modes={"initial": "structure-control", **arms},
+                    **evaluation_options,
                     teacher_reference=True,
                 )
             )
@@ -277,13 +347,13 @@ async def run_locked(args, out):
                 {
                     "seed": seed,
                     **verify_fixed_control(
-                        reports[-1], out / f"seed-{seed}-evaluation"
+                        reports[-1], out / f"seed-{seed}-evaluation", control
                     ),
                 }
             )
             atomic(out / "control-integrity.json", integrity)
             weight_sets.append(weights)
-        selected = select_structure(reports)
+        selected = select_structure(reports, control, candidate)
         atomic(out / "selection.json", selected)
         progress(selection=selected)
         if not selected["eligible"]:
@@ -299,12 +369,14 @@ async def run_locked(args, out):
                     namespace + f":independent-confirmation:{seed}",
                     args.confirmation_pairs,
                     args.node,
-                    structure_modes={"initial": "structure-control", **arms},
+                    **evaluation_options,
                     teacher_reference=True,
                 )
             )
-            verify_fixed_control(confirmations[-1], out / f"seed-{seed}-confirmation")
-        confirmed = select_structure(confirmations)
+            verify_fixed_control(
+                confirmations[-1], out / f"seed-{seed}-confirmation", control
+            )
+        confirmed = select_structure(confirmations, control, candidate)
         atomic(out / "confirmation.json", confirmed)
         progress(
             status="confirmation_passed_review_required"
@@ -325,6 +397,7 @@ def parser():
     p.add_argument("--deadline", required=True, type=float)
     p.add_argument("--node", default="node")
     p.add_argument("--device", choices=("cpu", "mps"), default="mps")
+    p.add_argument("--family", choices=("structure", "bomb"), default="structure")
     p.add_argument("--groups", type=int, default=4096)
     p.add_argument("--pairs", type=int, default=256)
     p.add_argument("--confirmation-pairs", type=int, default=1000)

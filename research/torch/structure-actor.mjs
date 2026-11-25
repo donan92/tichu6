@@ -23,8 +23,13 @@ import { appendStructure } from './structure-feature.mjs';
 const encode = (rows) =>
   Buffer.from(Float32Array.from(rows.flat()).buffer).toString('base64');
 
-export async function playStructureRound(task, predict) {
+export async function playStructureRound(
+  task,
+  predict,
+  augment = appendStructure,
+) {
   if (
+    typeof augment !== 'function' ||
     task.kind !== 'evaluation' ||
     ![0, 1].includes(task.modelTeam) ||
     !Number.isInteger(task.modelSeats) ||
@@ -70,7 +75,7 @@ export async function playStructureRound(task, predict) {
       const visible = observation(state, seat);
       const options = optionsFor(visible, seat);
       if (!options.length) throw Error('No legal model actions');
-      const rows = appendStructure(
+      const rows = augment(
         options.map((option) => features(visible, seat, option, history)),
       );
       const example = imitationExample(
@@ -149,7 +154,7 @@ export async function playStructureRound(task, predict) {
   };
 }
 
-async function main() {
+export async function runStructureActor(playRound = playStructureRound) {
   const socket = net.createConnection(process.argv[2]);
   const actor = Number(process.argv[3]);
   const waiting = [];
@@ -180,7 +185,7 @@ async function main() {
         await new Promise((r) => setTimeout(r, 100));
         continue;
       }
-      await rpc(await playStructureRound(task, rpc));
+      await rpc(await playRound(task, rpc));
     }
     socket.end();
   } catch (error) {
@@ -194,4 +199,4 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 )
-  await main();
+  await runStructureActor();

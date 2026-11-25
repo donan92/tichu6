@@ -48,8 +48,16 @@ class FitConfig:
 
 def load_dataset(path, namespace, feature_mode="base"):
     """Keep each complete option set and split only by original source round."""
-    validate_feature_mode(feature_mode)
-    dimension = FEATURES if feature_mode == "base" else STRUCTURE_FEATURES
+    bomb = feature_mode in ("bomb-control", "bomb-feature")
+    if not bomb:
+        validate_feature_mode(feature_mode)
+    dimension = (
+        STRUCTURE_FEATURES + 1
+        if bomb
+        else FEATURES
+        if feature_mode == "base"
+        else STRUCTURE_FEATURES
+    )
     path = Path(path)
     if path.stat().st_size > 500 * 1024 * 1024:
         raise ValueError("Imitation dataset exceeds size bound")
@@ -95,9 +103,13 @@ def load_dataset(path, namespace, feature_mode="base"):
             ):
                 raise ValueError("Invalid imitation options or teacher index")
             if feature_mode != "base":
-                phi = np.asarray([row[-1] for row in item["rows"]], dtype=np.float64)
+                phi = np.asarray(
+                    [row[FEATURES] for row in item["rows"]], dtype=np.float64
+                )
                 if np.any((phi < 0) | (phi > 1)):
                     raise ValueError("Residual cost must be in [0, 1]")
+                if bomb and any(row[-1] not in (0, 1) for row in item["rows"]):
+                    raise ValueError("Bomb reserve must be binary")
             # Physical duplicate cards must be canonicalized before labelling.
             # Identical model inputs cannot carry opposing teacher/negative labels.
             rows[rows == 0] = 0.0  # Treat +0 and -0 as the same model input.
@@ -105,10 +117,10 @@ def load_dataset(path, namespace, feature_mode="base"):
             for row in rows:
                 key = row[:FEATURES].tobytes()
                 if key in seen:
-                    if feature_mode != "base" and seen[key] != row[-1]:
+                    if feature_mode != "base" and seen[key] != tuple(row[FEATURES:]):
                         raise ValueError("Inconsistent residual cost for base aliases")
                     raise ValueError("Duplicate option features must be canonicalized")
-                seen[key] = row[-1]
+                seen[key] = tuple(row[FEATURES:])
             groups.append(rows)
             teachers.append(teacher)
             ids.append(round_id)

@@ -53,6 +53,13 @@ STRUCTURE_SOURCES = (
 )
 
 
+BOMB_SOURCES = (
+    "research/torch/bomb-feature.mjs",
+    "research/torch/bomb-actor.mjs",
+    "research/torch/bomb_model.py",
+)
+
+
 def checksum(value):
     return hashlib.sha256(
         json.dumps(
@@ -264,8 +271,14 @@ class EvaluationState:
         }
 
 
-def predict(net, encoded, *, structure=False):
-    if structure:
+def predict(net, encoded, *, structure=False, reserve=False):
+    if structure and reserve:
+        raise ValueError("Feature decoder modes are mutually exclusive")
+    if reserve:
+        from bomb_model import decode_bomb_rows
+
+        rows = decode_bomb_rows(encoded)
+    elif structure:
         from structure_model import decode_structure_rows
 
         rows = decode_structure_rows(encoded)
@@ -306,6 +319,7 @@ async def evaluate(
     *,
     timeout=1800.0,
     structure_modes=None,
+    reserve_modes=None,
     teacher_reference=False,
 ):
     """Evaluate fixed students on paired development decks; resume identical inputs."""
@@ -313,7 +327,20 @@ async def evaluate(
         raise ValueError("Invalid evaluation model names")
     if type(teacher_reference) is not bool:
         raise ValueError("Invalid teacher reference flag")
-    if structure_modes is not None:
+    if structure_modes is not None and reserve_modes is not None:
+        raise ValueError("Evaluation feature modes are mutually exclusive")
+    if reserve_modes is not None:
+        if (
+            not isinstance(reserve_modes, dict)
+            or set(reserve_modes) != set(weights)
+            or any(
+                mode not in ("bomb-control", "bomb-feature")
+                for mode in reserve_modes.values()
+            )
+            or "teacher-reference" in weights
+        ):
+            raise ValueError("Bomb evaluation requires an explicit mode per model")
+    elif structure_modes is not None:
         if (
             not isinstance(structure_modes, dict)
             or set(structure_modes) != set(weights)
@@ -360,7 +387,12 @@ async def evaluate(
                 name: digest(name)
                 for name in (
                     *SOURCES,
-                    *(STRUCTURE_SOURCES if structure_modes is not None else ()),
+                    *(
+                        STRUCTURE_SOURCES
+                        if structure_modes is not None or reserve_modes is not None
+                        else ()
+                    ),
+                    *(BOMB_SOURCES if reserve_modes is not None else ()),
                 )
             },
             "runtime": {
@@ -374,6 +406,9 @@ async def evaluate(
             "opponents": ["baseline", "production", "calls"],
             "callScenarios": list(CALL_SCENARIOS),
         }
+        if reserve_modes is not None:
+            manifest["reserveModes"] = reserve_modes
+            manifest["teacherReference"] = teacher_reference
         if structure_modes is not None:
             manifest["structureModes"] = structure_modes
             manifest["teacherReference"] = teacher_reference
@@ -382,7 +417,7 @@ async def evaluate(
                 "kind": "frozen-teacher-choice-with-common-learner-action-adapter"
             }
         tasks = build_tasks(manifest["weights"], namespace, pairs)
-        if structure_modes is not None:
+        if structure_modes is not None or reserve_modes is not None:
             for task in tasks:
                 task["teacherReference"] = task["model"] == "teacher-reference"
         state = EvaluationState(out, manifest, tasks)
@@ -391,7 +426,14 @@ async def evaluate(
             atomic(out / "evaluation-report.json", report)
             return report
         torch.set_num_threads(2)
-        if structure_modes is not None:
+        if reserve_modes is not None:
+            from bomb_model import load_bomb_student
+
+            nets = {
+                name: load_bomb_student(path, reserve_modes[name])
+                for name, path in weights.items()
+            }
+        elif structure_modes is not None:
             from structure_model import load_structure_student
 
             nets = {
@@ -440,6 +482,7 @@ async def evaluate(
                             nets[task["model"]],
                             message["rows"],
                             structure=structure_modes is not None,
+                            reserve=reserve_modes is not None,
                         )
                     elif kind == "result":
                         state.accept(writer, message)
@@ -471,7 +514,9 @@ async def evaluate(
                         processes.append(
                             await asyncio.create_subprocess_exec(
                                 node,
-                                "research/torch/structure-actor.mjs"
+                                "research/torch/bomb-actor.mjs"
+                                if reserve_modes is not None
+                                else "research/torch/structure-actor.mjs"
                                 if structure_modes is not None
                                 else "research/torch/actor.mjs",
                                 socket,

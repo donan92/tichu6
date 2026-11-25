@@ -1,5 +1,60 @@
 # Project status / resume point
 
+## Continued learning / bomb reserve feature — November26 06:29 KST
+
+- User asked to keep learning. Original four frozen runs remain healthy.06:28
+  audit:29/29 processes,57 source hashes and all checkpoint/best hashes valid,
+  errors0, RSS7.39GiB, swap0/no thermal warnings. CPU394,480 cycles/model, original
+  GPU376,425 RL rounds, enhanced161,276, calls169,410. Latest validations and
+  preserved bests unchanged from06:13; all original final sets remain unopened.
+- Completed residual calibration is recorded in67fe414. Its learning-relative
+  improvement is+25.52 (95%11.41..40.00), but teacher reference remains42.59 points
+  better, so no confirmation/deployment. The next diagnosis used **training-only**
+  source decisions; heldout summaries stayed separate. About69% of remaining
+  teacher disagreements have identical residual-play phi and cannot be fixed
+  by further rescaling that same coefficient.
+- A specific bomb issue supports one bounded feature test: teacher retains a
+  bomb while model loses it in208/210 decisions versus reverse4/5; teacher
+  pass/model bomb105 per seed all outside opponent<=2-card urgency. Only32/28
+  equal-phi errors are separated, so this is not a general fix.139 currently
+  correct teacher-matching decisions also consume a bomb: no fixed prohibition
+  or positive-sign constraint. Evidence is private calibration study's
+  `residual-error-diagnostic.json`; protocol `research/torch/BOMB_RESERVE_STUDY.md`.
+- **Active new study:** `.research-private/bomb-reserve-2026-11-26/`,
+  `launcher.json`, frozen `source`, output `study`, pointer `study/study.json`.
+  Supervisor57764/caffeinate57765; actual child/evaluation phase from pointer.
+  Fresh4,096 groups and4,096 mirrored development games; original deadline
+  November26 13:46:24 KST. Do not duplicate or restart completed studies.
+- Freeze the complete previous222-input calibrated model, including its learned
+  residual coefficient. Append one binary feature: any legal bomb in the own
+  remaining hand (ordinary rank>=4 exact-four subset or five distinct same-suit
+  consecutive ranks; no specials). Fit only new scalar with unchanged exact
+  training-only expected hinge; zero-head matched control. No manual penalty,
+  learning-rate choice or refit of old weights. All previous score/team/reference
+  gates and independent confirmation requirements remain. This is initializer
+  repair, not evidence that pure imitation exceeds its teacher.
+- Generic fitter/driver/evaluator reuse explicit bomb modes, preserving prior
+  defaults. Review caught an upstream-artifact revalidation gap; fixed and
+  tested checks now bind previous report/completion/warm ancestor at entry,
+  completed resume and before publication. Frozen application source copies
+  exclude concurrent audio/UI/server changes; no production deployment.
+- Validation:129 Python,207 JS+72 UI, Ruff/format/syntax and npm check/build/format
+  passed. Local socket test needed permission and then passed. Actual MPS smoke
+  at `bomb-reserve-smoke-2026-11-26/` completed112 groups/four fits/112 games;
+  independent audit verified41 launcher/39 study hashes, all762 feature rows,
+  whole prior tensors/coefficients and identical initial/control records.
+- Read-only actual MPS parity at `bomb-parity-2026-11-26/actual-mps/summary.json`:
+  old222/new223 zero-head policy match across28 games/1,818 decisions/6,728 rows,
+  GPU scores/transcripts/results exactly. Nonzero formula probe error0. Previous
+  full training21,743 coefficient terms and exact solver output also match the
+  frozen predecessor. Probe coefficient is not a fitted candidate or tuning.
+- Next: independently audit the new completed result and its team/reference
+  gates. Preserve any failure and diagnose over-conservative bombing/finishing,
+  not only imitation accuracy. After this specific repair, prioritize a reviewed
+  outcome-based improvement hypothesis from the stronger frozen initializer
+  rather than indefinitely adding teacher rules. No unregistered extra experiment
+  or automatic promotion. Automation24 remains active through original finals.
+
 ## Continued learning / frozen-base scalar calibration — November26 06:18 KST
 
 - User asked to continue. Original four frozen learners remain healthy and

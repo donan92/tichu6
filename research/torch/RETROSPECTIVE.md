@@ -1,5 +1,39 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Remaining errors isolate bomb preservation — November26 06:29 KST
+
+The previous scalar improves the learner, but its training-only remaining-error
+analysis finds 935/951 teacher disagreements; 645/651 have exactly equal
+residual-play phi. Further scaling that coefficient cannot distinguish those
+alternatives. Heldout diagnostics are separate and did not select this next
+hypothesis. The evidence uses 3,288 decisions from 824 source rounds, not
+independent per-decision performance trials.
+
+A specific tactical regression is measurable: the calibrated model spends a
+bomb when the teacher passes on 105 nonurgent states per seed, and preserves
+no remaining bomb where the teacher preserves one on 208/210 states, versus
+the reverse on 4/5. A nonbomb move destroys the last bomb while the teacher
+preserves one on 72/69 states. This feature distinguishes only 32/28 of the
+same-phi disagreements, so it cannot resolve the larger representation ceiling.
+Moreover, 139 already correct choices per seed consume a bomb despite an
+available preserving alternative. More preservation is not always better.
+
+The next [preregistered comparison](BOMB_RESERVE_STUDY.md) therefore freezes the
+entire improved policy and learns only one binary remaining-bomb coefficient
+from fresh data, without a hand-selected sign or penalty. It retains every
+actual-game, missed-finish, partner-support and teacher-reference gate. Full
+base/old-head preservation and zero-head compatibility passed actual MPS
+verification; an upstream provenance gap found in review was repaired before
+launch. The full run is separate from the completed 112-game smoke.
+
+Teacher imitation is useful for building a better learned initializer but
+cannot generally establish a policy stronger than its own reference. After
+this measured defect is tested, prefer a separately reviewed outcome-based
+improvement from the stronger initializer rather than an endless sequence of
+teacher-rule additions. Do not weaken the reference gate or tune a coefficient
+on the opened game outcomes. Original long runs and the 13:46:24 deadline stay
+unchanged.
+
 ## Frozen-base calibration improves learning, still trails reference — November26 06:12 KST
 
 The training-only scalar experiment completed all 4,096 games. Keeping the warm

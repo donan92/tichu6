@@ -12,7 +12,7 @@ const SPECIALS = [
   ['dragon', 16],
 ];
 
-function remainingHand(row) {
+export function remainingHand(row) {
   if (
     !Array.isArray(row) ||
     row.length !== BASE_FEATURE_COUNT ||

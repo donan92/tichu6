@@ -66,18 +66,23 @@ def verify_matched_fits(reports):
         raise ValueError("Structure comparison requires the random-negative objective")
 
 
-def select_structure(reports):
+def select_structure(
+    reports, control="structure-control", candidate="structure-feature"
+):
     """A learned gain must also beat the same-adapter frozen teacher reference."""
-    selected = selection(reports, *ARMS)
+    selected = selection(reports, control, candidate)
     changes, seed_means = [], []
     for report in reports:
-        candidate, reference = (
+        candidate_scores, reference = (
             np.asarray(report["results"][name], dtype=float).reshape(-1, 2)
-            for name in ("structure-feature", "teacher-reference")
+            for name in (candidate, "teacher-reference")
         )
-        if candidate.shape != reference.shape or not np.isfinite(reference).all():
+        if (
+            candidate_scores.shape != reference.shape
+            or not np.isfinite(reference).all()
+        ):
             raise ValueError("Unmatched or nonfinite teacher reference")
-        difference = candidate - reference
+        difference = candidate_scores - reference
         changes.append(difference)
         seed_means.append(float(difference.mean()))
     reference_result = summary(np.concatenate(changes))

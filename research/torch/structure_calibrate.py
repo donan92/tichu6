@@ -186,6 +186,41 @@ def tensor_state_hash(state):
     return result.hexdigest()
 
 
+def verify_calibrated_ancestor(initial):
+    """Keep a bomb initializer bound to the complete immutable upstream fit."""
+    report_path = Path(initial["calibrationReport"])
+    completion_path = report_path.with_name("completion.json")
+    warm_path = Path(initial["warmInitial"])
+    for path, expected in (
+        (report_path, initial["calibrationReportHash"]),
+        (completion_path, initial["calibrationCompletionHash"]),
+        (warm_path, initial["warmInitialHash"]),
+    ):
+        if digest(path) != expected:
+            raise ValueError("Calibrated ancestor checksum changed")
+    report, completion, warm = (
+        json.loads(path.read_text())
+        for path in (report_path, completion_path, warm_path)
+    )
+    if (
+        report.get("complete") is not True
+        or report.get("baseUnchanged") is not True
+        or report.get("featureMode") != "structure-feature"
+        or report.get("kind") != "frozen-base-training-only-scalar-calibration"
+        or report["contract"]["initial"] != str(warm_path)
+        or report["initialHash"] != initial["warmInitialHash"]
+        or completion["reportHash"] != initial["calibrationReportHash"]
+        or completion["weightsHash"] != initial["weightsHash"]
+        or report["weightsHash"] != initial["weightsHash"]
+        or report["weights"] != initial["weights"]
+        or any(warm[key] != initial[key] for key in ("anchors", "anchorsHash"))
+        or any(
+            digest(warm[key]) != warm[key + "Hash"] for key in ("weights", "anchors")
+        )
+    ):
+        raise ValueError("Calibrated ancestor contract changed")
+
+
 def coefficients(network, data, deadline):
     """Only training groups contribute to the scalar objective or selection."""
     arrays = [[], [], []]
@@ -198,7 +233,7 @@ def coefficients(network, data, deadline):
             lengths = [len(row) for row in rows]
             scores = (
                 network.base(
-                    torch.from_numpy(np.concatenate(rows)[:, :221]).to(
+                    torch.from_numpy(np.concatenate(rows)[:, :-1]).to(
                         next(network.parameters()).device
                     )
                 )
@@ -262,6 +297,8 @@ def calibrate(config):
     if config.mode not in (
         "structure-control",
         "structure-feature",
+        "bomb-control",
+        "bomb-feature",
     ) or config.device not in ("cpu", "mps"):
         raise ValueError("Invalid calibration mode or device")
     if (
@@ -278,6 +315,7 @@ def calibrate(config):
 
 
 def _calibrate(config, out):
+    bomb = config.mode.startswith("bomb-")
     sources = (
         "structure_calibrate.py",
         "structure_model.py",
@@ -287,7 +325,11 @@ def _calibrate(config, out):
         "experience.py",
         "train.py",
     )
+    if bomb:
+        sources = (*sources, "bomb_model.py")
     initial = json.loads(Path(config.initial).read_text())
+    if bomb:
+        verify_calibrated_ancestor(initial)
     for name in ("weights", "anchors"):
         if digest(initial[name]) != initial[name + "Hash"]:
             raise ValueError("Initial artifact checksum mismatch")
@@ -352,9 +394,16 @@ def _calibrate(config, out):
         if config.device == "mps" and not torch.backends.mps.is_available():
             raise RuntimeError("Metal GPU unavailable; refusing silent fallback")
         torch.set_num_threads(2)
-        network = load_structure_student(
-            initial["weights"], config.mode, device=config.device
-        )
+        if bomb:
+            from bomb_model import load_bomb_student
+
+            network = load_bomb_student(
+                initial["weights"], config.mode, device=config.device
+            )
+        else:
+            network = load_structure_student(
+                initial["weights"], config.mode, device=config.device
+            )
         before = tensor_state_hash(network.base.state_dict())
         a, b, weights = coefficients(network, data, config.deadline)
         coefficient_hash = hashlib.sha256(
@@ -363,12 +412,13 @@ def _calibrate(config, out):
         check_deadline(config.deadline)
         solution = (
             solve_hinge(a, b, weights, deadline=config.deadline)
-            if config.mode == "structure-feature"
+            if config.mode.endswith("-feature")
             else None
         )
         value = solution["float32Weight"] if solution else 0.0
         with torch.no_grad():
-            network.residual_weight.fill_(value)
+            scalar = network.reserve_weight if bomb else network.residual_weight
+            scalar.fill_(value)
         diagnostics = _diagnostics(network, data, config.deadline)
         after = tensor_state_hash(network.base.state_dict())
         if before != after:
@@ -381,7 +431,9 @@ def _calibrate(config, out):
         report = {
             "complete": True,
             "status": "complete",
-            "kind": "frozen-base-training-only-scalar-calibration",
+            "kind": "frozen-calibrated-base-bomb-reserve"
+            if bomb
+            else "frozen-base-training-only-scalar-calibration",
             "weights": str(out / "weights.pt"),
             "weightsHash": digest(pending),
             "datasetHash": data["hash"],
@@ -390,7 +442,7 @@ def _calibrate(config, out):
             "baseUnchanged": True,
             "coefficientHash": coefficient_hash,
             "coefficientTerms": len(a),
-            "residualWeight": value,
+            "reserveWeight" if bomb else "residualWeight": value,
             "featureMode": config.mode,
             "solver": solution,
             "zeroWeightObjective": hinge_objective(a, b, weights, 0.0),
@@ -422,6 +474,8 @@ def _calibrate(config, out):
             )
         ):
             raise ValueError("Calibration inputs changed before publication")
+        if bomb:
+            verify_calibrated_ancestor(initial)
         check_deadline(config.deadline)
         pending.replace(out / "weights.pt")
         atomic(out / "report.json", report)
