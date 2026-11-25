@@ -2,6 +2,16 @@
 
 ## CPU/GPU resource expansion — running (2026-11-25)
 
+- User check-in November25 17:08 KST: CPU13,565 updates/model (81,390 total),
+  GPU9,192 RL rounds,40,764 updates each for teacher/student; both running/errors0.
+  Latest256-pair mixed-opponent validation deteriorated: teacher -25.04→-173.34,
+  student -17.62→-158.87 mean round margin after8,770 RL rounds. Warm CPU arms
+  also fell below their initial imitation checkpoints. Best checkpoints retained;
+  lower loss is not improved playing strength. No parameter changes or deployment.
+- User explicitly requested hourly reports. Heartbeat24 changed from two-hour
+  to hourly, unmuted; report routine progress and score changes each hour, and
+  delete the monitor once both final evaluations are complete. Deadline unchanged.
+
 - Heartbeat24, November25 15:51 KST: CPU cycle8920 and GPU3,185 RL rounds /
   16,736 teacher+student updates; both running, errors0. Status timestamps fresh,
   checkpoint ages7s/20s; all checkpoint and frozen-source hashes verified.
