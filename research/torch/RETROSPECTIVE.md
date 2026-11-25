@@ -1,5 +1,35 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## CPU recovery and algorithm attribution — November26 08:06 KST
+
+CPU validation444,233 improves the mean of the three warm models from-8.18
+to-6.98 and random models from-10.85 to-4.33. Three individual models set new
+validation bests: random522,warm522,random633. Warm411 declines, so this is not
+consistent improvement across all seeds. These are already-used development
+decks and checkpoint selection, not final generalization evidence. Earlier
+summaries that grouped every original run as below an initial best were too
+broad: the three GPU families retain their initial bests, while CPU bests are
+intermediate checkpoints. All best artifacts and unopened final sets remain
+preserved. Calls student validation falls another3.59 points; no performance
+gain is established for that experiment.
+
+The user asked about DeepMind's game-learning method without yet identifying
+the specific work. The implemented action-value learners primarily follow the
+[DouZero/DMC reference](https://proceedings.mlr.press/v139/zha21a.html), adapted
+with heuristic warm-up, replay/preservation and separate teacher distillation.
+Self-play alone does not make them AlphaZero. The current implementation does
+not contain [AlphaZero's neural policy/value-guided MCTS and search-generated
+policy targets](https://github.com/google-deepmind/open_spiel/blob/master/docs/alpha_zero.md).
+Its counterfactual branches generate paired training targets; they are not a
+runtime search tree. The larger MLP's parameter count does not close that gap.
+
+For hidden-information games, [DeepNash](https://deepmind.google/blog/mastering-stratego-the-classic-game-of-imperfect-information/)
+provides a distinct model-free game-theoretic approach. It is literature to
+evaluate, not an algorithm already implemented here. A two-player method's
+results cannot be transferred directly to six seats whose three teammates have
+separate private observations. The current study's protocol and deadline stay
+unchanged while the user's intended reference is clarified.
+
 ## Outcome labels depend on the continuation — November26 07:32 KST
 
 A bounded read-only audit of the complete223 incumbent found11 strict

@@ -1,5 +1,54 @@
 # Project status / resume point
 
+## Hourly training review and method clarification — November26 08:06 KST
+
+- Latest original-run audit `monitor/2026-11-26-0805.json`:29/29 processes,
+  57 source hashes and every checkpoint/best hash valid, errors0, RSS7.34GiB,
+  swap0/no thermal warning. CPU444,572 cycles/model, originalGPU424,522 RL,
+  enhanced183,291, calls195,418. Original finals remain unopened;13:46:24 KST
+  generation/update deadline unchanged.
+- **New CPU validation444,233:** warm means -11.21094/-2.01172/-7.71484
+  (411/522/633), average-6.97917 versus prior-8.18359. Random means
+  -1.23047/-7.81250/-3.94531, average-4.32943 versus prior-10.84635.
+  random522,warm522,random633 set new per-model validation bests, with valid
+  updated best hashes. Other bests remain preserved. These are development
+  checkpoint-selection observations, not sealed-test or superiority evidence.
+- Correction: prior summaries saying all original runs remain below an initial
+  best were too broad. The three GPU families retain initial bests; CPU bests
+  were already intermediate checkpoints and three now improve again. Do not
+  repeat the all-model initial-best claim. CPU warm411 regressed in this latest
+  cycle, so the average recovery is not a consistent gain across all seeds.
+- New calls validation192,835:teacher-233.45703/student-140.56641 versus prior
+  -233.55469/-136.97266;changes+0.09766/-3.59375 are descriptive, not significant
+  improvement. OriginalGPU-195.54688/-182.50 and enhanced-166.64063/-74.51172
+  unchanged. All three GPU best checkpoints remain at their initial validation.
+- Full continuation study remains healthy, supervisor87381/caffeinate87382,
+  Node87398. `progress-audit-0803.json` verifies47 frozen and31 generation-source
+  hashes, ancestor artifacts and journal schema/bounds. First seed completed
+  all4,096 paired examples/1,024 source rounds;21,796/32,000 preservation anchors
+  at08:03:46, then25,532/32,000 at08:05:38. Current phase remains data-84211
+  until anchors, validation and publication finish. No fitting uses partials.
+- Recent anchor throughput32.94/sec; first data roughly5minutes remaining at
+  08:03:46, projected remaining two-seed data about38minutes excluding fitting/
+  evaluation. This is a local-rate estimate, not a deadline guarantee. New
+  process group uses~0.389GiB and~100% one-core-equivalent CPU, mainly Node83.9%.
+  No evidence currently justifies changing frozen serial settings or restarting.
+- Deadline review confirms generation checks on Node turns and Python I/O, and
+  each fitting step checks wall time before starting. Bounded in-flight update
+  completion/checkpoint and already prepared evaluation/read-only diagnostics
+  may finish after deadline by explicit protocol. This is not a timeout defect.
+- User asked whether the DeepMind method is implemented. Exact referenced work
+  remains unspecified; clarification requested. Explained AlphaZero comparison:
+  current DMC-inspired self-play/action-value learning and teacher distillation
+  do not implement its policy/value-guided MCTS and search-policy training loop.
+  The current counterfactual paired continuations are not MCTS. DeepNash's
+  imperfect-information approach is relevant literature, not an implemented
+  algorithm or proof of suitability for decentralized three-player teams.
+- Next: retain running study unchanged, audit completed data/fits/development
+  results and recompute all gates. Do not tune from partial outcomes. Follow the
+  user's specific DeepMind reference when supplied; no new algorithm launch is
+  implied by the question. Automation24 stays ACTIVE for hourly reports/finals.
+
 ## Continued learning / matched incumbent continuation — November26 07:35 KST
 
 - User asked to continue training. Original four immutable runs remain active
