@@ -73,7 +73,8 @@ versus random-alternative strata, and original deal clusters visible. Report
 runtime/branch completion and any errors. No result threshold selects a learning
 rate, head size, loss, scalar, checkpoint or model.
 
-The probe has only seven original deal clusters per model, correlated decisions,
+The probe has only seven original deal clusters per model, shared across the
+two lineages rather than independent replicated deals, and correlated decisions,
 a restricted action pair and one deterministic hidden-world realization per
 source state. A positive alternative outcome is not a generally observable
 improvement, and hindsight choice of the better branch is not an implementable
