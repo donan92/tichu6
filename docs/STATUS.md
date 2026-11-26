@@ -1,5 +1,76 @@
 # Project status / resume point
 
+## Margin result / initial-gap anchor comparison — November26 11:18 KST
+
+- Original-run audit `monitor/2026-11-26-1115.json`:29/29 processes,57 source
+  hashes and all checkpoint/best hashes valid, errors0, RSS7.34GiB, swap0/no
+  thermal warning. CPU541,048 cycles/model, originalGPU517,867 RL rounds,
+  enhanced225,909, calls246,287. Original final sets remain unopened and the
+  generation/update deadline remains November26 13:46:24 KST (1795668384.678).
+- New originalGPU validation515,656:teacher-183.47656/student-178.08594,
+  descriptive changes-1.99219/+5.83984 versus the prior validation. Enhanced
+  validation220,598:teacher-175.07813/student-89.06250, changes-6.73828/-5.35156.
+  CPU and calls validation remain as reported10:06. GPU bests stay initial;
+  CPU bests remain intermediate. No consistent improvement is established.
+- Study12 `margin-preservation-2026-11-26` completed10:30:31 `needs_revision`.
+  Candidate vs initial+2.51953 (paired95% -9.78735..14.88281), seeds+8.69141/
+  -3.65234; vs control+9.43359 (-0.71606..19.52295); vs teacher-29.51172
+  (-42.49097..-15.94702). Missed-finish+2.14693pp in84211 exceeds the unchanged
+  2pp guard. No confirmation/deployment; preserve completed outputs, no restart.
+- Full independent audit reproduces48/46 source hashes, initial ancestry,
+  shared target/anchor contracts,128-step RNG and fixed heads,144,384 unique
+  derived rows and4,096 games. Separate full-data-verification.json covers
+  all160,768 stored rows including duplicated labels; zero feature mismatches.
+  Wider heldout gaps did not give consistent ordering gains, and the candidate
+  heldout hinge loss exceeds initial in both seeds. Training-pair finish choices
+  remain136/159 and128/150, so they cannot explain the gameplay guard causally.
+- Training-only anchor diagnosis shows fixed0.1 margin pressure despite correct
+  initial ordering on14,148/32,000 (44.2125%) and14,568/32,000 (45.525%) pairs.
+  Mean anchor loss can fall while1,161/1,148 rankings reverse. Evidence:
+  study12/anchor-margin-pressure.json and train-strategy-diagnostic.json.
+  Private `margin-optimizer-diagnostic-2026-11-26/{summary,anchor-summary}.json`
+  binds all-training CPU gradients and eight same-initial-state Adam probes.
+  Weighted anchor/outcome norm ratios1.818/1.404; cosines-.07945/+.07082 are
+  mostly orthogonal, not consistently conflicting. These are not MPS update
+  trajectories or proof of failure causation. Adam reset lacks supporting
+  evidence and is not applied; full reset could enlarge initial steps5-6times.
+- New protocol `research/torch/ANCHOR_MARGIN_STUDY.md` committedc21a139 before
+  generation. Only anchor target changes: fixed.1 versus min(.1, original full223
+  gap), with identical relative-hinge outcome loss, coefficient.25, original
+  Adam,128steps/batch256/sampler917 and fresh4096pairs/32000anchors per seed.
+  Reduced penalty on low-gap pairs is intentional and may weaken retention;
+  do not describe it as unchanged strength or guaranteed improvement.
+- Implementation uses an independent frozen copy of the verified initializer
+  before resumed weights load; it consumes no RNG and is outside the optimizer.
+  Group current/reference gaps first for exact zero initial loss/gradients.
+  No zero clamp or epsilon; report negative/tied reference gaps and enforce the
+  existing order tolerance. Candidate reference metadata is independently bound
+  to initializer, MLP, heads, data and device before matched-contract checks.
+  Default fixed arithmetic/contracts remain unchanged. New CPU diagnostics
+  distinguish fixed/capped training-anchor losses from MPS fitting telemetry.
+- Validation:215Python passed+5 defaultMPSskips, explicitCPU/MPS focused33passed
+  (zero gradients, immutable reference, exact resume, same sampling),211JS+
+  72UI, npm check/build/format, Ruff/format/syntax and independent code review
+  passed. Unrelated application/audio WIP remains preserved and unstaged.
+
+- ActualMPS engineering smoke `anchor-margin-smoke-2026-11-26` completed with
+  independent-audit.json and data-verification.json passing.49launcher/46study
+  hashes,112pairs+112anchors per seed,four128-step fits,112games,1344 stored
+  feature rows (896unique), actualMPS reference hashes/raw stats and exact0
+  initial loss/gradient verified. No smoke-based tuning or efficacy claim.
+- **Full study13 launched11:17:01:** private
+  `anchor-margin-2026-11-26/{launcher.json,source,study/study.json}`;
+  supervisor71359/caffeinate71360, phase data-84211. Independent16-check
+  launch-verification.json confirms49/46 source hashes equal audited smoke,
+  fresh namespace, complete initial ancestry, full4096/32000/256/1000 counts
+  and original deadline. Retained journal188→208 pairs in five seconds; no
+  actor errors. Source and settings are frozen. Do not restart completed runs.
+- Next: audit complete datasets/fits and4,096 development rounds, including
+  frozen-reference provenance, same sampling and both anchor losses. Only an
+  unchanged all-gates-passing candidate receives fresh confirmation. Preserve
+  original four bests/finals and other WIP. Automation24 remains ACTIVE for
+  hourly reports and final review; no auto deployment or deadline extension.
+
 ## Hourly progress / second margin-study seed — November26 10:06 KST
 
 - Audit `monitor/2026-11-26-1005.json`:29/29 original processes,57 source hashes

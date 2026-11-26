@@ -8,7 +8,7 @@ import torch
 import incumbent_diagnostics as diagnostic_module
 from bomb_model import BombStudent
 from counterfactual_fit import round_split
-from incumbent_diagnostics import _ordering, diagnostics
+from incumbent_diagnostics import _anchor_losses, _ordering, diagnostics
 from structure_model import StructureStudent
 from train import digest
 
@@ -128,6 +128,42 @@ def test_common_heldout_scores_both_labels_with_full_heads_and_no_mutation(input
     assert all(p["headsMatchInitial"] for p in result["policies"].values())
     assert result["policies"]["candidate"]["predictedGap"] != initial["predictedGap"]
     json.dumps(result, allow_nan=False)
+
+
+def test_anchor_cap_diagnostics_are_opt_in_and_preserve_existing_metrics(inputs):
+    default = diagnostics(*inputs)
+    result = diagnostics(*inputs, anchor_margin_diagnostics=True)
+    reference = result.pop("anchorReference")
+    assert reference["weightsHash"] == digest(inputs[0]["initial"])
+    assert reference["rawGap"]["min"] == 1.25
+    assert reference["negativeGapPairs"] == reference["tiedGapPairs"] == 0
+    assert "MPS fitting telemetry is separate" in reference["scope"]
+    for policy in result["policies"].values():
+        assert policy["anchors"].pop("fixedHingeMean") == 0
+        assert policy["anchors"].pop("initialCappedHingeMean") == 0
+    assert result == default
+    with pytest.raises(ValueError, match="Require"):
+        diagnostics(*inputs, anchor_margin_diagnostics=1)
+
+
+def test_anchor_cap_diagnostics_keep_small_negative_reference_without_clamping():
+    reference = np.array([0.01, 0.3, -1e-7, 0.0])
+    initial = _anchor_losses(reference, reference)
+    assert initial["initialCappedHingeMean"] == 0
+    assert initial["fixedHingeMean"] > 0
+    gap = np.array([0.0, 0.2, -2e-7, -0.1])
+    result = _anchor_losses(gap, reference)
+    assert result["initialCappedHingeMean"] == pytest.approx((0.01 + 1e-7 + 0.1) / 4)
+    assert result["fixedHingeMean"] == pytest.approx((0.1 + 0.1000002 + 0.2) / 4)
+
+
+@pytest.mark.parametrize(
+    "gap, reference",
+    [([], []), ([0.1], [0.1, 0.2]), ([float("nan")], [0.0]), ([0.0], [-2e-6])],
+)
+def test_anchor_cap_diagnostics_reject_invalid_reference(gap, reference):
+    with pytest.raises(ValueError, match="reference gaps"):
+        _anchor_losses(gap, reference)
 
 
 def test_training_target_changes_do_not_enter_heldout_metrics(inputs):

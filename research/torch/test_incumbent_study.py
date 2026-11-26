@@ -118,6 +118,117 @@ def test_margin_comparison_changes_only_objective_and_keeps_identical_targets():
         verify_fits([base, candidate], 32000, "margin-preservation")
 
 
+def anchor_reports():
+    base, _ = continuation_reports()
+    base["objective"] = "relative-hinge"
+    base["contract"].update(
+        dataset="incumbent",
+        objective="relative-hinge",
+        device="cpu",
+        anchorContract={"policyWeightsHash": "b" * 64},
+    )
+    candidate = copy.deepcopy(base)
+    reference = {
+        "weightsHash": "b" * 64,
+        "fullStateHash": "c" * 64,
+        "initialMLPHash": base["initialMLPHash"],
+        "frozenHeadsHash": base["frozenHeadsHash"],
+        "device": "cpu",
+        "pairs": 32000,
+        "anchorsHash": base["anchorsHash"],
+        "rawMinimumGap": 0.001,
+        "rawMaximumGap": 0.4,
+        "negativeGapPairs": 0,
+        "tiedGapPairs": 0,
+        "positiveGapPairs": 32000,
+        "cap": 0.1,
+        "orderTolerance": 1e-6,
+    }
+    candidate["anchorMode"] = "initial-capped"
+    candidate["anchorReference"] = reference
+    candidate["contract"].update(
+        anchor_mode="initial-capped", anchorReference=copy.deepcopy(reference)
+    )
+    return base, candidate
+
+
+def test_anchor_cap_changes_only_registered_anchor_contract():
+    base, candidate = anchor_reports()
+    assert verify_fits([base, candidate], 32000, "anchor-margin-cap")["aligned"]
+    # The absent control field is the original fixed contract, not an unknown mode.
+    assert "anchor_mode" not in base["contract"]
+    for comparison in ("continuation", "margin-preservation"):
+        with pytest.raises(ValueError):
+            verify_fits([base, candidate], 32000, comparison)
+    for key, value in (
+        ("dataset", "different"),
+        ("datasetHash", "different"),
+        ("objective", "relative"),
+        ("anchor_mode", "fixed"),
+        ("anchor_strength", 0.0625),
+        ("device", "mps"),
+    ):
+        changed = copy.deepcopy(candidate)
+        changed["contract"][key] = value
+        with pytest.raises(ValueError):
+            verify_fits([base, changed], 32000, "anchor-margin-cap")
+    changed = copy.deepcopy(candidate)
+    changed["datasetHash"] = "different"
+    with pytest.raises(ValueError, match="identical outcome"):
+        verify_fits([base, changed], 32000, "anchor-margin-cap")
+    for report in (base, candidate):
+        report["contract"]["anchor_strength"] = 0.5
+    with pytest.raises(ValueError, match="coefficient"):
+        verify_fits([base, candidate], 32000, "anchor-margin-cap")
+
+
+@pytest.mark.parametrize(
+    ("key", "value"),
+    [
+        ("weightsHash", "d" * 64),
+        ("fullStateHash", "not-a-hash"),
+        ("initialMLPHash", "d" * 64),
+        ("frozenHeadsHash", "d" * 64),
+        ("anchorsHash", "d" * 64),
+        ("device", "mps"),
+        ("pairs", 31999),
+        ("pairs", True),
+        ("cap", 0.2),
+        ("orderTolerance", 0.001),
+        ("rawMinimumGap", -0.001),
+        ("rawMinimumGap", float("nan")),
+        ("rawMaximumGap", float("inf")),
+        ("rawMaximumGap", -0.1),
+        ("negativeGapPairs", -1),
+        ("tiedGapPairs", True),
+        ("positiveGapPairs", 31999),
+    ],
+)
+def test_anchor_reference_is_bound_to_shared_initial_inputs(key, value):
+    base, candidate = anchor_reports()
+    # Keep report and contract mutually consistent, so provenance is tested too.
+    candidate["anchorReference"][key] = value
+    candidate["contract"]["anchorReference"][key] = value
+    with pytest.raises(ValueError, match="reference"):
+        verify_fits([base, candidate], 32000, "anchor-margin-cap")
+
+
+def test_anchor_reference_requires_complete_matching_metadata():
+    base, candidate = anchor_reports()
+    candidate["anchorMode"] = "fixed"
+    with pytest.raises(ValueError, match="reference"):
+        verify_fits([base, candidate], 32000, "anchor-margin-cap")
+    base, candidate = anchor_reports()
+    candidate["anchorReference"]["fullStateHash"] = "e" * 64
+    with pytest.raises(ValueError, match="reference"):
+        verify_fits([base, candidate], 32000, "anchor-margin-cap")
+    base, candidate = anchor_reports()
+    for location in (candidate, candidate["contract"]):
+        del location["anchorReference"]["fullStateHash"]
+    with pytest.raises(ValueError, match="reference"):
+        verify_fits([base, candidate], 32000, "anchor-margin-cap")
+
+
 def test_valid_but_mislabeled_ancestor_cannot_count_as_second_seed(tmp_path):
     path = tmp_path / "initial.json"
     path.write_text(json.dumps({"modelSeed": 52793}))

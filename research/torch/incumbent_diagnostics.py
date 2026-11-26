@@ -9,7 +9,11 @@ import torch
 
 from bomb_model import load_bomb_student
 from counterfactual_fit import load_dataset
-from incumbent_fit_support import frozen_heads_hash, load_anchors
+from incumbent_fit_support import (
+    ANCHOR_ORDER_TOLERANCE,
+    frozen_heads_hash,
+    load_anchors,
+)
 from train import digest
 
 
@@ -72,6 +76,27 @@ def _ordering(predicted, target, *, margin_diagnostics=False):
     return metrics
 
 
+def _anchor_losses(gap, reference_gap):
+    """Float64 summaries of CPU float32 predictions, not MPS fit telemetry."""
+    gap = np.asarray(gap, dtype=np.float64)
+    reference_gap = np.asarray(reference_gap, dtype=np.float64)
+    if (
+        gap.ndim != 1
+        or not len(gap)
+        or reference_gap.shape != gap.shape
+        or not np.isfinite(gap).all()
+        or not np.isfinite(reference_gap).all()
+        or np.any(reference_gap < -ANCHOR_ORDER_TOLERANCE)
+    ):
+        raise ValueError("Invalid anchor diagnostic reference gaps")
+    return {
+        "fixedHingeMean": float(np.maximum(0.1 - gap, 0).mean()),
+        "initialCappedHingeMean": float(
+            np.maximum(np.minimum(0.1, reference_gap) - gap, 0).mean()
+        ),
+    }
+
+
 def _same_pairs(paths):
     """Compare original record fields too, before float32 could hide differences."""
     left, right = paths
@@ -99,6 +124,7 @@ def diagnostics(
     anchors: Path,
     *,
     margin_diagnostics=False,
+    anchor_margin_diagnostics=False,
 ):
     """Score one or two target sets on excluded rows; never fit or select."""
     if (
@@ -108,6 +134,7 @@ def diagnostics(
         or not isinstance(datasets, dict)
         or len(datasets) not in (1, 2)
         or type(margin_diagnostics) is not bool
+        or type(anchor_margin_diagnostics) is not bool
         or not isinstance(namespace, str)
         or not 1 <= len(namespace) <= 256
         or any(not isinstance(name, str) or not name for name in (*weights, *datasets))
@@ -184,6 +211,12 @@ def diagnostics(
             for name, dataset in data.items()
         }
         gaps = {name: target[:, 0] - target[:, 1] for name, target in targets.items()}
+        reference_margin = (
+            _scores(reference, preservation.chosen)
+            - _scores(reference, preservation.other)
+            if anchor_margin_diagnostics
+            else None
+        )
         policies = {}
         for name, network in networks.items():
             q = _scores(network, values.reshape(-1, 223)).reshape(-1, 2)
@@ -215,11 +248,15 @@ def diagnostics(
                     "margin": _distribution(anchor_margin),
                 },
             }
+            if anchor_margin_diagnostics:
+                policies[name]["anchors"].update(
+                    _anchor_losses(anchor_margin, reference_margin)
+                )
         if any(
             digest(path) != expected for path, expected in {**before, **sources}.items()
         ):
             raise ValueError("Diagnostic input or source changed during scoring")
-        return {
+        result = {
             "complete": True,
             "scope": "Read-only common-heldout pair ordering; no fitting, full-option claim or policy selection",
             "device": "cpu",
@@ -242,6 +279,15 @@ def diagnostics(
             },
             "policies": policies,
         }
+        if anchor_margin_diagnostics:
+            result["anchorReference"] = {
+                "scope": "Training-only CPU float32 scores summarized in float64; MPS fitting telemetry is separate",
+                "weightsHash": before[str(weight_paths["initial"].resolve())],
+                "negativeGapPairs": int(np.count_nonzero(reference_margin < 0)),
+                "tiedGapPairs": int(np.count_nonzero(reference_margin == 0)),
+                "rawGap": _distribution(reference_margin),
+            }
+        return result
     finally:
         torch.set_rng_state(previous_rng)
         torch.set_num_threads(previous_threads)

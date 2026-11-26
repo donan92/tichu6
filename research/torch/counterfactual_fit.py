@@ -39,6 +39,7 @@ class FitConfig:
     sampling: str = "legacy"
     feature_mode: str = "base"
     anchors_path: Path | None = None
+    anchor_mode: str = "fixed"
 
 
 def paired_loss(qa, qb, ga, gb, objective):
@@ -202,6 +203,10 @@ def _save_torch(path, value):
 
 
 def _validate(config):
+    if config.anchor_mode not in ("fixed", "initial-capped") or (
+        config.anchor_mode == "initial-capped" and config.feature_mode != "bomb-feature"
+    ):
+        raise ValueError("Initial capped anchors require the full223 incumbent")
     if config.feature_mode not in ("base", "bomb-feature") or (
         (config.feature_mode == "base" and config.anchors_path is not None)
         or (config.feature_mode == "bomb-feature" and config.anchors_path is None)
@@ -323,6 +328,9 @@ def _fit_locked(config, out, stop_after):
         for k, v in asdict(config).items()
         if k not in ("out", "resume")
     }
+    if config.anchor_mode == "fixed":
+        # The opt-in feature must not change existing checkpoint contracts.
+        contract.pop("anchor_mode")
     if not incumbent:
         # Preserve the legacy contract shape and numeric path.
         contract.pop("feature_mode")
@@ -348,7 +356,10 @@ def _fit_locked(config, out, stop_after):
     if incumbent:
         from incumbent_fit_support import (
             ANCHOR_ORDER_TOLERANCE,
+            check_anchor_reference,
             check_frozen_heads,
+            initial_anchor_reference,
+            initial_capped_ranking_loss,
             load_anchors,
             load_incumbent,
             verify_incumbent,
@@ -356,6 +367,13 @@ def _fit_locked(config, out, stop_after):
 
         network, optimizer, inherited = load_incumbent(initial, config.device)
         anchors = load_anchors(config.anchors_path, initial, network, data["roundIds"])
+        reference = None
+        if config.anchor_mode == "initial-capped":
+            # This is still the original initializer, before checkpoint loading.
+            reference, reference_metadata = initial_anchor_reference(
+                network, initial, inherited, anchors, config.batch
+            )
+            contract["anchorReference"] = reference_metadata
         contract.update(
             **inherited,
             anchorsHash=anchors.hash,
@@ -396,6 +414,8 @@ def _fit_locked(config, out, stop_after):
         if not incumbent:
             return
         check_frozen_heads(network, inherited["frozenHeadsHash"])
+        if reference is not None:
+            check_anchor_reference(reference, contract["anchorReference"])
         verify_incumbent(initial)
         if (
             digest(config.initial) != contract["initialHash"]
@@ -474,6 +494,8 @@ def _fit_locked(config, out, stop_after):
         }
         if incumbent:
             check_frozen_heads(network, inherited["frozenHeadsHash"])
+            if reference is not None:
+                check_anchor_reference(reference, contract["anchorReference"])
             payload["featureMode"] = "bomb-feature"
         if config.device == "mps":
             payload["mpsRng"] = torch.mps.get_rng_state()
@@ -510,7 +532,12 @@ def _fit_locked(config, out, stop_after):
         optimizer.zero_grad(set_to_none=True)
         q = network(x.reshape(-1, dimension)).reshape(-1, 2)
         loss = paired_loss(q[:, 0], q[:, 1], y[:, 0], y[:, 1], config.objective)
-        loss = loss + config.anchor_strength * ranking_loss(network, chosen, other)
+        anchor_loss = (
+            initial_capped_ranking_loss(network, reference, chosen, other)
+            if config.anchor_mode == "initial-capped"
+            else ranking_loss(network, chosen, other)
+        )
+        loss = loss + config.anchor_strength * anchor_loss
         if not torch.isfinite(loss):
             raise ValueError("Non-finite paired training loss")
         loss.backward()
@@ -577,6 +604,11 @@ def _fit_locked(config, out, stop_after):
             anchorsHash=anchors.hash,
             anchorContract=contract["anchorContract"],
         )
+        if reference is not None:
+            report.update(
+                anchorMode="initial-capped",
+                anchorReference=contract["anchorReference"],
+            )
     validate_incumbent_inputs()
     atomic(out / "report.json", report)
     committed = json.loads(pointer.read_text())
@@ -608,4 +640,7 @@ if __name__ == "__main__":
         "--feature-mode", choices=("base", "bomb-feature"), default="base"
     )
     parser.add_argument("--anchors-path", type=Path)
+    parser.add_argument(
+        "--anchor-mode", choices=("fixed", "initial-capped"), default="fixed"
+    )
     fit(FitConfig(**vars(parser.parse_args())))

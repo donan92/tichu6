@@ -1,5 +1,36 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Initial-gap anchor comparison launched — November26 11:17 KST
+
+The training-only follow-up supports testing one preservation-target rule,
+not resetting Adam. On all32,000 anchors per seed, the initializer has correct
+order everywhere but fixed0.1 margin pressure on44.21/45.53%. Its weighted
+anchor gradient norms are1.82/1.40 times outcome norms, with near-orthogonal
+directions. Eight fixed-initial-state probes show inherited Adam descending
+both objectives; whole-state reset would enlarge initial update norms5–6times.
+These observations are local CPU diagnostics, not a gameplay-causality claim.
+
+The [new protocol](ANCHOR_MARGIN_STUDY.md) was committedc21a139 before generation.
+Keep the signed outcome hinge,0.25 coefficient, original Adam, full223 initial
+models/heads,128updates and identical fresh data/schedules. Compare constant0.1
+anchor targets against `min(0.1, frozen initial gap)` only. This removes initial
+pressure to widen already-correct small gaps but reduces their penalty and may
+allow forgetting. It is different from uniform strength reduction, not a
+guarantee of preservation or stronger play.
+
+The reference is a separate immutable copy before checkpoint restoration and
+consumes no RNG. ActualCPU/MPS tests verify exact zero initial loss/gradient,
+independent storage, no optimizer membership and exact interrupted resume.
+Independent engineering smoke checked49/46 frozen sources, full ancestry,
+same inputs, actual reference scoring,1344 stored feature rows (896 unique)
+and112 game records. The small smoke's scores did not choose any setting.
+
+The unchanged full comparison started11:17 under private
+`anchor-margin-2026-11-26`, supervisor71359/caffeinate71360. All initializer,
+control, finish/team and teacher-reference gates remain required before fresh
+confirmation. No research model is deployed. The original four learners and
+their unopened finals remain intact;13:46:24 generation/update deadline stays.
+
 ## Wider margins do not establish better play — November26 11:03 KST
 
 The margin-preservation comparison completed at10:30:31 and failed every

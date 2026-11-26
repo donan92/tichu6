@@ -119,6 +119,7 @@ def test_initializer_preserves_full_scores_and_original_mlp_adam(incumbent_confi
 
 
 @pytest.mark.parametrize("objective", ["relative", "relative-hinge"])
+@pytest.mark.parametrize("anchor_mode", ["fixed", "initial-capped"])
 @pytest.mark.parametrize(
     "device",
     [
@@ -134,9 +135,11 @@ def test_initializer_preserves_full_scores_and_original_mlp_adam(incumbent_confi
     ],
 )
 def test_full_model_training_resume_and_export_keep_both_heads(
-    incumbent_config, device, objective
+    incumbent_config, device, objective, anchor_mode
 ):
-    config = replace(incumbent_config, device=device, objective=objective)
+    config = replace(
+        incumbent_config, device=device, objective=objective, anchor_mode=anchor_mode
+    )
     initial = json.loads(config.initial.read_text())
     reference = load_bomb_student(initial["weights"], "bomb-feature")
     original_bytes = Path(initial["weights"]).read_bytes()
@@ -150,6 +153,17 @@ def test_full_model_training_resume_and_export_keep_both_heads(
     assert resumed["frozenHeadsHash"] == frozen_heads_hash(reference)
     assert resumed["anchorsHash"] == digest(config.anchors_path)
     assert resumed["anchorContract"]["orderCheckTolerance"] == ANCHOR_ORDER_TOLERANCE
+    if anchor_mode == "initial-capped":
+        assert resumed["anchorReference"] == full["anchorReference"]
+        assert resumed["anchorReference"]["fullStateHash"] == state_hash(
+            reference.state_dict()
+        )
+        assert resumed["anchorReference"]["weightsHash"] == initial["weightsHash"]
+        assert resumed["anchorReference"]["device"] == device
+        assert resumed["anchorMode"] == anchor_mode
+    else:
+        assert "anchor_mode" not in resumed["contract"]
+        assert "anchorReference" not in resumed and "anchorMode" not in resumed
     for field in (
         "sampleScheduleHash",
         "anchorScheduleHash",

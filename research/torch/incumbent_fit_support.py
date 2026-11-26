@@ -322,3 +322,96 @@ def load_anchors(path, initial, network, round_ids):
     if digest(path) != original_hash:
         raise ValueError("Incumbent anchors changed while loading")
     return IncumbentAnchors(chosen, other, metadata, original_hash, minimum_margin)
+
+
+def capped_anchor_loss(current_gap, reference_gap):
+    """Preserve the initial gap up to .1, including tolerated negative gaps."""
+    if (
+        current_gap.shape != reference_gap.shape
+        or not current_gap.numel()
+        or current_gap.device != reference_gap.device
+        or current_gap.dtype != reference_gap.dtype
+        or not torch.isfinite(current_gap).all()
+        or not torch.isfinite(reference_gap).all()
+        or torch.any(reference_gap < -ANCHOR_ORDER_TOLERANCE)
+    ):
+        raise ValueError("Invalid initial capped anchor gaps")
+    target = torch.minimum(reference_gap.detach(), torch.full_like(reference_gap, 0.1))
+    return torch.relu(target - current_gap).mean()
+
+
+def initial_capped_ranking_loss(network, reference, chosen, other):
+    """Identical forward grouping gives exactly zero initial loss and gradient."""
+    if any(p.requires_grad or p.grad is not None for p in reference.parameters()):
+        raise ValueError("Initial anchor reference must remain frozen")
+    with torch.no_grad():
+        reference_gap = reference(chosen) - reference(other)
+    current_gap = network(chosen) - network(other)
+    return capped_anchor_loss(current_gap, reference_gap)
+
+
+def initial_anchor_reference(network, initial, inherited, anchors, batch):
+    """Snapshot the freshly loaded initializer before restoring learner state.
+
+    Deep-copying creates independent tensors without consuming CPU or MPS RNG.
+    The caller must construct this before loading any resumed learner weights.
+    """
+    reference = copy.deepcopy(network).eval().requires_grad_(False)
+    if digest(initial["weights"]) != initial["weightsHash"]:
+        raise ValueError("Initial anchor reference artifact changed")
+    metadata = {
+        "weightsHash": initial["weightsHash"],
+        "fullStateHash": state_hash(reference.state_dict()),
+        "initialMLPHash": inherited["initialMLPHash"],
+        "frozenHeadsHash": inherited["frozenHeadsHash"],
+        "device": next(reference.parameters()).device.type,
+        "pairs": anchors.size,
+        "anchorsHash": anchors.hash,
+        "cap": 0.1,
+        "orderTolerance": ANCHOR_ORDER_TOLERANCE,
+    }
+    if (
+        state_hash(reference.base.base.state_dict()) != metadata["initialMLPHash"]
+        or frozen_heads_hash(reference) != metadata["frozenHeadsHash"]
+    ):
+        raise ValueError("Anchor reference is not the original full initializer")
+    minimum, maximum, negative, tied, positive = float("inf"), -float("inf"), 0, 0, 0
+    with torch.no_grad():
+        for start in range(0, anchors.size, batch):
+            chosen = torch.from_numpy(anchors.chosen[start : start + batch]).to(
+                metadata["device"]
+            )
+            other = torch.from_numpy(anchors.other[start : start + batch]).to(
+                metadata["device"]
+            )
+            gap = reference(chosen) - reference(other)
+            if not torch.isfinite(gap).all() or torch.any(
+                gap < -ANCHOR_ORDER_TOLERANCE
+            ):
+                raise ValueError(
+                    "Anchor reference gap exceeds original order tolerance"
+                )
+            minimum = min(minimum, float(gap.min()))
+            maximum = max(maximum, float(gap.max()))
+            negative += int((gap < 0).sum())
+            tied += int((gap == 0).sum())
+            positive += int((gap > 0).sum())
+    metadata.update(
+        rawMinimumGap=minimum,
+        rawMaximumGap=maximum,
+        negativeGapPairs=negative,
+        tiedGapPairs=tied,
+        positiveGapPairs=positive,
+    )
+    check_anchor_reference(reference, metadata)
+    return reference, metadata
+
+
+def check_anchor_reference(reference, metadata):
+    check_frozen_heads(reference, metadata["frozenHeadsHash"])
+    if (
+        state_hash(reference.state_dict()) != metadata["fullStateHash"]
+        or any(p.requires_grad or p.grad is not None for p in reference.parameters())
+        or next(reference.parameters()).device.type != metadata["device"]
+    ):
+        raise ValueError("Frozen initial anchor reference changed")

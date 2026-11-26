@@ -19,7 +19,7 @@ from counterfactual_study import SEEDS, read_json
 from incumbent_data import Config as DataConfig
 from incumbent_data import DeadlineReached, generate
 from incumbent_diagnostics import diagnostics
-from incumbent_fit_support import prepare_initial
+from incumbent_fit_support import ANCHOR_ORDER_TOLERANCE, prepare_initial
 from structure_calibration_study import BOMB_SOURCES, FINISHED
 from structure_calibration_study import SOURCES as PREVIOUS_SOURCES
 from structure_study import select_structure
@@ -44,6 +44,19 @@ COMPARISONS = {
             "margin-preserving": ("incumbent-continuation", "relative-hinge"),
         },
         "extraSources": ("research/torch/MARGIN_PRESERVATION_STUDY.md",),
+    },
+    "anchor-margin-cap": {
+        "kind": "full-incumbent-anchor-margin-cap",
+        "prefix": "six-t-anchor-cap-",
+        "arms": {
+            "anchor-control": ("incumbent-continuation", "relative-hinge"),
+            "anchor-capped": ("incumbent-continuation", "relative-hinge"),
+        },
+        "anchorModes": {
+            "anchor-control": "fixed",
+            "anchor-capped": "initial-capped",
+        },
+        "extraSources": ("research/torch/ANCHOR_MARGIN_STUDY.md",),
     },
 }
 SOURCES = tuple(
@@ -97,10 +110,81 @@ def verify_pairs(paths, namespace, expected):
     }
 
 
+def verify_anchor_reference(report, anchors):
+    """Bind the candidate-only cap metadata before comparing shared contracts."""
+    reference = report.get("anchorReference")
+    contract = report["contract"]
+    required = {
+        "weightsHash",
+        "fullStateHash",
+        "initialMLPHash",
+        "frozenHeadsHash",
+        "device",
+        "pairs",
+        "anchorsHash",
+        "rawMinimumGap",
+        "rawMaximumGap",
+        "negativeGapPairs",
+        "tiedGapPairs",
+        "positiveGapPairs",
+        "cap",
+        "orderTolerance",
+    }
+    if (
+        not isinstance(reference, dict)
+        or set(reference) != required
+        or reference != contract.get("anchorReference")
+        or report.get("anchorMode") != "initial-capped"
+        or any(
+            not re.fullmatch(r"[0-9a-f]{64}", str(reference[key]))
+            for key in (
+                "weightsHash",
+                "fullStateHash",
+                "initialMLPHash",
+                "frozenHeadsHash",
+                "anchorsHash",
+            )
+        )
+        or reference["weightsHash"]
+        != contract.get("anchorContract", {}).get("policyWeightsHash")
+        or any(
+            reference[key] != report[key]
+            for key in ("initialMLPHash", "frozenHeadsHash", "anchorsHash")
+        )
+        or reference["device"] != contract.get("device")
+        or reference["device"] not in ("cpu", "mps")
+        or type(reference["pairs"]) is not int
+        or reference["pairs"] != anchors
+        or reference["cap"] != 0.1
+        or reference["orderTolerance"] != ANCHOR_ORDER_TOLERANCE
+        or any(
+            type(reference[key]) not in (int, float) or not np.isfinite(reference[key])
+            for key in ("rawMinimumGap", "rawMaximumGap")
+        )
+        or reference["rawMinimumGap"] < -ANCHOR_ORDER_TOLERANCE
+        or reference["rawMinimumGap"] > reference["rawMaximumGap"]
+        or any(
+            type(reference[key]) is not int or not 0 <= reference[key] <= anchors
+            for key in ("negativeGapPairs", "tiedGapPairs", "positiveGapPairs")
+        )
+        or sum(
+            reference[key]
+            for key in ("negativeGapPairs", "tiedGapPairs", "positiveGapPairs")
+        )
+        != anchors
+    ):
+        raise ValueError("Capped anchor reference provenance or statistics changed")
+    return reference
+
+
 def verify_fits(reports, anchors, comparison="continuation"):
     if comparison not in COMPARISONS:
         raise ValueError("Unknown fixed comparison")
-    expected = [value[1] for value in COMPARISONS[comparison]["arms"].values()]
+    spec = COMPARISONS[comparison]
+    expected = [value[1] for value in spec["arms"].values()]
+    expected_anchor_modes = [
+        spec.get("anchorModes", {}).get(name, "fixed") for name in spec["arms"]
+    ]
     if len(reports) != 2 or any(not r["complete"] for r in reports):
         raise ValueError("Two complete continuation fits required")
     provenance = ("initialMLPHash", "initialAdamHash", "frozenHeadsHash", "anchorsHash")
@@ -131,11 +215,11 @@ def verify_fits(reports, anchors, comparison="continuation"):
             )
     if reports[0]["steps"] != 128 or reports[0]["anchorPairs"] != anchors:
         raise ValueError("Incorrect fixed fitting schedule or anchor count")
-    varying = (
-        {"objective"}
-        if comparison == "margin-preservation"
-        else {"dataset", "datasetHash"}
-    )
+    varying = {
+        "continuation": {"dataset", "datasetHash"},
+        "margin-preservation": {"objective"},
+        "anchor-margin-cap": {"anchor_mode", "anchorReference"},
+    }[comparison]
     contracts = [
         {k: v for k, v in r["contract"].items() if k not in varying} for r in reports
     ]
@@ -147,7 +231,20 @@ def verify_fits(reports, anchors, comparison="continuation"):
         r.get("objective") for r in reports
     ] != expected:
         raise ValueError("Fit objectives differ from the registered comparison")
-    if comparison == "margin-preservation" and any(
+    if [r["contract"].get("anchor_mode", "fixed") for r in reports] != (
+        expected_anchor_modes
+    ):
+        raise ValueError("Anchor modes differ from the registered comparison")
+    if comparison == "anchor-margin-cap":
+        if (
+            reports[0].get("anchorMode", "fixed") != "fixed"
+            or "anchorReference" in reports[0]
+            or "anchorReference" in reports[0]["contract"]
+            or any(r["contract"].get("anchor_strength") != 0.25 for r in reports)
+        ):
+            raise ValueError("Fixed anchor control or registered coefficient changed")
+        verify_anchor_reference(reports[1], anchors)
+    if comparison != "continuation" and any(
         reports[0][key] != reports[1][key] for key in ("datasetHash",)
     ):
         raise ValueError("Loss comparison must use the identical outcome dataset")
@@ -189,6 +286,7 @@ async def run_locked(args, out):
             raise ValueError("Unknown fixed comparison")
         spec = COMPARISONS[comparison]
         arms = spec["arms"]
+        anchor_modes = spec.get("anchorModes", {})
         sources = (*SOURCES, *spec["extraSources"])
         initial = {
             str(seed): prepare_initial(
@@ -223,11 +321,13 @@ async def run_locked(args, out):
                 "node": version.decode().strip(),
             },
         }
-        if comparison == "margin-preservation":
+        if comparison != "continuation":
             settings["armContracts"] = {
                 name: {"dataset": dataset, "objective": objective}
                 for name, (dataset, objective) in arms.items()
             }
+            for name, mode in anchor_modes.items():
+                settings["armContracts"][name]["anchorMode"] = mode
         manifest_path = out / "manifest.json"
         if manifest_path.exists():
             manifest = read_json(manifest_path)
@@ -326,6 +426,11 @@ async def run_locked(args, out):
                         resume=(directory / "checkpoint.json").exists(),
                         feature_mode="bomb-feature",
                         anchors_path=anchors,
+                        **(
+                            {"anchor_mode": anchor_modes[name]}
+                            if name in anchor_modes
+                            else {}
+                        ),
                     )
                 )
                 if not result["complete"]:
@@ -356,7 +461,8 @@ async def run_locked(args, out):
                     diagnostic_paths,
                     fit_namespace,
                     anchors,
-                    margin_diagnostics=comparison == "margin-preservation",
+                    margin_diagnostics=comparison != "continuation",
+                    anchor_margin_diagnostics=comparison == "anchor-margin-cap",
                 ),
             )
             verify_inputs()
