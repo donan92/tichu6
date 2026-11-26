@@ -1,5 +1,69 @@
 # Project status / resume point
 
+## Two-hour check / corrected-scoring challenger pilot — November 26 18:40 KST
+
+- Original four learners are complete, with zero recorded errors. Final counts:
+  CPU 744,751 cycles, original GPU 697,651 rounds, enhanced 324,321 and calls
+  348,067. Independent final audit verifies all 70,000 raw evaluation rounds,
+  35 condition summaries/intervals, call-scenario reports, 57 frozen source
+  hashes and selected-weight provenance. All promotion gates failed; no model
+  was deployed. Every result is **legacy scoring**, not current-rule strength.
+  Audit: private `monitor/independent-final-audit-2026-11-26-1840.json`.
+- CPU selected warm-411 cycle 566,417; all three GPU teacher/student selections
+  retained their initial bests. All 25 recorded processes exited and locks are
+  absent. Do not restart these closed runs. GPU training checkpoints deliberately
+  precede finalization; terminal status, final reports and raw coverage establish
+  completion. The exact last gradient timestamp was not logged; the dispatch
+  cutoff and already-issued-work drain are verified, not a hard 18:00 stop.
+- Corrected-scoring coverage completed and passed independent audit: 112 source
+  rounds, 448 retained decisions, 56 shared deal clusters, 2,224 distinct branches
+  plus 16 separate repeat probes. All 49 source hashes, 3,426 feature rows,
+  frozen scores/choices and stored summaries reproduced. Audit: private
+  `adaptive-2026-11-26/coverage-scoring-v2/independent-full-audit.json`.
+- Challenger B minus uniform C is conditionally +12.254 points, shared-deal
+  cluster 95% interval 1.941..22.481; each lineage's interval includes zero.
+  B still trails incumbent A by 15.737 points and has 83 strict sign reversals
+  across continuations. This supports testing alternative sampling, not a
+  strength claim or treating B as correct. Do not reuse inspected data for fit.
+- Fresh one-factor fitting pilot preregistered in `CHALLENGER_PILOT_PLAN.md`,
+  commits dc0126d/e716fcc: uniform versus highest-scored distinct challenger,
+  actual corrected-rule terminal returns, matched initializers/anchors/updates.
+  Two seeds, 4,096 pairs and 32,000 anchors each; 128 MPS updates per arm;
+  256 mirrored evaluation pairs per seed. Team-margin gates use a fixed 50:50
+  lineage-stratified bootstrap. Tactical frequencies are diagnostics only.
+- Additive private code lives in `adaptive-2026-11-26/challenger-pilot` over
+  the unchanged 49-file corrected-scoring source. Engineering review and a
+  separate 28-pair / 256-anchor / eight-update MPS smoke precede full launch.
+  Four-hour pilot cap and global November 29 16:47 KST cutoff apply.
+  No production change or release is included in this research preparation.
+- Retain three failed engineering attempts and their source snapshots: strict
+  legacy initializer verification rejected the scoring migration before data;
+  the next attempt finished one lineage but expected wrong evaluation filenames;
+  the third generated seven source rounds that all hashed into one partition.
+  Repairs preserve actual legacy ancestry with a scoped verifier, use the
+  evaluator's real artifact contract, and preflight only planned source IDs for
+  the small smoke split. No outcome-based tuning or full-pilot setting changed.
+  Clarifications committed as e8e25b9, 81c11cf and b12c39a.
+- Final coordinator/source checks: 68 synthetic tests, 23 Python and four JS
+  data-adapter tests, Ruff/format/syntax and independent code/property reviews
+  passed. `smoke-balanced-v4` completes in 26.61 seconds: two lineages each
+  generate 28 pairs/256 anchors, four fits execute eight updates on actual MPS,
+  and eight policy/lineage combinations complete 112 evaluation games. All
+  completion artifacts are saved. Independent end-to-end audit passed at
+  `challenger-pilot/independent-smoke-audit.json`: source/ancestry, raw choices,
+  preserved heads/Adam, sampling, actual MPS cap metadata, raw games and
+  stratified summaries reproduced. Smoke efficacy is not a selection signal.
+- Full pilot launched **19:13:49 KST**, with generation/update cutoff
+  **23:13:49 KST**. Read `challenger-pilot/launcher.json` and `full/status.json`;
+  initial PID 82139 and caffeinate 82140 are live, first lineage data generation
+  is progressing. Manifest confirms 4,096/32,000/128/256 and no smoke split
+  preflight for the full run. Automation 24 retains the requested two-hour
+  reports and the global November 29 cutoff, with current pointers and rules.
+- Next check: audit complete new-rule data, fixed fitting contracts and all
+  4,096 evaluation games before deciding replication eligibility. If gates fail,
+  close and diagnose this method; do not silently extend it. Passing authorizes
+  only separately registered replication, never automatic deployment.
+
 ## Corrected fifth/sixth scoring and research migration — November 26
 
 - User identified the just-shipped scoring fix. Main commit 4444b66 / v0.8.32
