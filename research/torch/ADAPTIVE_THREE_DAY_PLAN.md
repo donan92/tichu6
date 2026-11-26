@@ -40,10 +40,14 @@ ancestry hashes before and after execution. The newer application declaration
 policy is outside this diagnostic.
 
 - Generate **56 source rounds per lineage**, keeping at most four reservoir
-  decisions per round: at most **448 decisions** overall. Use fresh, independent
-  training-only namespaces, the existing seven declaration scenarios, team-role
-  schedule and frozen opponent mixture. No previous heldout or final deck is
-  opened or reused.
+  decisions per round: at most **448 decisions** overall. Both lineages share
+  one fresh initial-deal stream, giving **56 shared deal clusters**, with their
+  own policy-dependent trajectories. The training-only namespace is separate
+  from smoke, earlier studies and future fitting/evaluation. Keep the existing
+  seven declaration scenarios, team-role schedule and frozen opponent mixture.
+  No previous heldout or final deck is opened or reused. This wording clarifies
+  the reviewed implementation before the full diagnostic; no sampling or
+  statistical rule changed after the engineering smoke.
 - At each retained state, A is the incumbent's unchanged raw argmax. B is the
   highest-scoring alternative outside A's canonical float32 feature class.
   C is one uniformly selected alternative outside that class. Preserve original
