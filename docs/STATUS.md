@@ -24,11 +24,16 @@
   232 unit tests+72 UI tests, format:check and build passed. Real local Worker
   flow checks passed disconnect/reconnect, timeout and collection behavior;
   declaration persistence itself was checked through the repository/service.
-- Future research source manifests include the new helper. Four teacher
+- Future research source manifests include the new helper. Five teacher
   play/pass label lookups explicitly suppress declarations so Small does not
   become a missing label. Related Python59/JS25 checks passed. Actual future
   ancillary/rollout policies can differ under a new source snapshot; review
   their protocol before launch. No running frozen training source was changed.
+- Independent review also caught the original GPU actor's evaluation-only
+  teacher lookup skipping strong hands when the teacher proposes Small. It now
+  requests a play/pass choice explicitly;21 related actor/data regressions and
+  scoped lint/format checks passed after that fix. This changes future research
+  source only; active actors still use their original frozen snapshots.
 - A fixed512-match comparison of declarations on/off is running in private
   declaration-policy-2026-11-26/evaluation with mirrored deals and source hashes.
   Do not claim effectiveness from implementation tests or partial scores. The

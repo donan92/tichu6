@@ -111,7 +111,12 @@ async function play(task) {
         throw Error('Invalid model action index');
       let index = reply.index;
       if (task.kind === 'evaluation') {
-        const d = imitationExample(s, seat, botAction(s, seat), history);
+        const d = imitationExample(
+          s,
+          seat,
+          botAction(s, seat, { allowDeclarations: false }),
+          history,
+        );
         if (d && d.rows.length === options.length) {
           agreement.total++;
           if (d.index === index) agreement.same++;
