@@ -1,5 +1,40 @@
 # Project status / resume point
 
+## Two-hour check / observable combination prediction — November 27 03:35 KST
+
+- Registered `research/torch/COMBINATION_PREDICTION_PILOT.md` as **5d451d5**
+  before fresh data/fitting. This separate information pilot asks whether public
+  chronology plus own exchange memory improves another seat's beating-combination
+  availability prediction. Passes remain probabilistic evidence, not absence.
+  Hidden synthetic hands provide detached labels only. It does not predict actual
+  responses or establish stronger team play; the failed legal-support gate remains
+  closed. The user's teammate/opponent inference feedback motivates this question.
+- Independent exact-code review passes. Verification: 20 JS data tests, 18 model/
+  fitter CPU and actual-MPS synthetic tests, 8 evaluator tests and 39 coordinator
+  tests; helper lint/syntax/format checks pass. No application implementation changed.
+- Actual engineering smoke completed **48 source rounds and four 16-update MPS
+  fits in 15.81s**. Independent `combination-prediction/smoke-audit.json` passes:
+  257 hash bindings, 8,041 source actions, paired initializations/sample schedules,
+  optimizer update counts and all endpoints sealed before heldout evaluation.
+  CPU reproduced all 428 heldout prediction rows; independent NumPy recomputation
+  matched hierarchical losses, diagnostics and joint group bootstrap. Audit used
+  zero new source rounds/gradients. A second reviewer checked the audit helper and
+  its five pure tests. Smoke efficacy was not used to select settings.
+- Started the fixed full pilot at **03:34 KST** (runner PID 84982, caffeinate 84983):
+  6,144 source rounds = 4,096 TRAIN / 1,024 validation / 1,024 sealed test;
+  four sequential MPS fits, seeds 184211/152793 × memory/masked control,
+  2,048 updates each, batch 128. Four actors are generating source data; counters
+  are increasing and no full gradient fit has started at this status snapshot.
+  See private `adaptive-2026-11-26/combination-prediction/launcher.json`,
+  `full/status.json`, `full-console.log` and `program.json` for current state.
+- The runner automatically merges data, fits TRAIN-only endpoints, seals them,
+  audits saved features/labels and evaluates fixed endpoints. Whole pilot limit
+  is four hours (November 27 07:34 KST); global November 29 16:47 KST cutoff
+  remains unchanged. Do not duplicate launch, resume partial fits, replace failed
+  cases, retune from smoke/test, or extend a failed gate. Independently audit full
+  artifacts before interpreting results. A prediction pass permits only a fresh
+  policy-integration proposal with separate team-outcome validation. No deployment.
+
 ## Two-hour check / observer-only hand inference — November 27 01:40 KST
 
 - Implemented an immutable full observer record: chronological public actions,
