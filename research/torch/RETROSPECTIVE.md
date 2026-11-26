@@ -1,5 +1,53 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Corrected-scoring coverage did not improve play — November 26 20:10 KST
+
+The completed challenger outcome pilot passed independent audit: both lineages'
+4,096 pairs and 32,000 anchors, four 128-update MPS fits, all 4,096 evaluation
+games, provenance and stratified statistics reproduced. Candidate minus initial
+is +1.455 points (95% -7.044..9.785), versus uniform control -0.811
+(-8.790..7.139); the unchanged teacher reference is 18.867 points ahead.
+Both lineage means are slightly positive, but required improvement gates fail.
+Preserve this closed new-rule pilot; no extension, confirmation or deployment.
+
+The retrospective does not support another blind loss/anchor adjustment.
+Uniform and challenger alternatives coincide in about 49% of states; challenger
+targets are tied in about 37%. The fitted challenger changes TRAIN argmax in
+only 109/3,360 and 88/3,372 decisions, retains roughly 99.1% of anchor orderings,
+and improves common challenger heldout ordering by only 0.43/1.08 percentage
+points. Smaller surrogate losses do not establish stronger team play.
+
+Eight fixed initial minibatches per arm/lineage also show no inherited-Adam
+update direction locally increasing the outcome loss. A full Adam reset would
+scale initial update norms by roughly 5.75/7.19 for the challenger arms,
+confounding direction with size. Current evidence does not prioritize reset
+or identify preservation as the sole cause. These are local diagnostics, not
+proof that optimizer state never matters. Read-only artifacts are under private
+`challenger-pilot/retrospective.md`, `endpoint-retrospective.json` and
+`initial-adam-retrospective.json`; no diagnostic gradient step was applied.
+
+One concrete representation omission was found: the frozen observation and
+223-feature policy omit public per-seat captured-point ownership, while the
+new fifth/sixth settlement changes its final recipient. The registered
+`CAPTURE_CONTEXT_DIAGNOSTIC.md` replays only existing TRAIN source rounds,
+preserving choices, features, traces and original returns. It decomposes the
+actual action gap into already-captured contribution and an arithmetic remainder;
+it does not invent a reallocated hidden world or new independent observations.
+
+Independent audit passed for 112 source rounds, 448 states and 1,133 distinct
+branches. Nonzero contribution occurs across 39/46 source rounds in the two
+lineages, exceeding the predefined five-round screen. B-A and C-A contrasts
+have nonzero contributions in 130/135 states; removing that component changes
+the gap's sign/tie category in 22/20 cases. This supports investigating the
+missing input, not a causal explanation of all prior failures or a strength gain.
+
+The conditional `CAPTURE_INPUT_PILOT.md` fixes a fresh-data comparison in an
+identical expanded network: six actual public captured-score inputs versus
+six zeros. A zero-initialized, bias-free 6-to-128 input projection preserves
+initial predictions, original MLP/Adam ancestry and the two calibrated heads.
+All other data, loss, anchors, update count and sampler settings are matched.
+Fresh evaluation and the existing outcome gates decide replication eligibility.
+
 ## Development gains still alternate between families — November 26 16:36 KST
 
 CPU validation 688,126 moves warm mean -7.26563 to +2.20703 and random mean

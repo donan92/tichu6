@@ -1,5 +1,59 @@
 # Project status / resume point
 
+## Continued learning / public captured-score input — November 26 20:10 KST
+
+- The user withdrew an accidental background-sound question and requested
+  continued learning. No audio/UI work was changed by this continuation.
+- Corrected-scoring challenger pilot is complete, independently audited and
+  closed: 8,192 pairs, 64,000 anchors, four 128-update MPS fits and 4,096
+  evaluation games. Candidate minus initial +1.455 (95% -7.044..9.785), minus
+  control -0.811 (-8.790..7.139). Gates fail; no expansion or deployment.
+  Private `challenger-pilot/independent-full-audit.json` binds all results.
+- Read-only retrospective shows limited policy change (roughly 3% of TRAIN
+  argmax), about 37% tied challenger targets and about 49% identical alternatives.
+  No initial minibatch's inherited-Adam direction increased outcome loss; reset
+  would also multiply update size. Do not assume collapse, optimizer failure or
+  insufficient runtime. See `research/torch/RETROSPECTIVE.md` and private
+  `challenger-pilot/retrospective.md` for evidence and limitations.
+- Public captured-score ownership is omitted from current frozen model inputs.
+  Its relevance diagnostic was preregistered in
+  `CAPTURE_CONTEXT_DIAGNOSTIC.md` (04f961b), then code/smoke/full audited.
+  Private `capture-context/full` exactly replays 112 existing TRAIN rounds,
+  448 states and 1,133 branches. Original traces/returns and all 51 parent
+  sources remain unchanged. This is replay diagnosis, not fresh evaluation.
+- Already-captured point contributions affect action gaps in 39/46 distinct
+  source rounds, passing the predefined five-round-per-lineage relevance screen.
+  `capture-context/independent-full-audit.json` binds the exact completion,
+  manifest, events, report and screen. This supports a new information-input
+  experiment, not a claim of improved play or proof of the earlier failure cause.
+- Conditional next pilot preregistered as 3573355:
+  `CAPTURE_INPUT_PILOT.md`. Private `capture-input-pilot` adds six seat-relative
+  public point inputs through a zero-initialized projection; control masks them
+  to zero in the same architecture. Both arms share fresh data, original
+  MLP/Adam, fixed heads, 128 updates, anchors and evaluation conditions.
+  Model/fitter synthetic CPU/MPS checks, adapter reviews and 39 coordinator
+  guard tests pass. Global November 29 16:47 KST deadline is unchanged.
+- Actual MPS engineering smoke completed in 27.06 seconds: two lineages each
+  with 28 pairs, 256 anchors, two eight-update fits and 56 evaluation games.
+  Independent audit verifies 70 frozen files, 39 artifacts, all 1,136 stored
+  feature rows, initializer/Adam/head preservation and paired statistics.
+- Separate initial-policy parity replays the same 28 tasks in both formats,
+  56 executions total: 1,944 queries / 7,087 option rows have identical original
+  inputs, full scores, choices and final results. It adds no independent
+  performance samples. Independent parity addendum passes; all smoke efficacy
+  remains excluded from setting selection.
+- Full capture-input pilot launched November 26 20:57 KST, PID 30916 with
+  caffeinate 30917. The exact audited source is frozen; process and growing
+  data journal verified. Generation/update cap is November 27 00:57 KST;
+  read-only evaluation may drain afterward within the global deadline.
+  `capture-input-pilot/launcher.json` binds both audits and completion hashes.
+  Private `program.json` and existing two-hour automation 24 now point here.
+- Next: independently audit the full fixed endpoint and its 4,096 evaluation
+  games before any replication. Failed gates close this pilot; no automatic
+  extension or deployment. Application WIP remains untouched. Workspace checks,
+  233 unit + 72 UI tests, format and build pass. One sandbox-blocked Unix-socket
+  test passed when the same suite ran with the required local socket access.
+
 ## Two-hour check / corrected-scoring challenger pilot — November 26 18:40 KST
 
 - Original four learners are complete, with zero recorded errors. Final counts:
