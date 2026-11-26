@@ -29,6 +29,28 @@ Measure terminal team score difference and complete-match win rate separately.
 Match evaluation must include score-dependent declaration risk; a good average
 round margin alone does not prove a better chance of winning the match.
 
+## Infer combinations to choose useful leads
+
+User feedback, November 26: estimate both opponents' and teammates' possible
+hands. Prefer leads opponents are less likely to answer and teammates can use
+to shed cards or take control, when that improves the team's outcome. This is
+a research objective, not a hard tactical rule or evidence of an existing gain.
+
+Retain who played which combination, its strength, the table situation when
+each player passed, remaining counts, declarations, and the acting player's own
+sent/received exchange knowledge. The current aggregate history loses much of
+that context. A voluntary pass can reflect strategy; it is not proof that the
+player lacks the combination. Track uncertain possibilities rather than a
+single invented hand, and never supply actual hidden teammate/opponent cards
+to an acting policy.
+
+Future tests should separate calibrated hand/combination predictions from their
+usefulness for team outcomes: whether opponents can answer, teammates can regain
+control, and the team can finish efficiently. Good prediction alone does not
+prove stronger play. Current legality-conditioned world proposals are support
+models, not behavior-conditioned probabilities. Resolve that distinction and
+the observer-history boundary before treating their frequencies as beliefs.
+
 For new protocols, preregister the primary team-outcome measure, its uncertainty
 threshold and the acceptable tradeoff with the other outcome before evaluation.
 Compare against the frozen production heuristic, the candidate's initializer

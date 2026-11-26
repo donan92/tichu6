@@ -1,5 +1,19 @@
 # Project status / resume point
 
+## User feedback / combination inference — November 26
+
+- Added the user's team/opponent hand-inference objective to
+  `research/torch/STRATEGY_OBJECTIVE.md`: use observed combinations, contextual
+  passes and own exchange memory to investigate leads opponents cannot answer
+  and teammates can use. Treat this as probabilistic strategic advice, not a
+  hard rule; an ordinary pass does not prove a missing combination.
+- Feasibility and independent review are complete. The actual private review
+  path is `adaptive-2026-11-26/feasibility-review.md`. Before a new diagnostic,
+  specify the exact proposal distribution, separate throughput/diversity gates
+  and prove the full observer collector does not expose hidden or future data.
+  Program/automation pointers include this feedback. No new sampling or fitting
+  has occurred; this is a design direction, not implemented belief capability.
+
 ## Two-hour check / captured-score result — November 26 22:54 KST
 
 - Captured-score input pilot completed at 21:36 KST (38m56s); both processes
