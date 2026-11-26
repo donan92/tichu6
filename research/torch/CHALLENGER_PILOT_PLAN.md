@@ -46,6 +46,12 @@ appear trained under the new rule. The first smoke stopped at this compatibility
 check before any data/game/fit; preserve it and run the repaired engineering
 smoke in a fresh `smoke-transfer-v2` directory and namespace. This repair changes
 no sampling, objective, model, training count, evaluation count or gate.
+The second smoke completed the first lineage's generation, fits and evaluation,
+but failed while archiving evaluation files under incorrect names. Preserve
+that attempt, correct only artifact discovery to the evaluator's actual
+`evaluation-report.json` / `evaluation-manifest.json` contract, and run the full
+engineering smoke in fresh `smoke-artifacts-v3`. Do not inspect smoke efficacy
+to select settings or reuse these records for the full pilot.
 
 Use full 223-feature initializers from completed bomb-feature reports for
 lineages **84211** and **52793**. Retain both learned residual/reserve heads.
