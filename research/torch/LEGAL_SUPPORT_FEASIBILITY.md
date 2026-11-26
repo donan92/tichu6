@@ -55,8 +55,10 @@ teammates), others' first ten, unseen exchanges, actual hidden captured-card
 ownership, original-state objects, future snapshots and retrospective private
 history. Player names are unnecessary. The source oracle stays in the coordinator;
 a separate sampling process receives only the serialized capsule and an independent
-random stream. Poisoned unavailable truth/future must not change the capsule or
-proposals. Original and reconstructed at-time focal legal options, 223/229 float32
+random stream. The driver retains case ordinals solely for joining results and
+separating RNG streams; the pure sampler receives neither ordinal nor source ID.
+No ordinal-to-source-deal lookup is permitted. Poisoned unavailable truth/future
+must not change the capsule or proposals. Original and reconstructed at-time focal legal options, 223/229 float32
 rows and frozen Q scores must match exactly for every accepted world.
 
 ## Exact proposal
