@@ -1,5 +1,39 @@
 # Project status / resume point
 
+## Two-hour check / approaching the training cutoff — November 26 16:36 KST
+
+- Audit `monitor/2026-11-26-1635.json`: 29/29 processes healthy, 57 frozen
+  source hashes and all checkpoint/best hashes valid, errors 0. RSS 9.12 GiB,
+  swap 0, no thermal warning. All four deadlines remain 18:00 KST; final
+  manifests are still unopened. No restarts, model changes or deployment.
+- CPU 702,462 cycles/model; original GPU 661,417 rounds, enhanced 303,740,
+  calls 326,969. Since 14:37: +59,765 CPU cycles/model and +110,572 GPU rounds.
+- CPU validation 688,126: warm mean +2.20703 (previous -7.26563), random
+  -1.92057 (previous +2.18099). Warm522/633 set new bests -1.01563/+6.83594.
+  All six current individual paired intervals include zero. The family leading
+  the last check now trails; no consistent superiority follows from this cycle.
+- Latest GPU teacher/student: original -182.92969/-174.33594, enhanced
+  -171.93359/-89.60938, calls -230.17578/-122.65625. Original and calls-student
+  recover somewhat; enhanced declines. No GPU best changed from initialization.
+- Keep the registered runs and all bests intact until the explicit cutoff.
+  Previously audited failed studies remain closed. No further fitting experiment
+  was launched. Review automatically selected, unopened final evaluations after
+  18:00; generation/training must not be silently extended to obtain a gain.
+- Frozen runners stop issuing new training work at 18:00, then finish the
+  already-issued cycle/actor rounds and their associated updates before final
+  evaluation. This is a graceful cutoff, not a claim of zero gradients at exactly
+  18:00. Do not restart or extend dispatch. Preserve and report the actual last
+  training timestamp and final-selection provenance at completion.
+- Independent read-only endpoint audit passed: private
+  `monitor/endpoint-readiness-2026-11-26-1635.json`. After final validation,
+  CPU selects one best model for 10,000 final rounds; each GPU run evaluates
+  its teacher/student bests for 20,000, totaling 70,000 rounds. These are
+  no-gradient evaluations, with exclusive manifests and selected-weight hashes;
+  resume after opening a final manifest is blocked. Evaluation may outlast 18:00.
+  At the next check, expected process exit can make audit-hourly's ps call fail:
+  allow an empty process list and inspect saved status, hashes, final completion
+  and raw condition/index coverage instead. Never restart an opened final set.
+
 ## Two-hour check / anchor-cap study audited — November 26 14:40 KST
 
 - Live audit `monitor/2026-11-26-1437.json`: 29/29 processes, 57 frozen source

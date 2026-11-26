@@ -1,5 +1,20 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Development gains still alternate between families — November 26 16:36 KST
+
+CPU validation 688,126 moves warm mean -7.26563 to +2.20703 and random mean
++2.18099 to -1.92057. Warm522/633 reach individual bests, but all six current
+intervals include zero. The changing family leader and repeated checkpoint
+selection are reasons to wait for unopened finals, not to choose another loss
+or announce improvement. GPU original and calls-student recover somewhat while
+enhanced declines; every GPU best remains its initialization checkpoint.
+
+There is no new evidence resolving the earlier label-quality/action-coverage
+hypotheses. Keep the existing runs to the user-authorized 18:00 cutoff, preserve
+failed studies and all bests, and report final selection provenance separately
+from latest training progress. No additional fitting or gameplay evaluation was
+launched by this check.
+
 ## Better preservation did not establish better play — November 26 14:40 KST
 
 Study13 completed and passed its independent implementation, data and actual
