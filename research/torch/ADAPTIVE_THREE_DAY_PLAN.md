@@ -1,0 +1,136 @@
+# Conditional three-day research program
+
+Status on November 26, 2026: **preparing a diagnostic pilot**. No new fitting
+has started under this plan. The user authorized the staged program below;
+implementation review and a bounded smoke must precede diagnostic generation.
+
+The total budget begins **November 26, 2026 16:47 KST** and ends
+**November 29, 2026 16:47 KST**, Unix epoch **1795938420**. Seventy-two hours
+is the program's maximum total budget, not an obligation to keep an unsuccessful
+method running. Every child job must obey this global deadline and its shorter
+stage deadline.
+
+The four original learners still stop on **November 26 at 18:00 KST**. Do not
+restart or extend them to this new deadline. Preserve their sources, checkpoint
+selection and unopened final evaluations as baselines. Study13's historical
+13:46:24 KST deadline and failed promotion decision remain unchanged.
+
+## Why diagnose before another fit
+
+Study13 improved preservation of sampled initial choices and reduced heldout
+hinge loss, but did not establish better team play. Its capped candidate changed
+mean round margin by -4.03 versus initial and +10.22 versus control, with both
+95% intervals crossing zero. It remained below the teacher-choice reference.
+This does not identify label reliability, competitive-action coverage or
+representation as the cause.
+
+Current outcome pairs compare the frozen incumbent's choice with one uniformly
+selected feature-distinct alternative. That alternative need not be the action
+competing for the deployed argmax. The next diagnostic asks whether evaluating
+the strongest scored challenger exposes useful team-outcome differences missed
+by uniform pairs. It does not assume the teacher or incumbent is correct.
+
+## Fixed training-only coverage diagnostic
+
+Use the immutable **study13 source snapshot**, not the changing application
+checkout. Use its two complete 223-feature initial policies, lineages **84211**
+and **52793**, including the calibrated residual and bomb-reserve heads. Do not
+substitute either model fitted in study13. Verify source and complete initializer
+ancestry hashes before and after execution. The newer application declaration
+policy is outside this diagnostic.
+
+- Generate **56 source rounds per lineage**, keeping at most four reservoir
+  decisions per round: at most **448 decisions** overall. Use fresh, independent
+  training-only namespaces, the existing seven declaration scenarios, team-role
+  schedule and frozen opponent mixture. No previous heldout or final deck is
+  opened or reused.
+- At each retained state, A is the incumbent's unchanged raw argmax. B is the
+  highest-scoring alternative outside A's canonical float32 feature class.
+  C is one uniformly selected alternative outside that class. Preserve original
+  legal-option order and choose the first representative on an exact score tie.
+  Scores and candidate selection use only the acting player's permitted inputs.
+- Continue each distinct first action under both frozen incumbent and
+  same-adapter teacher-choice continuations. Cache duplicate actions within the
+  same state and continuation. This requires at most **2,688 distinct branch
+  evaluations**. Actual terminal team margin, including declaration penalties,
+  supplies the outcome; do not overwrite it with teacher preferences.
+- Repeat A under incumbent continuation once for the first eight retained
+  decisions in each lineage: **16 separately counted repeated branches**.
+  They are checks, never additional samples or evidence of reduced label
+  variance. If fewer decisions are available, report the shortfall rather than
+  generating extra source rounds. Report any mismatch explicitly.
+- Cap diagnostic generation at **20 minutes**, additionally bounded by the
+  global program deadline. Preserve incomplete output and its reason; do not
+  silently add rounds, extend the cap or overwrite a failed run.
+
+Report canonical option counts, uniform alternative rank and its coverage of B,
+score-gap distributions, exact outcome ties, alternatives outperforming A, and
+changes in the sign of an outcome difference between the two continuations.
+Separate lineage, declaration role and action-kind summaries. Keep source-round
+clustering when reporting uncertainty; decisions within a round and the two
+continuations are not independent observations.
+
+This measures coverage and **continuation sensitivity**, not uncertainty over
+all hidden hands compatible with an observation. Repeating a deterministic
+branch in the same hidden world adds no information. Naive hidden-hand shuffling
+can violate public history and private exchange knowledge and is excluded.
+
+Freeze the diagnostic's namespace, counts, selection rules, probe schedule and
+summary definitions before generation. Preserve all valid ties and negative
+outcomes. Report the complete bounded result even when it does not support the
+hypothesis. Do not choose a favorable subset or invent an observed threshold to
+justify training.
+
+## Conditional stages
+
+1. **Two to four hours: one-factor pilot.** The diagnostic is the first step.
+   If it supports investigating competitive-action coverage, write a separate
+   fitting preregistration before collecting fitting data. The proposed factor
+   is uniform alternative versus highest-scoring feature-distinct challenger,
+   using actual team-outcome labels. This differs from the failed hard-negative
+   teacher-imitation experiment: no teacher action becomes an unquestioned
+   correct label. Match source states, initializer, continuation, anchors,
+   optimizer and updates. Use fresh data and evaluation namespaces separate
+   from this diagnostic. No fit is authorized by a diagnostic metric alone;
+   review the concrete protocol and its fixed success/stopping criteria first.
+2. **Six to twelve hours: conditional replication.** Proceed only after the
+   preregistered pilot supplies improvement evidence. Add independent training
+   seeds, opponent policies and mixed teammate conditions. Require complete-match
+   evaluation as well as round margin. Preregister the primary team outcome,
+   uncertainty threshold and acceptable tradeoff between score and match wins
+   before opening the new games. Do not merely extend an opened evaluation set.
+3. **Up to 72 hours total: focused work.** Spend the remaining budget only on
+   methods supported by replication. A change of loss, action coverage,
+   declarations, exchange or representation requires its own controlled scope;
+   do not bundle several changes and call the result a one-factor experiment.
+   Stop unpromising paths rather than using the clock as a training objective.
+
+Follow [STRATEGY_OBJECTIVE.md](STRATEGY_OBJECTIVE.md): team outcomes decide
+effectiveness. Bomb use, teammate overcalls, immediate finishes, declaration
+success and teacher agreement explain behavior; they are not additional game
+rules or automatic vetoes for new protocols. Keep all earlier studies' original
+gates and results intact. Independent confirmation of an unchanged selected
+policy must precede a strength claim or deployment decision.
+
+## Engineering review and handoff
+
+Private pilot entry points live under
+`.research-private/adaptive-2026-11-26/coverage-pilot/`. Reuse the frozen
+`incumbentDecision`, `canonicalIncumbentRows`, `sampleIncumbentRound` and
+`incumbentBranch` contracts. Any score-returning inference extension must preserve
+the existing argmax and default inference path. CPU inference is sufficient for
+this diagnostic; no optimizer or MPS fitting is required.
+
+Before the full diagnostic, test duplicate-row exclusion, stable ties, bounded
+scores, hidden-information isolation, shared source identity, cached branch
+equivalence, preservation of worse/tied outcomes, determinism probes, deadline
+termination and exclusive private publication. Independently review the smoke
+and immutable source manifest. The smoke uses seven rounds and one repeated
+branch per lineage in a separate namespace. Only then may the coordinator launch
+the full diagnostic. A smoke checks execution, not playing strength.
+
+Keep the program record at private `adaptive-2026-11-26/program.json` consistent
+with actual status. Report at the requested two-hour cadence, distinguishing
+latest development measurements, frozen bests and final results. Preserve WIP,
+failed artifacts and originals; do not merge or deploy a research model
+automatically.

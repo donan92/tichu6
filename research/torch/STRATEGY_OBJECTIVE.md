@@ -52,6 +52,11 @@ test, not a rerun or reinterpretation of its opened final set.
 
 ## Immediate scope and next research step
 
+The user subsequently authorized the [three-day staged program](ADAPTIVE_THREE_DAY_PLAN.md)
+through November 29, 2026 at 16:47 KST. That program starts with a small
+diagnostic and controlled pilot; only supported improvements receive longer
+replication and training. It does not extend the original four learners below.
+
 The four original learners keep their frozen sources and settings, with an
 explicit user-authorized deadline amendment to November 26 **18:00 KST**.
 Only their stop times changed; saved models, optimizer state and evaluation

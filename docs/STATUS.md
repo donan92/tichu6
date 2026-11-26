@@ -1,5 +1,31 @@
 # Project status / resume point
 
+## Three-day staged research program — November 26 16:47 KST
+
+- The user requested three more days and then explicitly selected the proposed
+  staged strategy. Program deadline: **November 29 16:47 KST**, epoch
+  **1795938420**. Private control record:
+  `.research-private/adaptive-2026-11-26/program.json`. Automation 24 now follows
+  this program, preserving the requested two-hour reports and concise context.
+- This authorizes a research budget, not an automatic extension of each run.
+  The original four learners still stop new work today at **18:00 KST** and
+  complete their registered final evaluations. No new deadline-extension script
+  was run. Their frozen sources, bests and unopened final sets remain intact.
+- Allocate 2–4 hours to a one-factor pilot, 6–12 hours to replication only if
+  improvement is supported, and the remaining total 72-hour budget to verified
+  methods. Preserve failures; no repeated checkpoint fishing or deployment.
+- First preparation: a training-only competitive-action coverage diagnostic.
+  Two frozen full223 initializers, 56 fresh source rounds each, at most four
+  retained decisions per round. Compare incumbent choice, highest-scored
+  feature-distinct alternative and uniform alternative under both incumbent and
+  matched teacher continuations. This tests alternative coverage and conditional
+  outcome sensitivity, not hidden-world uncertainty or playing strength.
+- Reuse study13's frozen source helpers in private `coverage-pilot`; no current
+  application changes enter this diagnostic. Bound generation to 20 minutes,
+  2,688 unique branches plus 16 separate determinism checks. Code review and
+  small smoke precede the full diagnostic. Subsequent fitting needs a separate
+  frozen protocol and fresh namespaces; never fit on this inspected diagnostic.
+
 ## Two-hour check / approaching the training cutoff — November 26 16:36 KST
 
 - Audit `monitor/2026-11-26-1635.json`: 29/29 processes healthy, 57 frozen
