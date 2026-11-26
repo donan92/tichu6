@@ -161,7 +161,7 @@ export function pairOptions({
     const example = imitationExample(
       state,
       seat,
-      botAction(state, seat),
+      botAction(state, seat, { allowDeclarations: false }),
       history,
     );
     if (!example || example.rows.length !== options.length)

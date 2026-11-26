@@ -81,7 +81,7 @@ export async function playStructureRound(
       const example = imitationExample(
         state,
         seat,
-        botAction(state, seat),
+        botAction(state, seat, { allowDeclarations: false }),
         history,
       );
       timings.featuresMs += performance.now() - featureStarted;

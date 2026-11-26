@@ -46,6 +46,33 @@ const pairAt = (state, a = 0, b = 1, extra = {}) => {
   });
 };
 
+test('strong undeclared hands still produce a play/pass teacher label', () => {
+  const hand = [
+    ...[14, 13, 12, 11].flatMap((value) => rank(value, 4)),
+    special('dragon'),
+    special('phoenix'),
+  ];
+  const state = playing(hand);
+  const original = structuredClone(state);
+  assert.equal(botAction(state, 0).type, 'tichu');
+  const action = botAction(state, 0, { allowDeclarations: false });
+  assert.ok(['play', 'pass'].includes(action.type));
+  const expected = imitationExample(state, 0, action, []);
+  assert.ok(expected);
+  const choices = options(state);
+  const pair = pairOptions({
+    state,
+    seat: 0,
+    options: choices,
+    pairing: 'teacher-random',
+    drawA: 0,
+    drawB: 0,
+  });
+  assert.deepEqual(pair.optionA, choices[expected.index]);
+  assert.notDeepEqual(pair.optionA, pair.optionB);
+  assert.deepEqual(state, original);
+});
+
 test('counterfactual swapping reverses target; identical branches are equal and isolated', () => {
   const state = playing([...rank(7, 2), ...rank(14)]);
   state.hands = [

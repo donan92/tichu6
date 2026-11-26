@@ -81,3 +81,30 @@ policy. They are not isolated tests of declarations against the original bot.
 The original baseline never makes Large/Small Tichu declarations; candidate
 success against it alone cannot prove good responses to human callers or other
 declaration strategies. Keep those limitations in the final conclusions.
+
+## Isolated declaration verification — November 26, 2026
+
+`verify-declarations.mjs` compares the current `botAction` with declarations
+enabled against the identical policy with `allowDeclarations: false`. This is a
+new, separately authorized bounded check; it does not spend or reset the old
+100-game ledger or reuse a sealed learning evaluation.
+
+```sh
+node research/bots/verify-declarations.mjs .research-private/declaration-policy-2026-11-26/evaluation
+```
+
+The fixed run contains 256 mirrored pairs (512 complete matches to 1,000
+points). Each pair swaps the declaring team and shares a deterministic,
+round-indexed deck stream. It has an 80-round match bound, a 2,000-move round
+bound, a five-minute wall-clock limit and the original November 26 13:46:24 KST
+generation deadline. An existing output folder is rejected; incomplete runs
+retain their journal and must not be silently restarted or treated as complete.
+
+Source snapshots and before/after hashes accompany the manifest, raw per-round
+and match events, status and report. The report separates complete-match wins,
+final team score margins, match lengths and Large/Small call counts, success
+rates and score adjustments. Bootstrap intervals resample whole mirrored pairs.
+Tactical frequencies are descriptive; no threshold or policy is tuned on this
+run. Call adjustments are already part of final scores and must not be added a
+second time. This single fixed opponent does not establish strength against
+other strategies or human teams, and it is not an automatic deployment gate.

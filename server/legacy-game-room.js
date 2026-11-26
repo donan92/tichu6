@@ -265,7 +265,11 @@ export class GameRoom {
                   ? s.last
                   : -1;
         if (seat >= 0 && eligible(seat))
-          this.data.state = act(s, seat, botAction(s, seat));
+          this.data.state = act(
+            s,
+            seat,
+            botAction(s, seat, { allowDeclarations: false }),
+          );
       }
       await this.save();
       this.broadcast();

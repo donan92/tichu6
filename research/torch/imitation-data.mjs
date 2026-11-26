@@ -101,7 +101,7 @@ export function generateImitationRound({
     const example = imitationExample(
       state,
       seat,
-      botAction(state, seat),
+      botAction(state, seat, { allowDeclarations: false }),
       history,
     );
     if (!example) throw Error('Teacher choice unavailable in sampled decision');

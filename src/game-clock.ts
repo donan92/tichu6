@@ -43,6 +43,9 @@ export function dueAction(
     return { seat, action: { type: 'pass' } };
   } catch {
     // A lead or an enforceable wish cannot be passed under the game rules.
-    return { seat, action: botAction(state, seat) };
+    return {
+      seat,
+      action: botAction(state, seat, { allowDeclarations: false }),
+    };
   }
 }

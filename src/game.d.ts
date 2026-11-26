@@ -35,7 +35,11 @@ export function act(
   action: GameAction,
 ): RoundState;
 export function view(state: RoundState, seat: number): RoundView;
-export function botAction(state: RoundState, seat: number): GameAction;
+export function botAction(
+  state: RoundState,
+  seat: number,
+  options?: { allowDeclarations?: boolean },
+): GameAction;
 
 export function exchangeReview(
   state: LobbyState | RoundState,

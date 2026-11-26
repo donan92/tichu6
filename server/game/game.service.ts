@@ -183,7 +183,9 @@ export class GameService {
           eligible(seat) &&
           (s.phase !== 'play' || r.members[seat]?.bot || r.members[seat]?.idle)
         ) {
-          const action = botAction(s, seat);
+          const action = botAction(s, seat, {
+            allowDeclarations: Boolean(r.members[seat]?.bot),
+          });
           r.state = act(s, seat, action);
           this.record(r, s, seat, action, 'bot');
           syncReconnectClock(r, this.connections.online(r), now);

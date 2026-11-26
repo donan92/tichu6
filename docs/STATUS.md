@@ -1,5 +1,63 @@
 # Project status / resume point
 
+## Voluntary bot declarations — implemented locally, November26 12:03 KST
+
+- User requires bots to call Small/Large Tichu when their hand supports a fast
+  exit. Added pure src/bot-declaration.js and BOT_POLICY_VERSION
+  structure-gentle-declarations-v3. Large evaluates only the visible first10;
+  Small waits until exchange completes and the bot has not played. A currently
+  legal whole-hand finish can trigger Small even without high-card controls.
+  Calls persist; the next scheduler step plays without repeating the call.
+- The provisional policy reuses research control weights5.5/7, disjoint bomb
+  counting and an estimated hand partition. These are heuristic estimates, not
+  trained probabilities, guaranteed independent controls or a proven improvement.
+  A teammate declaration increases the score hurdle rather than legally banning
+  another call. Existing own calls, prior plays and decided first-out block it.
+- Only real bot seats create voluntary calls. Human timeout, idle/disconnected
+  takeover and human-only legacy rooms pass allowDeclarations:false. The shared
+  engine declaration signature was updated in game.d.ts. Existing language-pack
+  log messages handle the visible declaration; no new UI strings or protocol.
+- New tests cover first-ten privacy, hidden-hand access rejection, late/duplicate
+  calls, immediate full-hand exit, declaration then play after serialization,
+  persisted server calls and human takeover behavior. Card-score conservation
+  now subtracts separately reported declaration points. Final npm check,
+  232 unit tests+72 UI tests, format:check and build passed. Real local Worker
+  flow checks passed disconnect/reconnect, timeout and collection behavior;
+  declaration persistence itself was checked through the repository/service.
+- Future research source manifests include the new helper. Four teacher
+  play/pass label lookups explicitly suppress declarations so Small does not
+  become a missing label. Related Python59/JS25 checks passed. Actual future
+  ancillary/rollout policies can differ under a new source snapshot; review
+  their protocol before launch. No running frozen training source was changed.
+- A fixed512-match comparison of declarations on/off is running in private
+  declaration-policy-2026-11-26/evaluation with mirrored deals and source hashes.
+  Do not claim effectiveness from implementation tests or partial scores. The
+  research branch is based on older application code and contains unrelated
+  work; release requires applying only this feature onto current main, required
+  release notes and backend/frontend verification. No push or deployment yet.
+
+## Strategy advice is not a game rule — November26 11:50 KST
+
+- User explicitly permits rebuilding strategy for better score and clarifies
+  that tactical advice is not a rule. Added research/torch/STRATEGY_OBJECTIVE.md
+  and linked it from the training README. Only engine legality, scoring and
+  information boundaries constrain play; preserving bombs/combinations,
+  passing over teammates and immediate finishing remain testable hypotheses.
+- Future protocols must select on independently measured team outcomes, report
+  round score margins separately from full-match win rates and treat tactical
+  frequencies/teacher agreement as diagnostics, not mandatory behavior. Keep
+  already registered study gates/results intact; any new outcome-focused test
+  needs a separate preregistration and fresh evaluation games.
+- The four original learners and study13 remain unchanged. Study13's first-seed
+  journal has1,024 pair events and7,385 anchor events at this check; these are
+  generation progress counts, not completed fit/evaluation results. Original
+  generation/update deadline remains13:46:24 KST; no new training or deployment
+  is claimed by this documentation update. Preserve unrelated application WIP.
+- Next: audit study13 when complete, then choose any further experiment by
+  team-outcome evidence and remaining budget rather than imitation agreement.
+  Verification for this change is documentation consistency/formatting only;
+  no runtime behavior changed.
+
 ## Margin result / initial-gap anchor comparison — November26 11:18 KST
 
 - Original-run audit `monitor/2026-11-26-1115.json`:29/29 processes,57 source

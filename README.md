@@ -125,6 +125,14 @@ finishes take precedence; a hand consisting only of a bomb can finish on lead.
 These are heuristics using the bot's own cards, received exchange cards and public
 state, not a measured win-rate guarantee or access to other players' hidden hands.
 
+Bots can declare Large Tichu from their first ten visible cards and Small Tichu
+after exchange, before their first play. The declaration helper evaluates a
+disjoint hand plan and control-card strength; it also recognizes an immediately
+playable whole hand. These are provisional strategy estimates, not learned win
+probabilities. Existing declarations and a decided first finisher prevent new
+wagers. Real bot seats can declare; human timeout, idle and disconnected-seat
+takeovers never create voluntary declarations. Saved calls survive reconnects.
+
 게임 플레이는 반시계 방향으로 진행합니다. 내 다음 좌석은 테이블 오른쪽에 표시되며, 관전자에게도 같은 방향으로 표시됩니다.
 
 ### Thirty-minute idle logout

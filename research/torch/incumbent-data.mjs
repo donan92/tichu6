@@ -98,7 +98,7 @@ function teacherIndex(state, seat, history, count) {
   const example = imitationExample(
     state,
     seat,
-    botAction(state, seat),
+    botAction(state, seat, { allowDeclarations: false }),
     history,
   );
   if (!example && count === 1) return 0;

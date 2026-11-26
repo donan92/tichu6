@@ -60,6 +60,7 @@ SOURCE_FILES = (
     "src/game.js",
     "src/messages.js",
     "src/bot-structure.js",
+    "src/bot-declaration.js",
     "research/dmc/policy.mjs",
     "research/deep/policy.mjs",
     "research/bots/baseline.js",

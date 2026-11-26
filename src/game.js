@@ -1,6 +1,7 @@
 import { AppError, event } from './messages.js';
 import { chooseStructureOption } from './bot-structure.js';
-export const BOT_POLICY_VERSION = 'structure-gentle-caller-support-v2';
+import { shouldDeclareTichu } from './bot-declaration.js';
+export const BOT_POLICY_VERSION = 'structure-gentle-declarations-v3';
 // The rules engine has no DOM or networking dependencies.
 export const LABEL = { 1: '1', 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
 export const team = (seat) => seat % 2;
@@ -704,8 +705,26 @@ function botWish(s, seat) {
   }
   return 14;
 }
-export function botAction(s, seat) {
-  if (s.phase === 'grand') return { type: 'grand', call: false };
+export function botAction(s, seat, { allowDeclarations = true } = {}) {
+  const declarationContext = {
+    legalPlays,
+    phase: s.phase,
+    ownCall: s.calls[seat],
+    hasPlayed: s.played[seat],
+    ready: s.ready[seat],
+    partnerCalled: partners(seat).some((i) => s.calls[i]),
+    firstOutDecided: s.finish.length > 0,
+  };
+  if (s.phase === 'grand')
+    return {
+      type: 'grand',
+      call:
+        allowDeclarations &&
+        shouldDeclareTichu(
+          s.hands[seat].filter((c) => s.first[seat].includes(c.id)),
+          { ...declarationContext, kind: 'large' },
+        ),
+    };
   if (s.phase === 'trick') return { type: 'collect', target: (seat + 1) % 6 };
   const hand = s.hands[seat],
     shapes = legalPlays(hand);
@@ -720,6 +739,15 @@ export function botAction(s, seat) {
       : shapes;
   if (!options.length) return { type: 'pass' };
   const finishing = options.find((o) => o.cards.length === hand.length);
+  if (
+    allowDeclarations &&
+    shouldDeclareTichu(hand, {
+      ...declarationContext,
+      kind: 'small',
+      immediateFinish: Boolean(finishing),
+    })
+  )
+    return { type: 'tichu' };
   if (s.top && !desired.length && !finishing && team(s.last) === team(seat))
     return { type: 'pass' };
   const urgent = s.hands.some(

@@ -4,6 +4,7 @@ New profiles and matched comparison: [IMPROVEMENT.md](IMPROVEMENT.md).
 Decline investigation: [RETROSPECTIVE.md](RETROSPECTIVE.md). New declaration
 coverage experiment: [CALL_SCENARIOS.md](CALL_SCENARIOS.md).
 Full-policy outcome comparison: [INCUMBENT_CONTINUATION_STUDY.md](INCUMBENT_CONTINUATION_STUDY.md).
+Research objective and strategy freedom: [STRATEGY_OBJECTIVE.md](STRATEGY_OBJECTIVE.md).
 The protocol below describes the original frozen experiment; schema-2 defaults
 are instrumented and have an explicit opponent schedule. Resume each live run
 from its recorded frozen source, never from an edited checkout.

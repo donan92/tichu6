@@ -25,6 +25,7 @@ const manifest = {
       beforePath,
       afterPath,
       'src/bot-structure.js',
+      'src/bot-declaration.js',
       'research/bomb-timing/evaluate.mjs',
     ].map((p) => [
       p,
