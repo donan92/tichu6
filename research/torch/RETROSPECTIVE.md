@@ -1,5 +1,29 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Mixed CPU progress; full anchor-cap result still pending — November26 12:19 KST
+
+Original CPU validation566,417 improves the warm-arm mean from-5.16927 to
+-0.97005 and random mean from-10.70313 to-9.70703. Warm411/633 and random633
+set new individual bests, while both522 runs deteriorate. The strongest warm
+checkpoint is+7.94922 with95% interval-2.81250..19.98047. These are repeated
+development measurements; neither a positive selected mean nor a family average
+establishes superiority. Keep all original held-out finals unopened until their
+scheduled selection. Calls-profile validation257,548 deteriorates by3.47656/
+4.70703 for teacher/student; its initial bests remain preferable.
+
+Study13's first complete seed passes independent data, MPS reference, optimizer,
+sampler, fixed-head and game-record audits. The second seed is still generating.
+Wait for both before interpreting effectiveness; the valid first execution is
+not evidence that the capped preservation objective improves strategy.
+
+The user's new direction is explicit in [STRATEGY_OBJECTIVE.md](STRATEGY_OBJECTIVE.md):
+tactical suggestions are hypotheses, not legal constraints. Future comparisons
+must judge team outcomes and distinguish full-match wins from round margins.
+Previously registered decisions remain unchanged. The new application-level
+declaration helper is separate heuristic work and never enters these running
+frozen experiments. With the13:46:24 cutoff approaching, finish verification
+before committing to another experiment that cannot complete its required work.
+
 ## Initial-gap anchor comparison launched — November26 11:17 KST
 
 The training-only follow-up supports testing one preservation-target rule,

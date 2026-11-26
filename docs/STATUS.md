@@ -1,5 +1,39 @@
 # Project status / resume point
 
+## Hourly check / first anchor-cap seed audited — November26 12:19 KST
+
+- monitor/2026-11-26-1215.json verifies29/29 original processes,57 frozen source
+  hashes and all checkpoint/best hashes; errors0,RSS7.35GiB,swap0,no thermal
+  warning. CPU570,885 cycles/model, originalGPU547,101 RL rounds,
+  enhanced239,391,calls261,735. All original final sets remain unopened.
+- CPU validation566,417 is complete for all six models. Warm411/522/633:
+  +7.94922/-11.95313/+1.09375, mean-0.97005 (previous-5.16927). Random:
+  -9.94141/-15.70313/-3.47656, mean-9.70703 (previous-10.70313). Warm411/633
+  and random633 set per-model bests, but both522 models declined. Warm411's
+  paired95% interval-2.81250..19.98047 still includes0; repeated development
+  checkpoint selection is not independent superiority evidence.
+- New calls validation257,548:teacher-231.97266/student-132.48047, changes
+  -3.47656/-4.70703 since the prior validation. Initial bests remain unchanged.
+  OriginalGPU and enhanced validations are unchanged since11:15. No consistent
+  neural improvement or automatic production promotion is established.
+- Study13 remains data-52793, with1,024 pair events and4,057 anchor events at
+  12:17. The first seed84211 is fully published; do not fit partial second data
+  or tune from first-seed performance. Original13:46:24 deadline unchanged.
+- Independent first-seed audit passed49/46 source hashes, ancestry, complete
+  data, actualMPS reference/cap/zero-gradient checks,128-step sampler, fixed heads
+  and2,048 stored evaluation games. It reports partial:true without interpreting
+  partial efficacy. Separate data verifier checked80,384 stored feature rows
+  (72,192 excluding duplicated teacher inputs), mismatch0, and31 data hashes.
+  Files: anchor-margin-2026-11-26/independent-partial-seed84211.json and
+  partial-data-verification-1215.json. audit-full.py is ready for terminal state;
+  neither source nor original outputs were changed.
+- Next: after the second seed is completely published, verify its remaining
+  80,384 rows and run the full independent audit. Interpret both seeds together
+  under their registered gates, preserve failures, and use STRATEGY_OBJECTIVE.md
+  only for separately registered future comparisons. Do not inject the new
+  declaration helper into existing frozen runs. Continue hourly reporting and
+  final-set review; no new experiment or deadline extension was launched here.
+
 ## Declaration comparison complete — November26 12:12 KST
 
 - Commit30264fd adds voluntary bot calls and the strategy-advice distinction;
