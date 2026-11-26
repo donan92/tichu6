@@ -1,5 +1,35 @@
 # Project status / resume point
 
+## Exact public-accounting diagnostic — November 27 07:33 KST
+
+- Registered `research/torch/PUBLIC_ACCOUNTING_DIAGNOSTIC.md` as **482d635**
+  after independent protocol review. Pure face counts and conservative own-sent
+  lower bounds certify only zero-free-slot or sole-free-slot target hands.
+  Every other target stays UNKNOWN; physical copy IDs and hidden hands never
+  construct certificates. The closed GRU gate remains failed.
+- Independent concrete-code review passes; **17 JS + 11 Python synthetic tests**
+  cover both exactness rules, duplicate ambiguity, poison isolation, Phoenix/bombs,
+  actual CLI sealing and metric hierarchy. New private helpers are isolated in
+  `adaptive-2026-11-26/public-accounting`; no application implementation changed.
+- The single fixed read-only pass completed **256 existing TRAIN groups**,
+  1,024 decisions / 1,719 queries / 8,595 target cells in **14.30s**. All public
+  certificates were sealed before the separate witness-verification phase.
+  Independent `independent-result-audit.json` passes: 6,490 bindings, all ledger
+  derivations, 1,334 exact/finished labels, 6,876 bit-identical CPU probability rows
+  and independent hierarchical metrics/strata. New games/gradients/heldout parses: 0.
+- Of 7,350 active query-target cells, **89 (1.21%)** in 43 groups were exact;
+  7,261 remain UNKNOWN. Finished 1,245 cells are separate. Sole-free-slot logic
+  covers 84 exact cells; own exchange knowledge adds 5 in two groups.
+  All certified faces/labels match the witness. Frozen-model classification errors
+  on those 89 cells are 19/18 (control/memory seed184211) and 16/17 (seed152793).
+- This exposes a narrow deterministic-information gap on reused TRAIN, not fresh
+  predictive generalization or stronger game play. No automatic feature fit,
+  action rule, policy integration, deployment or failed-gate rescue follows.
+  Current running fits: **0**. Next review must account for the low coverage and
+  distinguish knowing remaining hands from knowing all rule-relevant state.
+  Read `public-accounting/next-method-review.md` before proposing fresh work;
+  preserve the global November 29 16:47 KST cutoff and two-hour reports.
+
 ## Two-hour check / combination predictor result — November 27 07:06 KST
 
 - The fixed pilot finished at **03:55 KST**, in 1,251.19s: 6,144 source rounds,

@@ -1,5 +1,37 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Exact public facts reveal a narrow capability gap — November 27 07:33 KST
+
+The independently reviewed, preregistered public-accounting diagnostic (482d635)
+ran once on the first 256 existing TRAIN groups. It used only face multiplicities,
+public played cards, own current hand and conservative residual sent-card counts.
+A target is exact only with zero residual capacity or as the sole other seat
+with residual capacity. No physical-copy tracking, ordinary-pass absence rule,
+partial-hand response bound or hidden-world likelihood is used.
+
+All certificates were sealed before private witness verification. The 14.30s
+pass and independent result audit verify 256 groups / 1,024 decisions / 1,719
+queries, 6,490 hash bindings and 6,876 CPU-reproduced probability rows. No new
+source rounds, optimizer updates or heldout-example parsing occurred. All 5,120
+per-decision target bounds and all exact hand/label checks are sound.
+
+Only 89 of 7,350 active query-target cells (1.21%), across 43 groups, are certified.
+Eighty-four use sole residual capacity; five in two groups become exact through
+own exchange knowledge. Another 7,261 are UNKNOWN, and 1,245 finished-seat cells
+are reported separately. The four frozen predictors misclassify 19/18 and 16/17
+certified cells (control/memory for seeds 184211/152793). These are correlated
+query-target cells, not 89 independent games. Model errors on known facts identify
+a concrete but narrow deterministic-information capability gap.
+
+This does not establish that a new recurrent architecture is warranted, that
+more epochs would help, or that a public-accounting feature improves team play.
+It cannot overturn the failed incremental-memory gate. Exact current hands also
+do not automatically imply a completely known game state: pending targets and
+other transition-relevant fields require a separate public-observability review.
+Prefer a narrowly grounded follow-up feasibility question over another general
+surrogate fit. Any new data generation or fitting needs its own registered,
+independently reviewed design; policy integration still needs fresh team outcomes.
+
 ## Public-memory predictor learned availability but did not beat static inputs — November 27
 
 The registered supervised pilot (5d451d5) completed 6,144 fresh source rounds,
