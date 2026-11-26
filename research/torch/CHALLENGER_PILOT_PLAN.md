@@ -5,7 +5,8 @@ stage one of [ADAPTIVE_THREE_DAY_PLAN.md](ADAPTIVE_THREE_DAY_PLAN.md), not a
 production promotion. The global deadline remains November 29 16:47 KST
 (1795938420); full pilot generation and gradient updates stop at the earlier
 of that deadline and four hours after its launch. Already dispatched work may
-finish gracefully; read-only evaluation may finish afterwards. No automatic
+finish gracefully; read-only evaluation may exceed the four-hour stage cap but
+not the global deadline. No automatic
 retry with a new seed, longer cap, extra updates or enlarged evaluation set.
 
 ## Motivation and limits
@@ -96,8 +97,9 @@ diagnostic's games. Preserve raw conditions, results, behavior and weight hashes
 
 Compute paired candidate-minus-initial and candidate-minus-control round-margin
 changes. Average the two orientations within each deal, then use the existing
-2,000-replicate bootstrap (seed 917) on the 512 independent deal clusters pooled
-across the two fixed training lineages. Report each lineage separately; these
+2,000-replicate stratified bootstrap (seed 917): independently resample 256
+deal clusters within each lineage, then combine their means with equal weight.
+This retains the fixed 50:50 lineage mixture. Report each lineage separately; these
 intervals describe deal uncertainty conditional on two trained seeds, not
 uncertainty across all possible training runs.
 
