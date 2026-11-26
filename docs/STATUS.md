@@ -1,5 +1,38 @@
 # Project status / resume point
 
+## User-authorized extension to18:00 / checks every two hours — November26 12:29 KST
+
+- User explicitly extended training to November26 **18:00 KST**, epoch
+  **1795683600**, and requested two-hour checks to reduce token use. This
+  supersedes the previous13:46:24 stop instruction for the four ongoing learners
+  and future work within this budget. Do not silently extend beyond18:00.
+- The four learners were gracefully stopped after saving their current state.
+  Original launcher/status/manifest/checkpoint and referenced model, Adam,
+  replay and best payloads were backed up with verified hashes under private
+  deadline-extension-2026-11-26. Only the checkpoint deadline was amended;
+  enhanced's supervisor deadline was also updated. All other checkpoint fields
+  remained identical. Same frozen sources/runtime/settings resumed with
+  --resume; no model reset, opened final set or new game code was introduced.
+- Independent extension-script review and syntax check passed. Amendment is
+  recorded in deadline-extension-2026-11-26/amendment.json, verified-running.
+  This is an explicit duration amendment after development observations, not
+  an unchanged24-hour experiment. Original artifacts remain available.
+- Current launcher pointers record CPU7900/caffeinate7901, originalGPU7902/7903,
+  enhanced supervisor7904/7905 with learner7910, and calls7906/7907. Read the
+  pointer files rather than relying on these historical PID values.
+- Live audit monitor/2026-11-26-1228.json:29/29 processes,57 frozen source hashes,
+  all checkpoint/best hashes valid, errors0 and all four finals unopened.
+  Every live deadline is18:00. CPU577,267→577,735 cycles, originalGPU553,210→
+  553,574 rounds, enhanced242,204→242,415, calls265,075→265,286 after resuming.
+- The finite anchor-cap study13 completed needs_revision/development-complete
+  while this change ran. Its registered source, budget and outputs were not
+  rewritten; full result/data audits are the next scheduled research task.
+  Do not restart it. Previously completed declaration evaluation remains final.
+- Automation24 was updated and verified ACTIVE with two-hour checks, concise
+  change-only reports and compact saved instructions. Preserve the same metrics/evaluation
+  conditions. Further experiments must fit within18:00; final read-only
+  verification may finish afterward. No release or production deployment.
+
 ## Hourly check / first anchor-cap seed audited — November26 12:19 KST
 
 - monitor/2026-11-26-1215.json verifies29/29 original processes,57 frozen source
