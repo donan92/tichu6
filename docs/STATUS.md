@@ -1,5 +1,47 @@
 # Project status / resume point
 
+## Two-hour check / observer-only hand inference — November 27 01:40 KST
+
+- Implemented an immutable full observer record: chronological public actions,
+  own first ten/original eighteen/current hand and own exchange memory. Raw
+  opponent targets, hidden hands, future data and source identifiers are excluded.
+  Public card order and pile are reconstructed from observable events. Ordinary
+  passes do not assert missing combinations; mandatory wishes use the engine.
+- `research/torch/LEGAL_SUPPORT_FEASIBILITY.md` was registered as 35ee88e,
+  with boundary clarification bcd6073 before data. The independent proposal is
+  q conditioned on full legal/public replay, not an opponent-policy posterior.
+  Private implementation/artifacts are in `adaptive-2026-11-26/legal-support`.
+- Independent code review and 41 JS / 24 Python tests pass, including tiny exact
+  proposal counts, unavailable-data noninterference, source parity, CLI transport,
+  fatal-error separation and artifact-binding guards. ESLint, syntax and formatting
+  pass for the new helpers. Application code and unrelated WIP were untouched.
+- Engineering smoke completed two cases / four source executions, 21 proposals /
+  eight accepts in 1.24s; independent `smoke-audit.json` passes. Full fixed study
+  completed 14 cases / 28 source executions, 658 proposals / 224 accepts and
+  38,952 attempted prefix actions in 7.94s, with 1,850 inference requests.
+- Independent `full-audit.json` passes: 158 bindings, every proposal reproduced,
+  224 accepted worlds replayed, 2,482 score rows and 224 full-Q comparisons exact.
+  Audit prefix replays are separate verification work, not independent games;
+  there were zero extra complete source/terminal-counterfactual games or gradients.
+- Final screen **fails**, unchanged: integrity and throughput pass, but case 6
+  has one current card-face allocation; the other 13 have 7–16. This case has
+  focal seat 3 with four cards and only teammate seat 5 with thirteen remaining.
+  Public deck accounting fixes those thirteen cards: allocationWays=1, independently
+  explaining the single current allocation. Sixteen latent exchange/first-ten
+  worlds are not sixteen different current hands. Do not weaken the gate, replace
+  this case, expand samples or proceed to the conditional-gap study from it.
+- The record/legality tooling is verified, not a trained belief capability or
+  evidence of stronger play. Running gradient jobs: **0**; no deployment.
+  Next read-only comparison in `legal-support/next-method-review.md` recommends
+  a separate supervised combination-availability pilot: hidden hands as labels
+  only, full observable memory versus masked memory, whole-deal splits and an
+  unopened prediction test. Independent review is complete and requires exact
+  query/label semantics, finished-seat handling, masked-length privacy, matched
+  model/budget, grouped splits/bootstrap and execution/time accounting before
+  registration and any fresh collection or fitting;
+  prediction gains would still need separate fresh team-outcome validation.
+  Three-day cutoff November 29 16:47 KST and two-hour reports remain unchanged.
+
 ## User feedback / combination inference — November 26
 
 - Added the user's team/opponent hand-inference objective to

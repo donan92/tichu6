@@ -1,5 +1,43 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Legal hand support is reconstructible, but the universal diversity screen fails — November 27
+
+The preregistered observer-only diagnostic completed 14 fresh source cases with
+exact unchanged-generator parity (28 complete source executions). All cases
+reached 16 accepted worlds within the fixed proposal/time caps: 658 proposals,
+224 accepts, 38,952 prefix-action attempts, 7.94 seconds. Independent artifact
+review verifies all proposals, accepted-world prefix replay, focal input/Q
+invariance and unchanged sources/models. This is support feasibility, not a
+new performance evaluation or model fit.
+
+The three-part screen remains failed: integrity and throughput pass, but one
+case has only one current card-face allocation. The other thirteen have 7–16.
+The failed case has only the focal seat's four cards and a teammate's thirteen
+cards still held. The thirteen unassigned cards have one available recipient;
+the exact proposal allocation count is one. This public combinatorial fact,
+not merely sixteen equal samples, explains the fixed current hand. Latent
+exchange/first-ten witnesses differ, so full-world diversity cannot substitute
+for the registered current-hand criterion.
+
+Do not relabel the screen as passed, drop the inconvenient late case or launch
+the planned conditional-gap expansion. Also do not conclude that hand inference
+is unhelpful: in this late state it is already exact. The engineering result
+supports retaining a trustworthy observer/legality tool. It supplies neither a
+behavior-conditioned posterior nor evidence that hidden uncertainty caused the
+previous policy failures. Ordinary passes remain strategic, not absence labels.
+
+A separate possible learning question is whether complete public chronology and
+own exchange memory improve prediction of which beating combinations another
+seat currently holds, compared with the existing compressed information. New
+synthetic hidden hands can be detached labels, never predictor/query inputs.
+This would directly test an information capability rather than average terminal
+values over an arbitrary legality prior. It needs a new protocol, whole-deal
+splits, fixed paired predictors and an unopened prediction test. Fully determined
+late states and uncertain states need explicit treatment; aggregate prediction
+gains alone cannot establish stronger team decisions. Fresh team-score and
+full-match tests remain a later, separate requirement. No gradients or deployment
+were added by this diagnostic.
+
 ## Captured-score context had little decision impact — November 26 22:54 KST
 
 The fixed new-rule pilot completed all four 128-update MPS fits and 4,096 games.
