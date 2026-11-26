@@ -1,5 +1,44 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Better preservation did not establish better play — November 26 14:40 KST
+
+Study13 completed and passed its independent implementation, data and actual
+MPS audit. Both trained lineages, immutable heads/reference, optimizer ancestry,
+128-step schedules, all 4,096 evaluation records and original selection gates
+were reproduced. Separate data verification covers 160,768 stored feature rows
+(144,384 excluding duplicated teacher inputs), with no mismatches. Frozen
+artifacts remain under private `anchor-margin-2026-11-26`.
+
+The capped candidate changes mean round margin by -4.03320 versus initial
+(paired 95% -11.63159..3.65259), +10.22461 versus control
+(-1.12305..21.73901), and -19.47266 versus teacher reference
+(-32.54907..-5.62378). Both seeds decline versus initial (-6.81641/-1.25000).
+Behavior guards pass but required score gates fail, so needs_revision stands.
+No confirmation follows, and no result is reclassified under changed criteria.
+
+The intended preservation effect is measurable: training anchor agreement is
+98.959%/98.953% versus control 96.856%/96.713%. Heldout hinge also improves
+from 0.007389/0.007189 initially to 0.007207/0.006956. Yet non-tied heldout
+ordering is nearly unchanged: 58.525%/54.657% to 58.689%/54.482%. Candidate
+gap standard deviations contract to 0.13889/0.13806 from 0.15027/0.14694.
+Preserving sampled choices and reducing a surrogate loss did not reliably
+improve ordering or the team outcome. These diagnostics do not prove whether
+single-world return noise, action coverage or representation is the cause.
+
+Do not respond by strengthening preservation again without new evidence.
+Before another fitting intervention, test outcome-label reliability and coverage
+of competitive alternatives on training-only states. Any future comparison must
+follow STRATEGY_OBJECTIVE.md: team outcomes decide effectiveness, tactical
+frequencies explain behavior, and fresh evaluation precedes promotion. No new
+fit or game generation was launched for this audit.
+
+The original four learners continue under the explicitly authorized 18:00 KST
+deadline. New CPU development validation has random mean +2.18099 versus
+previous -9.70703, while warm mean declines from -0.97005 to -7.26563. GPU
+enhanced student improves to -82.73438, but all GPU initial bests remain better.
+Preserve every best and the unopened final sets; neither more training nor a
+selected positive development score alone establishes superior playing strength.
+
 ## Mixed CPU progress; full anchor-cap result still pending — November26 12:19 KST
 
 Original CPU validation566,417 improves the warm-arm mean from-5.16927 to

@@ -1,5 +1,38 @@
 # Project status / resume point
 
+## Two-hour check / anchor-cap study audited — November 26 14:40 KST
+
+- Live audit `monitor/2026-11-26-1437.json`: 29/29 processes, 57 frozen source
+  hashes and all checkpoint/best hashes valid; errors 0, RSS 8.27 GiB, swap 0,
+  no thermal warning. All four deadlines remain 18:00 KST and finals unopened.
+  CPU 642,697 cycles/model, original GPU 609,758 rounds, enhanced 274,373,
+  calls 297,423. Since 12:28: +64,962 CPU cycles/model and +120,279 GPU rounds.
+- CPU validation 627,238: warm mean -7.26563 (previous -0.97005), random
+  +2.18099 (previous -9.70703). Random522/633 set bests +5.29297/+7.28516,
+  but both individual paired intervals include zero. Warm411's previous best
+  remains saved. This is mixed development evidence, not established strength.
+- GPU teacher/student: original -185.31250/-181.19141, enhanced
+  -171.28906/-82.73438, calls -227.94922/-138.43750. Enhanced improves since
+  its preceding validation; original and calls-student decline. Initial GPU
+  bests remain preferable. Round margins are not full-match win rates.
+- Study13 full independent audit passed: both initializer lineages, actual MPS
+  reference/zero initial gradients, fixed heads, 128-step schedules, 4,096 game
+  records and original gates reproduced. Separate complete data audit covers
+  160,768 stored rows (144,384 excluding repeated teacher inputs), mismatch 0.
+  Private artifacts: `anchor-margin-2026-11-26/independent-audit.json` and
+  `full-data-verification-1436.json`. Original study/source files unchanged.
+- Candidate minus initial -4.03320, paired 95% -11.63159..3.65259; minus
+  control +10.22461, -1.12305..21.73901; minus teacher reference -19.47266,
+  -32.54907..-5.62378. Both seeds decline versus initial. Behavioral guards
+  pass, performance gates fail: needs_revision, no confirmation or deployment.
+- Retrospective: capped anchors preserve 98.96%/98.95% of training pair choices
+  versus control 96.86%/96.71%, but heldout ordering barely changes and score
+  does not improve. More preservation alone is not a supported next remedy.
+  Label reliability and full-option coverage remain hypotheses to test before
+  another intervention; this check launches no new fit or gameplay evaluation.
+  Continue original learners through 18:00, review new validation at the next
+  two-hour check, then verify sealed finals after training stops.
+
 ## User-authorized extension to18:00 / checks every two hours — November26 12:29 KST
 
 - User explicitly extended training to November26 **18:00 KST**, epoch

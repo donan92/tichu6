@@ -52,10 +52,12 @@ test, not a rerun or reinterpretation of its opened final set.
 
 ## Immediate scope and next research step
 
-The four original learners and the running initial-gap anchor comparison keep
-their frozen source and settings. Study13 is still running; no new strategy has
-been trained or deployed by this policy clarification. The existing generation
-and gradient-update deadline remains November26 **13:46:24 KST**.
+The four original learners keep their frozen sources and settings, with an
+explicit user-authorized deadline amendment to November 26 **18:00 KST**.
+Only their stop times changed; saved models, optimizer state and evaluation
+conditions remain intact. Study13 completed under its original **13:46:24 KST**
+budget and failed its performance gates; its protocol and results are preserved.
+No new strategy has been trained or deployed by this policy clarification.
 
 Before another run, test whether the bottleneck is the objective, preservation
 loss or available actions; do not assume that copying the teacher more closely
