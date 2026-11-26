@@ -25,6 +25,25 @@
   2,688 unique branches plus 16 separate determinism checks. Code review and
   small smoke precede the full diagnostic. Subsequent fitting needs a separate
   frozen protocol and fresh namespaces; never fit on this inspected diagnostic.
+- Protocol committed as 55e7891; 99bf6c8 clarifies shared initial deals across
+  lineages before full generation. Original plan bytes and smoke plan hash are
+  preserved in `coverage-pilot/plan-before-clarification.md` and
+  `plan-clarification.json`; no sampling, code or statistical rule changed.
+- Independent code and smoke audits passed. Smoke: 14 source rounds, 7 shared
+  initial-deal clusters, 56 retained decisions, 268 distinct branches plus two
+  determinism probes; 18.40 seconds. All 49 frozen source hashes, full223 model
+  ancestry, old argmax parity, hidden-input checks and publication hashes passed.
+  Stored summaries were independently reproduced. Smoke effectiveness was not
+  used to select settings. Audit artifacts are under `coverage-pilot`.
+- Full training-only diagnostic launched with reviewed unchanged scripts:
+  `coverage-pilot/launcher.json`, PID 23143/caffeinate 23144, output `full/`.
+  Read the current pointer and `completion.json`/`failure.json`; `progress.json`
+  is only the last sampling snapshot and can still say running after completion.
+  This is generation/diagnosis, not a newly fitted or improved policy.
+- Next scheduled check: audit full coverage results, review original learners'
+  independent finals separately, then preregister a fresh-data one-factor fitting
+  comparison if coverage evidence justifies it. New tactical frequencies are
+  explanatory only; require paired team-outcome evidence before longer stages.
 
 ## Two-hour check / approaching the training cutoff — November 26 16:36 KST
 
