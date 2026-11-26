@@ -1,5 +1,30 @@
 # Project status / resume point
 
+## Corrected fifth/sixth scoring and research migration — November 26
+
+- User identified the just-shipped scoring fix. Main commit 4444b66 / v0.8.32
+  sends fifth-place captures to the first finisher's team and sixth-place
+  captures plus hand points to the sixth player's opposing team. First–fourth
+  captures, triple victory and individual declarations retain their rules.
+- Independently ran the release worktree's game tests: 30 passed, including all
+  648 non-triple finish orders and negative Phoenix captures. Earlier coverage
+  used a seat order where old and new recipient teams happened to coincide.
+- Ported only that scoring block and its permutation regression into this
+  research checkout; preserve unrelated WIP. Current research engine game tests
+  also pass 30/30. Do not copy the release's separate score-history code into
+  this older engine or recalculate already completed rounds.
+- All four active frozen learners and the completed first coverage diagnostic
+  still use the old rule. Preserve them as legacy-scoring runs through their
+  existing stop/finalization path, with no current-rule performance claim.
+  Never mix their return labels/replay with new-rule training. Their weights
+  can only serve as explicitly identified pretrained initializers.
+- The three-day deadline and two-hour cadence remain unchanged. The next
+  diagnostic moves to private `adaptive-2026-11-26/coverage-scoring-v2`, using
+  the exact scoring-only patch over study13's base snapshot. Verify original
+  source hashes plus the one override, preserve all other bytes, run scoring
+  regressions and a new smoke, then use fresh namespaces for new outcomes and
+  evaluation. The old `coverage-pilot` and its outputs remain untouched.
+
 ## Three-day staged research program — November 26 16:47 KST
 
 - The user requested three more days and then explicitly selected the proposed

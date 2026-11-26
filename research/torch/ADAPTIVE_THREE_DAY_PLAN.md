@@ -1,8 +1,9 @@
 # Conditional three-day research program
 
-Status on November 26, 2026: **preparing a diagnostic pilot**. No new fitting
+Status on November 26, 2026: **migrating the diagnostic to corrected scoring**.
+The original coverage diagnostic completed under legacy scoring. No new fitting
 has started under this plan. The user authorized the staged program below;
-implementation review and a bounded smoke must precede diagnostic generation.
+implementation review and a bounded smoke must precede each diagnostic version.
 
 The total budget begins **November 26, 2026 16:47 KST** and ends
 **November 29, 2026 16:47 KST**, Unix epoch **1795938420**. Seventy-two hours
@@ -14,6 +15,31 @@ The four original learners still stop on **November 26 at 18:00 KST**. Do not
 restart or extend them to this new deadline. Preserve their sources, checkpoint
 selection and unopened final evaluations as baselines. Study13's historical
 13:46:24 KST deadline and failed promotion decision remain unchanged.
+
+## Scoring correction before further learning
+
+The user identified main commit `4444b66` (v0.8.32): fifth-place captured card
+points go to the first finisher's team; sixth-place captured and remaining-hand
+points both go to the sixth player's opposing team. Other captures, triple wins
+and declaration scoring keep their existing rules. This changes the learning
+target, not just presentation.
+
+Retain the original four runs and completed `coverage-pilot` as **legacy-scoring
+experiments**. Their results cannot establish strength under corrected scoring.
+Do not rewrite their source, relabel their reports, mix their reward replay into
+new-rule training or recompute already settled game scores. Old weights may be
+an explicitly identified warm start, but all new return labels and evaluations
+must use the new scoring and fresh namespaces.
+
+The replacement diagnostic at `coverage-scoring-v2` uses the reviewed study13
+snapshot with only the exact scoring-block change from `4444b66`. Preserve
+all other bytes and verify the full base source manifest plus the single audited
+override, upstream commit/parent and patch hashes. Do not copy the entire current
+main engine, which includes separate changes such as score history. Record the
+new engine fingerprint in all new artifacts. Keep counts, A/B/C rules, models,
+continuations and budgets unchanged; this is a rule-driven replacement, not
+retuning from the legacy diagnostic's effectiveness. Test all 648 non-triple
+finish orders, then repeat the engineering smoke before full generation.
 
 ## Why diagnose before another fit
 
@@ -32,8 +58,9 @@ by uniform pairs. It does not assume the teacher or incumbent is correct.
 
 ## Fixed training-only coverage diagnostic
 
-Use the immutable **study13 source snapshot**, not the changing application
-checkout. Use its two complete 223-feature initial policies, lineages **84211**
+Use the immutable **study13 source snapshot plus the scoring-only migration
+above**, not the changing application checkout. Use its two complete 223-feature
+initial policies, lineages **84211**
 and **52793**, including the calibrated residual and bomb-reserve heads. Do not
 substitute either model fitted in study13. Verify source and complete initializer
 ancestry hashes before and after execution. The newer application declaration
@@ -119,7 +146,8 @@ policy must precede a strength claim or deployment decision.
 ## Engineering review and handoff
 
 Private pilot entry points live under
-`.research-private/adaptive-2026-11-26/coverage-pilot/`. Reuse the frozen
+`.research-private/adaptive-2026-11-26/coverage-scoring-v2/`; preserve the legacy
+`coverage-pilot/` unchanged. Reuse the frozen
 `incumbentDecision`, `canonicalIncumbentRows`, `sampleIncumbentRound` and
 `incumbentBranch` contracts. Any score-returning inference extension must preserve
 the existing argmax and default inference path. CPU inference is sufficient for
