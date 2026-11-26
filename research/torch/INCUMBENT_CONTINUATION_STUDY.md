@@ -231,3 +231,35 @@ finish. Do not prolong the deadline to rescue this experiment. Record incomplete
 work honestly. Any successful result would support this continuation comparison
 under its stated policies and data, not causally explain earlier 221-input
 failures, establish hidden-state belief accuracy, or prove human-team strength.
+
+## Completed result — November26 08:44 KST, audited09:03
+
+The preregistered comparison completed4,096 paired examples and32,000 fresh
+preservation anchors per model lineage, four128-step fits and4,096 evaluation
+rounds. Sources, full223 inference, exact inherited scalars and sampling
+schedules remained intact. Independent audit reconstructed every evaluation
+record/report/selection and recomputed144,384 unique pair/anchor feature rows
+with zero mismatches. Private evidence is
+`incumbent-continuation-2026-11-26/independent-audit.json`.
+
+| Candidate comparison           | Mean score change | Paired95% interval |
+| ------------------------------ | ----------------: | -----------------: |
+| Complete frozen initializer    |            -13.70 |    -25.26 to -2.76 |
+| Teacher-continuation control   |             +1.05 |     -7.52 to +9.89 |
+| Same-adapter teacher reference |            -42.36 |   -55.20 to -28.87 |
+
+Both model seeds decline against their initializer (-13.16/-14.24). One
+missed-immediate-finish guard fails: +4.67 percentage points for84211 versus
+-4.35 for52793. Partner-overcall changes are+0.03/+0.55 points and team-first-out
+changes-1.17/-1.56 points. Overall status is `needs_revision`; no confirmation
+or deployment was performed. The small control-relative difference does not
+establish an advantage for incumbent-continuation labels.
+
+Heldout incumbent-label relative MSE falls0.01183→0.01078 and0.00994→0.00865,
+but non-tied ordering accuracy changes56.32%→56.01% and54.30%→55.02%.
+Fresh training-anchor pair agreement falls100%→96.79%/96.28%. Thus lower
+regression error did not produce better game play or consistent ordering gains.
+These observations do not by themselves identify the cause. A follow-up must
+separate training-only gradient/ranking diagnostics from these heldout and
+development outcomes, preserve this failed experiment, and use a fresh
+registered comparison rather than retune an opened checkpoint.
