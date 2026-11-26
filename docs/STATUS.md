@@ -18,12 +18,31 @@
   existing stop/finalization path, with no current-rule performance claim.
   Never mix their return labels/replay with new-rule training. Their weights
   can only serve as explicitly identified pretrained initializers.
+- Earlier studies and the 512-match declaration comparison also used legacy
+  scoring. Preserve their measured outcomes, but do not use them as evidence
+  of corrected-rule playing strength. Legal-action and implementation checks
+  remain distinct from those performance claims.
 - The three-day deadline and two-hour cadence remain unchanged. The next
   diagnostic moves to private `adaptive-2026-11-26/coverage-scoring-v2`, using
   the exact scoring-only patch over study13's base snapshot. Verify original
   source hashes plus the one override, preserve all other bytes, run scoring
   regressions and a new smoke, then use fresh namespaces for new outcomes and
   evaluation. The old `coverage-pilot` and its outputs remain untouched.
+- Research port/protocol commit: 440b4f3. `npm run check`, all 233 unit and
+  72 UI tests, `format:check` and build passed. The first full test attempt hit
+  sandbox socket EPERM; the same suite passed with local IPC enabled. Private
+  derivative also passes 3,888 non-triple fixtures across 648 orders, negative
+  points at all three transfer locations and declaration variants, plus 72
+  triple-order parity checks. No new deployment was made by this research port.
+- Corrected-scoring diagnostic is now running from
+  `coverage-scoring-v2/launcher.json` (initial PID 38821/caffeinate 38822),
+  output `full/`, with fresh namespaces and the unchanged 20-minute cap.
+  Independent migration/code and smoke audits passed: 14 sources, 56 retained
+  decisions, 290 distinct branches and two determinism probes. Effective engine
+  hash is `47789f76bb488a6c0a25ef9ffeff8d381cc62ac6db0581b065f7a3b2ab4561b9`.
+  No new weights have been fitted yet. Next check audits only the v2 diagnostic
+  for further learning; old diagnostic effectiveness is no longer a selection
+  basis. Original learners still finish their registered legacy run at 18:00.
 
 ## Three-day staged research program — November 26 16:47 KST
 
