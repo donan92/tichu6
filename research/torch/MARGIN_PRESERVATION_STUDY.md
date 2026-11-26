@@ -224,3 +224,37 @@ or incorrectly signed conditional outcomes still drive active gradients. This
 experiment does not solve hidden-state uncertainty, teach declaration or
 exchange decisions, guarantee a legal immediate finish, or establish optimal
 play.
+
+## Completed result — November26 10:30 KST
+
+The unchanged full comparison completed4,096 development rounds and returned
+`needs_revision`. The candidate versus initializer changed **+2.51953 points**
+(paired95% -9.78735..14.88281), with seed changes+8.69141/-3.65234. Versus the
+matched relative-MSE control it changed+9.43359 (-0.71606..19.52295). Neither
+establishes the required improvement. Versus the teacher-choice reference it
+changed-29.51172 (-42.49097..-15.94702); both seeds remain below that reference.
+No confirmation or deployment follows.
+
+The missed-immediate-finish rate rose2.14693 percentage points in84211 and
+1.28367 in52793. The former exceeds the unchanged2-point guard. Partner-overcall
+decreased0.04690/0.06243 points; team-first-out changed-0.19531/+0.19531 points.
+Do not relax the failed guard because its excess is small. Its opportunity
+population depends on the played trajectory, so it is not a fixed-state
+causal estimate of this loss's effect on finishing.
+
+In the common heldout sets (776 pairs/194 source rounds each), predicted-gap
+standard deviations were initial0.15142/0.15245, control0.13406/0.13364,
+candidate0.15869/0.15329. The contraction mechanism changed as intended, but
+non-tied ordering was initial52.68/55.30%, control51.02/54.58% and candidate
+50.83/55.48%. The candidate's heldout hinge loss also exceeded its initializer
+in both seeds. Training-anchor agreement was96.37/96.41%, slightly below
+control96.79/96.47%. Wider gaps did not establish better decisions or stronger
+gameplay. These diagnostics do not prove a unique cause of the remaining loss.
+
+Independent full audit at private
+`margin-preservation-2026-11-26/independent-audit.json` reproduced48launcher/
+46study source hashes, initializer ancestry, exact shared targets/anchors,
+128-step RNG schedules and objective-only fit differences. Both scalar heads
+stayed bitwise fixed and all8 MLP tensors changed. It independently verified
+144,384 unique derived-feature rows and every game record/report/selection.
+The completed comparison and its frozen source are retained unchanged.

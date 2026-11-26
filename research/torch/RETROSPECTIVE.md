@@ -1,5 +1,40 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Wider margins do not establish better play — November26 11:03 KST
+
+The margin-preservation comparison completed at10:30:31 and failed every
+required score comparison. Candidate minus initial was+2.52 points
+(paired95% -9.79..14.88); minus control+9.43 (-0.72..19.52); minus teacher
+reference-29.51 (-42.49..-15.95). One seed declined versus initial and the
+other's missed-finish rate rose2.15 percentage points, above the fixed2-point
+guard. No confirmation or deployment follows. Independent audit reproduced
+both seeds' contracts,144,384 unique derived-feature rows and all4,096 games.
+
+The intervention did remove the observed overall gap contraction: candidate
+heldout gap standard deviations0.1587/0.1533 versus initial0.1514/0.1524 and
+control0.1341/0.1336. But candidate heldout ordering50.83/55.48% did not
+consistently improve initial52.68/55.30%, and heldout hinge loss rose in both
+seeds. Training-anchor agreement96.37/96.41% was slightly below the control.
+Removing direct contraction terms did not guarantee retained rankings or
+generalizing decisions through the shared network and optimizer.
+
+Training-only fixed-pair diagnostics show a small non-tied ordering increase
+(55.80→56.41% and53.69→54.29%) and reduced training hinge, which do not carry
+consistently to heldout pairs. Initial sufficient-gap ranking reversals remain
+8/3 versus control7/6. Finish preference stays136/159 and128/150 in all three
+policies on represented training pairs, so this cannot explain the gameplay
+finish guard. Last-bomb losses increase183→199 in one seed and decrease
+128→105 in the other. These are conditional pair choices, not optimal strategy
+labels or a general causal explanation of the outcome.
+
+Before another training intervention, examine optimizer-state reuse and the
+preservation objective on training inputs only. Fixed-margin anchors already
+have a nonzero objective at the correct initializer when its chosen gap is
+less than0.1. Thus they encourage widening, not just retaining, those margins.
+Any optimizer reset also changes moment estimates, preconditioning and bias
+correction; do not attribute its hypothetical effect solely to old momentum.
+No new fit or changed selection threshold follows from these observations alone.
+
 ## Do not infer a gain from a partial comparison — November26 10:06 KST
 
 The margin-loss comparison has completed the first lineage's data, two fits
