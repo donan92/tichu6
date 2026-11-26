@@ -34,11 +34,22 @@
   original traces/retained states, 40 first-divergence records, 1,520 stored
   float32 scores, 30 unchanged paths, 10,484 inference requests and statistics.
   This is engineering evidence; smoke efficacy never selects settings.
-- Full diagnostic launched November 26 23:20 KST, PID 86144 / caffeinate86145,
-  with the same reviewed bytes and 20-minute cap. Launcher binds code review,
-  smoke audit/completion and preregistration hashes. Private program state and
-  automation24 point to this diagnostic. Next: independently audit its complete
-  paired TRAIN results and fixed mechanism screen before proposing future work.
+- Full diagnostic completed at 23:21 KST in 64.18s; both processes exited.
+  Independent `policy-composition/full-audit.json` passes for 112 TRAIN worlds /
+  672 executions, 135 immutable bindings, 298 first-divergence records / 8,724
+  scores, 262 unchanged paths and 77,418 inference requests. No fitting occurred.
+- Mechanism screen fails: first change +15.179 points (95% -7.237..38.395),
+  subsequent effect +5.179 (-10.357..23.042). Divergence counts 41/31 meet the
+  count criterion, but no supported subsequent loss is observed. Do not infer
+  compounding failure or launch policy-refresh fitting from this result.
+- Next work is read-only information-reliability feasibility review, assigned to
+  `preference_design`, recorded at private `information-reliability-feasibility.md`.
+  Assess complete public history, own exchange knowledge and mandatory-wish
+  constraints before proposing any hidden-world sampling. Legal support is not
+  automatically a valid posterior. No gradient job is currently running; a new
+  diagnostic needs a defensible design, preregistration and independent review.
+  Private program state and automation24 record this next step; global deadline
+  and two-hour reports remain unchanged.
 
 ## Continued learning / public captured-score input — November 26 20:10 KST
 

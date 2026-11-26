@@ -39,6 +39,24 @@ would support investigating policy refresh on fresh data. If that screen fails,
 do not label continuation mismatch the cause or repeat until positive. The
 closed capture experiment and all previous failures remain intact.
 
+The separately preregistered composition diagnostic then completed 112 TRAIN
+worlds / 672 replay executions, with independent audit of sources, first-change
+semantics and all statistics. Capture once minus initial is +15.179 points
+(95% -7.237..38.395), while capture throughout minus once is +5.179
+(-10.357..23.042). Divergence counts 41/31 pass the count condition, but the
+full mechanism screen fails. Later changes did not show the hypothesized
+supported loss; the lineage effects are -1.25/+11.607. These fitted TRAIN
+worlds are not independent prospective performance evidence.
+
+Do not use this result to justify policy-refresh learning or claim a unique
+cause of earlier failure. The next unresolved question is conditional-label
+reliability across legal hidden worlds. First inspect whether complete public
+history and the acting player's exchange knowledge can be reconstructed; the
+current 128-entry feature history is not a complete constraint record. Any
+sampling design must distinguish legal consistency from a policy-conditioned
+belief distribution and measure rejection/mixing limits. This is a read-only
+feasibility review, not another fit or permission to shuffle hidden hands freely.
+
 ## Corrected-scoring coverage did not improve play — November 26 20:10 KST
 
 The completed challenger outcome pilot passed independent audit: both lineages'
