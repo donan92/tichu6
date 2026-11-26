@@ -37,6 +37,16 @@ and this protocol before generation. Verify initializer ancestry and all source
 hashes before and after execution. Keep raw outcomes private. A fresh exclusive
 output directory and manifest prevent accidental repetition or overwriting.
 
+The legacy warm-initializer verifier must validate against its original immutable
+source, while the corrected source is checked separately against the exact
+scoring migration before and after. A coordinator-scoped synchronous adapter
+restores its dependency hook and working directory on exit, including errors.
+Do not edit original source hashes, weights or initializer metadata to make them
+appear trained under the new rule. The first smoke stopped at this compatibility
+check before any data/game/fit; preserve it and run the repaired engineering
+smoke in a fresh `smoke-transfer-v2` directory and namespace. This repair changes
+no sampling, objective, model, training count, evaluation count or gate.
+
 Use full 223-feature initializers from completed bomb-feature reports for
 lineages **84211** and **52793**. Retain both learned residual/reserve heads.
 Source trajectories and continuations use the unchanged raw incumbent argmax,
