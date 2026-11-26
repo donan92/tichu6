@@ -1,9 +1,15 @@
 # Conditional three-day research program
 
-Status on November 26, 2026: **migrating the diagnostic to corrected scoring**.
-The original coverage diagnostic completed under legacy scoring. No new fitting
-has started under this plan. The user authorized the staged program below;
-implementation review and a bounded smoke must precede each diagnostic version.
+Current status, November 27, 2026: the corrected-scoring challenger and
+capture-input fits, composition diagnostic, legal-support study and supervised
+combination-memory pilot have completed. Their registered improvement gates
+failed; preserve the results and do not extend those closed runs. The latest
+combination pilot passed independent artifact audit but did not improve over
+its static-input control. See `RETROSPECTIVE.md`, `docs/STATUS.md` and private
+`adaptive-2026-11-26/program.json` for exact current results and next steps.
+The historical stage design below is retained; it is not an instruction to rerun
+completed work. Any distinct follow-up still needs concrete independent review,
+registration and bounded engineering verification before fresh data or fitting.
 
 The total budget begins **November 26, 2026 16:47 KST** and ends
 **November 29, 2026 16:47 KST**, Unix epoch **1795938420**. Seventy-two hours

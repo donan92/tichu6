@@ -1,5 +1,55 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Public-memory predictor learned availability but did not beat static inputs — November 27
+
+The registered supervised pilot (5d451d5) completed 6,144 fresh source rounds,
+four actual-MPS fits of 2,048 updates each and fixed-endpoint heldout evaluation
+in 1,251.19 seconds. Data generation took 733.79 seconds; the four fits took
+280.78 seconds combined. More occupied memory or a longer wall-clock runtime
+would not by itself supply an improvement. No source or endpoint was replaced.
+
+Independent full audit passes: 6,468 file bindings, 1,003,071 source actions,
+paired initialization and seed-917 sample schedules, actual Adam updates,
+TRAIN-only fitting and all four endpoints sealed before heldout evaluation.
+CPU inference exactly reproduces 54,112 stored validation/test probability rows;
+independent NumPy recomputation verifies the hierarchical metrics and joint
+whole-group bootstrap. This audit generated no new source rounds or gradients.
+
+All 1,024 test groups are nonempty, exceeding the registered 900-group minimum.
+They contain 4,096 retained decisions, 6,750 queries and 28,732 active targets.
+Average Brier is 0.128093 for the static control and 0.129356 for memory.
+Memory minus control is **+0.001263** (95% **+0.000868..+0.001652**); lower
+is better. The two initializers differ: +0.003121 and -0.000595. The required
+incremental-information criterion fails, with the same directions in the
+post-endpoint validation diagnostics. Do not select the favorable seed.
+
+Memory minus the TRAIN constant is -0.119080 (95% -0.122602..-0.115453),
+and both seeds improve over that weak comparator. Both predictor arms learned
+useful associations on this synthetic distribution; this is not evidence that
+chronological memory helped beyond the existing aggregate features. The failed
+primary gate cannot be rescued by the constant comparison or a favorable stratum.
+
+A post-result exploratory read-only check used the first 256 existing TRAIN
+rounds only (1,024 decisions / 1,719 queries). Both models learned from initial
+Brier near 0.251, and memory minus control is again mixed: +0.003128 / -0.000358.
+The history branch is active: its GRU and fusion weights changed, and zeroing
+its learned encoding worsens its own Brier by +0.018676 / +0.011776. Reversing
+chronology has mixed effects (-0.002694 / +0.001444). An active branch need not
+improve over a separately trained control; these interventions can also reflect
+co-adaptation. They do not prove useful dynamic memory or diagnose a single cause.
+Only final checkpoint/progress survives, so no training plateau, overfit onset or
+benefit of more epochs can be inferred. All 27 retrospective bindings were
+unchanged; no heldout reads, fresh rounds or gradient updates were performed.
+
+This result closes the registered pilot: no extra epochs, altered endpoint,
+expanded test or policy integration from this model. It does not establish that
+hand inference is useless, that the GRU is inherently unsuitable, or that
+missing information caused prior game-policy failures. The target was available
+beating combinations under the frozen generator, not actual responses, calibrated
+joint hidden hands or team outcomes. Any new question requires its own bounded
+protocol and unopened evidence; separate actual team-score/match tests remain
+necessary before a prediction capability can justify deployment.
+
 ## Legal hand support is reconstructible, but the universal diversity screen fails — November 27
 
 The preregistered observer-only diagnostic completed 14 fresh source cases with

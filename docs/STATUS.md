@@ -1,5 +1,35 @@
 # Project status / resume point
 
+## Two-hour check / combination predictor result — November 27 07:06 KST
+
+- The fixed pilot finished at **03:55 KST**, in 1,251.19s: 6,144 source rounds,
+  four actual-MPS fits × 2,048 updates. The runner and caffeinate have exited.
+  Source generation took 733.79s and fits 280.78s combined. Full output remains
+  private `adaptive-2026-11-26/combination-prediction/full`; no retry or extension.
+- Independent `full-audit.json` passes: 6,468 bindings, 1,003,071 source actions,
+  matching initialization/sampling schedules, actual Adam counts and all endpoints
+  sealed before heldout use. All 54,112 validation/test prediction rows reproduce
+  exactly on CPU; independent NumPy hierarchical metrics/bootstrap agree.
+  Audit added zero new source rounds or gradient updates.
+- **Information gate fails.** All 1,024 test groups pass coverage, but average
+  Brier is control 0.128093 versus memory 0.129356 (lower is better).
+  Difference +0.001263, 95% +0.000868..+0.001652; seed effects
+  +0.003121/-0.000595. The constant comparison improves (-0.119080), but cannot
+  rescue the incremental-memory failure. No policy integration or deployment.
+- Read-only first-256-TRAIN-group retrospective (1,024 decisions/1,719 queries)
+  also finds mixed memory advantage. Both predictors learned, and the GRU branch
+  is active; zeroing it harms its own model while chronology reversal is mixed.
+  This is not evidence of useful memory beyond control or a unique failure cause.
+  Only final checkpoint/progress survives, so a learning plateau or overfit onset
+  cannot be inferred. Preserve immutable progress history in any future fitting
+  design. See `endpoint-retrospective.md/.json` and `research/torch/RETROSPECTIVE.md`.
+- Current running fits: **0**. This pilot is closed; do not add epochs, pick the
+  favorable seed or expand its opened test. The next proposed bounded question
+  is exact public-card accounting on existing TRAIN data, with no new source
+  rounds or gradients. Require separate protocol/independent review before that
+  diagnostic, and do not equate certified-subset prediction with team strength.
+  Global November 29 16:47 KST cutoff and requested two-hour reports remain.
+
 ## Two-hour check / observable combination prediction — November 27 03:35 KST
 
 - Registered `research/torch/COMBINATION_PREDICTION_PILOT.md` as **5d451d5**
