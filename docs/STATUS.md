@@ -1,5 +1,48 @@
 # Project status / resume point
 
+## Hourly progress / second margin-study seed — November26 10:06 KST
+
+- Audit `monitor/2026-11-26-1005.json`:29/29 original processes,57 source hashes
+  and all checkpoint/best hashes valid, errors0, RSS7.45GiB, swap0/no thermal
+  warning. CPU505,887 cycles/model, originalGPU483,636 RL rounds,
+  enhanced210,325, calls227,416. All original final sets remain unopened;
+  original November26 13:46:24 generation/update deadline unchanged.
+- CPU validation505,733 completed across all six models: warm411/522/633
+  -10.09766/-3.78906/-1.62109, mean-5.16927 versus previous-6.97917; random
+  -15.48828/-13.08594/-3.53516, mean-10.70313 versus-4.32943. Warm and random633
+  set new per-model validation bests, whose updated hashes were verified.
+  Other bests stay unchanged. Mixed seed/family changes are not evidence of
+  consistent improvement; these remain development checkpoint observations.
+- Calls validation225,180 gives teacher/student-228.49609/-127.77344,
+  descriptive changes+4.96094/+12.79297 from the preceding validation.
+  Both remain below their preserved initial bests-76.01563/-62.42188.
+  This partial recovery is not established improvement or release eligibility.
+  OriginalGPU and enhanced validation/bests are unchanged since09:22.
+- Margin-preservation study12 is healthy, supervisor28201/caffeinate28202,
+  second generation actor40736, phase data-52793. Seed84211 completed all
+  4,096 pairs and32,000 anchors (1,024+8,000 source rounds), two128-step fits
+  and2,048 development rounds. Data generation took1,984.84 seconds.
+- Independent `seed-84211-integrity-audit.json` passes39 checks:48launcher/
+  46study hashes and smoke equality, complete ancestor/initial/Adam contracts,
+  same incumbent target bytes and objective-only difference, full128-step RNG,
+  fixed scalar heads, actual8-tensor MLP updates,72,192 unique derived-feature
+  rows, heldout hinge arithmetic and2,048 raw game records to reports.
+  Teacher targets were unused by fit and diagnostics. Whole-study selection
+  and partial score interpretation remain deferred until both seeds finish.
+- Root `progress-1004.json` confirms seed52793 has1,984/4,096 pairs across496
+  source rounds, with anchors not yet started. Source and running settings stay
+  frozen; this is expected serial generation, not a stall. Partial records do
+  not enter fitting. Do not retune from first-seed scores or start another fit.
+- Separate `progress-data-audit-1003.json` confirms80,384 stored derived rows
+  for the first seed with zero mismatches (72,192 unique rows when duplicated
+  teacher labels are counted once),31 data-source hashes per seed and target
+  isolation. At10:05:02 second-seed journal reached2,144/4,096 pairs across536
+  source rounds; schema/counters only were inspected, no partial-label analysis.
+- Next: let the registered comparison finish, audit all second-seed data and
+  both completed reports, then independently recompute every unchanged gate.
+  Preserve rejected models and original bests. Continue hourly reporting and
+  sealed final review; no deployment or deadline extension.
+
 ## Continued learning / sufficient-margin preservation — November26 09:23 KST
 
 - Original-run audit `monitor/2026-11-26-0922.json`:29/29 processes,57 source

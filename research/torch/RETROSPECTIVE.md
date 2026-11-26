@@ -1,5 +1,29 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Do not infer a gain from a partial comparison — November26 10:06 KST
+
+The margin-loss comparison has completed the first lineage's data, two fits
+and2,048 development rounds. Its39-check independent engineering audit passes,
+including72,192 derived-feature rows, identical target/sampling contracts and
+unchanged scalar heads. The second lineage is still generating fresh data.
+Keep the registered settings and wait for both complete reports before
+interpreting effect size or recomputing the whole-study gates. A first-seed
+result must not select a checkpoint, change the loss or rescue the candidate.
+
+The original calls learner's latest validation225,180 recovers4.96 points for
+the teacher and12.79 for the student, to-228.50/-127.77. It remains much weaker
+than its retained initial checkpoints. This is a descriptive change on existing
+development decks, not evidence that the prior diagnosis is resolved. The
+independent fresh-data comparison and sealed final tests retain their roles.
+No new loss change or run restart is justified by these partial observations.
+
+The completed CPU validation505,733 is mixed: warm-model mean improves from
+-6.98 to-5.17 while random-model mean falls from-4.33 to-10.70. Both633 models
+set new per-model validation bests, with hashes reverified; other bests remain.
+One warm seed and two random seeds decline. An improving family mean and two
+new individual bests do not establish a consistent training trajectory or
+generalization. Preserve selection rules and finish the unseen final tests.
+
 ## Continuation failure and margin-preservation comparison — November26 09:22 KST
 
 The full incumbent-continuation study completed at08:44 with4,096 evaluation
