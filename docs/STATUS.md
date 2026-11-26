@@ -1,5 +1,33 @@
 # Project status / resume point
 
+## Declaration comparison complete — November26 12:12 KST
+
+- Commit30264fd adds voluntary bot calls and the strategy-advice distinction;
+  381bd6b repairs the original GPU actor's future evaluation teacher lookup.
+  Neither commit is pushed or deployed. Application/audio WIP remains unstaged.
+- Fixed comparison completed256 mirrored pairs/512 full matches/4,453 rounds.
+  Declaration-enabled team won260 and lost252:50.78125%, paired95%49.80469..
+  51.95313. Mean final team score margin+5.27344,95%0.70313..10.21484.
+  The score signal is favorable in this one setup; the win-rate interval includes
+  50%, so do not claim established match-strength improvement or promotion.
+- Small:67 calls,43 successes/24 failures, net declaration points+1,900.
+  Large:only2 calls, both successful,+400; this sample cannot establish reliable
+  Large-call strength. No threshold was tuned from these evaluation results.
+- Initial5-minute engineering bound stopped at149 complete pairs/298 matches,
+  illegal0, source hashes unchanged. Before reading performance, a separate
+  independently reviewed continuation preserved that prefix and ran only the
+  remaining214 matches with the same frozen policy/deals. The12-minute overall
+  cap and original13:46:24 cutoff were respected. Original artifacts unchanged;
+  combined status complete, sourceUnchanged/originalUnchanged true, errors0.
+- Artifacts: .research-private/declaration-policy-2026-11-26/{evaluation,
+  continuation}. Root independently recomputed512 unique raw match records,
+  score/win/round/call totals and all256 paired deck prefixes. One fixed synthetic
+  opponent and no human-team test limit interpretation; no auto deployment.
+- Next: continue the existing frozen learning runs to their original deadline.
+  Study13 had reached second-seed generation. New strategic research must follow
+  STRATEGY_OBJECTIVE.md; learned declaration choice remains future work. The
+  implemented declaration helper is a heuristic, not a trained probability head.
+
 ## Voluntary bot declarations — implemented locally, November26 12:03 KST
 
 - User requires bots to call Small/Large Tichu when their hand supports a fast
