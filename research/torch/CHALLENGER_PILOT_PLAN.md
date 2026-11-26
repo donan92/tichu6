@@ -52,6 +52,14 @@ that attempt, correct only artifact discovery to the evaluator's actual
 `evaluation-report.json` / `evaluation-manifest.json` contract, and run the full
 engineering smoke in fresh `smoke-artifacts-v3`. Do not inspect smoke efficacy
 to select settings or reuse these records for the full pilot.
+The third smoke stopped before fitting because its seven source rounds all
+hashed into one partition. Preserve that attempt. For `smoke-balanced-v4` only,
+preflight the planned seven source round identifiers for both lineages before
+any game: choose the first integer namespace suffix in 0..999 for which each
+lineage has both train and heldout partitions. Record the suffix and partitions.
+This fixture choice uses no scores, states, outcomes or fitted models. Keep
+28 pairs, 256 anchors, eight updates and seven evaluation pairs per lineage.
+The full pilot namespace, source-round split, counts and gates are unchanged.
 
 Use full 223-feature initializers from completed bomb-feature reports for
 lineages **84211** and **52793**. Retain both learned residual/reserve heads.
