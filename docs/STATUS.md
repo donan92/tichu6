@@ -27,8 +27,14 @@
   action rule, policy integration, deployment or failed-gate rescue follows.
   Current running fits: **0**. Next review must account for the low coverage and
   distinguish knowing remaining hands from knowing all rule-relevant state.
-  Read `public-accounting/next-method-review.md` before proposing fresh work;
-  preserve the global November 29 16:47 KST cutoff and two-hour reports.
+  Read `public-accounting/next-method-review.md` and its independent review.
+  Review supports only a next source/synthetic public-state sufficiency study:
+  structural hereditary bomb absence, all-six-seat declaration ineligibility,
+  public transition/reward equivalence without private captured bags, and complete
+  face-submultiset/pass/forced-collect action checks. That proof is not implemented
+  yet; no actual search, teacher labels or fitting follows before it and a separate
+  bounded registration. Global November 29 16:47 KST cutoff and two-hour reports
+  remain unchanged.
 
 ## Two-hour check / combination predictor result — November 27 07:06 KST
 
