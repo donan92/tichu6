@@ -1,5 +1,44 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Captured-score context had little decision impact — November 26 22:54 KST
+
+The fixed new-rule pilot completed all four 128-update MPS fits and 4,096 games.
+Independent audit reproduced source/initializer/Adam/head contracts, 144,384
+stored feature rows and the outcome statistics. Capture minus initial is
++1.309 points (95% -7.647..10.157), versus masked control -1.592
+(-5.850..2.676). Lineages change +4.902/-2.285; promotion gates fail. This
+does not establish either an improvement or that captured information is useless.
+
+The TRAIN-only input ablation holds the fitted capture MLP fixed and replaces
+its public context with zero. P is nonzero (norm .16956/.15789), and about 87%
+of sampled states contain nonzero context. Nevertheless direct action-gap
+changes average only .000647/.000268, roughly .53%/.22% of initial gap scale,
+and directly alter two/one restricted-pair choices. Joint training also changes
+the base MLP; capture versus control differs on 13/11 pair choices. These are
+pair comparisons, not complete legal-set argmax counts.
+
+Capture changes 44/3,232 and 38/3,296 TRAIN pair selections while preserving
+98.691%/99.094% of anchor orderings. Non-tied order accuracy changes only
++0.217/-0.305 percentage points despite lower relative MSE. The changed-pair
+single-world local gains are +47.5/-11.84 points, so even local improvement is
+mixed. No catastrophic collapse, consistent late checkpoint improvement or
+evidence supporting a longer run is established. Heldout diagnostics remain
+separate; they select neither an endpoint nor a setting.
+
+The next question is whether actual full-policy changes help individually under
+the fixed incumbent continuation, and whether subsequent changes retain any
+benefit. Pair rows alone cannot answer this: the raw winning option can be a
+third action, and successive actions change the encountered states. The bounded
+`POLICY_COMPOSITION_DIAGNOSTIC.md` uses existing TRAIN worlds and compares the
+first raw choice change plus incumbent continuation with the full fitted policy.
+It preserves source traces and includes matched control diagnostics. It measures
+a conditional mechanism, not general strength or hidden-world uncertainty.
+
+Only its preregistered conjunction of first-change benefit and subsequent loss
+would support investigating policy refresh on fresh data. If that screen fails,
+do not label continuation mismatch the cause or repeat until positive. The
+closed capture experiment and all previous failures remain intact.
+
 ## Corrected-scoring coverage did not improve play — November 26 20:10 KST
 
 The completed challenger outcome pilot passed independent audit: both lineages'

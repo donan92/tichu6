@@ -1,5 +1,45 @@
 # Project status / resume point
 
+## Two-hour check / captured-score result — November 26 22:54 KST
+
+- Captured-score input pilot completed at 21:36 KST (38m56s); both processes
+  exited. Independent full audit passes: 70 frozen files, 39 artifacts,
+  144,384 stored feature rows, 8,192 pairs / 64,000 anchors, four actual-MPS
+  128-update fits and 4,096 evaluation games. All sources and outputs remain
+  unchanged; audit is private `capture-input-pilot/independent-full-audit.json`.
+- Outcome gates fail: capture minus initial +1.309 points (paired 95%
+  -7.647..10.157), minus masked control -1.592 (-5.850..2.676).
+  Lineage changes are +4.902 / -2.285; teacher-reference gap is -26.641.
+  No replication, runtime extension, checkpoint replacement or deployment.
+- Read-only endpoint review finds no collapse: anchors retain 98.69/99.09%
+  ordering. New public inputs are present in about 87% of TRAIN states and P
+  becomes nonzero, but its direct effect changes only two/one restricted-pair
+  choices. Full policy argmax is not stored and cannot be inferred from pairs.
+  The complete learned pair changes have mixed local outcomes across lineages.
+  See `research/torch/RETROSPECTIVE.md` and private endpoint retrospective.
+- Next bounded question: compare the first actual changed choice followed by
+  incumbent continuation against applying the fitted policy throughout a round.
+  `POLICY_COMPOSITION_DIAGNOSTIC.md` specifies first 56 existing TRAIN worlds
+  per lineage, original source verification and five scored paths (672 replay
+  executions total). Control contrasts are diagnostic; the primary screen
+  requires supported first-change benefit and supported subsequent loss.
+  No new fitting or independent performance samples. Protocol independently
+  reviewed and committed as 0d2d7e5 before execution.
+- Diagnostic runner/actor passed 49 Python and 11 JS pure tests, plus Ruff,
+  syntax, format, independent source/model preparation and code review.
+  Integration tests caught and resolved config-transport/object-key-order and
+  verification-schema mismatches before any actual replay.
+- Actual CPU smoke completes 14 source worlds / 84 executions in 10.66s.
+  Independent `policy-composition/smoke-audit.json` verifies 135 bindings,
+  original traces/retained states, 40 first-divergence records, 1,520 stored
+  float32 scores, 30 unchanged paths, 10,484 inference requests and statistics.
+  This is engineering evidence; smoke efficacy never selects settings.
+- Full diagnostic launched November 26 23:20 KST, PID 86144 / caffeinate86145,
+  with the same reviewed bytes and 20-minute cap. Launcher binds code review,
+  smoke audit/completion and preregistration hashes. Private program state and
+  automation24 point to this diagnostic. Next: independently audit its complete
+  paired TRAIN results and fixed mechanism screen before proposing future work.
+
 ## Continued learning / public captured-score input — November 26 20:10 KST
 
 - The user withdrew an accidental background-sound question and requested
