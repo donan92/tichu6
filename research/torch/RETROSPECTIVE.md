@@ -1,5 +1,62 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Continuation failure and margin-preservation comparison — November26 09:22 KST
+
+The full incumbent-continuation study completed at08:44 with4,096 evaluation
+rounds. Against its initializer the candidate changed **-13.70 points**
+(paired95% -25.26..-2.76), with both seeds negative. Against the matched
+teacher-continuation control it changed+1.05 (-7.52..9.89); the teacher-choice
+reference remained42.36 points ahead. One seed's missed-immediate-finish rate
+rose4.67 percentage points, exceeding the unchanged2-point guard. No
+confirmation or deployment follows. Independent audits reproduced selection,
+all source/model/data contracts and160,768 stored derived-feature rows
+(144,384 unique rows excluding repeated labels), with zero mismatches.
+
+Common-heldout relative MSE declined for both seeds, but non-tied ordering
+changed56.32%→56.01% and54.30%→55.02%; preservation agreement fell to96.79%
+and96.28%. Smaller fitting error did not translate into stronger gameplay.
+Changing only continuation targets was insufficient under this fixed protocol.
+
+A separate training-only diagnosis found29–31% exact return ties and20–23%
+non-tied pairs whose initial score gap already had the correct sign and met
+the realized target magnitude. Squared-error fitting contracts these gaps,
+including ties toward zero. Their contribution was about35.7% of the summed
+absolute scalar gap derivatives, not35.7% of the network gradient. Actual
+fixed-batch gradient measurements also showed that removing these terms reduces
+the outcome gradient relative to the unchanged preservation gradient.
+
+This is a testable mechanism, not a proven cause of the gameplay decline:
+more ranking reversals occurred among insufficient margins, and fixed training
+finish preferences barely changed. Single hidden-world returns are noisy
+conditional labels; tied returns do not establish equivalent expected actions.
+
+The [preregistered comparison](MARGIN_PRESERVATION_STUDY.md), committed6a55ee5
+before new data, keeps the stronger bomb-feature initializer, both fixed heads,
+fresh incumbent targets/anchors, original Adam and identical128-step sampling.
+Only the outcome loss changes from relative MSE to a signed squared hinge:
+exact ties and already sufficient margins contribute zero outcome gradient.
+The mean still includes the entire batch; no gradient renormalization or
+anchor-strength change is allowed. Shared weights and optimizer momentum can
+still move previously correct rankings. No improvement is assumed.
+
+Explicit CPU/MPS exact-resume tests and an actualMPS end-to-end smoke passed
+independent engineering audits, including same target bytes, objective-only
+contracts, sampling RNG and112 evaluation rounds. Smoke scores do not select
+settings. The unchanged full source started09:21 at private
+`margin-preservation-2026-11-26`, supervisor28201/caffeinate28202. Each seed
+uses4,096 fresh pairs and32,000 fresh anchors, then256 mirrored evaluation
+pairs for four policies. All prior score/team/teacher-reference gates and
+conditional1,000-pair confirmation remain unchanged. Original13:46:24 deadline
+and all four long-running experiments remain preserved.
+
+At09:22 the originalGPU teacher validation recovered from-195.55 to-181.48,
+while its student fell from-182.50 to-183.93. Enhanced teacher/student changed
+from-166.64/-74.51 to-168.34/-83.71. These are development checkpoint
+observations, not proof of improvement; all three GPU families retain their
+initial bests. CPU validation and its three newly improved bests are unchanged
+since08:06. All29 original processes,57 source hashes and checkpoint/best
+hashes remain valid, with no recorded errors, swap or thermal warning.
+
 ## CPU recovery and algorithm attribution — November26 08:06 KST
 
 CPU validation444,233 improves the mean of the three warm models from-8.18

@@ -43,13 +43,13 @@ def _scores(network, rows):
     return np.concatenate(output)
 
 
-def _ordering(predicted, target):
+def _ordering(predicted, target, *, margin_diagnostics=False):
     nontie = target != 0
     count = int(nontie.sum())
     correct = int(
         np.count_nonzero(np.sign(predicted[nontie]) == np.sign(target[nontie]))
     )
-    return {
+    metrics = {
         "pairs": len(target),
         "targetTies": int(np.count_nonzero(~nontie)),
         "nonTiedPairs": count,
@@ -58,6 +58,18 @@ def _ordering(predicted, target):
         "predictedTiesOnNonTiedTargets": int(np.count_nonzero(predicted[nontie] == 0)),
         "relativeMSE": float(np.mean(np.square(predicted - target)) / 4),
     }
+    if margin_diagnostics:
+        # Exact target ties contribute zero, while the denominator remains all
+        # pairs. No tolerance, margin parameter or non-tie renormalization.
+        shortfall = np.abs(target) - np.sign(target) * predicted
+        active = nontie & (shortfall > 0)
+        losses = np.where(nontie, np.maximum(shortfall, 0), 0)
+        metrics.update(
+            activeNonTiedPairs=int(np.count_nonzero(active)),
+            satisfiedNonTiedPairs=int(np.count_nonzero(nontie & ~active)),
+            squaredHingeLoss=float(np.mean(np.square(losses)) / 4),
+        )
+    return metrics
 
 
 def _same_pairs(paths):
@@ -80,20 +92,28 @@ def _same_pairs(paths):
                 raise ValueError("Continuation datasets must differ only in returns")
 
 
-def diagnostics(weights: dict, datasets: dict, namespace: str, anchors: Path):
-    """Score both target sets on the same excluded rows; never fit or select."""
+def diagnostics(
+    weights: dict,
+    datasets: dict,
+    namespace: str,
+    anchors: Path,
+    *,
+    margin_diagnostics=False,
+):
+    """Score one or two target sets on excluded rows; never fit or select."""
     if (
         not isinstance(weights, dict)
         or "initial" not in weights
         or len(weights) < 2
         or not isinstance(datasets, dict)
-        or len(datasets) != 2
+        or len(datasets) not in (1, 2)
+        or type(margin_diagnostics) is not bool
         or not isinstance(namespace, str)
         or not 1 <= len(namespace) <= 256
         or any(not isinstance(name, str) or not name for name in (*weights, *datasets))
     ):
         raise ValueError(
-            "Require initial, fitted policies and two named label datasets"
+            "Require initial, fitted policies and one or two named label datasets"
         )
     weight_paths = {name: Path(path) for name, path in weights.items()}
     data_paths = {name: Path(path) for name, path in datasets.items()}
@@ -121,17 +141,19 @@ def diagnostics(weights: dict, datasets: dict, namespace: str, anchors: Path):
             name: load_dataset(path, namespace, feature_mode="bomb-feature")
             for name, path in data_paths.items()
         }
-        _same_pairs(list(data_paths.values()))
-        first, other = data.values()
-        if (
-            not np.array_equal(first["features"], other["features"])
-            or not np.array_equal(first["heldout"], other["heldout"])
-            or not np.array_equal(first["train"], other["train"])
-            or first["roundIds"] != other["roundIds"]
-        ):
-            raise ValueError(
-                "Continuation datasets do not share heldout inputs and split"
-            )
+        first = next(iter(data.values()))
+        if len(data) == 2:
+            _same_pairs(list(data_paths.values()))
+            _, other = data.values()
+            if (
+                not np.array_equal(first["features"], other["features"])
+                or not np.array_equal(first["heldout"], other["heldout"])
+                or not np.array_equal(first["train"], other["train"])
+                or first["roundIds"] != other["roundIds"]
+            ):
+                raise ValueError(
+                    "Continuation datasets do not share heldout inputs and split"
+                )
         networks = {
             name: load_bomb_student(path, "bomb-feature", device="cpu")
             for name, path in weight_paths.items()
@@ -178,7 +200,10 @@ def diagnostics(weights: dict, datasets: dict, namespace: str, anchors: Path):
                 "predictedGap": _distribution(predicted),
                 "absolutePredictedGap": _distribution(np.abs(predicted)),
                 "targets": {
-                    label: _ordering(predicted, gap) for label, gap in gaps.items()
+                    label: _ordering(
+                        predicted, gap, margin_diagnostics=margin_diagnostics
+                    )
+                    for label, gap in gaps.items()
                 },
                 "anchors": {
                     "scope": "Fresh training preservation pairs, not heldout or full-option accuracy",

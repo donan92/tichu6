@@ -47,11 +47,13 @@ def test_return_only_comparison_rejects_feature_and_seat_drift(tmp_path):
         verify_pairs(paths, "shared-fit", 56)
 
 
-def test_trained_control_shares_exact_optimization_draws_and_both_heads():
+def continuation_reports():
     base = {
         "complete": True,
         "featureMode": "bomb-feature",
         "frozenHeadsUnchanged": True,
+        "objective": "relative",
+        "datasetHash": "labels-a",
         "initialHash": "same",
         "steps": 128,
         "sampleScheduleHash": "samples",
@@ -63,12 +65,19 @@ def test_trained_control_shares_exact_optimization_draws_and_both_heads():
             "datasetHash": "labels-a",
             "feature_mode": "bomb-feature",
             "anchor_strength": 0.25,
+            "objective": "relative",
         },
     }
     for key in ("initialMLPHash", "initialAdamHash", "frozenHeadsHash", "anchorsHash"):
         base[key] = base["contract"][key] = "a" * 64
     candidate = copy.deepcopy(base)
+    candidate["datasetHash"] = "labels-b"
     candidate["contract"].update(dataset="incumbent", datasetHash="labels-b")
+    return base, candidate
+
+
+def test_trained_control_shares_exact_optimization_draws_and_both_heads():
+    base, candidate = continuation_reports()
     assert verify_fits([base, candidate], 32000)["aligned"]
     for key, value in (
         ("sampleScheduleHash", "different"),
@@ -86,6 +95,27 @@ def test_trained_control_shares_exact_optimization_draws_and_both_heads():
     candidate["contract"]["feature_mode"] = "bomb-control"
     with pytest.raises(ValueError, match="settings"):
         verify_fits([base, candidate], 32000)
+
+
+def test_margin_comparison_changes_only_objective_and_keeps_identical_targets():
+    base, _ = continuation_reports()
+    candidate = copy.deepcopy(base)
+    candidate["objective"] = candidate["contract"]["objective"] = "relative-hinge"
+    assert verify_fits([base, candidate], 32000, "margin-preservation")["aligned"]
+    with pytest.raises(ValueError):
+        verify_fits([base, candidate], 32000)
+    for key in ("dataset", "datasetHash", "anchor_strength"):
+        changed = copy.deepcopy(candidate)
+        changed["contract"][key] = "changed"
+        with pytest.raises(ValueError):
+            verify_fits([base, changed], 32000, "margin-preservation")
+    changed = copy.deepcopy(candidate)
+    changed["datasetHash"] = "different"
+    with pytest.raises(ValueError, match="identical outcome"):
+        verify_fits([base, changed], 32000, "margin-preservation")
+    candidate["objective"] = "relative"
+    with pytest.raises(ValueError, match="objectives"):
+        verify_fits([base, candidate], 32000, "margin-preservation")
 
 
 def test_valid_but_mislabeled_ancestor_cannot_count_as_second_seed(tmp_path):

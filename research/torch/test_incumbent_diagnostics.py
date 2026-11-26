@@ -5,9 +5,10 @@ import numpy as np
 import pytest
 import torch
 
+import incumbent_diagnostics as diagnostic_module
 from bomb_model import BombStudent
 from counterfactual_fit import round_split
-from incumbent_diagnostics import diagnostics
+from incumbent_diagnostics import _ordering, diagnostics
 from structure_model import StructureStudent
 from train import digest
 
@@ -186,8 +187,12 @@ def test_all_target_ties_have_null_accuracy_and_input_contract_is_strict(inputs)
             )
     with pytest.raises(ValueError, match="Require initial"):
         diagnostics({"candidate": weights["candidate"]}, datasets, namespace, anchors)
-    with pytest.raises(ValueError, match="two named"):
-        diagnostics(weights, {"one": next(iter(datasets.values()))}, namespace, anchors)
+    for invalid in (
+        {},
+        {"a": datasets["teacher"], "b": datasets["teacher"], "c": datasets["teacher"]},
+    ):
+        with pytest.raises(ValueError, match="one or two named"):
+            diagnostics(weights, invalid, namespace, anchors)
     json.dumps(result, allow_nan=False)
 
 
@@ -206,3 +211,118 @@ def test_rejects_anchor_overlap_and_wrong_provenance(inputs):
     np.savez(anchors, **original)
     with pytest.raises(ValueError, match="provenance"):
         diagnostics(weights, datasets, namespace, anchors)
+
+
+@pytest.mark.parametrize("label", ["teacher", "incumbent"])
+def test_single_common_label_exactly_reproduces_two_label_metrics(inputs, label):
+    weights, datasets, namespace, anchors = inputs
+    paths = [*weights.values(), *datasets.values(), anchors]
+    before = {path: (path.read_bytes(), path.stat().st_mtime_ns) for path in paths}
+    rng = torch.get_rng_state().clone()
+    threads = torch.get_num_threads()
+    both = diagnostics(*inputs)
+    single = diagnostics(weights, {label: datasets[label]}, namespace, anchors)
+    assert single["heldout"] == both["heldout"]
+    assert single["labels"] == {label: both["labels"][label]}
+    assert single["sourceHashes"] == both["sourceHashes"]
+    assert single["inputHashes"] == {
+        key: value
+        for key, value in both["inputHashes"].items()
+        if key
+        != str(datasets["incumbent" if label == "teacher" else "teacher"].resolve())
+    }
+    for name, policy in single["policies"].items():
+        expected = {
+            **both["policies"][name],
+            "targets": {label: both["policies"][name]["targets"][label]},
+        }
+        assert policy == expected
+    assert before == {
+        path: (path.read_bytes(), path.stat().st_mtime_ns) for path in paths
+    }
+    assert torch.equal(torch.get_rng_state(), rng)
+    assert torch.get_num_threads() == threads
+    json.dumps(single, allow_nan=False)
+
+
+@pytest.mark.parametrize("invalid", ["nonfinite", "empty-heldout"])
+def test_single_dataset_keeps_finite_and_whole_round_split_validation(inputs, invalid):
+    weights, datasets, namespace, anchors = inputs
+    path = datasets["incumbent"]
+    records = [json.loads(line) for line in path.read_text().splitlines()]
+    if invalid == "nonfinite":
+        records[0]["returnA"] = float("nan")
+    else:
+        records = [
+            record
+            for record in records
+            if round_split(namespace, record["roundId"]) == "train"
+        ]
+    write_pairs(path, records)
+    with pytest.raises(ValueError):
+        diagnostics(weights, {"incumbent": path}, namespace, anchors)
+
+
+def test_single_dataset_rejects_input_mutation_during_scoring(inputs, monkeypatch):
+    weights, datasets, namespace, anchors = inputs
+    path = datasets["incumbent"]
+    original = diagnostic_module._scores
+    mutated = False
+
+    def changed(network, rows):
+        nonlocal mutated
+        if not mutated:
+            with path.open("a") as stream:
+                stream.write("\n")
+            mutated = True
+        return original(network, rows)
+
+    rng = torch.get_rng_state().clone()
+    threads = torch.get_num_threads()
+    monkeypatch.setattr(diagnostic_module, "_scores", changed)
+    with pytest.raises(ValueError, match="changed during scoring"):
+        diagnostics(weights, {"incumbent": path}, namespace, anchors)
+    assert torch.equal(torch.get_rng_state(), rng)
+    assert torch.get_num_threads() == threads
+
+
+def test_optional_margin_metrics_use_exact_ties_and_all_row_normalization():
+    predicted = np.asarray([2.0, 0.2, -0.2, 7.0, -1.0])
+    target = np.asarray([1.0, 1.0, -1.0, 0.0, -1.0])
+    plain = _ordering(predicted, target)
+    metrics = _ordering(predicted, target, margin_diagnostics=True)
+    assert metrics["targetTies"] == 1
+    assert metrics["activeNonTiedPairs"] == 2
+    assert metrics["satisfiedNonTiedPairs"] == 2
+    assert metrics["squaredHingeLoss"] == pytest.approx((0.8**2 + 0.8**2) / 5 / 4)
+    extra = {"activeNonTiedPairs", "satisfiedNonTiedPairs", "squaredHingeLoss"}
+    assert set(metrics) == set(plain) | extra
+    assert {key: value for key, value in metrics.items() if key not in extra} == plain
+    assert metrics == _ordering(-predicted, -target, margin_diagnostics=True)
+    ties = _ordering(predicted, np.zeros_like(target), margin_diagnostics=True)
+    assert ties["targetTies"] == 5
+    assert ties["activeNonTiedPairs"] == ties["satisfiedNonTiedPairs"] == 0
+    assert ties["squaredHingeLoss"] == 0
+
+
+def test_margin_diagnostics_are_explicit_opt_in_and_preserve_default_schema(inputs):
+    weights, datasets, namespace, anchors = inputs
+    labels = {"incumbent": datasets["incumbent"]}
+    default = diagnostics(weights, labels, namespace, anchors)
+    enabled = diagnostics(weights, labels, namespace, anchors, margin_diagnostics=True)
+    extra = {"activeNonTiedPairs", "satisfiedNonTiedPairs", "squaredHingeLoss"}
+    stripped = copy.deepcopy(enabled)
+    for name, policy in stripped["policies"].items():
+        metric = policy["targets"]["incumbent"]
+        assert (
+            metric["activeNonTiedPairs"]
+            + metric["satisfiedNonTiedPairs"]
+            + metric["targetTies"]
+            == metric["pairs"]
+        )
+        assert not (extra & set(default["policies"][name]["targets"]["incumbent"]))
+        for key in extra:
+            metric.pop(key)
+    assert stripped == default
+    with pytest.raises(ValueError):
+        diagnostics(weights, labels, namespace, anchors, margin_diagnostics=1)

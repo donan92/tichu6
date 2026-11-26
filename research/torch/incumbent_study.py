@@ -26,6 +26,26 @@ from structure_study import select_structure
 from train import CALL_SCENARIOS, atomic, digest
 
 ARMS = ("teacher-continuation", "incumbent-continuation")
+COMPARISONS = {
+    "continuation": {
+        "kind": "full-incumbent-continuation",
+        "prefix": "six-t-incumbent-",
+        "arms": {
+            "teacher-continuation": ("teacher-continuation", "relative"),
+            "incumbent-continuation": ("incumbent-continuation", "relative"),
+        },
+        "extraSources": (),
+    },
+    "margin-preservation": {
+        "kind": "full-incumbent-margin-preservation",
+        "prefix": "six-t-margin-",
+        "arms": {
+            "margin-control": ("incumbent-continuation", "relative"),
+            "margin-preserving": ("incumbent-continuation", "relative-hinge"),
+        },
+        "extraSources": ("research/torch/MARGIN_PRESERVATION_STUDY.md",),
+    },
+}
 SOURCES = tuple(
     dict.fromkeys(
         (
@@ -77,7 +97,10 @@ def verify_pairs(paths, namespace, expected):
     }
 
 
-def verify_fits(reports, anchors):
+def verify_fits(reports, anchors, comparison="continuation"):
+    if comparison not in COMPARISONS:
+        raise ValueError("Unknown fixed comparison")
+    expected = [value[1] for value in COMPARISONS[comparison]["arms"].values()]
     if len(reports) != 2 or any(not r["complete"] for r in reports):
         raise ValueError("Two complete continuation fits required")
     provenance = ("initialMLPHash", "initialAdamHash", "frozenHeadsHash", "anchorsHash")
@@ -108,14 +131,26 @@ def verify_fits(reports, anchors):
             )
     if reports[0]["steps"] != 128 or reports[0]["anchorPairs"] != anchors:
         raise ValueError("Incorrect fixed fitting schedule or anchor count")
+    varying = (
+        {"objective"}
+        if comparison == "margin-preservation"
+        else {"dataset", "datasetHash"}
+    )
     contracts = [
-        {k: v for k, v in r["contract"].items() if k not in ("dataset", "datasetHash")}
-        for r in reports
+        {k: v for k, v in r["contract"].items() if k not in varying} for r in reports
     ]
     if contracts[0] != contracts[1] or any(
         r["contract"]["feature_mode"] != "bomb-feature" for r in reports
     ):
         raise ValueError("Fit settings differ beyond the continuation target dataset")
+    if [r["contract"].get("objective") for r in reports] != expected or [
+        r.get("objective") for r in reports
+    ] != expected:
+        raise ValueError("Fit objectives differ from the registered comparison")
+    if comparison == "margin-preservation" and any(
+        reports[0][key] != reports[1][key] for key in ("datasetHash",)
+    ):
+        raise ValueError("Loss comparison must use the identical outcome dataset")
     return {
         "aligned": True,
         "sampleScheduleHash": reports[0]["sampleScheduleHash"],
@@ -149,6 +184,12 @@ async def run_locked(args, out):
         atomic(pointer, state)
 
     try:
+        comparison = getattr(args, "comparison", "continuation")
+        if comparison not in COMPARISONS:
+            raise ValueError("Unknown fixed comparison")
+        spec = COMPARISONS[comparison]
+        arms = spec["arms"]
+        sources = (*SOURCES, *spec["extraSources"])
         initial = {
             str(seed): prepare_initial(
                 args.initial_root / f"seed-{seed}-bomb-feature/report.json",
@@ -165,8 +206,8 @@ async def run_locked(args, out):
         if child.returncode:
             raise ValueError("Node version check failed")
         settings = {
-            "comparison": "full-incumbent-continuation",
-            "arms": list(ARMS),
+            "comparison": spec["kind"],
+            "arms": list(arms),
             "initial": initial,
             "pairs": args.pairs,
             "anchors": args.anchors,
@@ -174,7 +215,7 @@ async def run_locked(args, out):
             "confirmationPairs": args.confirmation_pairs,
             "device": args.device,
             "deadline": args.deadline,
-            "sourceHashes": {p: digest(p) for p in SOURCES},
+            "sourceHashes": {p: digest(p) for p in sources},
             "runtime": {
                 "python": platform.python_version(),
                 "torch": torch.__version__,
@@ -182,6 +223,11 @@ async def run_locked(args, out):
                 "node": version.decode().strip(),
             },
         }
+        if comparison == "margin-preservation":
+            settings["armContracts"] = {
+                name: {"dataset": dataset, "objective": objective}
+                for name, (dataset, objective) in arms.items()
+            }
         manifest_path = out / "manifest.json"
         if manifest_path.exists():
             manifest = read_json(manifest_path)
@@ -191,7 +237,7 @@ async def run_locked(args, out):
             if args.resume:
                 raise ValueError("No study to resume")
             manifest = {
-                "namespace": "six-t-incumbent-" + str(uuid.uuid4()),
+                "namespace": spec["prefix"] + str(uuid.uuid4()),
                 "settings": settings,
             }
             atomic(manifest_path, manifest)
@@ -222,7 +268,7 @@ async def run_locked(args, out):
             manifestHash=digest(manifest_path),
         )
         reports, weight_sets = [], []
-        modes = {name: "bomb-feature" for name in ("initial", *ARMS)}
+        modes = {name: "bomb-feature" for name in ("initial", *arms)}
         for seed in SEEDS:
             data_out = out / f"seed-{seed}-data"
             progress(phase=f"data-{seed}")
@@ -264,16 +310,16 @@ async def run_locked(args, out):
                 "initial": Path(read_json(Path(initial[str(seed)]["path"]))["weights"])
             }
             fits = []
-            for name in ARMS:
+            for name, (dataset, objective) in arms.items():
                 verify_inputs()
                 progress(phase=f"fit-{seed}-{name}")
                 directory = out / f"seed-{seed}-{name}"
                 result = fit(
                     FitConfig(
-                        dataset=paths[name],
+                        dataset=paths[dataset],
                         initial=Path(initial[str(seed)]["path"]),
                         out=directory,
-                        objective="relative",
+                        objective=objective,
                         namespace=fit_namespace,
                         deadline=args.deadline,
                         device=args.device,
@@ -295,12 +341,23 @@ async def run_locked(args, out):
                     ]
                 )
             atomic(
-                out / f"seed-{seed}-fit-alignment.json", verify_fits(fits, args.anchors)
+                out / f"seed-{seed}-fit-alignment.json",
+                verify_fits(fits, args.anchors, comparison),
             )
             progress(phase=f"diagnostics-{seed}")
+            diagnostic_paths = {
+                label: paths[label]
+                for label in dict.fromkeys(v[0] for v in arms.values())
+            }
             atomic(
                 out / f"seed-{seed}-diagnostics.json",
-                diagnostics(weights, paths, fit_namespace, anchors),
+                diagnostics(
+                    weights,
+                    diagnostic_paths,
+                    fit_namespace,
+                    anchors,
+                    margin_diagnostics=comparison == "margin-preservation",
+                ),
             )
             verify_inputs()
             progress(phase=f"development-{seed}")
@@ -317,7 +374,7 @@ async def run_locked(args, out):
             )
             weight_sets.append(weights)
         verify_inputs()
-        selected = select_structure(reports, *ARMS)
+        selected = select_structure(reports, *arms)
         atomic(out / "selection.json", selected)
         progress(selection=selected)
         if not selected["eligible"]:
@@ -339,7 +396,7 @@ async def run_locked(args, out):
                 )
             )
         verify_inputs()
-        confirmed = select_structure(confirmations, *ARMS)
+        confirmed = select_structure(confirmations, *arms)
         atomic(out / "confirmation.json", confirmed)
         progress(
             status="confirmation_passed_review_required"
@@ -362,6 +419,7 @@ def parser():
     p.add_argument("--deadline", required=True, type=float)
     p.add_argument("--node", default="node")
     p.add_argument("--device", choices=("cpu", "mps"), default="mps")
+    p.add_argument("--comparison", choices=tuple(COMPARISONS), default="continuation")
     p.add_argument("--pairs", type=int, default=4096)
     p.add_argument("--anchors", type=int, default=32000)
     p.add_argument("--evaluation-pairs", type=int, default=256)

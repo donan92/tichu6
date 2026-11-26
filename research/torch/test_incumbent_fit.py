@@ -118,6 +118,7 @@ def test_initializer_preserves_full_scores_and_original_mlp_adam(incumbent_confi
     assert info["initialAdamHash"] == state_hash(optimizer.state_dict())
 
 
+@pytest.mark.parametrize("objective", ["relative", "relative-hinge"])
 @pytest.mark.parametrize(
     "device",
     [
@@ -133,9 +134,9 @@ def test_initializer_preserves_full_scores_and_original_mlp_adam(incumbent_confi
     ],
 )
 def test_full_model_training_resume_and_export_keep_both_heads(
-    incumbent_config, device
+    incumbent_config, device, objective
 ):
-    config = replace(incumbent_config, device=device)
+    config = replace(incumbent_config, device=device, objective=objective)
     initial = json.loads(config.initial.read_text())
     reference = load_bomb_student(initial["weights"], "bomb-feature")
     original_bytes = Path(initial["weights"]).read_bytes()
@@ -203,6 +204,37 @@ def test_continuation_arms_share_exact_inputs_and_sampling(incumbent_config):
     assert teacher["weightsHash"] != incumbent["weightsHash"]
 
 
+def test_margin_arms_share_inputs_adam_and_sampling_without_changing_heads(
+    incumbent_config,
+):
+    config = incumbent_config
+    squared = fit(config)
+    hinge = fit(
+        replace(config, objective="relative-hinge", out=config.out.parent / "hinge")
+    )
+    for key in (
+        "datasetHash",
+        "sampleScheduleHash",
+        "anchorScheduleHash",
+        "initialHash",
+        "anchorsHash",
+        "initialMLPHash",
+        "initialAdamHash",
+        "frozenHeadsHash",
+        "trainingSubset",
+    ):
+        assert squared[key] == hinge[key]
+    contracts = [
+        {k: v for k, v in r["contract"].items() if k != "objective"}
+        for r in (squared, hinge)
+    ]
+    assert contracts[0] == contracts[1]
+    assert squared["weightsHash"] != hinge["weightsHash"]
+    assert squared["frozenHeadsUnchanged"] and hinge["frozenHeadsUnchanged"]
+    with pytest.raises(ValueError, match="contract/checksum"):
+        fit(replace(config, objective="relative-hinge", resume=True))
+
+
 def test_input_validation_rejects_missing_heads_and_nonbinary_rounding(
     incumbent_config,
 ):
@@ -216,6 +248,9 @@ def test_input_validation_rejects_missing_heads_and_nonbinary_rounding(
         replace(config, feature_mode="bomb-control"),
         replace(config, anchors_path=None),
         replace(config, feature_mode="base"),
+        replace(
+            config, feature_mode="base", anchors_path=None, objective="relative-hinge"
+        ),
         replace(config, objective="absolute"),
         replace(config, anchor_strength=0.0625),
     ):

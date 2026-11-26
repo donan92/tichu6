@@ -42,12 +42,18 @@ class FitConfig:
 
 
 def paired_loss(qa, qb, ga, gb, objective):
-    """Absolute = relative + squared common error, with equal scaling."""
+    """Matched scaling; signed hinge removes ties and already adequate margins."""
     ea, eb = qa - ga, qb - gb
     if objective == "absolute":
         return (ea.square() + eb.square()).mean() / 2
     if objective == "relative":
         return (ea - eb).square().mean() / 4
+    if objective == "relative-hinge":
+        delta = ga - gb
+        # Exact target ties have sign zero and contribute zero loss/gradient.
+        # Keep the entire batch denominator, including inactive examples.
+        shortfall = torch.relu(delta.abs() - delta.sign() * (qa - qb))
+        return shortfall.square().mean() / 4
     raise ValueError("Unknown paired objective")
 
 
@@ -202,9 +208,12 @@ def _validate(config):
     ):
         raise ValueError("Full incumbent fitting requires explicit fresh anchors")
     if config.feature_mode == "bomb-feature" and (
-        config.objective != "relative" or config.anchor_strength != 0.25
+        config.objective not in ("relative", "relative-hinge")
+        or config.anchor_strength != 0.25
     ):
-        raise ValueError("Incumbent study requires relative loss and 0.25 anchors")
+        raise ValueError(
+            "Incumbent study requires a relative objective and 0.25 anchors"
+        )
     if config.sampling not in ("legacy", "quantile"):
         raise ValueError("Invalid sampling mode")
     if config.dataset_prefix_pairs is not None and (
@@ -212,7 +221,12 @@ def _validate(config):
         or not 1 <= config.dataset_prefix_pairs <= 100_000
     ):
         raise ValueError("Invalid whole-round dataset prefix")
-    if config.objective not in ("absolute", "relative") or config.device not in (
+    objectives = (
+        ("absolute", "relative")
+        if config.feature_mode == "base"
+        else ("relative", "relative-hinge")
+    )
+    if config.objective not in objectives or config.device not in (
         "cpu",
         "mps",
     ):
@@ -577,7 +591,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("dataset", "initial", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--objective", choices=("absolute", "relative"), required=True)
+    parser.add_argument(
+        "--objective", choices=("absolute", "relative", "relative-hinge"), required=True
+    )
     parser.add_argument("--namespace", required=True)
     parser.add_argument("--deadline", type=float, required=True)
     parser.add_argument("--steps", type=int, default=128)

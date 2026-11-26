@@ -1,5 +1,65 @@
 # Project status / resume point
 
+## Continued learning / sufficient-margin preservation — November26 09:23 KST
+
+- Original-run audit `monitor/2026-11-26-0922.json`:29/29 processes,57 source
+  hashes and all checkpoint/best hashes valid, errors0, RSS7.37GiB, swap0,
+  no thermal warning. CPU483,856 cycles/model, originalGPU462,018 RL rounds,
+  enhanced200,376, calls216,070. Original finals remain unopened; unchanged
+  generation/update deadline November26 13:46:24 KST (1795668384.678).
+- New originalGPU validation456,220:teacher-181.48438/student-183.92578,
+  changes+14.06250/-1.42578 versus previous. Enhanced validation193,174:
+  teacher-168.33984/student-83.71094, changes-1.69922/-9.19922. CPU latest
+  warm/random means remain-6.97917/-4.32943 and three updated CPU bests remain
+  preserved. Calls validation unchanged. These are development observations;
+  all three GPU families still retain their initial best checkpoints.
+- Full continuation study11 completed08:44 `needs_revision`:4,096 evaluation
+  rounds; candidate vs initial-13.70117 (paired95% -25.26074..-2.76343), both
+  seeds negative; vs teacher-continuation control+1.05469 (-7.51953..9.89258);
+  vs teacher reference-42.36328 (-55.19629..-28.87402). Missed-finish increase
+  +4.67 percentage points in84211 fails the2-point guard. No confirmation or
+  deployment. Preserve `incumbent-continuation-2026-11-26`; do not restart.
+- Independent audit reproduces source/data/model provenance,128-step RNG
+  schedule, fixed heads,4096-game reports and selection. Derived-input audit
+  verifies160,768 stored rows (144,384 unique excluding duplicated target
+  labels), no mismatches. Common-heldout MSE falls but ordering does not improve
+  consistently; lower fitting loss did not establish stronger gameplay.
+- Training-only loss diagnosis is private
+  `incumbent-loss-diagnostic-2026-11-26/summary-final.json`, with independently
+  reproduced scalar counts at the completed study's `root-gap-crosscheck.json`.
+  Exact ties29-31%, already sufficient non-tied margins20-23%; their squared-
+  error contraction is a hypothesis to test, not a proven failure cause.
+  Other strata also lose rankings; fixed-state finish choices barely change.
+- Protocol `research/torch/MARGIN_PRESERVATION_STUDY.md` preregistered6a55ee5
+  before new data. Reuse full223 bomb-reserve initializers84211/52793, fixed
+  residual/reserve heads and original MLP/Adam. Both arms fit identical fresh
+  incumbent.jsonl bytes and anchors; only relative MSE vs signed squared hinge
+  differs. Hinge removes exact-tie/sufficient-margin outcome gradients with
+  whole-batch normalization. Same128updates/batch256/anchor0.25/seed917.
+  Teacher targets remain generated provenance, never fit or diagnostic input.
+- Implementation preserves default221/continuation behavior, adds explicit
+  full223 objective selection and single-target common-heldout hinge diagnostics.
+  Validation:184Python+2 defaultMPSskips, explicitCPU/MPS4passed,211JS+72UI,
+  npm check/build/format, Ruff/format/syntax passed. Unrelated application/audio
+  changes remain unstaged; live research source retains the original engine.
+- ActualMPS smoke `margin-preservation-smoke-2026-11-26` completed112pairs+
+  112anchors/seed,four128-step fits,112games. Independent audit and full data
+  audit pass:48launcher/46study hashes,1344 stored feature rows (896 unique),
+  same dataset/samples/ancestors/fixed heads, hinge calculations and selection.
+  Smoke scores are engineering evidence only; no tuning from those results.
+- **Full comparison started09:21:36:** private
+  `margin-preservation-2026-11-26/{launcher.json,source,study/study.json}`;
+  supervisor28201/caffeinate28202/Node28216, phase data-84211. Independent
+  `launch-verification.json` passes16checks: exact smoke source, full counts
+  4096pairs/32000anchors/256evaluation/1000conditional confirmation per seed,
+  source/ancestor hashes, original deadline and growing retained journal
+  (328 to348 pairs in five seconds). No log errors. No setting changes.
+- Next: audit completed data/fits/4096 development rounds and independently
+  reproduce all initial/control/team-behavior/teacher-reference gates. Only
+  all-pass candidates receive unchanged fresh confirmation; no auto deployment.
+  Keep original four runs and failed studies intact. Automation24 remains
+  ACTIVE for hourly progress and final review; do not extend the deadline.
+
 ## Hourly training review and method clarification — November26 08:06 KST
 
 - Latest original-run audit `monitor/2026-11-26-0805.json`:29/29 processes,
