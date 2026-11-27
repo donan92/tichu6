@@ -80,8 +80,8 @@ Return all optimal root actions only if every reachable child is solved.
 Count each previously unseen state, including terminal states, on first entry;
 count each accepted transition before expansion even when its child is memoized.
 Limits are 20,000 states and 200,000 transitions per case, 30 seconds per case,
-1,000,000 states and 10,000,000 transitions total, and ten minutes for the complete
-invocation including provenance and output. All clocks also stop at the global
+1,000,000 states and 10,000,000 transitions total, and ten minutes for the research
+workload including provenance and graph/solution output. All research clocks stop at the global
 November29 16:47 KST deadline, epoch1795938420. Bound the combined size of all
 new artifacts, partial graphs, logs and temporary files to 1GiB, checking bytes
 before every write. Reserve 8MiB of that same limit for manifest/status/failure/
@@ -89,6 +89,19 @@ completion records; graph/data writes cannot consume the reserve. Keep at most
 one case graph resident, bounded by its state/transition limits, and stream graph
 serialization rather than retaining additional full copies. Actual disk bytes,
 including partial writes, count toward the bound; no outside-directory spill.
+
+Before the first actual-record execution, clarify the shutdown boundary: after
+a research deadline or resource cap, only bounded control bookkeeping may finish
+within the same 8MiB reserve. This includes case statuses/NOT_RUN IDs, summaries,
+artifact descriptors and completion/failure markers derived from already retained
+metadata, plus closing open files. No further input parsing, provenance hashing,
+search, graph writes or solution-payload writes may start. Graph and provisional
+solution payloads must be durably written and the case/global clocks rechecked
+before a case can qualify as SOLVED; a late payload stays uncommitted and the
+case is UNSOLVED. A later SOLVED control reference may commit only such a
+previously qualified payload. Final control persistence is not additional research
+time or a retry; report its elapsed wall time honestly. A run reaching a global
+cap remains incomplete, even if its shutdown records finish successfully.
 
 A per-case cap yields UNSOLVED with counters and reason, never a partial value,
 heuristic leaf or claimed optimal action; continue later fixed cases only within
