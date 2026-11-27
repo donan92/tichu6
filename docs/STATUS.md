@@ -1,5 +1,52 @@
 # Project status / resume point
 
+## Two-hour check / public native comparison — November 27 13:03 KST
+
+- The new private `adaptive-2026-11-26/native-regret/adapter.mjs` preserves the
+  acting hand's real IDs/order and calls the frozen native policy with a new
+  public-only allowlist state. Other hands expose lengths only; unknown exchanges
+  and private captured bags never enter it. In the certified ordinary-card domain,
+  native wish/target output is irrelevant to the meaningful play/pass action.
+- Independent source/code review and **23 synthetic tests** pass, including
+  180 paired witness/seat comparisons, copy/order ties, mandatory wishes,
+  pass-only states, old special tops, negative piles and poison getters.
+  No actual-record inference or source game was used for this adapter evidence.
+- Registered `research/torch/NATIVE_REGRET_DIAGNOSTIC.md` as **ec43295** after
+  independent design review. Fixed 256 fresh native rounds with an explicit
+  seven-context declaration mixture; choose each round's first eligible state
+  over all turns, seal its public input/native action, then finish all native
+  source rounds before searching. The producer's 600s includes source generation;
+  independent verification has a separate 600s bound and at most one replay of
+  each saved source trace. Combined artifacts are bounded to 1GiB.
+- Final exact runtime review and **63 synthetic tests** passed: adapter 23,
+  source 12, runner 15 and auditor 13. The one producer completed 256 rounds in
+  64.163s: 178 SOLVED, 78 NO_OPPORTUNITY, zero unknowns; 121,296 states and
+  146,818 edges, 616,764,234 output bytes. The later graph-only verification below
+  confirms five positive local regrets totaling 100.
+- The original independent audit **failed** in `stored-graphs` after 40.007s:
+  strict comparison distinguishes JSON `0` from computed B-team `-0`. All 256
+  allowed stored-source replays completed before that phase, but their detailed
+  result arrays were not durably saved. Preserve the original code/output/failure;
+  no source may be replayed again. `source-phase-attestation.json/.md` records the
+  original execution evidence and this limit, not a completed end-to-end PASS.
+- Registered graph-only repair **8f61ce3**, independent exact-code review and ten
+  synthetic tests precede the one continuation. It completed in **8.991s** and
+  verified all unchanged 178 graphs, public bindings, native children, ties and
+  summaries. Source replay/search/model calls added: **0**. Positive regrets are
+  20/40/20/10/10; sum/256 is 0.390625 points of conditional minimax regret, not
+  measured team-score improvement. Artifacts are `native-regret/graph-continuation`.
+  `graphVerificationPassed: true` and `originalFullAuditPassed: false` deliberately
+  remain separate; source-history evidence is the original counters/attestation,
+  with no retained detailed per-source audit bundle. Do not rerun this study/audit.
+- Checkout checks pass: `npm run check`, format, build, 233 unit and 72 UI tests.
+  Local-IPC tests required an authorized rerun after sandbox EPERM; build finished
+  despite a nonfatal Wrangler preferences-log permission warning. All prior
+  studies and unrelated application/audio work remain unchanged. Running fits: 0.
+- This asks whether native choices sacrifice guaranteed round margin in a narrow
+  public domain. Positive regret is a local counterexample, not expected team
+  gain or stronger match play. Capped/NOT_RUN regrets stay unknown; no automatic
+  fit or deployment follows. Global November 29 16:47 KST cutoff remains fixed.
+
 ## Two-hour check / restricted public endgame search — November 27 11:04 KST
 
 - The registered protocol was clarified **before actual data** in **6b546dd**:

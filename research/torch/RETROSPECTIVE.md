@@ -1,5 +1,53 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Native comparison executed; verifier exposed signed-zero and retention gaps — November 27
+
+The separate `ec43295` counterexample screen passed independent code review and
+63 synthetic checks before one execution. Its public-only native adapter preserves
+own card identities/order and omits unknown exchanges before invoking frozen
+native play/pass logic. Six legitimate observers select the first eligible state
+over all play turns, including pass-only ones; every native source round finishes
+before any selected state is searched. This is not the previous query reservoir.
+
+The producer completed all 256 rounds and all 178 selected cases, with 78 rounds
+having no eligible opportunity and no capped cases. Runtime was 64.163 seconds,
+121,296 search states/146,818 edges, and 616,764,234 bytes. The separately verified
+stored-graph results identify five positive regrets totaling 100 (20/40/20/10/10).
+Even if verified, optimal-continuation regret is not realized native-opponent
+score gain or match strength, and this frozen comparator is not today's deployed bot.
+
+The independent audit completed its allowed 256 stored-source replays, then
+failed while comparing a JSON-stored zero with B-team negative zero. JavaScript
+strict assertion distinguishes those representations even though regret is the
+same mathematical integer. Synthetic checks had covered team signs but missed
+the serialized-zero comparison. Preserve this failed audit and its code rather
+than silently edit the frozen verifier or repeat source replays.
+
+The failure also exposed a verification-retention weakness: per-source results
+were held in memory until the final audit bundle, so only the completed-stage
+counters and auditor attestation survive. A separate graph-only continuation may
+repair the numerical comparison, with all original inputs frozen, but cannot
+claim a newly persisted complete source-audit bundle. Future multi-stage verifiers
+should durably checkpoint hash-bound stage receipts before advancing. A test pass
+is an engineering check, not a substitute for auditing actual outputs.
+
+The separately registered `8f61ce3` graph-only repair passed independent review
+and ten synthetic tests, then completed its one continuation in 8.991 seconds.
+Only exact zero was canonicalized; all nonzero comparisons, all 178 graph/action/
+value checks and source/output hashes remained strict. No source was replayed
+again, no search was rerun, and no model was executed. The continuation explicitly
+reports graph verification PASS and original full-audit FAIL, with source-phase
+history supported by the original counters and hash-bound executor attestation.
+This is a repaired graph verification with a documented source-evidence retention
+limit, not a newly completed, fully checkpointed end-to-end source audit.
+
+Five stored-state counterexamples justify examining the local decision mechanism.
+They do not establish useful population frequency or hybrid-policy strength:
+100/256 = 0.390625 is average conditional minimax regret over this fixed artificial
+mixture, not observed extra score against native opponents. All 78 no-opportunity
+rounds remain separate from solved zero-regret cases. No additional fit or policy
+integration follows without a separately reviewed, fresh outcome experiment.
+
 ## Restricted exact search is tractable; policy benefit remains unknown — November 27
 
 After source sufficiency review, 68 synthetic checks and an independent exact-code
