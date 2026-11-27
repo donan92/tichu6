@@ -32,6 +32,14 @@
   Do not automatically generate labels,
   fit a model, widen the domain or repeat this completed pass. Preserve the
   November 29 16:47 KST global cutoff and requested two-hour reports.
+- `public-endgame/next-method-review.md` and its independent review support a
+  separate local-regret question conditionally. First prove a public-only frozen
+  native play/pass adapter with preserved own card IDs/order and poison-field
+  tests; do not call private `botWish` and merely discard its output. A future
+  fixed 256-round probe needs all-turn first-eligible selection from six legitimate
+  observers, action/certificate sealing before search, source-inclusive deadlines
+  and separate unknown/capped denominators. It is **not registered or running**.
+  A local regret is a counterexample, not expected-score or match-win improvement.
 
 ## Restricted public endgame feasibility — November 27 09:07 KST
 
