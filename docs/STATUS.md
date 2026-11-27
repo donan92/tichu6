@@ -1,5 +1,41 @@
 # Project status / resume point
 
+## Two-hour check / Small-call outcome and overfitting — November 27 21:09 KST
+
+- Supervisor **45164 exited 0** at **19:54:54 KST**. Its one independent audit
+  passes in **953.234 seconds**: all 7,168 prefixes, 21,504 stored branches,
+  six checkpoints/twelve model states and 4,096 TEST role decisions verified.
+  All per-deal/model/decision receipts are durable. Completion/statistics/selected
+  artifact hashes match; no producer or audit failure exists. Do not rerun them.
+- The selected neural policy made **zero calls in 4,096 TEST opportunities**:
+  own-team gain **0**, bootstrap interval **[0, 0]**, against always declining.
+  All predictions were finite and negative (maximum -14.7724 points). This is
+  exact behavioral equality on this sample, not proof of equality on every hand.
+  Ridge called once and lost 100 points: mean **-0.024414**, interval
+  **[-0.073242, 0]**. Neural-minus-ridge lower bound is zero, not positive.
+  Integrity passes; the primary practical gate and neural incremental gate fail.
+- Preserved checkpoints now expose an overfitting/generalization-gap pattern in
+  both seeds and their ensemble. From epoch 4 to 64, TRAIN MSE falls
+  **0.616228 → 0.046929**, while VALIDATION MSE rises **0.654458 → 0.951976**.
+  VALIDATION policy gain falls **0 → -7.597656** own points per opportunity;
+  TRAIN gain rises to +18.657227. The first observed reversal is checkpoint
+  4→8; missing intermediate checkpoints prevent an exact onset claim.
+- The fixed validation-MSE selector correctly retained epoch four, which already
+  declined every TRAIN/VALIDATION opportunity. Its validation MSE was only
+  0.000664 below the TRAIN-mean constant and 0.002818 above ridge. This supports
+  closing the fixed pilot, not selecting another endpoint/threshold from TEST.
+  The cause cannot be isolated to capacity, data volume or label noise from
+  these records alone; no further fit or TEST inference was performed.
+- Independent read-only reviews are `small-call-pilot/result-review.md/.json`
+  and `learning-retrospective.md`. All raw artifacts/runtime remain immutable.
+  **This post-exchange pilot is closed**, with zero running jobs/fits and no
+  deployment. Independent triage is considering a distinct pre-exchange card
+  transfer mechanism; no new dataset or fit is authorized without its own
+  reviewed registration and concrete engineering checks.
+- Only research documents/operational state changed. Application/audio WIP and
+  the unrelated 95 unstaged STATUS lines remain preserved. Global Nov 29
+  16:47 KST cutoff and the existing two-hour automation remain unchanged.
+
 ## Two-hour check / Small declaration learning — November 27 19:05 KST
 
 - Fetched current main **a187b82** and independently compared its shared engine,

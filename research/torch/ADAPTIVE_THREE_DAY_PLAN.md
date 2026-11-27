@@ -9,10 +9,14 @@ action: current main never chooses a Small declaration, and earlier curricula
 trained play after forced calls rather than the declaration decision itself.
 `SMALL_CALL_PILOT.md` is independently reviewed and registered in **1e8a82d**:
 one post-exchange Small decision, fixed current-main continuations, fresh paired
-own-score targets, a two-seed model and a linear benchmark. After 70 synthetic
-checks and exact independent runtime reviews, the one registered producer and
-fixed fit completed; its independent full audit is currently running. Do not
-dispatch another invocation or make a strength claim before that audit. See
+own-score targets, a two-seed model and a linear benchmark. Its one full audit
+passed, but the selected model made zero TEST calls and gained zero points;
+the primary and incremental-neural gates failed. Preserved checkpoints show
+falling TRAIN error and rising VALIDATION error after the selected early endpoint.
+The post-exchange pilot is now closed; no extra data, epochs or threshold changes.
+Independent triage may assess a distinct pre-exchange card-transfer mechanism,
+but no new actual dataset/fit is authorized without separate reviewed registration
+and concrete engineering checks. Running fits are zero. See
 `RETROSPECTIVE.md`, `docs/STATUS.md` and private
 `adaptive-2026-11-26/program.json` for exact current results and next steps.
 The historical stage design below is retained; it is not an instruction to rerun

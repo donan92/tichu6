@@ -1,5 +1,56 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Small-call pilot: audited zero effect and observed overfitting — November 27
+
+The registered supervisor completed at 19:54:54 KST. Its one independent audit
+passes all 7,168 common prefixes / 21,504 stored branches, six checkpoints with
+twelve model states, and 4,096 final role decisions in 953.234 seconds. Hashes
+and durable receipts match, with no failure. This establishes integrity rather
+than effectiveness; no source, model or evaluation was rerun during this review.
+
+The epoch-four ensemble made **zero calls** on all 4,096 TEST opportunities.
+Its actual own-team gain is exactly zero on this sample, with the registered
+whole-deal bootstrap interval [0, 0]. The maximum prediction was -14.772439 raw
+points; no nonfinite/zero threshold edge explains the behavior. Ridge called
+once and failed, losing 100 own-team points: mean -0.024414 and interval
+[-0.073242, 0]. Neural minus ridge is +0.024414 with interval [0, +0.073242],
+which does not establish incremental benefit. Both fixed performance gates fail.
+Sample-level equality to decline is not a guarantee about every possible hand.
+
+Stored trajectories now provide direct generalization-gap evidence:
+
+| Epoch | TRAIN MSE | VALIDATION MSE | TRAIN policy gain | VALIDATION policy gain |
+| ----: | --------: | -------------: | ----------------: | ---------------------: |
+|     0 |  1.002602 |       0.998573 |         -9.714355 |             -10.424805 |
+|     4 |  0.616228 |       0.654458 |                 0 |                      0 |
+|     8 |  0.587573 |       0.659249 |         +0.012207 |              -0.048828 |
+|    16 |  0.462156 |       0.698612 |         +2.932739 |              -1.535645 |
+|    32 |  0.227562 |       0.825719 |        +13.256836 |              -3.789063 |
+|    64 |  0.046929 |       0.951976 |        +18.657227 |              -7.597656 |
+
+MSE uses targets divided by 100; policy gains are actual own-team points over
+all opportunities, including declines. Both individual seeds show the same
+TRAIN-down / VALIDATION-up direction after epoch four. The first observable
+reversal is 4→8, but unsaved epochs prevent locating the exact minimum or onset.
+Initial training reduced arbitrary untrained calls and their losses; it was not
+uniformly harmful. Later fitting expanded optimistic TRAIN calls while heldout
+calls lost points. The prescribed early selector prevented deploying that later
+behavior, but conservatism alone did not create a useful declaration policy.
+
+The selected ensemble's validation MSE is only 0.000664 below the TRAIN-mean
+constant, and 0.002818 above ridge; all three decline every validation hand.
+There were positive paired outcomes in the stored data, but recognizing them
+with hindsight does not supply a legal prospective decision rule. The records
+do not isolate capacity, sample size, omitted information, objective choice or
+conditional hidden-world noise as the cause. A larger model or more epochs is
+not justified simply by unused compute.
+
+Close this fixed post-exchange pilot: no alternate TEST checkpoint, new threshold,
+extra worlds/data/epochs, opponent change or deployment. Read-only evidence is in
+private `small-call-pilot/result-review.md/.json` and `learning-retrospective.md`.
+Independent triage of any genuinely distinct mechanism must precede a fresh
+registration; the original models, sources, receipts and outcomes stay unchanged.
+
 ## Current-main bridge and an untrained declaration action — November 27
 
 Freshly fetched main `a187b82269db36d4d833b83891cceb740fd55ccc` uses
