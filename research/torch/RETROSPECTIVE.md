@@ -1,5 +1,36 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Fresh replication: verified execution, no useful policy — November 28 07:16 KST
+
+Supervisor 79696 completed with exit zero at 06:51:16 KST. Its 40,960 worlds
+and 81,920 paired branch rounds passed independent replay; the model audit
+verified all saved checkpoints and selection. Two 16,385-parameter models
+actually completed 32 epochs each on MPS, 1,024 optimizer updates total.
+Generation consumed 833.542 seconds, audits 4,283.109 seconds and the fit
+process 5.499 seconds. Data generation and verification dominated elapsed time.
+
+No trained checkpoint qualified on the 1,024 validation contexts. Epochs
+1/2/4/8 made zero calls. Epoch 16 called 84 times for mean -0.80383 points
+per context, 95% interval [-1.82678, +0.17578]; epoch 32 called 240 times for
+mean -4.97498, interval [-6.74936, -3.22504]. These denominators include every
+validation hand, including declines. The fixed selector chose epoch zero and
+terminated for futility before any TEST sampling or inference. There is no
+measured TEST gain or TEST confidence interval for this replication.
+
+Saved metrics again show overfitting: from epoch 4 to 32, TRAIN MSE falls
+0.27437 to 0.01546 while VALIDATION MSE rises 0.32798 to 0.45604; final TRAIN
+policy gain is +10.39078 but VALIDATION gain is -4.97498. This establishes a
+generalization problem in this setup, not its cause and not the impossibility
+of profitable declarations. More epochs alone are not supported by this result.
+Do not reuse favorable cases, change thresholds or rescue the closed study.
+
+A separate read-only review checked all 26 saved fit-artifact hashes and the
+completion/model-seal/selection/model-audit chain without new computation of
+game outcomes, predictions or statistics. No research job is still running and
+no model was deployed. Any next method requires a distinct grounded question,
+independent review and registration within the unchanged November 29 16:47
+KST cutoff. The original technical failure remains separately recorded below.
+
 ## Audit manifest boundary failure — November 28 05:12 KST
 
 The selective pilot generated all 40,960 TRAIN/VALIDATION worlds, but supervisor

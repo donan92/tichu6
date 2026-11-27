@@ -1,5 +1,31 @@
 # Project status / resume point
 
+## Progress summary / Replication completed — November 28 07:16 KST
+
+- Supervisor **79696 exited 0**; the fresh technical replication completed at
+  **06:51:16 KST**. All 5,120 TRAIN/VALIDATION contexts, 40,960 hidden worlds
+  and **81,920 branch rounds** were generated and independently replayed.
+  Source and model integrity checks passed; all five stage receipts succeeded.
+- Two 16,385-parameter PyTorch models actually trained on MPS for 32 epochs
+  each, **1,024 total optimizer updates**. The supervisor spent about 13.9
+  minutes generating, 71.4 minutes auditing and 5.5 seconds in the fit process;
+  this was not 85 minutes of continuous gradient training.
+- No trained checkpoint passed the prespecified validation gate. Epoch 16
+  called on 84/1,024 hands and gained -0.80383 team points per context, 95%
+  interval [-1.82678, +0.17578]; epoch 32 called on 240/1,024 and gained
+  **-4.97498**, interval [-6.74936, -3.22504]. Earlier saved checkpoints made
+  zero validation calls. The audited selector therefore chose epoch zero and
+  ended as planned **futility**. No TEST contexts or predictions were produced;
+  unchanged-policy gain zero is analytic, not a measured TEST result.
+- Read-only result review confirmed all 26 fit-artifact hashes and the
+  completion/model-seal/selection/model-audit bindings without another replay,
+  fit, forward pass or statistics run. All outputs remain frozen; do not retry
+  or tune this population. The original metadata-failed pilot remains FAILED.
+- Current research and training jobs are **zero**. No model was deployed and
+  no application source or version changed. Remaining program time ends
+  November 29 16:47 KST; the next step is evidence-based method review, not an
+  automatic restart. Keep the existing two-hour check-in and all unrelated WIP.
+
 ## Fresh technical replication — November 28 05:25 KST
 
 - Independent methodological review permits one explicitly disclosed technical

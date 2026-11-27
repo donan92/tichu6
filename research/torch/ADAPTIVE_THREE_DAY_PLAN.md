@@ -32,9 +32,16 @@ initially allowed 8 MiB. The original full audit is FAILED despite completed
 TRAIN replays; no fit, VALIDATION audit or TEST followed. Keep its outputs frozen
 and unusable for learning. The explicit technical replication below is now
 registered in **ddc29a0** and passed six component reviews plus 108 runtime
-synthetic tests. One fresh supervisor **79696** started November 28 05:25:47
-KST; source generation is active, with zero fitted study models at this handoff.
-Read its current artifacts rather than restarting either invocation. See
+synthetic tests. Fresh supervisor **79696** completed November 28 06:51:16
+KST with all source/model integrity checks passed. Two MPS models completed
+32 epochs each (1,024 total updates), but no checkpoint passed the validation
+performance gate. Epoch 32's all-context validation gain was -4.97498 points,
+95% interval [-6.74936, -3.22504]. The audited epoch-zero selection ended for
+futility before any TEST context or prediction; no TEST performance was measured.
+Current research/training jobs are zero. Both selective invocations are closed;
+do not restart, refit, retune or perform an extra evaluation. The remaining
+program step is methodological review of a genuinely distinct question, without
+extending the global deadline or implying an active training process. See
 `RETROSPECTIVE.md`, `docs/STATUS.md` and private
 `adaptive-2026-11-26/program.json` for exact current results and next steps.
 The historical stage design below is retained; it is not an instruction to rerun
