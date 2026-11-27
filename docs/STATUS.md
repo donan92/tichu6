@@ -1,5 +1,50 @@
 # Project status / resume point
 
+## Two-hour check / Selective pre-exchange learning — November 28 03:13 KST
+
+- Independently reviewed and registered the separate selective-declaration
+  protocol in **3e66819** (`SELECTIVE_PRE_CALL_PILOT.md`). It uses fresh own-hand
+  contexts, eight conditional hidden worlds per hand, and paired pre-exchange
+  Small/no-call outcomes under exact pinned-main `a187b82` continuations. No old
+  TEST hands, weights or favorable diagnostic cases become training examples.
+- Fixed maxima are 4,096 TRAIN / 1,024 VALIDATION / 2,048 TEST contexts and
+  114,688 branch rounds. The neural policy learns equally weighted eight-world
+  means. Whole-face-hand grouping prevents physical-copy or seat variants from
+  crossing splits. Two 16,385-parameter PyTorch models retain an exactly zero
+  initial policy; no qualifying validation checkpoint means planned futility
+  before any TEST context, prediction or outcome, rather than another refit.
+- The protocol explicitly fixes ridge normal equations, both models' upfront
+  initialization, seed fitting order, raw-point ensemble arithmetic and one CPU
+  inference thread. MPS remains required for fitting. These specifications and
+  all selection criteria were fixed before any new registered source draw.
+- All six independent component reviews pass in the new private
+  `adaptive-2026-11-26/selective-pre-call/` directory. **104 distinct synthetic
+  tests** pass: 14 source, 17 CPU learner + one explicit MPS fixture, 22 source
+  auditor, 25 model/statistics and 25 coordinator. Reviews fixed missing review
+  coverage, pre-write pool checks, child lifecycle/failure accounting and a
+  one-ULP deadline arithmetic mismatch. These checks are engineering evidence,
+  not measured playing strength. Whole-runtime approval binds exactly 21 files
+  plus two dependency manifests; SHA
+  `0018ab6b73c16856eaae6197aa9edf8d1f5ecf25b7360132c5e87e7c838d554e`.
+- The final learner also passed root's separate actual-MPS manual fixture
+  (two seeds, one optimizer step each); it used no registered study hands.
+  Current checkout check, formatting, 233 unit + 72 UI tests and build pass.
+  A sandbox-denied local Unix socket required rerunning the same tests outside
+  the sandbox; that run passed. Build retains the nonfatal Wrangler preferences
+  log warning. No application source or release version changed in this work.
+- One actual supervisor, exec **25737**, started **November 28 03:32:46 KST**
+  after its MPS/free-disk preflight (741,260,500,992 available bytes). All 5,120
+  TRAIN/VALIDATION contexts and their shared barrier are sealed; eight actors
+  are generating the paired world records. Read `full/stages`, split receipts
+  and completion/failure files for current progress. Do not start another
+  producer, fit or audit. Runtime, reviews, tests and original outputs are frozen.
+- **Actual fitted study models and TEST predictions remain zero** at this
+  handoff. Source verification precedes fitting; model verification precedes any
+  TEST sampling, and audited epoch-zero selection ends before TEST. No measured
+  new performance or research deployment yet. This invocation ends by November
+  28 11:32:46 KST (eight-hour cap); the overall program's November 29 16:47 KST
+  cutoff and two-hour reports remain unchanged.
+
 ## Two-hour check / Pre-exchange conditional worlds — November 27 23:05 KST
 
 - Registered the distinct no-fit diagnostic **7267a66** after independent review.

@@ -1,6 +1,6 @@
 # Conditional three-day research program
 
-Current status, November 27, 2026: the earlier corrected-scoring fits,
+Current status, November 28, 2026: the earlier corrected-scoring fits,
 composition/legal-support/combination-memory studies and exact-public endgame
 outcome screen are closed. The last screen passed independent integrity audit
 but gained only +0.26855 own-team points per round, below its +1 practical gate.
@@ -24,8 +24,14 @@ versus late averages +30.63843 points, while early versus never calling averages
 profitable hand selection. Close this fixed diagnostic population. A separate
 fresh-hand selective pre-Small proposal received an independent conditional GO
 for preregistration preparation only, with explicit unresolved contract details;
-no new fit or data is authorized without its own registration and engineering
-gates. Running fits are zero. See
+the separate `SELECTIVE_PRE_CALL_PILOT.md` is now independently reviewed and
+registered in **3e66819**. Six independent reviews and 104 synthetic checks pass;
+the exact approved runtime started its sole invocation at November 28 03:32:46
+KST, exec **25737**. All 5,120 TRAIN/VALIDATION contexts are sealed and source
+generation is active. Source audits precede fitting, and audited epoch-zero
+selection ends before any TEST draw. Running fits remain zero at this handoff.
+Read current stage/completion/failure artifacts; never duplicate the invocation.
+See
 `RETROSPECTIVE.md`, `docs/STATUS.md` and private
 `adaptive-2026-11-26/program.json` for exact current results and next steps.
 The historical stage design below is retained; it is not an instruction to rerun

@@ -1,5 +1,29 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Fresh selective learner and planned futility — November 28
+
+The new **3e66819** protocol tests selective pre-exchange Small declarations
+using entirely fresh hands and the mean of eight paired conditional-world gains
+per hand. This combines changed timing with less variable labels; it does not
+isolate either as the explanation of the earlier learning failure. Model inputs
+contain only own eighteen cards, remembered first ten and seat. It does not yet
+infer opponents' combinations from observed passes.
+
+Validation selection now uses all-hand team-point gain rather than prediction
+MSE alone. A zero-initialized output preserves the never-call policy. If no saved
+trained checkpoint clears the fixed validation criterion, the independently
+audited zero policy ends this pilot before TEST is even sampled. This avoids
+spending a final evaluation on an analytically unchanged policy or rescuing a
+failed model through baseline selection, threshold changes or extra fitting.
+
+All six independent component reviews and 104 distinct synthetic tests pass.
+The integration review repaired pre-write artifact caps, missing component
+coverage, child lifecycle/error preservation and exact deadline arithmetic.
+The approved runtime began one invocation at November 28 03:32:46 KST; source
+generation is active after all TRAIN/VALIDATION contexts were sealed. Source
+audits still precede the actual fit. No new strength result or deployment exists;
+keep runtime and original artifacts frozen, including on any technical failure.
+
 ## Separate pre-exchange mechanism and repeated hidden worlds — November 27
 
 The closed post-exchange learner excluded a concrete native-policy mechanism:
