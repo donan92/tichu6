@@ -14,9 +14,17 @@ passed, but the selected model made zero TEST calls and gained zero points;
 the primary and incremental-neural gates failed. Preserved checkpoints show
 falling TRAIN error and rising VALIDATION error after the selected early endpoint.
 The post-exchange pilot is now closed; no extra data, epochs or threshold changes.
-Independent triage may assess a distinct pre-exchange card-transfer mechanism,
-but no new actual dataset/fit is authorized without separate reviewed registration
-and concrete engineering checks. Running fits are zero. See
+The distinct `PRE_EXCHANGE_DIAGNOSTIC.md` is now registered in **7267a66** after
+independent review and 76 synthetic checks. Its one no-fit invocation fixes 128
+own-hand contexts and 32 conditional remaining-deck completions each, comparing
+pre-exchange Small, post-exchange Small and decline. All 12,288 branch rounds
+and the sole independent audit passed. Both prespecified screens pass: early
+versus late averages +30.63843 points, while early versus never calling averages
+**-31.33423**. Repeatability may include seat effects and does not establish
+profitable hand selection. Close this fixed diagnostic population. A separate
+fresh-hand selective pre-Small learning question is under methodological review;
+no new fit or data is authorized without its own registration and engineering
+gates. Running fits are zero. See
 `RETROSPECTIVE.md`, `docs/STATUS.md` and private
 `adaptive-2026-11-26/program.json` for exact current results and next steps.
 The historical stage design below is retained; it is not an instruction to rerun

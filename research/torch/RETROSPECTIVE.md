@@ -1,5 +1,55 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Separate pre-exchange mechanism and repeated hidden worlds — November 27
+
+The closed post-exchange learner excluded a concrete native-policy mechanism:
+teammates change their exchange choices when a recipient has already declared.
+The new **7267a66** diagnostic compares pre/post/no-call on the same hidden world,
+with 32 conditional worlds for each of 128 own-hand/first-ten contexts. Uniform
+remaining-deck completion is justified at this pre-exchange point because every
+native Large response is a card-independent decline. This is not a posterior
+sampler for post-exchange or observed-pass histories, and it does not establish
+the cause of the earlier model's generalization gap.
+
+Independent review found a prospective inference issue before sampling: caller
+seats are fixed by context index, so an unrestricted bootstrap would vary their
+allocation. The registered common bootstrap matrix now samples whole contexts
+within seats, preserving 22/22/21/21/21/21. Pooled cross-half covariance includes
+possible between-seat effects; positive repeatability need not imply a hand-only
+signal or any positive conditional declaration value. No favorable contexts may
+be selected as policy rules from the opened diagnostic outcomes.
+
+Exact source/runner/statistics/auditor reviews and 76 synthetic checks preceded
+one invocation at 23:25:23 KST. All 4,096 worlds and 12,288 branch rounds completed
+in 87.617 seconds. The sole independent audit passes all 4,096 prefixes and
+12,288 branch replays in 608.849 seconds; the supervisor exited 0 at 23:37:00 KST.
+No fitting, model inference or optimizer update occurs in this diagnostic.
+
+The timing screen passes: mean pre-minus-post **+30.63843** actual own-team
+points, 95% interval **[+24.39078, +36.97919]**, with fixed-half means +26.34277
+and +34.93408. The early-value cross-half covariance is **1,250.504** with
+interval **[859.774, 1,647.827]**, passing the distinct repeatability screen.
+Mean within-context sample variance is 15,707.825, interval
+[14,896.390, 16,520.810]. These are replicated conditional outcomes in this
+different pre-exchange setting, not a causal diagnosis of the old model's error.
+
+Earlier does not mean universally profitable. Pre-minus-decline is **-31.33423**,
+interval **[-38.49756, -24.19797]**; post-minus-decline is **-61.97266**, interval
+**[-66.45020, -57.23990]**. Forced calls succeed in 1,581 of 4,096 pre worlds and
+776 post worlds. The timing difference includes +39.30664 declaration points
+but -8.66821 card points: funneling support to the caller has a team-card cost.
+These counts describe forced-call outcomes, not a learned selective policy or
+its win rate. All 4,096 worlds changed exchange ownership, but their hand-level
+sample size remains 128, and the pooled covariance includes possible seat effects.
+
+A separate read-only reviewer checked every hash/receipt and aggregate binding
+without replay, inference or statistical recomputation. The fixed diagnostic is
+complete and closed. Positive screens justify a separate methodological review
+of fresh-hand selective pre-Small learning; they do not authorize automatic fit,
+hand-tail selection, production changes or full-match claims. The prospective
+`next-decision-framework.md` and subsequent proposal are separate prose outside
+frozen outputs. Retain all original evidence and the global deadline.
+
 ## Small-call pilot: audited zero effect and observed overfitting — November 27
 
 The registered supervisor completed at 19:54:54 KST. Its one independent audit

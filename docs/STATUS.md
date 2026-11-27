@@ -1,5 +1,54 @@
 # Project status / resume point
 
+## Two-hour check / Pre-exchange conditional worlds — November 27 23:05 KST
+
+- Registered the distinct no-fit diagnostic **7267a66** after independent review.
+  It holds 128 own-hand/first-ten contexts fixed, samples 32 remaining-deck worlds
+  each, and compares pre-exchange Small, post-exchange Small and no declaration.
+  All 128 contexts are sealed before any outcome. Native play remains exact
+  pinned-main `a187b82`; earlier closed studies and application WIP are unchanged.
+- Review caught fixed-seat allocation in uncertainty estimates: bootstrap now
+  preserves 22/22/21/21/21/21 contexts by seat. Pooled cross-half covariance may
+  include seat effects and is not proof of hand-only signal or profitable calls.
+  The timing screen requires at least +5 own-team points, positive lower 95%
+  bound and both fixed-half means positive; it is separate from repeatability.
+- Five independent component approvals and **76 synthetic tests** pass:
+  14 source, 25 coordinator, 22 statistics and 15 auditor. These include all 648
+  non-triple settlements, triple/caller outcomes, 108-card/200-point conservation,
+  real-engine manual traces through durable JS receipts into Python, and failure,
+  time, byte and one-invocation controls. Whole-runtime approval binds 18 files
+  plus two dependency manifests; SHA
+  `b5002d0ec96d5fcf0e5338a92d66962abc2efd63b46c25e50e00c05b897d83c6`.
+- One supervisor, exec **87441**, started **23:25:23 KST**. All **4,096 worlds /
+  12,288 branch rounds** completed in **87.617 seconds**, with 2,018,431 accepted
+  actions and 128,714,779 world bytes. All 128 contexts were sealed beforehand.
+  The supervisor exited 0 at **23:37:00 KST**. Its sole independent audit passes
+  all 4,096 common prefixes / 12,288 branch replays in **608.849 seconds**, with
+  durable per-phase receipts and no failure. Do not invoke another producer,
+  replay, statistics pass or audit; the runtime and original outputs stay frozen.
+- The registered timing screen passes: pre-minus-post own-team points average
+  **+30.63843**, 95% interval **[+24.39078, +36.97919]**; the fixed-half means are
+  +26.34277 and +34.93408. Early-value cross-half covariance is **1,250.504**,
+  interval **[859.774, 1,647.827]**, passing the separate repeatability screen.
+  This pooled estimate includes possible seat effects; 4,096 worlds remain only
+  128 original-hand contexts, not 4,096 independent hand observations.
+- Calling on every hand still loses versus declining: pre-minus-decline
+  **-31.33423** points, interval **[-38.49756, -24.19797]**; post-minus-decline
+  **-61.97266**, interval **[-66.45020, -57.23990]**. The timing benefit therefore
+  does not establish a profitable call policy or an improvement to a trained bot.
+  Pre declaration-point differences improve relative to post by +39.30664 while
+  card-point differences decrease by -8.66821; report both rather than only wins.
+- A separate read-only review verified runtime/dependency/context/source hashes,
+  every source/phase/world receipt and all aggregate bindings, without rerunning
+  games, models or bootstrap. All artifacts total 156,393,022 bytes. Close this
+  diagnostic population; a new, fresh-hand selective pre-Small question is under
+  methodological review only. No chosen hand tails become new decision rules.
+- **Running fits, model inferences and optimizer updates are zero**. This is a
+  timing/conditional-uncertainty diagnostic, not a trained policy. Neither screen
+  authorizes automatic learning or deployment. Global Nov 29 16:47 KST cutoff
+  and two-hour reporting remain unchanged; the existing automation was updated
+  to stop describing the already-closed Small-call audit as running.
+
 ## Two-hour check / Small-call outcome and overfitting — November 27 21:09 KST
 
 - Supervisor **45164 exited 0** at **19:54:54 KST**. Its one independent audit
