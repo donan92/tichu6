@@ -46,6 +46,13 @@
   public domain. Positive regret is a local counterexample, not expected team
   gain or stronger match play. Capped/NOT_RUN regrets stay unknown; no automatic
   fit or deployment follows. Global November 29 16:47 KST cutoff remains fixed.
+- The read-only five-case retrospective is complete at private
+  `native-regret/decision-retrospective.md`: two optimal teammate overcalls and
+  three optimal passes against opposing singles; no missed immediate hand exit.
+  Fifth/sixth-place point transfers and negative captured totals matter, but these
+  cases do not justify an unconditional pass/overcall rule. Next is independent
+  design review for a fresh paired actual-team-score comparison, with a separate
+  complete-match evaluation only if warranted; neither is registered or running.
 
 ## Two-hour check / restricted public endgame search — November 27 11:04 KST
 
