@@ -1,5 +1,31 @@
 # Project status / resume point
 
+## Fresh technical replication — November 28 05:25 KST
+
+- Independent methodological review permits one explicitly disclosed technical
+  replication of the same unanswered question, because the original metadata
+  failure preceded all fitting/TEST and no outcome-tail inspection informed the
+  change. **ddc29a0** records the broader-program amendment, original failure
+  and `SELECTIVE_PRE_CALL_REPLICATION.md`. Scientific settings and the global
+  cutoff are unchanged; all original failed outputs remain unusable and frozen.
+- The new sibling `selective-pre-call-replication/` uses a fresh namespace and
+  keeps each artifact's initial read cap bound to its hash. The real source-audit
+  completion path is shared with the manual 4,096-entry manifest test, covering
+  a successful >1 MiB read/recheck/completion and suppression on changed or
+  oversized evidence. **108 runtime synthetic tests** and six independent
+  component reviews pass; another 12 future-only reader fixtures also pass.
+  Whole approval binds 21 files and two dependencies, SHA
+  `bfb5a8a7420047ac9aa3a42b68b2469a6044c0a5681fbab5c77cf6aa7060e6c4`.
+- One supervisor, exec **79696**, started **05:25:47 KST**, with
+  739,059,822,592 free bytes and the MPS preflight passing. All 5,120
+  TRAIN/VALIDATION contexts are sealed and eight source actors are running.
+  This invocation ends by **13:25:47 KST**; the overall program still ends
+  November 29 16:47 KST. No additional automatic retry is authorized.
+- Fitted study models and TEST predictions are still **zero** at this handoff.
+  Read existing receipts/stage/completion/failure files; do not invoke another
+  producer, fit, audit or evaluation. New runtime, reviews and outputs are now
+  frozen too. No measured performance gain, deployment or application change.
+
 ## Two-hour check / Selective pilot technical failure — November 28 05:12 KST
 
 - Supervisor **25737 exited 1** at **04:43:03 KST**. Source generation completed

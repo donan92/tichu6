@@ -30,8 +30,11 @@ registered in **3e66819**. Its supervisor **25737 exited 1** on November 28 at
 but the TRAIN audit's final reread applied a default 1 MiB limit to a manifest
 initially allowed 8 MiB. The original full audit is FAILED despite completed
 TRAIN replays; no fit, VALIDATION audit or TEST followed. Keep its outputs frozen
-and unusable for learning. Running jobs and fits are zero while separate
-engineering and technical-replication preparation are completed. See
+and unusable for learning. The explicit technical replication below is now
+registered in **ddc29a0** and passed six component reviews plus 108 runtime
+synthetic tests. One fresh supervisor **79696** started November 28 05:25:47
+KST; source generation is active, with zero fitted study models at this handoff.
+Read its current artifacts rather than restarting either invocation. See
 `RETROSPECTIVE.md`, `docs/STATUS.md` and private
 `adaptive-2026-11-26/program.json` for exact current results and next steps.
 The historical stage design below is retained; it is not an instruction to rerun
@@ -57,6 +60,13 @@ new attempt remains subject to the original program cutoff; a further failure
 does not authorize automatic retry. This amendment broadens the earlier
 distinct-question-only follow-up rule for this narrowly documented technical
 case, without inventing a different scientific question to disguise a retry.
+
+The registered fresh namespace is
+`six-t-selective-pre-call-replication-2026-11-28-v1`. Its approved runtime uses the
+same tested completion gate as the oversized manual-manifest lifecycle fixture.
+Invocation 79696 has an eight-hour deadline of November 28 13:25:47 KST. This
+one technical-replication exception has now been used; a further failure does
+not authorize another automatic technical retry.
 
 The total budget begins **November 26, 2026 16:47 KST** and ends
 **November 29, 2026 16:47 KST**, Unix epoch **1795938420**. Seventy-two hours

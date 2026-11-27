@@ -31,6 +31,15 @@ failure, excludes every old data artifact and requires fresh independent review
 and realistic artifact-lifecycle tests. It does not claim a new scientific method
 or turn the failed original invocation into a pass.
 
+The fresh technical replication is registered in **ddc29a0**. Six independent
+component approvals and 108 runtime synthetic tests, including the real
+completion helper's large-manifest success/failure paths, preceded its one
+invocation at 05:25:47 KST (exec 79696). A separate 12-test future reader fixture
+also passes. Only namespace/protocol references and artifact-reader lifecycle
+changed; scientific choices remain fixed. Source generation is active and actual
+fitting/TEST have not begun at this handoff. Do not silently amend or retry this
+new population if it fails; no new effectiveness claim exists yet.
+
 ## Fresh selective learner and planned futility — November 28
 
 The new **3e66819** protocol tests selective pre-exchange Small declarations
