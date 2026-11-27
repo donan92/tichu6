@@ -1,5 +1,56 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Fresh actual-outcome screen: small gain, practical gate failed — November 27
+
+The independently reviewed `ba70783` protocol crossed 512 fresh physical deals
+with both candidate-team roles and control/intervention arms: 2,048 complete
+rounds. One intervention was allowed at the first controlled-team public endgame
+opportunity; all subsequent actions stayed native. Native-optimal ties retained
+the original physical action, and local resource failures fell back to native.
+The timed policy was fixed before actual data, including a 250ms qualification
+limit, shared work bounds and a whole-deal outcome analysis.
+
+After 72 synthetic checks, the producer completed in 293.511 seconds, expanding
+290,462 states / 345,704 edges and storing about 1.56GB. The separate 237.301-second
+independent audit passes all 2,048 stored-source replays, 614 stored graphs and
+512 deal pairs. Per-source/per-graph receipts were persisted immediately, avoiding
+the earlier late-failure evidence-retention weakness. No original audit or source
+from a closed earlier study was rerun. This new success does not revise the old
+failed audit's history.
+
+The verified primary mean is **+0.2685546875 actual own-team points per registered
+round**, with fixed whole-deal 95% bootstrap interval
+**[+0.1025390625, +0.4736328125]**. A/B role means are +0.302734375 and +0.234375.
+Eleven deal clusters improved, 501 tied, none worsened in this sample. This is a
+small positive round-score contrast against the frozen native continuation,
+not merely the earlier optimal-continuation regret. It is still **below the
+prospectively fixed +1 own-point practical floor**, so the registered outcome
+gate fails despite its positive lower confidence bound. Preserve both facts.
+
+All 1,024 intervention rounds stayed in the denominator: 410 no opportunity,
+505 native-optimal ties, 16 overrides and 93 local fallbacks. Of the 16 actual
+changes, 11 gained points and five tied. The all-case retrospective found seven
+responses over finished teammates' tops, four lead changes and five changes from
+responding to passing. One case deliberately delayed an immediate finish and
+gained 10 own-team points. A different case had +90 local minimax margin but zero
+realized own-point gain. These observations reinforce the distinction between
+guaranteed continuation value, actual native-opponent outcomes and simple tactical
+advice; none is permission to train a heuristic from this opened evaluation.
+
+Original consumed-attempt latency, including fallbacks, was 44.5ms median,
+262ms p95 and 272ms maximum. Synchronous work can overrun a cooperative deadline;
+late answers were discarded and no late override was applied. These local
+timings include evidence persistence and are not Worker latency, causal added
+runtime or proof of production suitability. First-four finishers and declaration
+results were fixed before intervention, so no declaration improvement was tested.
+
+Close this one-shot branch for the current program: no more deals, relaxed caps,
+widened domain, case-derived fitting, production integration or full-match rescue.
+Current production bots, human opponents, full-match wins and neural-model
+improvement remain unverified by this screen. A genuinely different follow-up
+must be grounded in a specific remaining mechanism and independently reviewed
+and registered before fresh outcomes or fitting. Running fits remain zero.
+
 ## Native comparison executed; verifier exposed signed-zero and retention gaps — November 27
 
 The separate `ec43295` counterexample screen passed independent code review and

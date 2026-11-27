@@ -1,5 +1,62 @@
 # Project status / resume point
 
+## Two-hour check / paired actual team-score screen — November 27 15:09 KST
+
+- Independently reviewed and registered `NATIVE_OUTCOME_SCREEN.md` in **ba70783**.
+  A fresh fixed 512-deal population crosses A/B candidate roles and control versus
+  one-shot intervention: 2,048 complete round executions, all using the frozen
+  corrected-scoring native policy outside the single public endgame choice.
+- The primary unit is actual own-team round points, averaged over both roles
+  within each deal. A fixed 10,000-resample whole-deal bootstrap and prospective
+  mean-at-least-one-point / lower-95%-bound-above-zero gate determine whether a
+  separate full-match review is warranted. Old conditional regrets are not its
+  expected effect, and no current-production strength or declaration benefit is
+  implied. First-four/call outcomes and total-score parity must be audited.
+- The policy retains an already-optimal native action, allows at most one attempt
+  per round, and qualifies overrides within 250ms inclusive of public preparation
+  and durable evidence. Late eligibility results consume the opportunity; an
+  uncertified fallback uses the original special-capable native action. Shared
+  state/edge/time/artifact caps make the whole study incomplete, never a favorable
+  completed-prefix result. Exact runtime review preceded the actual invocation.
+- Private `native-outcome` engineering and exact independent reviews pass with
+  **72 synthetic tests** (48 JavaScript, 24 Python), including fixed manual full
+  rounds through actual policy/observer/Writer interfaces and independent saved
+  trace/graph replay. The whole runtime binds 28 code/dependency files and six
+  review records. This is engineering evidence, not measured playing strength.
+- The one registered producer completed all **512 deals / 2,048 rounds** in
+  **293.511 seconds** at `native-outcome/full`: 290,462 states / 345,704 edges,
+  1,559,111,107 bytes before completion. Completion hash matches; no failure file.
+  Its numeric result remains provisional pending the separate independent audit.
+- The one independent audit **passes**, session **39362**, in **237.301 seconds**:
+  all 2,048 stored-source replays, 614 graph checks and 512 deal pairs verified.
+  Every source/graph receipt is durable; there is no failure file. This new full
+  audit does not retroactively repair the old native-regret audit's retention gap.
+- Actual own-team gain is **+0.2685546875 points per registered round**, with
+  whole-deal 95% interval **[+0.1025390625, +0.4736328125]**. Eleven deal clusters
+  improved, 501 were unchanged, none worsened in this sample. The positive lower
+  bound passes, but the mean fails the prospective **at least +1 point** floor.
+  `integrityPassed: true` and `outcomeScreenPassed: false` remain separate.
+- Of 1,024 intervention rounds: 410 had no opportunity, 505 retained an optimal
+  native action, 16 changed action, and 93 used native fallback (87 search caps,
+  four decision timeouts, two late final qualifications). All stayed in the
+  primary denominator. Six of 527 complete solves were too late to use; all 87
+  partial solves stayed unusable. No late override was applied.
+- The read-only all-16-case retrospective is at private
+  `native-outcome/outcome-retrospective.md`: 11 actual gains, five ties, no losses;
+  seven successful responses over finished teammates' tops, four lead changes
+  and five response-to-pass changes. One immediate finish was deliberately
+  delayed for a better final score. These are specific outcomes, not new rules.
+- This one-shot branch is **closed under its failed practical gate**: no added
+  deals, looser caps, fitted case-derived heuristic, integration or full-match
+  rescue. Frozen-native round improvement is not current-production, human-game,
+  match-win or neural-model strength. No fitting job or deployment is running.
+  Next is independent review of a genuinely distinct, higher-coverage question
+  grounded in current code and prior failure mechanisms before any new data/fit.
+- Current checkout checks pass: check, format, 233 unit plus 72 UI tests, and build.
+  Tests used authorized local IPC; build has the same nonfatal Wrangler log-path
+  warning. Application/audio WIP and all closed experiments remain unchanged.
+  Global November 29 16:47 KST cutoff and two-hour reports remain unchanged.
+
 ## Two-hour check / public native comparison — November 27 13:03 KST
 
 - The new private `adaptive-2026-11-26/native-regret/adapter.mjs` preserves the
