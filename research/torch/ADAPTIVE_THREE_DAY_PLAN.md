@@ -25,18 +25,38 @@ profitable hand selection. Close this fixed diagnostic population. A separate
 fresh-hand selective pre-Small proposal received an independent conditional GO
 for preregistration preparation only, with explicit unresolved contract details;
 the separate `SELECTIVE_PRE_CALL_PILOT.md` is now independently reviewed and
-registered in **3e66819**. Six independent reviews and 104 synthetic checks pass;
-the exact approved runtime started its sole invocation at November 28 03:32:46
-KST, exec **25737**. All 5,120 TRAIN/VALIDATION contexts are sealed and source
-generation is active. Source audits precede fitting, and audited epoch-zero
-selection ends before any TEST draw. Running fits remain zero at this handoff.
-Read current stage/completion/failure artifacts; never duplicate the invocation.
-See
+registered in **3e66819**. Its supervisor **25737 exited 1** on November 28 at
+04:43:03 KST. All 40,960 source worlds / 81,920 branch rounds were generated,
+but the TRAIN audit's final reread applied a default 1 MiB limit to a manifest
+initially allowed 8 MiB. The original full audit is FAILED despite completed
+TRAIN replays; no fit, VALIDATION audit or TEST followed. Keep its outputs frozen
+and unusable for learning. Running jobs and fits are zero while separate
+engineering and technical-replication preparation are completed. See
 `RETROSPECTIVE.md`, `docs/STATUS.md` and private
 `adaptive-2026-11-26/program.json` for exact current results and next steps.
 The historical stage design below is retained; it is not an instruction to rerun
 completed work. Any distinct follow-up still needs concrete independent review,
 registration and bounded engineering verification before fresh data or fitting.
+
+## Explicit technical-replication amendment — November 28
+
+Independent read-only review supports preparing **one fresh technical replication
+of the same question**, explicitly not a new strategic method. The deterministic
+manifest-size failure occurred before any fit or TEST, and no outcome-tail
+analysis informed this decision. The original failure remains a failure; none
+of its population, provisional verified files, labels or weights may be reused.
+There is no original replay, second audit, repair or resumption.
+
+`SELECTIVE_PRE_CALL_REPLICATION.md` preserves the scientific estimand, model,
+seeds, optimizer, selection/futility, benchmarks, statistical gates and budgets.
+It changes only the prospective registration, fresh population namespace and
+reviewed artifact-reader lifecycle. It must be committed after independent
+review, and the corrected read → rehash → completion path must pass manual
+large-manifest and boundary tests before a new exact runtime is approved. One
+new attempt remains subject to the original program cutoff; a further failure
+does not authorize automatic retry. This amendment broadens the earlier
+distinct-question-only follow-up rule for this narrowly documented technical
+case, without inventing a different scientific question to disguise a retry.
 
 The total budget begins **November 26, 2026 16:47 KST** and ends
 **November 29, 2026 16:47 KST**, Unix epoch **1795938420**. Seventy-two hours

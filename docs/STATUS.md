@@ -1,5 +1,28 @@
 # Project status / resume point
 
+## Two-hour check / Selective pilot technical failure — November 28 05:12 KST
+
+- Supervisor **25737 exited 1** at **04:43:03 KST**. Source generation completed
+  all 5,120 TRAIN/VALIDATION contexts, **40,960 worlds / 81,920 branch rounds**
+  in 835.102 seconds. These generated outcomes are not an approved training set.
+- The independent TRAIN audit replayed all 32,768 prefixes and 65,536 branches,
+  with 32,768 durable world receipts, but then **failed its final file recheck**.
+  `splits/train/contexts-manifest.json` is 1,178,627 bytes. Its initial read uses
+  the intended 8 MiB allowance; the final `get(name)` call drops that allowance
+  and applies the default 1 MiB. The failure is an auditor implementation defect,
+  not evidence about model quality, capacity or overfitting.
+- The original full audit remains **FAILED**. There is no TRAIN completion,
+  shared verified-input seal, VALIDATION audit, fit, model seal or TEST directory.
+  Provisional `verified-train.json` and `verified-worlds-train.json` were written
+  before the failing recheck and must not be fed to a learner. Existing phase
+  receipts do not authorize a second audit or relabeling this attempt as passed.
+- Running research jobs, fitted study models, gradient updates and TEST model
+  predictions are **zero**. Freeze the original runtime, reviews and outputs;
+  never resume or repair this population. Separate read-only postmortem and
+  manual large-manifest regression work belongs in the new private sibling
+  `adaptive-2026-11-26/selective-postmortem/`. A future study requires an explicit
+  methodological decision and its own registration; no new invocation yet.
+
 ## Two-hour check / Selective pre-exchange learning — November 28 03:13 KST
 
 - Independently reviewed and registered the separate selective-declaration

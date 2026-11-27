@@ -1,5 +1,36 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Audit manifest boundary failure — November 28 05:12 KST
+
+The selective pilot generated all 40,960 TRAIN/VALIDATION worlds, but supervisor
+25737 exited 1 at 04:43:03 KST. The TRAIN audit completed 32,768 prefix and 65,536
+branch replays before its final input rehash rejected a 1,178,627-byte context
+manifest. The initial read explicitly allowed 8 MiB; the reread forgot that
+per-file policy and applied its 1 MiB default. This is an implementation defect
+and a missed integration boundary, not a failed learned strategy or overfitting.
+
+The synthetic suite exercised independent scoring, small manifests, review
+closure, timestamps and whole-pool capacity, but missed the real 4,096-entry
+manifest's per-file read → reread → completion lifecycle. Aggregate disk
+headroom did not establish per-file policy consistency. Independent reviewers
+also missed this path. Future verification must retain each artifact's original
+bound alongside its hash and test exact limits, one-byte excesses, content
+changes and completion suppression with a realistic oversized manual manifest.
+
+No completed TRAIN audit or shared verified-input seal exists. Provisional
+verified rows are not approved training data. VALIDATION audit, fitting and
+TEST never started; the original full audit stays FAILED. Preserve all original
+evidence without rerunning it. Separate read-only author/independent postmortems
+and future-only regression fixtures live in `selective-postmortem/`.
+
+An explicit broader-program amendment permits preparation of one separately
+registered fresh technical replication of the same question. This is justified
+only by the deterministic infrastructure defect before fitting/TEST, without
+outcome-tail inspection. It retains all scientific choices, reports the original
+failure, excludes every old data artifact and requires fresh independent review
+and realistic artifact-lifecycle tests. It does not claim a new scientific method
+or turn the failed original invocation into a pass.
+
 ## Fresh selective learner and planned futility — November 28
 
 The new **3e66819** protocol tests selective pre-exchange Small declarations
