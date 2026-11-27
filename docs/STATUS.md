@@ -1,5 +1,73 @@
 # Project status / resume point
 
+## Two-hour check / restricted public endgame search — November 27 11:04 KST
+
+- The registered protocol was clarified **before actual data** in **6b546dd**:
+  research/input/provenance/graph/solution work remains deadline-bound; only
+  bounded retained-metadata shutdown records may finish afterward within the
+  existing 8MiB reserve. A payload that misses persistence qualification cannot
+  be committed as SOLVED. A global cap remains an incomplete run.
+- Final independent runtime review passes, with **68 synthetic tests**:
+  quotient 28, search 16, coordinator 15 and separate graph verifier 9. The
+  graph verifier received another independent code review. No application source
+  or old model/experiment was changed.
+- The one fixed actual-record pass finished in **10.626s**: 256 existing TRAIN
+  groups / 1,024 decisions, **18 SOLVED in 18 groups**, 1,006 EXCLUDED and no
+  UNSOLVED/NOT_RUN cases. First exclusion reasons are 977 not-two-active,
+  27 more-than-eight and two special-remains. Search expanded **10,091 states /
+  12,283 transitions**. Per-case median/max time was 0.0195s/0.651s; max states
+  4,430, output 51,217,838 bytes. All registered resource bounds were respected.
+- Output is private `adaptive-2026-11-26/public-endgame/full`.
+  **Independent `full-audit.json` passes**: 6,503 frozen bindings, all artifact
+  bytes/hashes, independently reconstructed public ledgers/exclusions and all
+  18 graphs' physical-subset action completeness, transitions, separate minimax
+  values and all optimal root ties. Audit added no source game, search rerun,
+  predictor inference or gradient update.
+- Coverage is **18/1,024 retained decisions (1.76%)**, not game-wide frequency:
+  the inherited query reservoir omits pass-only states. This is exact restricted
+  round-margin search feasibility, not superiority to a policy or match optimality.
+  New complete source games, terminal source replays, predictor inference and
+  gradient updates are all zero. Running fits remain **0**; no deployment.
+- Next: review whether a narrowly grounded fresh policy comparison is warranted.
+  Do not automatically generate labels,
+  fit a model, widen the domain or repeat this completed pass. Preserve the
+  November 29 16:47 KST global cutoff and requested two-hour reports.
+
+## Restricted public endgame feasibility — November 27 09:07 KST
+
+- Implemented private `adaptive-2026-11-26/public-endgame/quotient.mjs` with an
+  explicit public-state allowlist. Remaining hands must be certified, ordinary,
+  structurally bomb-free and at most eight cards total. Reachable phases are
+  two-active play, one/two-active trick, then one-active round termination.
+  All six played flags are true; no Dragon/Dog is in the current top/pile.
+  Existing Phoenix/Mahjong tops/piles and public wish state remain supported.
+- Dependency analysis finds legality, projected transitions and terminal round
+  delta depend on retained public fields and captured point totals in this domain.
+  No private captured bags, native policy, hidden exchange IDs or invented cards
+  enter the quotient. It enumerates all face submultisets plus accepted pass and
+  forced collection; representative generators alone do not define its action set.
+- Independent feasibility review passes, bound to the frozen three-file engine
+  closure and exact helper/test hashes. **28 synthetic tests** cover 648 nontriple
+  finish orders, paired full-deck states with different hidden bags/copy aliases,
+  2,726 accepted engine transitions, negative Phoenix points, effective Phoenix
+  tops, wishes, finished collectors, personal calls and the 1000:1000 tie.
+  Unexpected engine exceptions cannot count as expected illegal actions.
+  These are bounded differential tests plus source reasoning, not a universal
+  formal proof or proof of every synthetic state's complete historical prefix.
+- Registered `research/torch/PUBLIC_ENDGAME_SEARCH_DIAGNOSTIC.md` as **63d1d00**
+  after independent protocol review. Next is one fixed pass over the same first
+  256 TRAIN groups/all retained decisions. Coverage is conditional on the parent's
+  non-pass/non-Dog-query reservoir, not frequency across all turns or games.
+  Full-width team minimax, exact action sets and independent graph verification
+  are required. Per-case limits: 20,000 states/200,000 edges/30s; total limits:
+  1,000,000 states/10,000,000 edges/600s/1GiB, with UNSOLVED on a case cap and
+  NOT_RUN after a total cap. No heuristic leaf or partial value counts as solved.
+- Search runtime and synthetic tests are being prepared; **actual data search
+  has not started**, and running fits remain **0**. Exact-code review must precede
+  dispatch. No new source games, predictor inference, gradients, policy integration
+  or deployment are part of this diagnostic. Preserve the November 29 16:47 KST
+  global cutoff and requested two-hour reports.
+
 ## Exact public-accounting diagnostic — November 27 07:33 KST
 
 - Registered `research/torch/PUBLIC_ACCOUNTING_DIAGNOSTIC.md` as **482d635**

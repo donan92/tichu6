@@ -1,5 +1,61 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Restricted exact search is tractable; policy benefit remains unknown — November 27
+
+After source sufficiency review, 68 synthetic checks and an independent exact-code
+review, the separately registered search diagnostic (6b546dd) ran once. It used
+the same 256 existing TRAIN groups and all 1,024 retained decisions, without
+selecting by predictions or search values. Eighteen cases in eighteen groups met
+the restricted public-information domain and all eighteen were fully solved.
+The other 1,006 were excluded by the preregistered first-applicable rules:
+977 not two-active, 27 over eight remaining cards and two with remaining specials.
+
+The full invocation took 10.626 seconds, including input/provenance and output;
+search cases had median 0.0195s and maximum 0.651s including persistence. It
+expanded 10,091 states and 12,283 edges, with no case/global cap and about 51.2MB
+of output. These counts are computational work on reused source records, not
+new independent games or gradient updates. Independent `full-audit.json` passes:
+6,503 immutable bindings, all output bytes/hashes, separate public-ledger and
+eligibility reconstruction, and all 18 stored graphs' complete physical-subset
+actions, projected transitions, separate minimax values and root ties. The audit
+added no source games, search reruns, model inference or updates.
+
+The positive engineering result addresses tractability only. Its 1.76% coverage
+is conditional on the old non-pass/non-Dog-query reservoir, not all game turns.
+There is no action-policy baseline comparison, fresh team outcome, or evidence
+that the current bot makes inferior decisions in these states. Exact minimax
+optimizes the terminal round margin in this restricted known state, not match
+win probability. A subsequent policy hypothesis needs its own independent review
+and preregistered evidence; no model fit or deployment follows automatically.
+
+## Restricted public transitions are sufficient in synthetic checks — November 27
+
+The next step addresses exact rule information, rather than another ungrounded
+predictor extension. A pure public-state quotient preserves legality, selected
+public state fields and terminal round delta for a deliberately narrow ending:
+two ordinary bomb-free remaining hands, eight cards total at most, all six players
+already played, no current Dragon, and mixed teams among the first three finishers.
+After a fifth finish, forced collection leads to terminal settlement. Captured
+point totals suffice for corrected fifth/sixth scoring in this restricted path;
+private captured bag contents and native policy code are not inputs.
+
+Independent review and 28 synthetic differential tests pass, including all 648
+nontriple finish orders and 2,726 accepted frozen-engine transitions. Paired valid
+card partitions with different hidden bag contents/copy IDs project and evolve
+equally. Wishes, previous bombs/Phoenix/Mahjong tops, negative point piles,
+finished collectors, individual call outcomes and the 1000:1000 tie are covered.
+This is bounded differential evidence plus a source-dependency argument, not
+universal machine-checked proof or a claim that all arbitrary point-valid tuples
+have legal historical prefixes. Audited source records remain necessary inputs.
+
+No actual record search or new game/model learning supplied this evidence.
+The separately registered bounded search diagnostic (63d1d00) may now be
+implemented and independently reviewed. It will answer conditional coverage
+and tractability on the existing query-retaining TRAIN reservoir, not game-wide
+frequency, stronger play or independent generalization. A complete exact action
+space, proper team objective and explicit UNSOLVED caps remain essential; a
+future solver/teacher still needs separate fresh team-outcome evaluation.
+
 ## Exact public facts reveal a narrow capability gap — November 27 07:33 KST
 
 The independently reviewed, preregistered public-accounting diagnostic (482d635)
