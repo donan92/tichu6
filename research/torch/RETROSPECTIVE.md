@@ -1,5 +1,51 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Current-main bridge and an untrained declaration action — November 27
+
+Freshly fetched main `a187b82269db36d4d833b83891cceb740fd55ccc` uses
+`structure-gentle-v1`. The previous exact-endgame comparator instead included a
+caller-support bomb guard and different Dog/Dragon recipient behavior. The core
+structure scorer is byte-identical, but policy and engine equivalence is false.
+Do not translate the old +0.26855 result into current-production improvement or
+rerun a closed screen to repair that interpretation. Main records v0.8.42 as
+deployed; live read-only HTTP requests returned 403 here, so current Worker bytes
+were not independently attested.
+
+The current-main bot always declines Large and contains no Small declaration
+decision. The application checkout's declarations-v3 is unrelated uncommitted
+work. The existing actor learns play/pass only, after forced declaration scenarios;
+those records do not train whether to declare. This concrete missing action
+supports a distinct question rather than another network-size or loss retry.
+
+Independent design review selected one Small decision immediately after exchange.
+Both complete action outcomes can be observed on the same physical deal, with
+all subsequent play fixed to current main. This avoids a moving play teacher and
+rare exact-endgame eligibility. It does not guarantee a learnable or positive
+effect. Own-team outcome differences must include changed card outcomes, not
+just a guessed first-place probability or half of a signed margin.
+
+Registered **1e8a82d** fixes 4,096 TRAIN / 1,024 VALIDATION / 2,048 TEST deals,
+two alternate designated team roles and one shared no-call control: 21,504
+branch rounds, not 21,504 independent deals. It uses a 62-input own-hand/public
+leader observation, a fixed two-seed MLP, a ridge benchmark, validation-MSE-only
+checkpoint selection and sealed TEST decisions. All progress checkpoints survive
+for actual regression-timing analysis. The observation intentionally omits legal
+own exchange knowledge; a failure would not establish impossibility of learning.
+
+Protocol review, registration, six exact independent reviews and 70 synthetic
+checks preceded the actual invocation. The one producer completed all 7,168 deals
+and 21,504 branches in 143.382 generation seconds. Two 16,385-parameter MLPs each
+completed 1,024 optimizer updates on MPS; the brief fixed fit took 2.396 seconds.
+Epoch four was selected by validation MSE, with all registered checkpoints kept.
+This is a narrow 62-input binary task, not a large general gameplay model or
+evidence that more hours of the same fit would help. All final TEST decisions
+were sealed before their outcomes. The one full independent audit is running;
+do not read provisional outcomes as a validated improvement or rerun its sources.
+Primary neural gain and incremental benefit over ridge are separate conclusions;
+no result authorizes deployment, concurrent declarations or full-match claims.
+All older studies, global deadline and unrelated application/audio work remain
+unchanged.
+
 ## Fresh actual-outcome screen: small gain, practical gate failed — November 27
 
 The independently reviewed `ba70783` protocol crossed 512 fresh physical deals

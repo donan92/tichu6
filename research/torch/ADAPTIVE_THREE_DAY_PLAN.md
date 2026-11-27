@@ -1,11 +1,19 @@
 # Conditional three-day research program
 
-Current status, November 27, 2026: the corrected-scoring challenger and
-capture-input fits, composition diagnostic, legal-support study and supervised
-combination-memory pilot have completed. Their registered improvement gates
-failed; preserve the results and do not extend those closed runs. The latest
-combination pilot passed independent artifact audit but did not improve over
-its static-input control. See `RETROSPECTIVE.md`, `docs/STATUS.md` and private
+Current status, November 27, 2026: the earlier corrected-scoring fits,
+composition/legal-support/combination-memory studies and exact-public endgame
+outcome screen are closed. The last screen passed independent integrity audit
+but gained only +0.26855 own-team points per round, below its +1 practical gate.
+Do not extend or rescue these runs. A source review identified a different missing
+action: current main never chooses a Small declaration, and earlier curricula
+trained play after forced calls rather than the declaration decision itself.
+`SMALL_CALL_PILOT.md` is independently reviewed and registered in **1e8a82d**:
+one post-exchange Small decision, fixed current-main continuations, fresh paired
+own-score targets, a two-seed model and a linear benchmark. After 70 synthetic
+checks and exact independent runtime reviews, the one registered producer and
+fixed fit completed; its independent full audit is currently running. Do not
+dispatch another invocation or make a strength claim before that audit. See
+`RETROSPECTIVE.md`, `docs/STATUS.md` and private
 `adaptive-2026-11-26/program.json` for exact current results and next steps.
 The historical stage design below is retained; it is not an instruction to rerun
 completed work. Any distinct follow-up still needs concrete independent review,

@@ -1,5 +1,47 @@
 # Project status / resume point
 
+## Two-hour check / Small declaration learning — November 27 19:05 KST
+
+- Fetched current main **a187b82** and independently compared its shared engine,
+  native policy and authoritative server call paths with the frozen reference.
+  Main is `structure-gentle-v1`; the old reference has different caller/bomb and
+  Dog/Dragon behavior. The old +0.26855 score is not current-production evidence.
+  Current-main deployment is documented as v0.8.42; this turn's read-only HTTP
+  checks returned 403, so live Worker bytes were not independently verified.
+- Main does not autonomously declare Small; earlier learners only chose play/pass
+  after forced call scenarios. Independent review selected a distinct missing
+  decision: whether one designated seat should call Small immediately after
+  exchange, with every continuation fixed to exact current-main native play.
+- Independently reviewed and registered **1e8a82d** (`SMALL_CALL_PILOT.md`):
+  4,096 TRAIN / 1,024 VALIDATION / 2,048 TEST physical deals, two separate calling
+  roles and one shared no-call control, 21,504 total branch rounds. Two fixed
+  neural seeds and a linear benchmark use own 18 faces/public opening position;
+  no hidden hands, seed, future outcomes or other exchanges enter inference.
+  Models/checkpoints are fixed before any TEST outcomes. The whole-deal primary
+  practical gate remains +1 own point and positive lower 95% confidence bound.
+- Private engineering is in `adaptive-2026-11-26/small-call-pilot/`. All six
+  independent protocol/component reviews and **70 synthetic checks** pass
+  (40 JavaScript, 29 CPU Python, one separate actual-MPS fixture). Whole-runtime
+  `code-review.json` binds 23 files, SHA
+  `38aeb3f2ca767c5394ba7e2fa0bc62111e9cd05c2902310a06bf5fe344d5f7ad`.
+- One actual supervisor started at **19:36:34 KST**, exec session **45164**,
+  output `small-call-pilot/full`. All **7,168 deals / 21,504 branch rounds**
+  completed in 143.382 cumulative generation seconds, with 216,682,370 source
+  bytes. Hardware is 16 logical CPUs / 64 GiB; generation uses eight CPU workers.
+  The fixed two-model MPS fit completed in 2.396 seconds, 1,024 optimizer steps
+  per seed, retaining all six checkpoints. Validation MSE selected epoch four.
+  This small 62-input declaration task is not a large general gameplay model.
+- The selected artifact was sealed before TEST. All 2,048 TEST deals completed;
+  its one independent source/model/statistics audit is **running automatically**
+  under the same supervisor. Do not invoke another audit or repeat traces.
+  Read existing `full/audit/receipts`, `completion.json` or `failure.json` on the
+  next check. Raw outcomes and selected epoch do not establish playing strength.
+  Running fits are zero; no final performance claim or model deployment yet.
+- Current checkout check, format, 233 unit + 72 UI tests and build pass. Build
+  retains its nonfatal Wrangler preferences-log EPERM warning. No application,
+  deployment or release version changes; the 95 pre-existing unstaged STATUS
+  additions and all unrelated WIP remain outside this research change.
+
 ## Two-hour check / paired actual team-score screen — November 27 15:09 KST
 
 - Independently reviewed and registered `NATIVE_OUTCOME_SCREEN.md` in **ba70783**.
