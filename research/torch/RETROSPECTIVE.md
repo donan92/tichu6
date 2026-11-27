@@ -50,6 +50,12 @@ hand-tail selection, production changes or full-match claims. The prospective
 `next-decision-framework.md` and subsequent proposal are separate prose outside
 frozen outputs. Retain all original evidence and the global deadline.
 
+The independent proposal review permits only preparation of a separate protocol.
+It requires exact overlap grouping, zero initialization and inference semantics,
+validation selection/futility, stage ordering and cumulative resource contracts.
+No new learning dataset or model has been run. The current evidence makes the
+question worth testing, rather than establishing that the proposed learner works.
+
 ## Small-call pilot: audited zero effect and observed overfitting — November 27
 
 The registered supervisor completed at 19:54:54 KST. Its one independent audit

@@ -22,7 +22,8 @@ and the sole independent audit passed. Both prespecified screens pass: early
 versus late averages +30.63843 points, while early versus never calling averages
 **-31.33423**. Repeatability may include seat effects and does not establish
 profitable hand selection. Close this fixed diagnostic population. A separate
-fresh-hand selective pre-Small learning question is under methodological review;
+fresh-hand selective pre-Small proposal received an independent conditional GO
+for preregistration preparation only, with explicit unresolved contract details;
 no new fit or data is authorized without its own registration and engineering
 gates. Running fits are zero. See
 `RETROSPECTIVE.md`, `docs/STATUS.md` and private

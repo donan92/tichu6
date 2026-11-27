@@ -43,6 +43,12 @@
   games, models or bootstrap. All artifacts total 156,393,022 bytes. Close this
   diagnostic population; a new, fresh-hand selective pre-Small question is under
   methodological review only. No chosen hand tails become new decision rules.
+- The independent method review conditionally supports **preregistration
+  preparation only** for the separate selective-learning proposal. Before any
+  new data/fit, fix whole-hand overlap grouping, initialization/inference,
+  validation selector and zero-policy futility, staged audit/sealing order, and
+  cumulative time/byte budgets in a new committed protocol. The private proposal
+  and `selective-learning-method-review.md/.json` record these concrete gates.
 - **Running fits, model inferences and optimizer updates are zero**. This is a
   timing/conditional-uncertainty diagnostic, not a trained policy. Neither screen
   authorizes automatic learning or deployment. Global Nov 29 16:47 KST cutoff
