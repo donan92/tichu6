@@ -1,5 +1,26 @@
 # Project status / resume point
 
+## Two-hour check / Planning verified, evaluation active — November 28 11:09 KST
+
+- Supervisor **46196** is still running without a failure record. Planning
+  generation completed **49,152 worlds / 98,304 branch rounds**, with
+  16,265,738 accepted actions and 1,077,339,921 world bytes. Generation used
+  981.376 seconds; these are simulated branches, not complete matches.
+- The independent planning audit **passed at 11:08:59 KST**, verifying all
+  49,152 prefixes and 98,304 branches. Its parent stage also exited successfully;
+  this is stronger than observing completed per-world receipts. The verified
+  planning artifact is 3,854,535 bytes and passed the final bounded reread.
+- All **768 decisions** were constructed, checked and sealed before evaluation.
+  The decision-audit completion and parent stage are successful. Global seal SHA
+  `d70fd13e2f411f4b5676802bd98a3191f19e6819b71b6eac96492a00a630eec9`.
+  A separate read-only status review confirmed these phase transitions without
+  another replay, whole-dataset rehash, analysis or test run.
+- Evaluation generation began **11:09:34 KST**. Its 6,144 independent worlds,
+  source audit and final statistics remain pending at this observation. No
+  playing-strength result exists yet; models fitted/gradient updates remain
+  zero. Keep the single invocation and frozen artifacts unchanged; its deadline
+  remains 15:27:16 KST, with the program ending November 29 16:47 KST.
+
 ## Two-hour check / Conditional planning started — November 28 09:27 KST
 
 - Registered the distinct, independently reviewed planning-policy screen in

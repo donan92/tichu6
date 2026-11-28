@@ -1,5 +1,20 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Planning evidence verified; effectiveness pending — November 28 11:09 KST
+
+The sole planning invocation has generated all 49,152 planning worlds and
+98,304 paired branches. Independent replay and the final evidence reread passed
+at 11:08:59 KST, followed by a successful parent-stage exit. The 3,854,535-byte
+verified planning artifact remained readable under its original bound. This
+is engineering evidence for the corrected lifecycle, not evidence of strategy
+quality. No completed study was replayed or relabeled.
+
+All 768 decisions were verified and sealed before independent evaluation began
+at 11:09:34 KST. A separate read-only status check confirmed both successful
+stage exits and the new evaluation start. No final score, interval or teacher
+effectiveness claim exists yet; the same frozen supervisor owns the remaining
+generation, audit and statistics. There are no new neural updates or deployment.
+
 ## Separate planning-policy screen — November 28 09:27 KST
 
 Independent review supports a distinct policy-computation question: directly

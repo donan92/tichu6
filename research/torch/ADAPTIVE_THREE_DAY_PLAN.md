@@ -1,9 +1,11 @@
 # Conditional three-day research program
 
-Active at November 28 09:27 KST: independently registered **b4e0328**,
+Active at November 28 11:09 KST: independently registered **b4e0328**,
 `CONDITIONAL_PLANNING_SCREEN.md`, tests per-hand conditional simulation as a
-policy, without neural fitting. One supervisor **46196** is generating planning
-worlds after sealing all 768 contexts. Fixed 64 planning plus eight independent
+policy, without neural fitting. Supervisor **46196** completed planning generation
+and its independent audit, then verified and sealed all 768 decisions. Separate
+evaluation generation began at 11:09:34 KST; effectiveness is still pending.
+Fixed 64 planning plus eight independent
 evaluation worlds per hand give at most 55,296 worlds / 110,592 branch rounds.
 Five component reviews and 93 synthetic tests passed before the invocation.
 All decisions must be sealed before evaluation; the primary result includes all
