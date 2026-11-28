@@ -130,3 +130,67 @@ test('frozen decisions survive failed persistence and cold repository restoratio
   assert.deepEqual(restored.training, pending);
   assert.equal(trainingArchiveBytes(restored.training), oracle(pending));
 });
+
+// Deliberately independent, slow JSON oracle for the original eviction policy.
+function referenceCap(archive) {
+  while (
+    Buffer.byteLength(JSON.stringify(archive)) > 80 * 1024 &&
+    archive.sessions.length
+  ) {
+    const session = archive.sessions[0];
+    if (archive.sessions.length > 1) archive.sessions.shift();
+    else if (session.events.length) {
+      session.events.shift();
+      session.truncated = true;
+    } else archive.sessions.shift();
+  }
+  return archive;
+}
+
+test('bulk cold-load pruning preserves exact event order and truncation against JSON oracle', () => {
+  const seed = record();
+  for (const truncated of [undefined, false, true]) {
+    const archive = {
+      sessions: [
+        {
+          id: 'restore',
+          createdAt: 1,
+          updatedAt: 1,
+          ...(truncated === undefined ? {} : { truncated }),
+          events: Array.from({ length: 2000 }, (_, i) => ({
+            ...seed,
+            recordId: `event-${i}`,
+          })),
+        },
+      ],
+    };
+    // The loader omits false, so compare against its existing normalization.
+    const normalized = structuredClone(archive);
+    if (truncated === false) delete normalized.sessions[0].truncated;
+    assert.deepEqual(loadTrainingArchive(archive, 1), referenceCap(normalized));
+  }
+});
+
+test('pruning removes an event even when false-to-true metadata alone reaches the cap', () => {
+  const event = record();
+  const archive = {
+    sessions: [
+      { id: '', createdAt: 1, updatedAt: 1, truncated: false, events: [event] },
+    ],
+  };
+  const next = { ...event, recordId: 'next' };
+  const expected = structuredClone(archive);
+  expected.sessions[0].events.push(next);
+  expected.sessions[0].id = 'x'.repeat(
+    80 * 1024 + 1 - Buffer.byteLength(JSON.stringify(expected)),
+  );
+  archive.sessions[0].id = expected.sessions[0].id;
+  assert.equal(Buffer.byteLength(JSON.stringify(expected)), 80 * 1024 + 1);
+  referenceCap(expected);
+  assert.equal(
+    appendTrainingDecision(archive, archive.sessions[0].id, next, 1),
+    true,
+  );
+  assert.deepEqual(archive, expected);
+  assert.equal(archive.sessions[0].events.length, 1);
+});

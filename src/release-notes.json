@@ -1,5 +1,9 @@
 [
   {
+    "version": "0.8.51",
+    "summary": "patches.trainingPruning"
+  },
+  {
     "version": "0.8.50",
     "summary": "patches.trainingSerialization"
   },

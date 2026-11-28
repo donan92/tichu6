@@ -1,5 +1,12 @@
 # Project status / resume point
 
+## v0.8.51 — training pruning, release preparation
+
+- User authorized implementation and deployment. Isolated `codex/training-linear-pruning` from main `f0728f2`; original research WIP preserved.
+- Retain training-v1. Replace repeated remaining-session scans/array shifts with cached event subtraction and one prefix splice. No schema, writes, consent, expiry, atomicity or game changes.
+- Differential 3,000 operations passed exact return/archive/export/cap equality. Five alternating repetitions: oversized restore median 77.019 →10.912 ms; normal append/storage proxy 115.777 →115.803 ms. Synthetic CPU only, not billing/Worker latency.
+- Passed: 191 unit +112 UI tests, release/lint/frontend and server types, format and build. Local Worker idle, preparation-flow and SQLite restart recovery passed. Deployment pending. See TRAINING_PRUNING.md.
+
 ## v0.8.50 follow-up — deployed and verified (2026-11-28)
 
 - Post-release full-path benchmark exposed frozen-event JSON.stringify overhead in v0.8.49. Worker rolled back to v0.8.48 `f82051d7-efa7-4386-90b3-e27db90bd981`, preserving all data.
