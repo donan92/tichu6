@@ -1,5 +1,32 @@
 # Project status / resume point
 
+## Neural distillation completed; practical gate missed — November 28 19:22 KST
+
+- Supervisor **42798 exited 0**; the sole invocation completed at **18:03:11
+  KST**. All 11 executed stages passed integrity checks: **317,440 worlds /
+  634,880 paired branches**, including TRAIN and both VALIDATION phases. A
+  bounded read-only review confirmed the completion/model-seal/selection/audit
+  chain, all 26 fit-artifact hashes and absence of TEST contexts or inference.
+- Two **4,353-parameter MPS models** actually trained for **32 epochs each**,
+  **1,024 optimizer updates** total. The learner process recorded 3.216 seconds;
+  the parent fit stage took 36.118 seconds. Generation took 149.77 minutes and
+  all audit stages 115.32 minutes; this was not hours of continuous GPU training.
+- Epoch 32 declared on **45/768** VALIDATION hands and gained **+0.852865 own-team
+  points per hand**, 95% interval **[+0.027629, +1.724447]**. It satisfied call
+  count and positive-lower-bound checks but missed the preregistered **+1-point
+  mean gate**. Earlier checkpoints declared zero times. The audited selector
+  chose epoch zero and stopped for futility **without any TEST**. Analytic zero
+  for the fallback is not measured TEST performance; no model was deployed.
+- The fresh planning teacher declared on 153/768 hands and gained **+4.038086**,
+  interval **[+2.395813, +5.764221]**, on separate evaluation worlds. TRAIN MSE
+  fell from 0.103355 at epoch 16 to 0.069677 at epoch 32, while VALIDATION MSE
+  rose from 0.129659 to 0.135351. More epochs are not an established remedy.
+- This study and its artifacts are now closed and frozen. Active research/
+  fitting jobs: **zero**. A prospective independent review is examining whether
+  a fresh, matched loss-objective comparison is useful; no new data or fitting
+  is authorized by that proposal yet. Original November 29 16:47 KST cutoff,
+  no-retry, no-deployment and no-retuning requirements remain unchanged.
+
 ## TRAIN verified; VALIDATION generation active — November 28 17:18 KST
 
 - Sole supervisor **42798** generated **262,144 TRAIN worlds / 524,288 paired

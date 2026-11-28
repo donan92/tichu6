@@ -1,5 +1,13 @@
 # Local research throughput — November 28, 2026
 
+Completed-run timing, November 28 19:22 KST: all actual TRAIN/VALIDATION data
+and model verification completed at 18:03:11 KST. Across 317,440 worlds, generation
+used 149.77 minutes and audits 115.32 minutes. The learner recorded 3.216 seconds;
+parent fit stage 36.118 seconds. Two models performed 1,024 optimizer updates.
+These timings distinguish data work from gradient fitting; unused GPU capacity
+was not evidence of hours of active neural optimization. The performance gate
+failed, so throughput improvement did not establish a deployable neural policy.
+
 Actual-study measurement, November 28 17:18 KST: TRAIN generation completed
 262,144 worlds in **7,888.787 seconds (131.48 minutes)**. Its independent
 16-worker audit and parent finalization completed in **5,356.058 seconds

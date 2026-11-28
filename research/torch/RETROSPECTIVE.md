@@ -1,5 +1,37 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Distillation learns a signal but misses the fixed gate — November 28 19:22 KST
+
+The single fresh distillation run completed at 18:03:11 KST, exited zero and
+passed all source/model integrity checks. It generated and independently
+verified 317,440 worlds / 634,880 branches. Two MPS models completed 32 epochs
+and 1,024 updates total. A separate bounded read-only completion review checked
+all stage exits, 26 fit hashes, model/selection bindings and TEST absence without
+replaying games, recomputing predictions, rerunning bootstrap or altering data.
+
+Epoch 32 called on 45/768 validation hands and achieved +0.852865 actual own-team
+points per hand, 95% interval [+0.027629, +1.724447]. The call-count and lower-bound
+conditions passed; the fixed mean >=1 practical criterion did not. Epochs 1–16
+made zero validation calls. The correct registered outcome is epoch-zero futility,
+not a successful trained policy. No TEST hands were drawn, and the zero fallback
+was not empirically tested. A marginal positive validation result after checkpoint
+selection is exploratory and does not establish live performance.
+
+The fresh teacher's fixed planning decisions gained +4.038086 on separate value
+worlds, interval [+2.395813, +5.764221], with 153 calls. This suggests remaining
+potential for a student but does not isolate a failure cause. From epoch 16 to
+32, TRAIN MSE fell 0.103355→0.069677 while VALIDATION MSE rose 0.129659→0.135351;
+there is a late generalization gap, not evidence that simply extending training
+would solve the problem. The learner recorded 3.216 seconds and the parent fit
+36.118 seconds; most elapsed time was source generation and verification.
+
+A distinct prospective review is considering a paired comparison of value-MSE
+with score-loss-weighted decision classification on entirely fresh hands. This
+would test a learning-objective hypothesis, not reduce the +1 gate, shift the
+zero declaration threshold or rescue/refit the closed population. It is not yet
+an approved runtime or new invocation. Existing artifacts stay immutable and all
+program deadlines remain fixed. There are no active training jobs at this check.
+
 ## Actual parallel audit completed — November 28 17:18 KST
 
 The TRAIN source and full independent audit passed for 262,144 worlds,

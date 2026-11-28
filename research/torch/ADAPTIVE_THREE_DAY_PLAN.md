@@ -1,5 +1,15 @@
 # Conditional three-day research program
 
+Current result, November 28 19:22 KST: supervisor **42798 exited zero** and
+completed at **18:03:11 KST**. Source/model integrity passed for 317,440 worlds
+and two 32-epoch MPS models, but the best trained VALIDATION policy gained
++0.852865 points (95% interval [+0.027629, +1.724447]), below the fixed +1 gate.
+The registered selector chose epoch zero; TEST was not drawn. This experiment
+is now closed and immutable. Active research/fitting jobs are zero. Independently
+review a potentially distinct fresh loss-objective comparison before any new
+registration or data; do not extend epochs, lower thresholds, reuse closed data
+or automatically retry. Original November 29 16:47 KST cutoff is unchanged.
+
 Current execution, November 28 17:18 KST: TRAIN generation and full audit have
 passed for 262,144 worlds / 524,288 branches. Parent stage 02 succeeded at
 17:17:06 KST; stage 03 now generates VALIDATION planning worlds. Neural fitting
