@@ -1,5 +1,14 @@
 # Project status / resume point
 
+## Scheduled read-only check — November 28 15:08 KST
+
+- Sole supervisor **42798 remains running** in TRAIN planning generation.
+  The live scan observed **150,258 / 262,144 world files (57.32%)** and
+  150,260 receipts; these non-atomic publication counts are not audit results.
+- No failure record or fit directory exists. Independent audit and actual
+  neural fitting remain pending; no stage has completed and no performance
+  claim or new timing extrapolation is warranted. Continue the frozen run.
+
 ## Fresh neural distillation launched with parallel audit — November 28 13:37 KST
 
 - Registered `research/torch/NEURAL_DISTILLATION_STUDY.md` in **54aebb9** and

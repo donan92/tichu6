@@ -1,5 +1,12 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Read-only progress check — November 28 15:08 KST
+
+TRAIN generation is still active: 150,258 of 262,144 world files published
+(57.32%), with the sole supervisor running and no failure record. Fit is absent.
+There is no new policy result or completed-stage timing to interpret. Preserve
+runtime, budgets and the existing data; no replay, retuning or extra job follows.
+
 ## Parallel runtime integrated; fresh neural study started — November 28 13:37 KST
 
 The throughput fix is now integrated in a distinct registered actual invocation,
