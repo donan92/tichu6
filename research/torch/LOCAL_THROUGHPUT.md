@@ -1,5 +1,16 @@
 # Local research throughput — November 28, 2026
 
+Actual-study measurement, November 28 17:18 KST: TRAIN generation completed
+262,144 worlds in **7,888.787 seconds (131.48 minutes)**. Its independent
+16-worker audit and parent finalization completed in **5,356.058 seconds
+(89.27 minutes)**, or **48.94 worlds/second**, including real source input,
+durable receipts and final rereads. The child audit itself took 5,316.024 seconds.
+The earlier serial planning population processed 49,152 worlds in 5,120.883
+seconds (9.60 worlds/second): the observed per-world rate is about **5.10×**
+higher across these different datasets. This is not a matched causal benchmark
+or a whole-pipeline speedup; generation now consumed more time than auditing.
+No runtime modification or repeated benchmark followed this measurement.
+
 Integration update, November 28 13:37 KST: the new registered neural-distillation
 runtime now uses exclusive sixteen-worker audit phases after eight-worker source
 phases. The 33 auditor and 17 pool tests, exact coverage/replay checks, pre-write

@@ -1,5 +1,27 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Actual parallel audit completed — November 28 17:18 KST
+
+The TRAIN source and full independent audit passed for 262,144 worlds,
+524,288 branches and 86,698,962 accepted actions. The parent audit stage ended
+successfully at 17:17:06 KST after 89.27 minutes; generation took 131.48 minutes.
+The measured full audit rate is 48.94 worlds/second. The earlier serial planning
+population achieved 9.60, an approximately 5.10-fold descriptive rate difference
+across different datasets. The manual 5.36-fold result remains a separate fixed
+fixture benchmark. Generation is now the larger measured stage in this study.
+A read-only review verified counts and the 21,645,619-byte output hash. No new
+replay, extra audit, inference or bootstrap was run for this progress review.
+
+VALIDATION planning generation is active; actual gradient updates remain zero.
+The user's separate coverage question was answered from sealed TRAIN observations
+only: 4,096 distinct own hands, each with 64 hidden completions. Rank-bomb-capable
+hands were 30.96% versus 30.51% under uniform dealing; all-four-special hands were
+absent despite an expected 2.34 examples. This descriptive check supports neither
+full joint-distribution coverage nor sufficient rare-case learning. No outcomes,
+VALIDATION or TEST observations were inspected for that query, and no sampling,
+model or thresholds were changed. General play and multiple callers remain
+outside this fixed pre-exchange Small-declaration experiment.
+
 ## Read-only progress check — November 28 15:08 KST
 
 TRAIN generation is still active: 150,258 of 262,144 world files published

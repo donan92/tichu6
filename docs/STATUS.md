@@ -1,5 +1,21 @@
 # Project status / resume point
 
+## TRAIN verified; VALIDATION generation active — November 28 17:18 KST
+
+- Sole supervisor **42798** generated **262,144 TRAIN worlds / 524,288 paired
+  branches**, then passed the full independent 16-worker audit and final input
+  reread at **17:16:26 KST**. Parent stage 02 also passed at **17:17:06 KST**.
+  A separate read-only review confirmed counts, barrier/source bindings and the
+  21,645,619-byte verified artifact hash without replay or model inference.
+- Measured parent-stage times: generation **131.48 minutes**, audit **89.27
+  minutes**. Current audit throughput is 48.94 worlds/second, versus 9.60 in
+  the earlier serial planning study. This is a descriptive comparison across
+  different datasets, not a matched whole-pipeline speedup benchmark.
+- Stage 03 now generates **49,152 VALIDATION planning worlds** for the 768
+  previously sealed hands. Its audit, teacher decision seal and 6,144 separate
+  evaluation worlds must finish before fitting. **No actual neural fit yet**;
+  no failure record. Keep the sole frozen invocation and all original deadlines.
+
 ## Scheduled read-only check — November 28 15:08 KST
 
 - Sole supervisor **42798 remains running** in TRAIN planning generation.

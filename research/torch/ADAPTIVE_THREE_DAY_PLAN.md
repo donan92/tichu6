@@ -1,5 +1,11 @@
 # Conditional three-day research program
 
+Current execution, November 28 17:18 KST: TRAIN generation and full audit have
+passed for 262,144 worlds / 524,288 branches. Parent stage 02 succeeded at
+17:17:06 KST; stage 03 now generates VALIDATION planning worlds. Neural fitting
+remains pending the remaining VALIDATION verification and evaluation barriers.
+The sole supervisor is still 42798; no second execution or changed limits.
+
 Latest execution update, November 28 13:37 KST: fresh neural distillation is
 registered in **54aebb9**, fully reviewed, and running once as supervisor
 **42798** from 13:36:21 KST. See `NEURAL_DISTILLATION_STUDY.md` for the frozen
