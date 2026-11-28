@@ -1,5 +1,21 @@
 # Project status / resume point
 
+## VALIDATION generated; final data audit active — November 28 23:22 KST
+
+- Sole supervisor **45719 remains running**. TRAIN and VALIDATION planning
+  audits passed: **262,144 + 49,152 worlds**. Independent evaluation generated
+  all **6,144 worlds**; total generated is **317,440 worlds / 634,880 branches**.
+  Its sixteen audit shards published successfully; the global final reread and
+  completion barrier were still pending at this snapshot. No overall failure.
+- TRAIN audit parent stage took **90.26 minutes** and completed 22:38:42 KST.
+  VALIDATION planning generation/audit took **17.66 / 19.92 minutes**. Independent
+  value generation took **2.03 minutes**; its audit began **23:18:22 KST**.
+- Bounded independent review confirmed stages 01–06, cumulative budgets,
+  completed verified-file hashes, decision/evaluation barrier and unchanged
+  24-file runtime. No replay, model inference, statistical recalculation or
+  runtime edits were performed. Actual fitting/model scores remain pending.
+  Keep the sole coordinator, fixed deadlines and existing two-hour updates.
+
 ## TRAIN generated; independent audit active — November 28 21:15 KST
 
 - Sole supervisor **45719 remains running**. TRAIN generation finished at
