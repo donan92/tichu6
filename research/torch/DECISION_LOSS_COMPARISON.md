@@ -69,8 +69,9 @@ This ordering must be verified inert for native actions.
 
 Whole-hand identity is SHA-256 of JSON of 56 own-face counts (suit-major ranks,
 then four specials), ignoring copy ID, seat and first-ten membership. Any duplicate
-within/across new splits fails without replacement. Repeated whole-deck hashes
-within a phase or across VALIDATION planning/value phases also fail. No resampling
+within/across new splits fails without replacement. For each own hand, repeated
+whole-deck hashes within a phase or across its VALIDATION planning/value phases
+also fail. No resampling
 or favorable-tail search. Contexts are independent units; worlds for one context
 remain grouped in every estimate.
 
