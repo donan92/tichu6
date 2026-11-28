@@ -1,5 +1,30 @@
 # Project status / resume point
 
+## Matched loss comparison closed; neither learner passed — November 29 01:20 KST
+
+- Supervisor **45719 exited 0**, completed **November 28 23:25:40.858 KST**.
+  All 11 executed stages passed integrity checks: **317,440 worlds / 634,880
+  branches**, four 4,353-parameter MPS models, 32 epochs each and **2,048 updates**.
+  Independent read-only review verified all 47 fit artifacts, model/source seals,
+  runtime/dependency/protocol hashes and TEST absence; no recomputation or replay.
+- Epoch-32 MSE gained **+0.132650**, 95% interval **[-0.909851, +1.202820]**,
+  46/768 calls. Weighted BCE gained **+0.087077**, interval **[-0.392253, +0.541992]**,
+  9/768 calls. Both made zero validation calls through epoch 16. Neither met the
+  fixed +1/positive-lower-bound/32-call gate; both selected zero, no TEST opened.
+  These validation observations do not establish an incremental loss benefit.
+- Teacher policy gained **+3.460286**, interval **[+1.934408, +5.070048]**,148calls.
+  Both learners reduced TRAIN loss while VALIDATION loss rose late. The larger
+  old/new validation numbers come from different fresh hands; do not describe
+  their difference as a measured degradation from training longer.
+- Learner process **4.145 seconds**, parent fit **37.425 seconds**; generation
+  **108.62 minutes**, audit **115.77 minutes**. Data work dominates elapsed time.
+  Four fitted networks do not imply a deployed or improved bot. No deployment.
+- This invocation and all earlier artifacts are closed/frozen. Active source/fit
+  jobs are zero. A prospective review considers one distinct raw-versus-derived
+  hand-structure representation test; no new data/fit/invocation yet. More epochs
+  or simply enlarging the same network are not supported remedies. Preserve the
+  original November 29 16:47 KST cutoff and all no-retry/no-retuning requirements.
+
 ## VALIDATION generated; final data audit active — November 28 23:22 KST
 
 - Sole supervisor **45719 remains running**. TRAIN and VALIDATION planning

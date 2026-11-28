@@ -1,5 +1,28 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Matched loss comparison failed its gates — November 29 01:20 KST
+
+The one invocation completed November 28 23:25:40 KST with all integrity checks
+passing. Four MPS models performed 2,048 updates on the fresh matched population.
+At epoch 32, MSE validation gain was +0.132650 (95% [-0.909851,+1.202820],46calls),
+and weighted BCE +0.087077 ([-0.392253,+0.541992],9calls). All earlier trained
+checkpoints made zero validation calls. Both selected epoch zero; TEST remained
+unopened. The new loss recipe has no demonstrated benefit under this procedure.
+
+Teacher decisions still gained +3.460286 ([+1.934408,+5.070048],148calls). Late
+TRAIN loss fell while VALIDATION loss rose for both methods. Identical positive
+maxima between TRAIN/VALIDATION predictions suggest a limited learned response,
+but saved scalar summaries do not prove a neural-collapse mechanism. No extra
+inference or optimizer replay was run to reverse-engineer favorable subgroups.
+
+The 118 input counts already encode known own cards and first-ten membership;
+adding deterministic hand-structure features would add no hidden information.
+A separate prospective review asks whether explicit rule-based interactions can
+be learned more efficiently than raw counts. This is a different representation
+hypothesis, not a justification for rescuing these weights, increasing epochs,
+lowering the declaration threshold or claiming all bigger models would work.
+Existing data/models stay frozen. No next actual invocation is approved yet.
+
 ## Fresh matched objective test launched — November 28 19:40 KST
 
 The prospective objective hypothesis passed independent review and was registered

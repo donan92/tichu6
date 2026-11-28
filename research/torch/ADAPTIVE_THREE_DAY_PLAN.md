@@ -1,5 +1,14 @@
 # Conditional three-day research program
 
+Current result, November 29 01:20 KST: matched loss comparison45719 completed
+November 28 23:25:40 KST, exit0 and full integrityPASS. MSE epoch32 validation
++.132650 (CI[-.909851,+1.202820],46calls), BCE+.087077 ([-.392253,+.541992],9calls)
+failed the fixed gates. Both selected0; no TEST. Four MPS fits/2,048updates are
+completed and frozen, with zero active source/fit jobs. Do not retry/refit or
+reuse this population. Prospective independent review of one hand-structure
+representation ablation is pending; no new actual data or fitting. The original
+November29 16:47 cutoff remains. Historical active-run entries below are stale.
+
 Current execution, November 28 19:40 KST: the distinct matched learning-loss
 comparison is registered and running once as **45719**, from **19:39:30 KST**.
 See `DECISION_LOSS_COMPARISON.md` (456d9f1, clarified before enrollment in
