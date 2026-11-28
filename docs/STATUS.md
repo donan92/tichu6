@@ -1,11 +1,13 @@
 # Project status / resume point
 
-## v0.8.51 — training pruning, release preparation
+## v0.8.51 — training pruning, deployed and verified (2026-11-29)
 
 - User authorized implementation and deployment. Isolated `codex/training-linear-pruning` from main `f0728f2`; original research WIP preserved.
 - Retain training-v1. Replace repeated remaining-session scans/array shifts with cached event subtraction and one prefix splice. No schema, writes, consent, expiry, atomicity or game changes.
 - Differential 3,000 operations passed exact return/archive/export/cap equality. Five alternating repetitions: oversized restore median 77.019 →10.912 ms; normal append/storage proxy 115.777 →115.803 ms. Synthetic CPU only, not billing/Worker latency.
-- Passed: 191 unit +112 UI tests, release/lint/frontend and server types, format and build. Local Worker idle, preparation-flow and SQLite restart recovery passed. Deployment pending. See TRAINING_PRUNING.md.
+- Passed: 191 unit +112 UI tests, release/lint/frontend and server types, format and build. Local Worker capacity/privacy/bots, idle, preparation-flow and SQLite restart recovery passed. CI `46169589358` passed including audit and retention checks.
+- PR #15 merged as `9190e90`. Worker `3795eb9c-9bac-42dd-aacb-99638d2b566c` verified at 100%, health ok. Pages automatic production deployment `466579f7-dd71-44b8-b01b-99ceeba91fc3`; live JS/CSS match local dist exactly and JS contains v0.8.51.
+- Rollback: v0.8.50 Worker `9b502b7f-3a94-41ba-b0e8-380d0c83f455`, frontend v0.8.50 source `f0728f2`. No schema migration/reverse conversion needed. No production load or data inspection. No 2h/24h soak repeated for this bounded CPU-only change; no general latency or billing reduction claimed. See TRAINING_PRUNING.md.
 
 ## v0.8.50 follow-up — deployed and verified (2026-11-28)
 
