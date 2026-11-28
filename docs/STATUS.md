@@ -1,5 +1,38 @@
 # Project status / resume point
 
+## Fresh hand-structure comparison launched — November 29 01:34 KST
+
+- Registered `research/torch/STRUCTURE_FEATURE_COMPARISON.md` in **93561d5**
+  after independent method/protocol review. Raw118 already contains the known
+  own-hand information; the new hypothesis is whether explicit natural-card
+  interactions improve learning. Add64 rule facts versus64 zero-padded inputs:
+  rank counts, pair/triple/exact-four availability and natural run lengths/ends.
+  No strategic payoff or fixed action preference is imposed; Phoenix is not
+  substituted in these derived features. Both arms retain all raw observations.
+- Both arms use **182→32→16→1, 6,401 parameters**, MSE, identical fresh hands,
+  matched seeds/initialization/shuffle and32epochs per seed. Four models would
+  perform2,048updates. Nominal capacity is matched, active feature count is not;
+  interpret this as one feature-addition recipe, not a general architecture claim.
+- **184 manual tests** passed (source20, auditor/pool52, runner37, learner31,
+  independent model/statistics44). Natural-run presence patterns were exhaustively
+  checked on synthetic masks; separate MPS12checkpoint/NumPy288row checks and
+  257-observation predictor batch checks passed. Six component approvals bind
+  24runtime/review files and both Python dependency manifests before enrollment.
+- Sole supervisor **73835** started **01:33:02 KST**, with690,368,008,192free
+  bytes. All **4,864 TRAIN/VALIDATION contexts** are sealed. At01:34:10, TRAIN
+  had2,073published world files and2,073receipts; these are unaudited live counts.
+  No failure record or actual fitting yet. Maximum6,400hands/329,728worlds;
+  eight source workers alternate with sixteen exclusive audit workers.
+- Structured must pass unchanged VALIDATION mean>=1, lower95>0,32calls before
+  any TEST. A single paired TEST requires absolute usefulness AND positive
+  structured-minus-raw lower95. No TEST planning, retries, feature/threshold
+  tuning, closed-data/weights reuse or deployment. All older studies are frozen.
+- Invocation deadline **November29 13:33:02 KST**; global cutoff remains
+  **November29 16:47 KST**. Private runtime `structure-feature-comparison/` is
+  now frozen. Whole approval SHA
+  `cfa2f9a0e4b159c20c4301956923cdfa1f2910518ca1251bae15f142a9d90798`.
+  Continue existing two-hour read-only checks; never launch another job over it.
+
 ## Matched loss comparison closed; neither learner passed — November 29 01:20 KST
 
 - Supervisor **45719 exited 0**, completed **November 28 23:25:40.858 KST**.

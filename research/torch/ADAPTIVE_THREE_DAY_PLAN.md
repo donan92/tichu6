@@ -1,5 +1,20 @@
 # Conditional three-day research program
 
+Current execution, November29 01:34KST: the distinct representation experiment
+is registered in93561d5 and running once as supervisor73835 from01:33:02KST.
+Protocol `STRUCTURE_FEATURE_COMPARISON.md` and all runtime bytes are frozen.
+Six independent component approvals,184manual tests and separate MPS/NumPy
+integration passed. All4,864initial contexts sealed; TRAIN generation active.
+No actual neural fit yet. Compare raw118+zero64 with raw118+natural-rule64 using
+matched6401parameter MSE networks, same new hands/initializations/update budget.
+
+The candidate retains the +1/positive-lower/32calls VALIDATION gate, then one
+paired TEST with both absolute and incremental success requirements. No TEST
+planning or old-data/model reuse. Deadline November29 13:33:02KST, within unchanged
+16:47KST cutoff; no second invocation, retry or runtime mutation. Previous loss
+comparison is closed with both arms futile and no TEST. Existing two-hour checks
+must read current saved receipts; earlier entries below are historical snapshots.
+
 Current result, November 29 01:20 KST: matched loss comparison45719 completed
 November 28 23:25:40 KST, exit0 and full integrityPASS. MSE epoch32 validation
 +.132650 (CI[-.909851,+1.202820],46calls), BCE+.087077 ([-.392253,+.541992],9calls)

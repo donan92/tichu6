@@ -1,5 +1,27 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## One fresh representation ablation — November29 01:34KST
+
+Independent method review rejected merely extending the closed fits or assuming
+that a bigger plain network would solve their generalization gap. The accepted
+hypothesis is a fixed64-feature augmentation from known own18 cards: rank counts,
+natural pair/triple/exact-four availability and longest natural plain/pair/suit
+runs. These encode rule facts already implicit in raw118, without strategic reward
+weights or hidden information. Phoenix wildcard substitution is deliberately absent
+from the derived block; original special-card inputs remain available.
+
+The raw control pads64zeros. Both arms have182inputs,6401parameters, matched
+initializations/shuffles, MSE and32epochs/seed. This matches nominal architecture
+but not active inputs; only this feature recipe can be assessed. A fresh matched
+TEST must beat the raw control and the unchanged absolute usefulness threshold.
+Prior validation results were not reused for training or threshold selection.
+
+Protocol93561d5,184manual tests and six component reviews passed before the sole
+invocation73835 started01:33:02KST. Separate MPS/NumPy integration verified both
+internal182encodings and external raw118prediction evidence. Initial4864contexts
+are sealed, TRAIN generation is active, and actual model fitting remains pending.
+No new performance evidence or deployment. Fixed12h invocation/globalcutoff apply.
+
 ## Matched loss comparison failed its gates — November 29 01:20 KST
 
 The one invocation completed November 28 23:25:40 KST with all integrity checks

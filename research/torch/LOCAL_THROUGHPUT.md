@@ -1,5 +1,17 @@
 # Local research throughput — November 28, 2026
 
+Completed matched-loss run and fresh representation run, November29 01:34KST:
+previous317,440worlds required108.62minutes generation and115.77minutes audit.
+Four MPS models performed2,048updates in a4.145-second learner process; parentfit
+37.425seconds. Policy gates failed, so throughput is not a strength improvement.
+
+New supervisor73835 keeps eight source/sixteen exclusive audit workers and the
+same fixed capacities. Both learners now use6401parameters and182inputdimensions;
+source rows stay118. All184manual checks and independent MPS/NumPy integration
+passed. Initial4864contexts sealed, source generation underway. New-run throughput
+and neural performance are not yet measured; invocation ends13:33:02KST within
+the original16:47KST program cutoff.
+
 Fresh matched comparison, November 28 19:40 KST: the reviewed runtime retains
 eight source workers and an exclusive sixteen-worker auditor. Four fixed audit
 phase metadata shapes and parent/shard pre-write quotas pass manual checks;
