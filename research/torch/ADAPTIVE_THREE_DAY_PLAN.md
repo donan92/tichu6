@@ -1,17 +1,25 @@
 # Conditional three-day research program
 
-Active at November 28 11:09 KST: independently registered **b4e0328**,
-`CONDITIONAL_PLANNING_SCREEN.md`, tests per-hand conditional simulation as a
-policy, without neural fitting. Supervisor **46196** completed planning generation
-and its independent audit, then verified and sealed all 768 decisions. Separate
-evaluation generation began at 11:09:34 KST; effectiveness is still pending.
-Fixed 64 planning plus eight independent
-evaluation worlds per hand give at most 55,296 worlds / 110,592 branch rounds.
-Five component reviews and 93 synthetic tests passed before the invocation.
-All decisions must be sealed before evaluation; the primary result includes all
-contexts. This is exploratory potential-teacher evidence, not a neural result or
-a causal diagnosis of prior overfitting. Its six-hour deadline is November 28
-15:27:16 KST. No second invocation, refit or outcome-dependent adjustment.
+Local throughput update, November 28: a bounded disjoint manual benchmark
+completed with a **5.36× independent-replay component speedup**, 53.23 to 9.93
+seconds for 512 worlds using sixteen workers. Fifteen transport tests and
+independent source review pass. Use an exclusive sixteen-worker audit stage in
+the next reviewed runtime, after the eight-worker source stage; preserve final
+source rechecks and deterministic task identities. Actual-study integration and
+pre-write budget checks remain pending. See `LOCAL_THROUGHPUT.md`; no new actual
+training is running and the original global cutoff is unchanged.
+
+At November 28 11:42 KST, **b4e0328**'s `CONDITIONAL_PLANNING_SCREEN.md`
+is complete and closed. Supervisor **46196 exited 0 at 11:22:48 KST**, after
+55,296 worlds / 110,592 branches and all six stages passed. The planning policy
+declared on 170/768 hands and gained **+4.33105 own-team points per context**
+on independent evaluation worlds, 95% interval **[+2.69204, +6.02952]**. The
+registered exploratory gate passed. A read-only review confirmed saved result
+bindings without new computation. This is potential-teacher evidence, not a
+neural result, causal overfitting diagnosis or human/live/full-match validation.
+No model was fitted and no research job remains running. A separate prospective
+review of fresh teacher-to-model distillation is underway. Do not reuse opened
+evaluation hands or restart this closed screen. The global cutoff is unchanged.
 
 Current status, November 28, 2026: the earlier corrected-scoring fits,
 composition/legal-support/combination-memory studies and exact-public endgame

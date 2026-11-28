@@ -1,0 +1,82 @@
+# Local research throughput — November 28, 2026
+
+## Measured bottleneck
+
+The local computer has 16 physical CPU cores (12 performance and four efficiency)
+and 64 GiB RAM. A read-only resource snapshot found no competing training job or
+swap activity. The closed conditional-planning run used eight source actors but
+a serial independent auditor: 55,296 worlds took 1,101.03 seconds to generate and
+5,797.55 seconds to audit/analyze. Those timings identify an engineering priority;
+they do not authorize reopening that study.
+
+## Bounded engineering benchmark
+
+A new private `throughput-lab/` implements a bounded `worker_threads` transport and
+runs the unchanged replay checks on 32 disjoint manual fixtures, repeated to 512
+worlds (1,024 paired branches) per configuration. No registered study data was
+replayed. The one benchmark completed in 148.51 seconds, below its
+five-minute cap, and allocated 40.20 MiB, below 256 MiB.
+
+Each durable case includes worker startup/warm-up, full rule/action replay, four
+fsynced receipts per world, directory sync, parent receipt reread/hash checks,
+exact task coverage and canonical result comparison. All five configurations
+produced the same output hash as the CPU-only serial reference.
+
+| Workers | Time for 512 worlds | Worlds/second | Speedup vs durable serial |
+| ------- | ------------------- | ------------- | ------------------------- |
+| 1       | 53.23 s             | 9.62          | 1.00×                     |
+| 4       | 18.07 s             | 28.33         | 2.95×                     |
+| 8       | 11.87 s             | 43.12         | 4.48×                     |
+| 12      | 10.43 s             | 49.11         | 5.11×                     |
+| 16      | 9.93 s              | 51.58         | 5.36×                     |
+
+Sixteen workers were fastest in this run: **5.36×** the durable serial case.
+Twelve workers were close; sixteen added only 5.02% throughput. Whole-process
+sampled peak RSS across the benchmark was **1.50 GiB**.
+The working set does not require filling the available 64 GiB to run efficiently.
+CPU-only serial took 41.83 seconds versus 53.23 seconds for durable serial. Their
+11.39-second difference includes I/O, worker startup/warm-up and parent checks;
+it is not an isolated disk measurement. Parallel CPU contention, GC and workload
+imbalance are not individually attributed by this small benchmark.
+
+## Implementation and readiness
+
+The reusable private transport bounds concurrency, in-flight work, task/result/
+receipt sizes and wall/monotonic deadlines. It validates task identity, requires
+durable publication before completion, preserves canonical result ordering and
+terminates all workers on error or timeout. Fifteen tests pass, including actual
+threads, forced timeout, duplicate/missing/corrupt results, save failure and caps.
+A separate source review found no blocking issue for this bounded manual use.
+
+For the next reviewed experiment, choose **16 audit workers in an exclusive
+stage**, with the existing eight source workers in a separate stage. Keep total
+concurrent simulation/replay workers at or below 16. Preserve exact RNG task
+identity and canonical reduction order. Keep neural fitting on the existing MPS
+path. Do not spend extra memory or enlarge the model merely to increase usage.
+
+This is **not yet an integrated actual-study parallel auditor**. Before actual
+reuse, bind additional worker-data/heap limits, reserve disk budgets before
+publication, verify complete context/world/branch coverage and retain the final
+all-source reread and global completion seal. The publisher owns pre-write disk
+limits; the generic helper's post-callback receipt-byte limit is only a transport
+bound. Test the complete fresh runtime and register it before new study data.
+Closed source, tests, runtime and evaluation artifacts stay unchanged.
+
+## Timing scope and next step
+
+This short benchmark repeats warm manual fixtures. Real source-file parsing,
+whole-input final rehash, long-run thermals and large-manifest effects are not
+measured. It cannot establish a 5.36× end-to-end training speedup or model strength.
+
+For the proposed 4,096-hand × 64-world TRAIN set, the previous serial extrapolation
+was 9.08 hours of generation plus auditing. Applying the measured replay factor
+only to the historical audit component gives **2.87 hours** arithmetically;
+all proposed splits give 4.68 hours, before integration/preparation and margin.
+These are conditional estimates, not measured ETAs. Actual fresh-pipeline timing
+must be reported after safe integration. No new model training is running yet.
+The program cutoff remains November 29, 2026 at 16:47 KST.
+
+Private evidence: `adaptive-2026-11-26/throughput-lab/` contains the hardware
+snapshot, tested helper, benchmark, integration README, independent review and
+`audit-benchmark-2026-11-28T02-53-39.056Z/report.json`. Result hash:
+`ec802b35433ea91989a859277b5746ed4a90419bd53d7e03e553983777960b3b`.

@@ -1,5 +1,51 @@
 # Project status / resume point
 
+## Local throughput improvement — November 28
+
+- Verified 16 physical CPU cores (12 performance + four efficiency), 64 GiB
+  RAM and no competing training process. The preceding study's serial auditor
+  dominated elapsed time: 96.6 minutes auditing versus 18.4 minutes generation.
+- Implemented a new private bounded worker pool and measured 512 manual world
+  replays per setting, retaining full checks and durable receipts. One/four/
+  eight/twelve/sixteen workers took **53.23 / 18.07 / 11.87 / 10.43 / 9.93 seconds**.
+  All results matched; sixteen achieved **5.36×** serial throughput. The bounded
+  benchmark completed in 148.51 seconds with 1.50 GiB sampled peak process RSS.
+- Fifteen helper tests and syntax checks pass; independent source review found
+  no blocking issue for the manual benchmark. No closed study was replayed.
+  `research/torch/LOCAL_THROUGHPUT.md` records measured scope and integration gaps.
+- Next fresh runtime should use an exclusive **16-worker audit stage** after
+  eight-worker generation, preserving seeds, canonical merge, durability and
+  whole-source final verification. Extra worker-data/heap and pre-write disk
+  bounds need complete integration tests/review before new actual data. This
+  transport is not yet the actual-study auditor; there are zero new neural jobs.
+- The old nine-hour TRAIN estimate could become roughly three hours if this
+  component gain transfers, before preparation/margin; it is not a measured ETA.
+  The November 29 16:47 KST cutoff is unchanged. Continue prospective fresh
+  distillation registration and integration, with the existing two-hour check.
+
+## Planning screen passed / Neural next-step review — November 28 11:42 KST
+
+- Supervisor **46196 exited 0** and completed at **11:22:48 KST**. All six
+  stages passed: **55,296 worlds / 110,592 branch rounds** generated and
+  independently verified. The actual planning policy declared on 170 of 768
+  hands; across all hands its independently evaluated gain versus never
+  declaring was **+4.33105 own-team points**, 95% interval
+  **[+2.69204, +6.02952]**. The preregistered exploratory practical gate passed.
+- A separate read-only review confirmed completion/statistics/decision-seal and
+  verified-source hash bindings without new replay, inference or statistical
+  computation. Always declaring averaged -34.07064 points; this descriptive
+  baseline was not substituted for the registered policy.
+- This is a simulator-policy result under one fixed caller and native
+  continuations. **No neural model was fitted or deployed** in this screen.
+  It does not establish neural distillation, human-team/full-match strength or
+  program-wide multiple-testing control. The closed experiment's runtime and
+  all data remain immutable; opened evaluation hands must not become training.
+- Current research/training jobs are zero. The user's question about when
+  neural learning can resume prompted a prospective independent review of
+  fresh teacher-to-model distillation, using the positive screen as motivation.
+  New data, model and evaluation contracts still need registration and runtime
+  checks before fitting. Global cutoff: November 29 16:47 KST, unchanged.
+
 ## Two-hour check / Planning verified, evaluation active — November 28 11:09 KST
 
 - Supervisor **46196** is still running without a failure record. Planning

@@ -1,5 +1,52 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Serial verification was the throughput bottleneck — November 28
+
+Local resource inspection and a disjoint manual benchmark show that the
+independent replay stage was underusing the available CPU. Its durable serial
+512-world workload took 53.23 seconds; sixteen workers took 9.93 seconds, a
+5.36× component speedup with matching results and the same durable receipt
+checks. All five concurrency levels passed exact coverage/parity. Peak process
+RSS was 1.50 GiB; unused RAM is not by itself a bottleneck. Fifteen helper tests
+and a separate source review passed for the fixed bounded benchmark.
+
+The previous nine-hour fresh TRAIN estimate assumed serial replay. Roughly
+three hours is now a conditional generation-plus-audit projection, not an
+observed pipeline runtime. Repeated warm fixtures omit source parsing, final
+whole-input rehash and sustained thermals. Full integration must retain these
+checks, pre-write quotas, exact RNG identities and canonical merges. No old
+scientific population was replayed, no model fitted, and no neural improvement
+follows from the timing. See `LOCAL_THROUGHPUT.md` for measurements and next steps.
+
+## Planning succeeds in its narrow screen — November 28 11:42 KST
+
+The single conditional-planning invocation exited zero at 11:22:48 KST with
+all six stages successful. It generated and independently verified 55,296 worlds
+and 110,592 paired branches. On eight independent evaluation worlds per hand,
+the policy chose Small for 170/768 hands (22.14%) and gained **+4.33105 actual
+own-team points per context** versus never declaring, 95% interval
+**[+2.69204, +6.02952]**. The fixed exploratory gate passed. Always declaring
+averaged -34.07064; this is descriptive and not a selected alternative policy.
+
+A separate read-only result check verified the saved completion, statistics,
+global decision seal and verified-source hash chain. It did not repeat games,
+inference, bootstrap or statistics. Planning diagnostic gain +5.52480 is not
+held-out performance. The independent evaluation and all-context denominator
+are essential; selected-call outcomes alone would give a different estimand.
+
+This supports prospective review of a fresh distillation experiment, not an
+already improved neural bot. Both computation and simulation budget changed
+from the failed MLP study, so the result does not isolate why that model failed.
+The screen is exploratory after several negative studies; intervals do not
+control error across the whole research program. It covers fixed native
+continuations and one caller, not human/full-match/multiple-caller settings.
+
+The screen is now closed. No outputs, favorable hands or opened evaluation
+contexts may become a rescued training population. New teacher targets and a
+neural policy require their own fresh data, review and registration within the
+original cutoff. There are no active research jobs or new gradient updates at
+this handoff, and no deployment. The next-step review is underway.
+
 ## Planning evidence verified; effectiveness pending — November 28 11:09 KST
 
 The sole planning invocation has generated all 49,152 planning worlds and
