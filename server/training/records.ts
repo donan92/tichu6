@@ -1,4 +1,9 @@
-import { trainingArchiveBytes, trainingSessionBytes } from './bytes.ts';
+import {
+  trainingArchiveBytes,
+  trainingEventBytes,
+  trainingSessionBytes,
+  trainingSessionMetadataBytes,
+} from './bytes.ts';
 import type { Card, GameAction, RoundState } from '../../src/types.ts';
 import { deck, points } from '../../src/game.js';
 
@@ -611,23 +616,28 @@ export function appendTrainingDecision(
 
 function enforceByteCap(archive: TrainingArchive) {
   let bytes = trainingArchiveBytes(archive);
-  while (bytes > TRAINING_MAX_BYTES && archive.sessions.length) {
-    const session = archive.sessions[0];
-    const previous = trainingSessionBytes(session);
-    if (archive.sessions.length > 1) {
-      archive.sessions.shift();
-      bytes -= previous + 1; // Removed session and its array separator.
-      continue;
-    }
-    if (session.events.length) {
-      session.events.shift();
-      session.truncated = true;
-      bytes += trainingSessionBytes(session) - previous;
-    } else {
-      archive.sessions.shift();
-      bytes -= previous;
-    }
+  while (bytes > TRAINING_MAX_BYTES && archive.sessions.length > 1) {
+    const session = archive.sessions.shift()!;
+    bytes -= trainingSessionBytes(session) + 1;
   }
+  if (bytes <= TRAINING_MAX_BYTES || !archive.sessions.length) return;
+  const session = archive.sessions[0];
+  if (session.events.length) {
+    const metadataBefore = trainingSessionMetadataBytes(session);
+    session.truncated = true;
+    bytes += trainingSessionMetadataBytes(session) - metadataBefore;
+    // Count the exact prefix once. Re-summing the remaining session and shifting
+    // its array for every removed event makes oversized restores quadratic.
+    let removed = 0;
+    do {
+      bytes -= trainingEventBytes(session.events[removed]);
+      if (session.events.length - removed > 1) bytes--;
+      removed++;
+    } while (bytes > TRAINING_MAX_BYTES && removed < session.events.length);
+    session.events.splice(0, removed);
+  }
+  // Preserve the original empty-session behavior, including oversized metadata.
+  if (bytes > TRAINING_MAX_BYTES) archive.sessions.shift();
 }
 
 export function finalizeTrainingSession(

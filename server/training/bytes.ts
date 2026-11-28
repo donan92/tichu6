@@ -68,11 +68,19 @@ export function serializeTrainingArchive(archive: TrainingArchive): string {
   );
 }
 
+export function trainingEventBytes(event: TrainingDecision): number {
+  return serializedEvent(event).bytes;
+}
+
+export function trainingSessionMetadataBytes(session: TrainingSession): number {
+  return jsonBytes({ ...session, events: [] });
+}
+
 export function trainingSessionBytes(session: TrainingSession): number {
   // Serialize only mutable metadata. This preserves omitted/null fields,
   // escaping, Unicode, timestamp widths, outcome and truncated exactly.
   return (
-    jsonBytes({ ...session, events: [] }) +
+    trainingSessionMetadataBytes(session) +
     session.events.reduce(
       (sum, event) => sum + serializedEvent(event).bytes,
       0,

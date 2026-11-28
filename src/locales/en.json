@@ -466,5 +466,6 @@
   "patches.clearerPlayerStatus": "Player tiles are cleaner without the redundant current-turn label.",
   "patches.longRunStability": "Bug fixes.",
   "patches.trainingByteAccounting": "Bug fixes.",
-  "patches.trainingSerialization": "Bug fixes."
+  "patches.trainingSerialization": "Bug fixes.",
+  "patches.trainingPruning": "Bug fixes."
 }
