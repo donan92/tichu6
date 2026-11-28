@@ -1,5 +1,21 @@
 # Project status / resume point
 
+## TRAIN generated; independent audit active — November 28 21:15 KST
+
+- Sole supervisor **45719 remains running**. TRAIN generation finished at
+  **21:08:26 KST**: **262,144 worlds / 524,288 paired branches** from 4,096
+  own hands, with 86,727,107 accepted actions. Generation stage took
+  **88.93 minutes**; this is data generation, not neural training.
+- Stage 02 began immediately and runs the sixteen-worker independent audit.
+  At 21:15:14 there were **22,760 replay-start receipt directories (8.68%)**,
+  zero published complete shards and no global audit completion. This live
+  progress count is not certified data or an end-to-end completion percentage.
+- A separate bounded read-only review confirmed context/generation/stage
+  bindings, all 24 runtime files, two dependencies and the committed protocol.
+  No discrepancy or failure record; no new replay, inference or statistics.
+  VALIDATION generation and actual fitting remain pending. Preserve the frozen
+  invocation, its November 29 07:39:30 deadline and the original program cutoff.
+
 ## Matched decision-loss comparison launched — November 28 19:40 KST
 
 - Previous distillation is closed: VALIDATION generation/audit and fitting
