@@ -1,5 +1,16 @@
 # Conditional three-day research program
 
+Active at November 28 09:27 KST: independently registered **b4e0328**,
+`CONDITIONAL_PLANNING_SCREEN.md`, tests per-hand conditional simulation as a
+policy, without neural fitting. One supervisor **46196** is generating planning
+worlds after sealing all 768 contexts. Fixed 64 planning plus eight independent
+evaluation worlds per hand give at most 55,296 worlds / 110,592 branch rounds.
+Five component reviews and 93 synthetic tests passed before the invocation.
+All decisions must be sealed before evaluation; the primary result includes all
+contexts. This is exploratory potential-teacher evidence, not a neural result or
+a causal diagnosis of prior overfitting. Its six-hour deadline is November 28
+15:27:16 KST. No second invocation, refit or outcome-dependent adjustment.
+
 Current status, November 28, 2026: the earlier corrected-scoring fits,
 composition/legal-support/combination-memory studies and exact-public endgame
 outcome screen are closed. The last screen passed independent integrity audit
@@ -38,10 +49,10 @@ KST with all source/model integrity checks passed. Two MPS models completed
 performance gate. Epoch 32's all-context validation gain was -4.97498 points,
 95% interval [-6.74936, -3.22504]. The audited epoch-zero selection ended for
 futility before any TEST context or prediction; no TEST performance was measured.
-Current research/training jobs are zero. Both selective invocations are closed;
-do not restart, refit, retune or perform an extra evaluation. The remaining
-program step is methodological review of a genuinely distinct question, without
-extending the global deadline or implying an active training process. See
+Research/training jobs were zero at that completion. Both selective invocations are closed;
+do not restart, refit, retune or perform an extra evaluation. Subsequent
+methodological review led to the separate planning screen above, without
+extending the global deadline or implying active gradient training. See
 `RETROSPECTIVE.md`, `docs/STATUS.md` and private
 `adaptive-2026-11-26/program.json` for exact current results and next steps.
 The historical stage design below is retained; it is not an instruction to rerun

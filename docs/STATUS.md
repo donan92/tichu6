@@ -1,5 +1,32 @@
 # Project status / resume point
 
+## Two-hour check / Conditional planning started — November 28 09:27 KST
+
+- Registered the distinct, independently reviewed planning-policy screen in
+  **b4e0328** (`CONDITIONAL_PLANNING_SCREEN.md`). It samples possible hidden
+  hands at decision time rather than fitting another value predictor. There are
+  768 fresh own-hand contexts, 64 planning worlds and eight disjoint evaluation
+  worlds per context: **55,296 worlds / 110,592 paired branch rounds** maximum.
+  Decisions use exact positive planning-gain sums and are globally sealed before
+  evaluation. No old outcomes or favorable hands are reused; no neural fitting.
+- Five independent component approvals and **93 manual/synthetic tests** pass:
+  source 16, coordinator 28, independent auditor 28, Python statistics 21.
+  Review fixed a planning-data wrapper mismatch before actual data and added
+  cross-module 768-row evidence, nondegenerate bootstrap and cumulative-budget
+  fixtures. Ruff, Python syntax and protocol formatting pass. Approval SHA
+  `11022c0cb32c126a1938ec55bf1db221a7a6471859b7964e00373930c72a457b`
+  binds 18 runtime/review files and two dependency manifests.
+- One supervisor, exec **46196**, started **09:27:16 KST** after confirming
+  733,184,000,000 free bytes. All 768 contexts are sealed; eight source actors
+  are generating planning worlds. Initial observation found 661 published
+  worlds and no failure. This invocation ends by **15:27:16 KST**; the global
+  November 29 16:47 KST cutoff is unchanged. Models fitted/gradient updates: zero.
+- Read existing phase/audit/stage receipts and completion/failure files in the
+  new private `conditional-planning/full/`. Runtime and outputs are frozen;
+  never launch a second producer, audit, analysis or fitting job. Any result is
+  an exploratory single-caller screen, not proof of neural, human-team or live
+  performance. No deployment, application change or version bump occurred.
+
 ## Progress summary / Replication completed — November 28 07:16 KST
 
 - Supervisor **79696 exited 0**; the fresh technical replication completed at

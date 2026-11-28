@@ -1,5 +1,34 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Separate planning-policy screen — November 28 09:27 KST
+
+Independent review supports a distinct policy-computation question: directly
+sample conditional hidden worlds for a hand, choose Small from their paired
+team-point gains, then measure that fixed choice on independent worlds. This
+does not retry or retune the closed neural learner. It tests whether a simulator
+policy could provide useful teacher decisions, without assuming distillability.
+Sampling precision also changes, so success cannot identify function
+approximation as the cause of the earlier failure. The screen is exploratory
+after multiple negative studies; its interval is not program-wide error control.
+
+Protocol **b4e0328** fixes 768 hands (128 per seat), 64 planning and eight
+evaluation worlds each. The methodological review favored fresh-hand coverage
+over the alternative 384-hand allocation at the same total world budget, before
+any new data. Planning streams depend only on allowed own observations; phase
+identity is separate from shared hand identity. All decisions are sealed before
+evaluation, all contexts remain in the score denominator, and exact zero declines.
+The primary gate remains at least +1 actual team point with positive lower 95%
+bound. This is not a pass-history belief model or a perfect-information oracle.
+
+Five independent reviews and 93 synthetic engineering checks preceded the one
+invocation at 09:27:16 KST (exec 46196). Cross-component review found and repaired
+a wrapped-versus-bare planning-row schema mismatch before any actual draw.
+Large-manifest lifecycle, native traces/scoring, full manual decision barriers,
+known nondegenerate bootstrap intervals and cumulative budgets are covered.
+All 768 contexts are sealed and planning generation is active. There are zero
+new gradient updates or measured effectiveness results at this handoff. No old
+study changed, no model was deployed, and this runtime is now frozen too.
+
 ## Fresh replication: verified execution, no useful policy — November 28 07:16 KST
 
 Supervisor 79696 completed with exit zero at 06:51:16 KST. Its 40,960 worlds
