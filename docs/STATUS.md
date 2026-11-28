@@ -1,5 +1,36 @@
 # Project status / resume point
 
+## Matched decision-loss comparison launched — November 28 19:40 KST
+
+- Previous distillation is closed: VALIDATION generation/audit and fitting
+  finished, but +0.852865 points missed the fixed +1 gate. No TEST was drawn.
+  Its data/models remain immutable; the follow-up uses an entirely fresh
+  namespace and tests a different learning objective without lowering gates.
+- Registered `research/torch/DECISION_LOSS_COMPARISON.md` in **456d9f1**, with
+  pre-draw per-hand overlap clarification in **0f1d51c**. Six independent
+  component approvals bind 24 runtime/review files and both Python manifests.
+  **163 manual tests** pass: source20, auditor/pool52, coordinator37, learner24,
+  model/statistics30. Separate MPS fixtures passed 12-checkpoint and 288-row
+  independent NumPy checks. Review fixed missing seal chronology validation.
+- Sole supervisor **45719** started **19:39:30 KST**, with 709,456,265,216 free
+  bytes. All **4,864 TRAIN/VALIDATION own-hand contexts** are sealed. At 19:40:13,
+  TRAIN planning had 792 published world files and 792 receipts; these live
+  counts are not verified data. No failure record or actual fit exists yet.
+- Both MSE and score-loss-weighted BCE use identical fresh hands, matched
+  initial weights/shuffles, 4,353-parameter models and 32 epochs per seed.
+  Four models total would perform 2,048 updates. A non-futile BCE selection
+  opens one paired TEST, requiring both absolute usefulness and improvement
+  over MSE. No TEST planning, retries, threshold tuning or closed-data reuse.
+- Maximum **6,400 own hands / 329,728 worlds / 659,456 branch rounds**; eight
+  source workers alternate with sixteen audit workers. Invocation deadline is
+  **November 29 07:39:30 KST**, within unchanged **November 29 16:47 KST** cutoff.
+  Read saved receipts only; do not start a second generator, auditor or fit.
+- Private runtime/output: `decision-loss-comparison/` under the existing
+  adaptive-program directory. Whole approval SHA
+  `8aab682167dfafe3bb85d6250ae5d4a32a73050f5522fb9e366eb42731cb45bf`.
+  Runtime is now frozen. Continue the existing two-hour checks. No deployment,
+  application/version changes or empirical performance claim for the new study.
+
 ## Neural distillation completed; practical gate missed — November 28 19:22 KST
 
 - Supervisor **42798 exited 0**; the sole invocation completed at **18:03:11

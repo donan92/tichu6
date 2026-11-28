@@ -1,5 +1,14 @@
 # Local research throughput — November 28, 2026
 
+Fresh matched comparison, November 28 19:40 KST: the reviewed runtime retains
+eight source workers and an exclusive sixteen-worker auditor. Four fixed audit
+phase metadata shapes and parent/shard pre-write quotas pass manual checks;
+TEST planning is absent in this protocol. The sole invocation45719 started at
+19:39:30 KST with 709,456,265,216 free bytes, sealed all 4,864 initial contexts
+and began TRAIN generation. No actual neural optimization has happened yet.
+The 163 manual checks and separate MPS/NumPy fixtures establish engineering
+compatibility, not actual throughput or improved game performance for this run.
+
 Completed-run timing, November 28 19:22 KST: all actual TRAIN/VALIDATION data
 and model verification completed at 18:03:11 KST. Across 317,440 worlds, generation
 used 149.77 minutes and audits 115.32 minutes. The learner recorded 3.216 seconds;

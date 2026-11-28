@@ -1,5 +1,24 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Fresh matched objective test launched — November 28 19:40 KST
+
+The prospective objective hypothesis passed independent review and was registered
+before any new data. The comparison uses matched MSE/BCE learners on fresh hands,
+with identical architecture, initialization, shuffle order and update budget.
+Weighted BCE penalizes wrong-sign decisions in proportion to teacher-estimated
+score loss; it is a surrogate, not a guaranteed optimal policy or a proven cause
+of the prior generalization gap. The frozen +1 validation gate and an additional
+paired TEST comparison against MSE prevent a weaker comparator from substituting
+for actual usefulness. No old samples, labels, weights or reopened outcomes.
+
+All 163 manual tests and separate MPS/checkpoint/NumPy integration checks passed.
+Source review clarified that deck-overlap rejection groups worlds within each
+own hand; coordinator review added pre-TEST seal chronology checks. These were
+resolved before the sole invocation **45719** started at **19:39:30 KST**.
+Its 4,864 initial contexts are sealed; data generation is active, fitting pending.
+No new performance result exists. Runtime stays frozen, no retry or gate change;
+12-hour invocation and original November 29 16:47 program cutoff remain fixed.
+
 ## Distillation learns a signal but misses the fixed gate — November 28 19:22 KST
 
 The single fresh distillation run completed at 18:03:11 KST, exited zero and

@@ -1,5 +1,21 @@
 # Conditional three-day research program
 
+Current execution, November 28 19:40 KST: the distinct matched learning-loss
+comparison is registered and running once as **45719**, from **19:39:30 KST**.
+See `DECISION_LOSS_COMPARISON.md` (456d9f1, clarified before enrollment in
+0f1d51c). All 4,864 initial own-hand contexts are sealed; TRAIN worlds are now
+publishing. Actual fitting has not begun. Six component approvals, 163 manual
+tests and separate MPS/NumPy integration checks passed before enrollment.
+
+MSE and weighted BCE share fresh hands, matched initializations/shuffles and
+training budgets. Keep the +1 validation gate; BCE futility closes before TEST.
+A single paired TEST must show positive BCE-minus-MSE improvement as well as
+absolute usefulness. Maximum 329,728 worlds; eight source/sixteen audit workers
+run in exclusive stages. Invocation deadline November 29 07:39:30 KST, global
+cutoff still November 29 16:47 KST. All runtime files and prior studies are frozen.
+Read saved receipts at the existing two-hour check; no duplicate job or retry.
+Earlier entries below describe previous snapshots, not the current active job.
+
 Current result, November 28 19:22 KST: supervisor **42798 exited zero** and
 completed at **18:03:11 KST**. Source/model integrity passed for 317,440 worlds
 and two 32-epoch MPS models, but the best trained VALIDATION policy gained
