@@ -1,5 +1,47 @@
 # Project status / resume point
 
+## Structure TEST passed; research program closed — November 29 07:20 KST
+
+- Supervisor **73835 exited 0**. The registered invocation finished at
+  **05:34:40 KST**: all 16 stages passed, **329,728 worlds / 659,456 branches**,
+  109,027,506 accepted actions. Four MPS networks completed 2,048 updates.
+- Independent TEST of **1,536 hands** gained **+2.927246 own-team points per
+  hand**, 95% interval **[+1.777659, +4.084127]**, with **253 Small declarations**.
+  Structured selected epoch 32; raw selected epoch 0 (never declare). Absolute
+  and paired gates passed, but they are the same contrast against this zero
+  fallback. This is not full-game win-rate or production-policy superiority.
+- Independent read-only closure review verified four source phases, 47 fit files,
+  4,608 TEST evidence files, model/decision/statistics bindings, all 24 runtime
+  files, two dependencies and committed protocol. No discrepancy or new replay,
+  inference, bootstrap, training, application change or deployment.
+- See [final result and retrospective](../research/torch/STRUCTURE_FEATURE_RESULTS.md).
+  Validation MSE still rose late; program-wide repeated-comparison error was not
+  controlled. Fresh replication, actual declaration-policy comparison and mixed
+  callers/human teams remain future work. Preserve all closed artifacts.
+- No research jobs remain. The complete registered 12-hour launch window no
+  longer fits before the unchanged **November 29 16:47 KST** cutoff. Close the
+  current research program and automation 24; do not shorten limits, repeat TEST
+  or start another attempt merely to fill the remaining time. No deployment.
+
+## Structure validation data ready; models fitted — November 29 05:20 KST
+
+- TRAIN and both VALIDATION data audits passed. All **317,440 worlds /
+  634,880 paired branches** are ready: TRAIN 262,144; validation planning
+  49,152 and independent evaluation 6,144. Validation contains **768 distinct
+  own-hand contexts**; simulation worlds are not independent hand samples.
+- Verified-input sealing completed **05:19:47 KST**. Four 6,401-parameter MPS
+  models completed 32 epochs each / 2,048 total updates; fit stage ended
+  **05:20:25 KST**. Bounded independent review verified three input files and
+  all 47 fit artifacts. No replay, inference or statistical rerun was added.
+- Structured epoch 32 provisionally gained **+3.044434 own-team points per
+  hand**, validation interval **[+1.650391, +4.506897]**, 127/768 Small Tichu
+  calls. Selector chose structured 32 and raw 0. This is checkpoint-selection
+  validation, not final TEST or full-game improvement evidence.
+- Sole supervisor **73835** continues stage 10, independent model audit.
+  At this snapshot no model-audit completion, TEST context or failure exists.
+  Keep the frozen conditional TEST workflow and 13:33 KST invocation deadline,
+  within the original November 29 16:47 KST program cutoff. No deployment.
+
 ## Structure trial TRAIN generated; audit active — November 29 03:22 KST
 
 - Sole supervisor **73835 remains running**. TRAIN generated **262,144 worlds /
