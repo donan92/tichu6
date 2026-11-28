@@ -1,5 +1,15 @@
 # Local research throughput — November 28, 2026
 
+Integration update, November 28 13:37 KST: the new registered neural-distillation
+runtime now uses exclusive sixteen-worker audit phases after eight-worker source
+phases. The 33 auditor and 17 pool tests, exact coverage/replay checks, pre-write
+quotas, five full-size metadata fixtures and independent review passed. All 144
+cross-component manual checks plus a separate MPS model/NumPy compatibility
+fixture passed before the single actual invocation 42798. All 4,864 initial
+contexts are sealed and TRAIN generation is active; the new audit has not yet
+run. Therefore the benchmark below remains a component measurement, not an
+observed whole-study speedup. The actual runtime and outputs are now frozen.
+
 ## Measured bottleneck
 
 The local computer has 16 physical CPU cores (12 performance and four efficiency)

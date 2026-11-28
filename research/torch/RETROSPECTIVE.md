@@ -1,5 +1,31 @@
 # November 25: declining validation, behavior audit and declaration coverage
 
+## Parallel runtime integrated; fresh neural study started — November 28 13:37 KST
+
+The throughput fix is now integrated in a distinct registered actual invocation,
+not just the manual benchmark. Six independent component approvals, 144 manual
+checks and a separate actual-MPS synthetic fit/independent-forward check passed.
+Review found and repaired mismatched bootstrap column placement, partial-write
+accounting and an independent no-TEST-before-model-seal gap before fresh data.
+All five real-size shard metadata shapes fit their fixed quotas. Full replays,
+durable receipts and final source rereads remain mandatory.
+
+Protocol 54aebb9 freezes fresh TRAIN 4096×64, VALIDATION 768×(64+8) and
+TEST 1536×(64+8): 428,032 worlds and 856,064 branches maximum. This corrects
+an addition error in the earlier proposal without changing split allocations.
+Teacher targets use 64 planning worlds; policy selection and TEST scores use
+separate eight-world values. Two 4,353-parameter students use own-face counts,
+remembered first-ten counts and seat, with zero output heads and fixed training.
+The closed positive planning screen motivates this hypothesis but does not
+establish that a student can learn it, or identify why previous learners failed.
+
+Supervisor 42798 started 13:36:21 KST; all 4,864 TRAIN/VALIDATION hands are sealed.
+The 13:37:16 observation found 197 source worlds/receipts and no failure. This is
+active generation, with no actual neural fit or score yet. The runtime is frozen,
+the one-invocation limit applies, and its 12-hour cap ends November 29 01:36:21 KST.
+The program's November 29 16:47 cutoff remains unchanged. No old data is reused, no
+model is deployed, and no whole-study speedup claim follows from manual timing.
+
 ## Serial verification was the throughput bottleneck — November 28
 
 Local resource inspection and a disjoint manual benchmark show that the

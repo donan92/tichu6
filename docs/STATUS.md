@@ -1,5 +1,38 @@
 # Project status / resume point
 
+## Fresh neural distillation launched with parallel audit — November 28 13:37 KST
+
+- Registered `research/torch/NEURAL_DISTILLATION_STUDY.md` in **54aebb9** and
+  independently approved the complete runtime before drawing any new hand.
+  Six component approvals bind 24 runtime/review files and two Python dependency
+  manifests. **144 manual tests** pass: source 20, coordinator 32, auditor/pool
+  50, learner 17 and independent model/statistics 25. Separate actual-MPS
+  synthetic fitting passed independent checks of six checkpoints and 144 NumPy
+  forward rows; these engineering fixtures are not actual-study training.
+- Integrated **eight source workers and sixteen exclusive audit workers**,
+  preserving complete replay checks, durable receipts, input rereads and fixed
+  task identities. Full-size metadata fixtures fit every fixed shard quota and
+  the parent 128 MiB reservation. Review corrected bootstrap column placement,
+  partial-write accounting and premature TEST access before any actual draw.
+- One supervisor, exec **42798**, started **13:36:21 KST**, with
+  729,334,407,168 free bytes. All **4,864 TRAIN/VALIDATION contexts** are sealed.
+  At 13:37:16 KST, TRAIN planning had 197 world files and 197 receipt files;
+  no failure record was present. Generation is active; the neural fit has not
+  started. The 12-hour invocation deadline is **November 29 01:36:21 KST**,
+  within the unchanged program cutoff **November 29 16:47 KST**.
+- The fresh maximum is **6,400 hands / 428,032 worlds / 856,064 branch rounds**.
+  The earlier proposal's aggregate arithmetic was wrong; allocations are
+  unchanged. Two 4,353-parameter models learn 64-world teacher targets after
+  input verification. VALIDATION/TEST use eight separate value worlds per hand;
+  an unsuccessful validation gate ends before TEST, without a retry or retuning.
+- Whole-runtime approval SHA
+  `4f6136870b044bca9b12e305c9f0a2a73c834af5bd6578adbae67546a1da23cc`.
+  Runtime and outputs in private `neural-distillation/` are now frozen. The
+  existing two-hour check must read saved stage/phase receipts; never launch a
+  second generator, auditor, fit or analysis. All prior studies remain closed.
+  No deployment, application change or version bump. The measured 5.36× manual
+  replay gain is not yet a measured whole-study speedup or model improvement.
+
 ## Local throughput improvement — November 28
 
 - Verified 16 physical CPU cores (12 performance + four efficiency), 64 GiB

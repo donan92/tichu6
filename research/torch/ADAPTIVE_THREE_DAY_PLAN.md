@@ -1,5 +1,22 @@
 # Conditional three-day research program
 
+Latest execution update, November 28 13:37 KST: fresh neural distillation is
+registered in **54aebb9**, fully reviewed, and running once as supervisor
+**42798** from 13:36:21 KST. See `NEURAL_DISTILLATION_STUDY.md` for the frozen
+contract. All 4,864 TRAIN/VALIDATION contexts are sealed; initial TRAIN source
+receipts are publishing. Actual fitting and independent policy results remain
+pending. Eight source workers alternate with sixteen audit workers. Six approvals,
+144 manual tests and an actual-MPS synthetic independent-forward check passed.
+Maximum fresh allocation is 6,400 hands / 428,032 worlds / 856,064 branch rounds;
+the earlier proposal's summed total was incorrect, not the split allocations.
+
+The private `neural-distillation/full/` invocation ends by November 29 01:36:21 KST.
+Do not start another producer, replay, auditor, fit or analysis; read its saved
+stage receipts and let its sole coordinator advance the registered barriers.
+An epoch-zero validation selection ends before TEST. Runtime files and all older
+studies are frozen. Keep the existing two-hour updates, no deployment, and the
+unchanged global November 29 16:47 KST deadline. Earlier entries below are history.
+
 Local throughput update, November 28: a bounded disjoint manual benchmark
 completed with a **5.36× independent-replay component speedup**, 53.23 to 9.93
 seconds for 512 worlds using sixteen workers. Fifteen transport tests and
