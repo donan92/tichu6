@@ -1,5 +1,20 @@
 # Project status / resume point
 
+## Structure trial TRAIN generated; audit active — November 29 03:22 KST
+
+- Sole supervisor **73835 remains running**. TRAIN generated **262,144 worlds /
+  524,288 paired branches** from4,096own hands, with86,667,760accepted actions.
+  Generation finished **03:02:19 KST** in **89.28 minutes**, then stage02 began
+  the exclusive sixteen-worker independent audit.
+- At03:22:34 there were **66,903 replay-start receipt directories (25.52%)**,
+  zero fully published shards and no global audit completion. This live count
+  describes replay starts, not verified data or whole-study completion.
+- Bounded independent read-only review confirmed start/claim/context/manifests/
+  generation/stage bindings,24runtime files,2dependencies and committed protocol.
+  No discrepancy, parent/shard failure or fit directory. VALIDATION generation
+  and actual gradient fitting remain pending; no new policy score exists yet.
+  Keep the frozen invocation and13:33:02 deadline within the original16:47 cutoff.
+
 ## Fresh hand-structure comparison launched — November 29 01:34 KST
 
 - Registered `research/torch/STRUCTURE_FEATURE_COMPARISON.md` in **93561d5**
