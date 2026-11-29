@@ -1,0 +1,507 @@
+{
+  "purpose": "Independent DEVELOPMENT replication; final confirmation still required",
+  "sourceManifestSHA256": "700a8e25991fef0c956fd5bb541290a0328466cab24bd735ca7dfeeb7a9479cd",
+  "analysisSourceSHA256": "02915dc50efce2a4f07fb8bb2f03403ced566cbfde245070a710b1707c28059d",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261131,
+    "confidence": 0.9875
+  },
+  "scenarios": {
+    "team": [
+      {
+        "sourceIndex": 16,
+        "pairs": 1024,
+        "unit": "full-match",
+        "meanMargin": 254.306640625,
+        "marginInterval": [239.228515625, 269.873046875],
+        "winRate": 0.75634765625,
+        "winRateInterval": [0.73583984375, 0.77783203125],
+        "change": {
+          "margin": {
+            "mean": 0,
+            "interval": [0, 0]
+          },
+          "winRate": {
+            "mean": 0,
+            "interval": [0, 0]
+          }
+        }
+      },
+      {
+        "sourceIndex": 17,
+        "pairs": 1024,
+        "unit": "full-match",
+        "meanMargin": 248.232421875,
+        "marginInterval": [232.021484375, 263.84765625],
+        "winRate": 0.74560546875,
+        "winRateInterval": [0.724609375, 0.76708984375],
+        "change": {
+          "margin": {
+            "mean": -6.07421875,
+            "interval": [-21.2353515625, 9.7119140625]
+          },
+          "winRate": {
+            "mean": -0.0107421875,
+            "interval": [-0.0341796875, 0.0126953125]
+          }
+        }
+      },
+      {
+        "sourceIndex": 18,
+        "pairs": 1024,
+        "unit": "full-match",
+        "meanMargin": 257.28515625,
+        "marginInterval": [241.6748046875, 272.55859375],
+        "winRate": 0.75244140625,
+        "winRateInterval": [0.7314453125, 0.77294921875],
+        "change": {
+          "margin": {
+            "mean": 2.978515625,
+            "interval": [-9.1259765625, 15.5126953125]
+          },
+          "winRate": {
+            "mean": -0.00390625,
+            "interval": [-0.0234375, 0.01513671875]
+          }
+        }
+      },
+      {
+        "sourceIndex": 19,
+        "pairs": 1024,
+        "unit": "full-match",
+        "meanMargin": 251.4892578125,
+        "marginInterval": [235.5078125, 268.232421875],
+        "winRate": 0.75244140625,
+        "winRateInterval": [0.73095703125, 0.7734375],
+        "change": {
+          "margin": {
+            "mean": -2.8173828125,
+            "interval": [-8.26171875, 2.20703125]
+          },
+          "winRate": {
+            "mean": -0.00390625,
+            "interval": [-0.01220703125, 0.00341796875]
+          }
+        }
+      },
+      {
+        "sourceIndex": 9,
+        "pairs": 1024,
+        "unit": "full-match",
+        "meanMargin": 262.24609375,
+        "marginInterval": [246.015625, 278.02734375],
+        "winRate": 0.7568359375,
+        "winRateInterval": [0.73486328125, 0.77783203125],
+        "change": {
+          "margin": {
+            "mean": 7.939453125,
+            "interval": [-7.8173828125, 23.4912109375]
+          },
+          "winRate": {
+            "mean": 0.00048828125,
+            "interval": [-0.02294921875, 0.0234375]
+          }
+        }
+      }
+    ],
+    "mixed": [
+      {
+        "sourceIndex": 16,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 78.359375,
+        "marginInterval": [57.373046875, 99.12109375],
+        "winRate": 0.583984375,
+        "winRateInterval": [0.552734375, 0.6142578125],
+        "change": {
+          "margin": {
+            "mean": 0,
+            "interval": [0, 0]
+          },
+          "winRate": {
+            "mean": 0,
+            "interval": [0, 0]
+          }
+        }
+      },
+      {
+        "sourceIndex": 17,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 82.919921875,
+        "marginInterval": [63.73046875, 101.806640625],
+        "winRate": 0.580078125,
+        "winRateInterval": [0.552734375, 0.607421875],
+        "change": {
+          "margin": {
+            "mean": 4.560546875,
+            "interval": [-10.986328125, 20.263671875]
+          },
+          "winRate": {
+            "mean": -0.00390625,
+            "interval": [-0.0341796875, 0.0263671875]
+          }
+        }
+      },
+      {
+        "sourceIndex": 18,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 79.013671875,
+        "marginInterval": [58.349609375, 99.2578125],
+        "winRate": 0.5771484375,
+        "winRateInterval": [0.5478515625, 0.60546875],
+        "change": {
+          "margin": {
+            "mean": 0.654296875,
+            "interval": [-11.85546875, 13.28125]
+          },
+          "winRate": {
+            "mean": -0.0068359375,
+            "interval": [-0.0302734375, 0.0166015625]
+          }
+        }
+      },
+      {
+        "sourceIndex": 19,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 78.92578125,
+        "marginInterval": [57.294921875, 100.087890625],
+        "winRate": 0.5869140625,
+        "winRateInterval": [0.5556640625, 0.6181640625],
+        "change": {
+          "margin": {
+            "mean": 0.56640625,
+            "interval": [-4.228515625, 5.283203125]
+          },
+          "winRate": {
+            "mean": 0.0029296875,
+            "interval": [-0.0048828125, 0.01171875]
+          }
+        }
+      },
+      {
+        "sourceIndex": 9,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 89.462890625,
+        "marginInterval": [69.04296875, 109.12109375],
+        "winRate": 0.5927734375,
+        "winRateInterval": [0.5625, 0.62109375],
+        "change": {
+          "margin": {
+            "mean": 11.103515625,
+            "interval": [-4.326171875, 27.607421875]
+          },
+          "winRate": {
+            "mean": 0.0087890625,
+            "interval": [-0.0185546875, 0.037109375]
+          }
+        }
+      }
+    ],
+    "duo": [
+      {
+        "sourceIndex": 16,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 148.30078125,
+        "marginInterval": [127.197265625, 169.6484375],
+        "winRate": 0.6611328125,
+        "winRateInterval": [0.630859375, 0.69140625],
+        "change": {
+          "margin": {
+            "mean": 0,
+            "interval": [0, 0]
+          },
+          "winRate": {
+            "mean": 0,
+            "interval": [0, 0]
+          }
+        }
+      },
+      {
+        "sourceIndex": 17,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 160.4296875,
+        "marginInterval": [140.126953125, 181.1328125],
+        "winRate": 0.6474609375,
+        "winRateInterval": [0.6181640625, 0.6767578125],
+        "change": {
+          "margin": {
+            "mean": 12.12890625,
+            "interval": [-7.080078125, 31.0546875]
+          },
+          "winRate": {
+            "mean": -0.013671875,
+            "interval": [-0.044921875, 0.0166015625]
+          }
+        }
+      },
+      {
+        "sourceIndex": 18,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 163.486328125,
+        "marginInterval": [142.041015625, 184.90234375],
+        "winRate": 0.673828125,
+        "winRateInterval": [0.6435546875, 0.705078125],
+        "change": {
+          "margin": {
+            "mean": 15.185546875,
+            "interval": [0.380859375, 30.419921875]
+          },
+          "winRate": {
+            "mean": 0.0126953125,
+            "interval": [-0.0126953125, 0.0390625]
+          }
+        }
+      },
+      {
+        "sourceIndex": 19,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 145.87890625,
+        "marginInterval": [124.658203125, 167.109375],
+        "winRate": 0.6572265625,
+        "winRateInterval": [0.6259765625, 0.6875],
+        "change": {
+          "margin": {
+            "mean": -2.421875,
+            "interval": [-8.28125, 3.18359375]
+          },
+          "winRate": {
+            "mean": -0.00390625,
+            "interval": [-0.0126953125, 0.00390625]
+          }
+        }
+      },
+      {
+        "sourceIndex": 9,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 175.537109375,
+        "marginInterval": [153.974609375, 197.421875],
+        "winRate": 0.6826171875,
+        "winRateInterval": [0.654296875, 0.7119140625],
+        "change": {
+          "margin": {
+            "mean": 27.236328125,
+            "interval": [6.73828125, 48.076171875]
+          },
+          "winRate": {
+            "mean": 0.021484375,
+            "interval": [-0.009765625, 0.0546875]
+          }
+        }
+      }
+    ],
+    "small": [
+      {
+        "sourceIndex": 16,
+        "pairs": 256,
+        "unit": "forced-call-round",
+        "meanMargin": 35.46875,
+        "marginInterval": [19.375, 52.03125],
+        "positiveMarginRate": 0.55078125,
+        "positiveMarginRateInterval": [0.50390625, 0.59765625],
+        "change": {
+          "margin": {
+            "mean": 0,
+            "interval": [0, 0]
+          },
+          "positiveMarginRate": {
+            "mean": 0,
+            "interval": [0, 0]
+          }
+        }
+      },
+      {
+        "sourceIndex": 17,
+        "pairs": 256,
+        "unit": "forced-call-round",
+        "meanMargin": 39.5703125,
+        "marginInterval": [23.203125, 55.64453125],
+        "positiveMarginRate": 0.5546875,
+        "positiveMarginRateInterval": [0.509765625, 0.59765625],
+        "change": {
+          "margin": {
+            "mean": 4.1015625,
+            "interval": [-11.34765625, 18.6328125]
+          },
+          "positiveMarginRate": {
+            "mean": 0.00390625,
+            "interval": [-0.037109375, 0.044921875]
+          }
+        }
+      },
+      {
+        "sourceIndex": 18,
+        "pairs": 256,
+        "unit": "forced-call-round",
+        "meanMargin": 36.71875,
+        "marginInterval": [19.70703125, 53.28125],
+        "positiveMarginRate": 0.556640625,
+        "positiveMarginRateInterval": [0.51171875, 0.599609375],
+        "change": {
+          "margin": {
+            "mean": 1.25,
+            "interval": [-9.4921875, 12.12890625]
+          },
+          "positiveMarginRate": {
+            "mean": 0.005859375,
+            "interval": [-0.0234375, 0.037109375]
+          }
+        }
+      },
+      {
+        "sourceIndex": 19,
+        "pairs": 256,
+        "unit": "forced-call-round",
+        "meanMargin": 35.46875,
+        "marginInterval": [19.375, 52.03125],
+        "positiveMarginRate": 0.55078125,
+        "positiveMarginRateInterval": [0.50390625, 0.59765625],
+        "change": {
+          "margin": {
+            "mean": 0,
+            "interval": [0, 0]
+          },
+          "positiveMarginRate": {
+            "mean": 0,
+            "interval": [0, 0]
+          }
+        }
+      },
+      {
+        "sourceIndex": 9,
+        "pairs": 256,
+        "unit": "forced-call-round",
+        "meanMargin": 38.515625,
+        "marginInterval": [22.0703125, 54.9609375],
+        "positiveMarginRate": 0.556640625,
+        "positiveMarginRateInterval": [0.51171875, 0.6015625],
+        "change": {
+          "margin": {
+            "mean": 3.046875,
+            "interval": [-12.16796875, 18.33984375]
+          },
+          "positiveMarginRate": {
+            "mean": 0.005859375,
+            "interval": [-0.03125, 0.044921875]
+          }
+        }
+      }
+    ],
+    "large": [
+      {
+        "sourceIndex": 16,
+        "pairs": 256,
+        "unit": "forced-call-round",
+        "meanMargin": 42.05078125,
+        "marginInterval": [19.39453125, 66.62109375],
+        "positiveMarginRate": 0.5390625,
+        "positiveMarginRateInterval": [0.494140625, 0.5859375],
+        "change": {
+          "margin": {
+            "mean": 0,
+            "interval": [0, 0]
+          },
+          "positiveMarginRate": {
+            "mean": 0,
+            "interval": [0, 0]
+          }
+        }
+      },
+      {
+        "sourceIndex": 17,
+        "pairs": 256,
+        "unit": "forced-call-round",
+        "meanMargin": 36.953125,
+        "marginInterval": [14.31640625, 59.39453125],
+        "positiveMarginRate": 0.533203125,
+        "positiveMarginRateInterval": [0.48828125, 0.578125],
+        "change": {
+          "margin": {
+            "mean": -5.09765625,
+            "interval": [-25.01953125, 14.31640625]
+          },
+          "positiveMarginRate": {
+            "mean": -0.005859375,
+            "interval": [-0.044921875, 0.033203125]
+          }
+        }
+      },
+      {
+        "sourceIndex": 18,
+        "pairs": 256,
+        "unit": "forced-call-round",
+        "meanMargin": 47.1875,
+        "marginInterval": [25.99609375, 69.140625],
+        "positiveMarginRate": 0.55078125,
+        "positiveMarginRateInterval": [0.5078125, 0.59375],
+        "change": {
+          "margin": {
+            "mean": 5.13671875,
+            "interval": [-11.3671875, 21.69921875]
+          },
+          "positiveMarginRate": {
+            "mean": 0.01171875,
+            "interval": [-0.01953125, 0.04296875]
+          }
+        }
+      },
+      {
+        "sourceIndex": 19,
+        "pairs": 256,
+        "unit": "forced-call-round",
+        "meanMargin": 42.05078125,
+        "marginInterval": [19.39453125, 66.62109375],
+        "positiveMarginRate": 0.5390625,
+        "positiveMarginRateInterval": [0.494140625, 0.5859375],
+        "change": {
+          "margin": {
+            "mean": 0,
+            "interval": [0, 0]
+          },
+          "positiveMarginRate": {
+            "mean": 0,
+            "interval": [0, 0]
+          }
+        }
+      },
+      {
+        "sourceIndex": 9,
+        "pairs": 256,
+        "unit": "forced-call-round",
+        "meanMargin": 46.66015625,
+        "marginInterval": [24.0234375, 69.94140625],
+        "positiveMarginRate": 0.546875,
+        "positiveMarginRateInterval": [0.501953125, 0.58984375],
+        "change": {
+          "margin": {
+            "mean": 4.609375,
+            "interval": [-17.51953125, 26.38671875]
+          },
+          "positiveMarginRate": {
+            "mean": 0.0078125,
+            "interval": [-0.037109375, 0.05078125]
+          }
+        }
+      }
+    ]
+  },
+  "decision": {
+    "selectedIndex": 0,
+    "selectedExpandedIndex": 16,
+    "eligibleChallengers": [],
+    "releaseAuthorized": false
+  },
+  "limits": [
+    "Exact selected policies and evaluation deals only; not training-seed or human performance uncertainty",
+    "Forced call diagnostics are rounds, not match wins; no tuning or deployment authorization"
+  ]
+}

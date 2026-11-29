@@ -2,6 +2,19 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Independent replication complete (Nov 30, 06:24 KST):** actual **26361
+  exited 0**, frozen analyzer **41544 exited 0**, all **25 cells /20,480 full
+  matches /5,120 stress rounds**. Receipt sealed after actual exit. See
+  `research/day-program/DEVELOPMENT_REPLICATION_RESULTS.md` and aggregate JSON.
+  Registered decision **selectedExpandedIndex16**, no eligible challengers.
+  Retained parent wins **75.63% team /58.40% mixed /66.11% duo**; expanded9 has
+  observed team margin change **+7.94 [−7.82,+23.49]**, so cannot replace it.
+  Preserve failed/uncertain evidence; no more pairs or relaxed gates in this
+  closed study. All replication processes finished; local resources available.
+  **0451f69 Verify/Python CI both passed**. Next: exact retained-finalist
+  application integration/preflight and, only if justified, separately registered
+  bounded method work. Final populations unopened; training cutoff **12:46:55**,
+  release deadline **15:46:55 KST** unchanged. No new production policy deployed.
 - **Shipping adapter preparation (Nov 30, about 06:14 KST):** added inactive
   `src/create-neural-bot.ts`, an immutable bundled-policy factory using the exact
   evaluated portable inference implementation and strict packed-network decoder.
