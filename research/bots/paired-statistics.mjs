@@ -1,6 +1,9 @@
 // Resample complete mirrored pairs, never individual moves or the two games
 // within a pair. Intervals describe evaluation decks, not training-seed variance.
-export function pairedStatistics(pairs, { resamples = 5000, seed = 731 } = {}) {
+export function pairedStatistics(
+  pairs,
+  { resamples = 5000, seed = 731, confidence = 0.95 } = {},
+) {
   if (
     !Array.isArray(pairs) ||
     pairs.length < 2 ||
@@ -13,7 +16,10 @@ export function pairedStatistics(pairs, { resamples = 5000, seed = 731 } = {}) {
     !Number.isInteger(resamples) ||
     resamples < 100 ||
     resamples > 100000 ||
-    !Number.isSafeInteger(seed)
+    !Number.isSafeInteger(seed) ||
+    !Number.isFinite(confidence) ||
+    confidence < 0.5 ||
+    confidence >= 1
   )
     throw new TypeError('Expected at least two finite mirrored pairs');
   const mean = (values) =>
@@ -40,11 +46,12 @@ export function pairedStatistics(pairs, { resamples = 5000, seed = 731 } = {}) {
     sampledMargins.push(margin / pairs.length);
     sampledWins.push(win / pairs.length);
   }
-  const interval = (values) => {
+  const interval = (values, level = 0.95) => {
     values.sort((a, b) => a - b);
+    const tail = (1 - level) / 2;
     return [
-      values[Math.floor((values.length - 1) * 0.025)],
-      values[Math.ceil((values.length - 1) * 0.975)],
+      values[Math.floor((values.length - 1) * tail)],
+      values[Math.ceil((values.length - 1) * (1 - tail))],
     ];
   };
   return {
@@ -54,6 +61,8 @@ export function pairedStatistics(pairs, { resamples = 5000, seed = 731 } = {}) {
     meanMargin95: interval(sampledMargins),
     gameWinRate: mean(wins),
     gameWinRate95: interval(sampledWins),
+    meanMarginInterval: interval(sampledMargins, confidence),
+    gameWinRateInterval: interval(sampledWins, confidence),
     gameWins: pairs.flat().filter((x) => x > 0).length,
     gameTies: pairs.flat().filter((x) => x === 0).length,
     gameLosses: pairs.flat().filter((x) => x < 0).length,
@@ -65,6 +74,7 @@ export function pairedStatistics(pairs, { resamples = 5000, seed = 731 } = {}) {
       resamples,
       seed,
       method: 'percentile',
+      confidence,
     },
   };
 }

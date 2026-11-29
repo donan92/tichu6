@@ -7,29 +7,34 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 17:00 KST):** initial neural data/fit/parity
+- **Latest continuation (Nov 29, about 17:25 KST):** both compact-wide retry and
+  initial neural full-match development finished successfully. Public aggregate
+  results and retrospective are in `research/day-program/DEVELOPMENT_RESULTS.md`.
+  Best eligible compact development candidate is repaired seed 202611292/gen16:
+  team 58.89%, mixed 54.69%. These are selected DEVELOPMENT estimates, not final
+  confirmation. Neural thresholds vary sharply; zero-threshold seed 202611294
+  reached only 36.72% team wins. Neural gains over the compact reference remain
+  uncertain on the initial small population. No production bot changed.
+- Initial neural data/fit/parity
   pipeline completed, session 83265 exited 0. Two MPS seeds overfit after epoch 8;
   `NEURAL_PILOT_RESULTS.md` and JSON record all snapshots, not just the favorable
   ones. Validation contained 1,024 games / 5,665 choices / 20,137 action branches.
   All eight JS exports passed 128-row float64 parity. No model was promoted.
-- **Currently live / queued (supersedes older process bullets below):**
-  - Compact wide evaluation retry: session **91583**, supervisor **82378**, actor
-    bridge **82380**, 14 actors; `compact-wide-retry/`, log with same stem,
-    `runtime-scale/`. Original session 74966 exited 1 at its 600-second batch
-    limit, with no completed aggregate; original files preserved. Retry uses
-    exact same candidates/decks/counts in durable single-model batches.
-  - Initial neural full-match development: session **20186**, supervisor **80303**,
-    bridge **80305**, **2 actors**,
-    `neural-development/` and `.log`, `runtime-fast-neural-development/`.
-    Six early network/threshold combinations plus fixed compact reference.
-    Do not interpret partial favorable team results as confirmed improvement;
-    seed/threshold differences are substantial and mixed results are pending.
+- **Currently live (supersedes older process bullets below):**
+  - Broader neural development: session **85444**, supervisor **89690**, actor
+    bridge **89694**, **2 actors**, `neural-wide/`, `neural-wide.log`, immutable
+    `runtime-neural-wide/` (40 hashed files). `NEURAL_WIDE.md` freezes six policies,
+    512 team / 256 mixed pairs each on new development decks. Durable 128-pair
+    chunks retain absolute deck IDs; do not adapt counts after partial outcomes.
+  - Compact retry session **91583** and initial neural session **20186** exited 0;
+    their complete outputs are preserved. Do not restart these completed studies.
   - Larger-data pipeline: session **12161**, supervisor **85128**,
-    `neural-scale/status.json`, `.log`, `runtime-scale-validated/`. It is queued
-    behind compact supervisor 82378: checks actual PID termination AND complete
-    dependency status before acquiring its 14 CPU actors. Never launch a duplicate
-    just because no generation shard exists during this verified dependency wait.
-    `program.json` contains current handles; re-poll them before any restart.
+    `neural-scale/status.json`, `.log`, `runtime-scale-validated/`. Dependency wait
+    ended correctly; child **86647** is generating TRAIN with **14 actors**.
+    At 17:21 KST, 18,240 / 65,536 games, 100,298 choices, 356,465 branches and
+    49,752,905 moves were complete. Two live actor processes consumed ~15.5 CPU
+    cores together; system swap was zero. Useful CPU utilization, not artificial
+    RAM allocation, remains the resource target. `program.json` has live handles.
 - `NEURAL_SCALE.md` freezes 65,536 fresh TRAIN / 8,192 validation game groups,
   same features/objective/network/reference, new seeds, at most 16 epochs with
   snapshots 1/2/4/8/16. Pipeline generates, audits, trains on MPS and checks every
@@ -39,15 +44,19 @@
   current dedup entries and all gameplay/public observation state. Transition,
   full-match trace and counterfactual-row/outcome parity passed; alternating-order
   benchmark measured **2.31× speedup**. Production engine/history unchanged.
-- Current checks: **303 unit + 113 UI**, **226 Python (5 optional skips)**,
-  check/typecheck, format, build, Ruff/format passed. Actual MPS cached learning
-  and all exports separately verified. Main 8439dbf Verify and Python CI passed.
-- **Next:** verify three live handles/queued transition, review complete wide
-  compact and neural full-match DEVELOPMENT results, then monitor the larger-data
-  stage. Investigate full-action/recursive-policy distribution shift if neural
-  restricted-choice scores fail to predict match performance. Keep frozen early
-  candidates and independent final data; final confirmation and actual production
-  release remain required at the end of the day. Do not mark this goal complete.
+- Current checks: **305 unit + 113 UI**, plus the newly added candidate-seat
+  rotation test passed in the targeted five-test suite; **226 Python (5 optional
+  skips)**, check/typecheck, repository format, build and Ruff/format passed.
+  Actual MPS cached learning and all exports were separately
+  verified. Main 9ade970 Verify and Python CI both passed.
+- `FINAL_CONFIRMATION.md` preregisters unopened final comparisons, both mixed
+  teammate configurations, legacy regression, direct finalists and 97.5% intervals.
+  Added tested absolute pair offsets and configurable interval confidence; final
+  execution/adoption driver and production integration remain to be completed.
+- **Next:** poll sessions 85444 and 12161; review complete broader neural evidence
+  and expanded-data fit before selecting the next development experiment. Keep
+  frozen early candidates and independent final data. Final confirmation and actual
+  production release remain due at the end of the day. Do not mark goal complete.
 - Window: Nov 29 15:46:55 → Nov 30 15:46:55 KST (UTC 06:46:55). Reserve final
   three hours for confirmation/integration/release. `research/day-program/PLAN.md`
   records the complete scope, resource limits, neural plus compact-policy tracks,

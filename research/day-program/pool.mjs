@@ -43,7 +43,10 @@ export class ActorPool {
           rows.sort((a, b) => a.pair - b.pair);
           assert.deepEqual(
             rows.map((row) => row.pair),
-            Array.from({ length: pending.pairs }, (_, i) => i),
+            Array.from(
+              { length: pending.pairs },
+              (_, i) => pending.pairStart + i,
+            ),
           );
         }
         this.pending = null;
@@ -66,6 +69,7 @@ export class ActorPool {
     scenario = 'team',
     opponent,
     fastHistory = false,
+    pairStart = 0,
   }) {
     if (this.broken) throw this.broken;
     assert.equal(this.pending, null, 'One batch per pool at a time');
@@ -73,12 +77,17 @@ export class ActorPool {
       Array.isArray(models) && models.length >= 1 && models.length <= 64,
     );
     assert.ok(Number.isInteger(pairs) && pairs >= 1 && pairs <= 4096);
+    assert.ok(
+      Number.isSafeInteger(pairStart) &&
+        pairStart >= 0 &&
+        Number.isSafeInteger(pairStart + pairs),
+    );
     const tasks = models.flatMap((parameters, model) =>
       Array.from({ length: Math.ceil(pairs / 8) }, (_, chunk) => ({
         namespace,
         parameters,
         model,
-        start: chunk * 8,
+        start: pairStart + chunk * 8,
         count: Math.min(8, pairs - chunk * 8),
         mode,
         scenario,
@@ -94,6 +103,7 @@ export class ActorPool {
         received: new Set(),
         results: models.map(() => []),
         pairs,
+        pairStart,
         started: performance.now(),
         actorMs: 0,
         peakRss: 0,

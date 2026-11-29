@@ -28,6 +28,7 @@ const paths = [
   'research/day-program/archive-benchmark.mjs',
   'research/day-program/NEURAL_DEVELOPMENT.md',
   'research/day-program/NEURAL_SCALE.md',
+  'research/day-program/NEURAL_WIDE.md',
   'research/day-program/COMPACT_VALIDATION.md',
   'research/day-program/compact-pilot-results.json',
   'research/day-program/choice-data.mjs',
@@ -40,6 +41,7 @@ const paths = [
   'research/torch/validate_day_compact.py',
   'research/torch/validate_day_neural.py',
   'research/torch/day_scale_pipeline.py',
+  'research/torch/validate_day_neural_wide.py',
   'research/torch/pyproject.toml',
   'research/torch/uv.lock',
 ];

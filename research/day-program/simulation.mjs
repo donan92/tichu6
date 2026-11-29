@@ -25,7 +25,7 @@ export function simulatePair({
   assert.ok(typeof namespace === 'string' && namespace.length <= 200);
   assert.ok(Number.isSafeInteger(pair) && pair >= 0);
   assert.ok(['round', 'match'].includes(mode));
-  assert.ok(['team', 'mixed'].includes(scenario));
+  assert.ok(['team', 'mixed', 'duo'].includes(scenario));
   const chooser = actionForCandidate ? null : createChooser(parameters),
     results = [];
   const step = fastHistory ? simulationAct : act;
@@ -52,7 +52,10 @@ export function simulatePair({
                 : state.turn;
         const candidate =
           team(seat) === candidateTeam &&
-          (scenario === 'team' || seat === candidateTeam + 2 * (pair % 3));
+          (scenario === 'team' ||
+            (scenario === 'mixed'
+              ? seat === candidateTeam + 2 * (pair % 3)
+              : seat !== candidateTeam + 2 * (pair % 3)));
         const action =
           candidate && actionForCandidate
             ? actionForCandidate(state, seat)

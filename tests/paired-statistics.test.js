@@ -37,3 +37,21 @@ test('paired statistics are deterministic and reject nonfinite or unpaired data'
   ])
     assert.throws(() => pairedStatistics(invalid));
 });
+
+test('registered wider confidence intervals retain legacy 95-percent fields', () => {
+  const pairs = Array.from({ length: 40 }, (_, i) => [
+    i * 13 - 170,
+    i * 7 - 145,
+  ]);
+  const usual = pairedStatistics(pairs),
+    adjusted = pairedStatistics(pairs, { confidence: 0.975 });
+  assert.deepEqual(usual.meanMargin95, adjusted.meanMargin95);
+  assert.deepEqual(usual.gameWinRate95, adjusted.gameWinRate95);
+  assert.ok(adjusted.meanMarginInterval[0] <= usual.meanMargin95[0]);
+  assert.ok(adjusted.meanMarginInterval[1] >= usual.meanMargin95[1]);
+  assert.ok(adjusted.gameWinRateInterval[0] <= usual.gameWinRate95[0]);
+  assert.ok(adjusted.gameWinRateInterval[1] >= usual.gameWinRate95[1]);
+  assert.equal(adjusted.bootstrap.confidence, 0.975);
+  for (const confidence of [NaN, 0.4, 1])
+    assert.throws(() => pairedStatistics(pairs, { confidence }));
+});
