@@ -6,7 +6,7 @@
 - Deal 10 initial cards for Large Tichu (라지 티츄, ±200), then 8 more; Small Tichu (스몰 티츄, ±100) before first play. Fill empty seats with server bots on start, balance human/bot counts between teams (difference at most one) and randomize seats once per match, preserve teams across rounds and identity-based reconnects. Bots do not consume connected-identity capacity.
 - Vue 3 + TypeScript + Vite frontend on Cloudflare Pages; authoritative Workers + SQLite Durable Objects backend. No PeerJS or browser-host authority.
 - Public lounge: at most 100 connected identities including players and spectators; at most twenty rooms. Random required room titles; nicknames one to eight ASCII letters (A-Z/a-z) or digits (0-9), case preserved; reject whitespace and other characters.
-- Spectators see public state only. Never send them private hands, exchange choices/receipts, identity hashes or reconnection credentials. Players must not receive opponents’ hands.
+- Spectators may see each player’s dealt hand (only the first 10 cards during Large Tichu). Keep exchange choices/receipts, identity hashes and reconnection credentials private; players must not receive opponents’ hands.
 - Preserve reconnect and offline-player behavior. Do not require the creating browser to stay online.
 
 ## Resume work
@@ -27,6 +27,9 @@
 
 ## Workflow
 
+- Use trunk-based development: `main` is the canonical integration branch for all source code, research code and documentation. Commit and push validated checkpoints to `main`; do not leave completed work only on long-lived feature or research branches. Temporary isolated worktrees may be used for safe integration, then return the primary checkout to `main`.
+- A requested checkpoint is not automatically a release. Use the existing `[CF-Pages-Skip]` commit convention when preserving work without a production deployment; release and version-note checks still apply when shipping.
+
 - Use Vue single-file components with `<script setup lang="ts">`, strict TypeScript, Pinia for shared session state, and Vite. Keep components focused; no HTML string rendering or `v-html`.
 - Reuse the tested JavaScript engine `src/game.js` on both server and practice client. Maintain its TypeScript declarations alongside protocol types when changing its contract. The active backend uses Hono + strict TypeScript with services and a thin Durable Object adapter. Generate Cloudflare types with `npm run types:server`; `npm run typecheck:server` must pass. The shared engine and isolated legacy GameRoom remain JavaScript with declaration boundaries; do not claim their implementations are TypeScript-checked.
 - JavaScript output targets ES2026 in Vite (development and production). TypeScript 6 currently lacks an ES2026 target, so use ESNext for type checking only; switch when the stable compiler supports ES2026. CSS targets are configured separately.
@@ -41,6 +44,7 @@
 - Keep JavaScript and Python libraries on the latest stable releases, including major versions. Do not use prereleases or floating CDN/latest URLs in production.
 - Dependabot checks npm and GitHub Actions daily and opens update PRs. Commit manifest and lockfile updates together; require tests, syntax checks, build, and applicable Worker integration checks before merging. Failed upgrades must be repaired, not silently ignored or pinned indefinitely.
 - Python performance-analysis dependencies are managed in `scripts/performance/pyproject.toml` and `uv.lock`. Update both together; CI checks Ruff, syntax and graph generation, and Dependabot checks uv daily. Keep virtual environments and raw heaps out of Git.
+- Python training dependencies live in `research/torch/pyproject.toml` and `uv.lock`. Update them together; require Ruff, syntax and pytest checks plus applicable GPU/actor smoke tests. The matching uv Dependabot entry checks daily. Keep virtual environments and research outputs out of Git.
 - Automated update PRs are not automatic production releases. Do not claim updates are active until the configuration is on the default branch.
 
 ## Internationalization and libraries

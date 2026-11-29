@@ -1,0 +1,300 @@
+{
+  "complete": true,
+  "reports": {
+    "original-latest-teacher": {
+      "pairs": 64,
+      "mean": -212.96875,
+      "interval95": [-229.767578125, -195.154296875],
+      "counts": {
+        "decisions": 11277,
+        "passes": 7890,
+        "finishAvailable": 128,
+        "missedFinish": 21,
+        "partnerControl": 2636,
+        "overcalledPartner": 425,
+        "bombAvailable": 1247,
+        "bombs": 140,
+        "bombSplit": 75,
+        "highKicker": 18,
+        "phoenixBelowAce": 5,
+        "playedCards": 5260,
+        "plays": 3387,
+        "qSquaredError": 284.34889501235614,
+        "qMean": -1355.1914255572483,
+        "qSpread": 505.9298851657659
+      },
+      "rates": {
+        "pass": 0.6996541633413141,
+        "missedFinish": 0.1640625,
+        "overcallPartner": 0.16122913505311076,
+        "bombSplitPerDecision": 0.006650704974727321,
+        "averageCardsPerPlay": 1.5529967522881607,
+        "firstOut": 0.0625,
+        "qMSE": 0.025214941474891915,
+        "qMean": -0.12017304474215201,
+        "qSpread": 0.04486387205513575
+      }
+    },
+    "original-latest-student": {
+      "pairs": 64,
+      "mean": -225.15625,
+      "interval95": [-241.330078125, -208.59375],
+      "counts": {
+        "decisions": 11190,
+        "passes": 7738,
+        "finishAvailable": 140,
+        "missedFinish": 50,
+        "partnerControl": 2742,
+        "overcalledPartner": 411,
+        "bombAvailable": 953,
+        "bombs": 130,
+        "bombSplit": 81,
+        "highKicker": 18,
+        "phoenixBelowAce": 2,
+        "playedCards": 5470,
+        "plays": 3452,
+        "qSquaredError": 548.3897701888903,
+        "qMean": -767.2200796175748,
+        "qSpread": 649.284577826038
+      },
+      "rates": {
+        "pass": 0.6915102770330652,
+        "missedFinish": 0.35714285714285715,
+        "overcallPartner": 0.14989059080962802,
+        "bombSplitPerDecision": 0.007238605898123324,
+        "averageCardsPerPlay": 1.5845886442641948,
+        "firstOut": 0.015625,
+        "qMSE": 0.04900712870320736,
+        "qMean": -0.06856300979602992,
+        "qSpread": 0.05802364413101323
+      }
+    },
+    "enhanced-latest-teacher": {
+      "pairs": 64,
+      "mean": -98.59375,
+      "interval95": [-116.095703125, -80.38867187500001],
+      "counts": {
+        "decisions": 10616,
+        "passes": 6880,
+        "finishAvailable": 246,
+        "missedFinish": 30,
+        "partnerControl": 2805,
+        "overcalledPartner": 121,
+        "bombAvailable": 687,
+        "bombs": 168,
+        "bombSplit": 49,
+        "highKicker": 12,
+        "phoenixBelowAce": 9,
+        "playedCards": 6226,
+        "plays": 3736,
+        "qSquaredError": 341.4325108830231,
+        "qMean": -420.29669637745246,
+        "qSpread": 639.5909100808203
+      },
+      "rates": {
+        "pass": 0.6480783722682742,
+        "missedFinish": 0.12195121951219512,
+        "overcallPartner": 0.043137254901960784,
+        "bombSplitPerDecision": 0.00461567445365486,
+        "averageCardsPerPlay": 1.6664882226980728,
+        "firstOut": 0.2109375,
+        "qMSE": 0.03216206771693887,
+        "qMean": -0.039590871927039605,
+        "qSpread": 0.06024782498877358
+      }
+    },
+    "enhanced-latest-student": {
+      "pairs": 64,
+      "mean": -46.015625,
+      "interval95": [-65.314453125, -27.26367187500001],
+      "counts": {
+        "decisions": 9635,
+        "passes": 6006,
+        "finishAvailable": 273,
+        "missedFinish": 3,
+        "partnerControl": 2591,
+        "overcalledPartner": 17,
+        "bombAvailable": 652,
+        "bombs": 177,
+        "bombSplit": 42,
+        "highKicker": 21,
+        "phoenixBelowAce": 3,
+        "playedCards": 6432,
+        "plays": 3629,
+        "qSquaredError": 198.89130529949736,
+        "qMean": -463.667058955878,
+        "qSpread": 702.9092367514968
+      },
+      "rates": {
+        "pass": 0.6233523611831863,
+        "missedFinish": 0.01098901098901099,
+        "overcallPartner": 0.006561173292165187,
+        "bombSplitPerDecision": 0.004359107420861443,
+        "averageCardsPerPlay": 1.7723890879030035,
+        "firstOut": 0.3203125,
+        "qMSE": 0.02064258487799661,
+        "qMean": -0.048123202797704,
+        "qSpread": 0.07295373500275006
+      }
+    },
+    "original-initial-teacher": {
+      "pairs": 64,
+      "mean": -54.453125,
+      "interval95": [-73.986328125, -34.453125],
+      "counts": {
+        "decisions": 9819,
+        "passes": 6044,
+        "finishAvailable": 306,
+        "missedFinish": 51,
+        "partnerControl": 2629,
+        "overcalledPartner": 0,
+        "bombAvailable": 589,
+        "bombs": 160,
+        "bombSplit": 59,
+        "highKicker": 45,
+        "phoenixBelowAce": 4,
+        "playedCards": 6350,
+        "plays": 3775,
+        "qSquaredError": 265.33796881631974,
+        "qMean": 112.93207752052695,
+        "qSpread": 610.7035662154667
+      },
+      "rates": {
+        "pass": 0.6155412974844688,
+        "missedFinish": 0.16666666666666666,
+        "overcallPartner": 0.0,
+        "bombSplitPerDecision": 0.00600875852938181,
+        "averageCardsPerPlay": 1.6821192052980132,
+        "firstOut": 0.28125,
+        "qMSE": 0.027022911581252647,
+        "qMean": 0.011501382780377527,
+        "qSpread": 0.062196106142730086
+      }
+    },
+    "original-initial-student": {
+      "pairs": 64,
+      "mean": -42.65625,
+      "interval95": [-62.349609375, -23.427734375000053],
+      "counts": {
+        "decisions": 9988,
+        "passes": 6194,
+        "finishAvailable": 345,
+        "missedFinish": 65,
+        "partnerControl": 2764,
+        "overcalledPartner": 0,
+        "bombAvailable": 496,
+        "bombs": 148,
+        "bombSplit": 66,
+        "highKicker": 25,
+        "phoenixBelowAce": 3,
+        "playedCards": 6526,
+        "plays": 3794,
+        "qSquaredError": 224.11423481490561,
+        "qMean": 27.31188904494047,
+        "qSpread": 573.0177848190069
+      },
+      "rates": {
+        "pass": 0.6201441730076092,
+        "missedFinish": 0.18840579710144928,
+        "overcallPartner": 0.0,
+        "bombSplitPerDecision": 0.006607929515418502,
+        "averageCardsPerPlay": 1.72008434370058,
+        "firstOut": 0.3203125,
+        "qMSE": 0.02243834950089163,
+        "qMean": 0.002734470268816627,
+        "qSpread": 0.05737062322977642
+      }
+    },
+    "enhanced-initial-teacher": {
+      "pairs": 64,
+      "mean": -52.734375,
+      "interval95": [-70.626953125, -33.671875],
+      "counts": {
+        "decisions": 9800,
+        "passes": 6077,
+        "finishAvailable": 314,
+        "missedFinish": 57,
+        "partnerControl": 2722,
+        "overcalledPartner": 0,
+        "bombAvailable": 647,
+        "bombs": 156,
+        "bombSplit": 62,
+        "highKicker": 25,
+        "phoenixBelowAce": 6,
+        "playedCards": 6383,
+        "plays": 3723,
+        "qSquaredError": 277.77035014586835,
+        "qMean": 122.42287849611603,
+        "qSpread": 606.8313289121725
+      },
+      "rates": {
+        "pass": 0.6201020408163266,
+        "missedFinish": 0.18152866242038215,
+        "overcallPartner": 0.0,
+        "bombSplitPerDecision": 0.006326530612244898,
+        "averageCardsPerPlay": 1.714477571850658,
+        "firstOut": 0.2890625,
+        "qMSE": 0.028343913280190647,
+        "qMean": 0.012492130458787349,
+        "qSpread": 0.06192156417471147
+      }
+    },
+    "enhanced-initial-student": {
+      "pairs": 64,
+      "mean": -48.4375,
+      "interval95": [-66.642578125, -30.0],
+      "counts": {
+        "decisions": 9795,
+        "passes": 6046,
+        "finishAvailable": 338,
+        "missedFinish": 67,
+        "partnerControl": 2684,
+        "overcalledPartner": 0,
+        "bombAvailable": 527,
+        "bombs": 153,
+        "bombSplit": 63,
+        "highKicker": 23,
+        "phoenixBelowAce": 8,
+        "playedCards": 6524,
+        "plays": 3749,
+        "qSquaredError": 245.99153317121514,
+        "qMean": 6.227353487163782,
+        "qSpread": 565.4062683470547
+      },
+      "rates": {
+        "pass": 0.6172537008677896,
+        "missedFinish": 0.19822485207100593,
+        "overcallPartner": 0.0,
+        "bombSplitPerDecision": 0.006431852986217458,
+        "averageCardsPerPlay": 1.7401973859695918,
+        "firstOut": 0.3046875,
+        "qMSE": 0.02511399011446811,
+        "qMean": 0.0006357686051213662,
+        "qSpread": 0.05772396818244561
+      }
+    }
+  },
+  "pairedLatestMinusInitial": {
+    "original-teacher": {
+      "pairs": 64,
+      "mean": -158.515625,
+      "interval95": [-184.21875, -133.515625]
+    },
+    "original-student": {
+      "pairs": 64,
+      "mean": -182.5,
+      "interval95": [-207.818359375, -158.35156250000006]
+    },
+    "enhanced-teacher": {
+      "pairs": 64,
+      "mean": -45.859375,
+      "interval95": [-71.95703125, -21.640625]
+    },
+    "enhanced-student": {
+      "pairs": 64,
+      "mean": 2.421875,
+      "interval95": [-21.798828125, 25.859375]
+    }
+  },
+  "note": "Fresh diagnostic games, not sealed promotion tests. Counters describe behavior, not full causal attribution."
+}

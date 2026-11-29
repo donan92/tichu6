@@ -19,6 +19,7 @@ export class GameExecutor {
         id: string;
         revision: number;
         policy: string;
+        allowDeclarations: boolean;
         action: Promise<GameAction>;
       }
     >
@@ -55,7 +56,12 @@ export class GameExecutor {
       ? (await this.request(id, { operation: 'start', state })).state
       : startRound(state);
   }
-  async bot(id: string, state: RoundState, seat: number) {
+  async bot(
+    id: string,
+    state: RoundState,
+    seat: number,
+    { allowDeclarations = true }: { allowDeclarations?: boolean } = {},
+  ) {
     let seats = this.decisions.get(state);
     if (!seats) {
       seats = new Map();
@@ -65,18 +71,23 @@ export class GameExecutor {
     if (
       cached?.id === id &&
       cached.revision === state.revision &&
-      cached.policy === BOT_POLICY_VERSION
+      cached.policy === BOT_POLICY_VERSION &&
+      cached.allowDeclarations === allowDeclarations
     )
       return cached.action;
     const entry = {
       id,
       revision: state.revision,
       policy: BOT_POLICY_VERSION,
+      allowDeclarations,
       action: this.engines
-        ? this.request(id, { operation: 'bot', state, seat }).then(
-            (result) => result.action,
-          )
-        : Promise.resolve(botAction(state, seat)),
+        ? this.request(id, {
+            operation: 'bot',
+            state,
+            seat,
+            allowDeclarations,
+          }).then((result) => result.action)
+        : Promise.resolve(botAction(state, seat, { allowDeclarations })),
     };
     seats.set(seat, entry);
     try {

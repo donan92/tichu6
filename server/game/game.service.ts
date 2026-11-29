@@ -308,7 +308,9 @@ export class GameService {
           eligible(seat) &&
           (s.phase !== 'play' || r.members[seat]?.bot || r.members[seat]?.idle)
         ) {
-          const action = await this.executor.bot(r.id, s, seat);
+          const action = await this.executor.bot(r.id, s, seat, {
+            allowDeclarations: Boolean(r.members[seat]?.bot),
+          });
           if (botDelay(s, action, now, 0) > 0) continue;
           r.state = await this.executor.act(r.id, s, seat, action);
           this.record(r, s, seat, action, 'bot');

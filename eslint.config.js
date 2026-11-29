@@ -11,6 +11,8 @@ export default [
       'node_modules/**',
       '**/.venv/**',
       '.wrangler/**',
+      '.research-private/**',
+      '**/__pycache__/**',
     ],
   },
   js.configs.recommended,

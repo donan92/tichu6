@@ -165,7 +165,7 @@ test('broadcast reuses directory calculation but preserves per-user membership a
     0,
   );
 });
-test('spectators never receive hands, cannot act or spoof a seat, and count globally', async () => {
+test('spectators see dealt hands, cannot act or spoof a seat, and count globally', async () => {
   const f = await setup();
   const users = await Promise.all(
     Array.from({ length: 7 }, (_, i) => user(f, i + 1)),
@@ -193,7 +193,10 @@ test('spectators never receive hands, cannot act or spoof a seat, and count glob
   const snapshot = last(users[6], 'state').value;
   assert.equal(snapshot.seat, -1);
   assert.deepEqual(snapshot.hand, []);
-  assert.equal('spectatorHands' in snapshot, false);
+  assert.deepEqual(
+    snapshot.spectatorHands.map((hand) => hand.length),
+    [10, 10, 10, 10, 10, 10],
+  );
   assert.equal('spectatorHands' in last(users[0], 'state').value, false);
   for (const key of ['hands', 'first', 'exchanges', 'members'])
     assert.equal(key in snapshot, false);
@@ -208,6 +211,28 @@ test('spectators never receive hands, cannot act or spoof a seat, and count glob
   assert.equal(last(users[6], 'error').code, 'error.spectator');
   assert.equal(f.hub.data.rooms[id].state.revision, 1);
   assert.equal(f.hub.data.rooms[id].state.ready[0], false);
+  const room = f.hub.data.rooms[id];
+  room.state.hands[0][0].privateMarker = 'must-not-leak';
+  for (const ws of users.slice(0, 6)) {
+    await msg(f.hub, ws, {
+      type: 'action',
+      revision: room.state.revision,
+      action: { type: 'grand', call: false },
+    });
+  }
+  const dealt = last(users[6], 'state').value;
+  assert.deepEqual(
+    dealt.spectatorHands.map((hand) => hand.length),
+    [18, 18, 18, 18, 18, 18],
+  );
+  assert.equal('exchangeReview' in dealt, false);
+  assert.equal(JSON.stringify(dealt).includes('must-not-leak'), false);
+  for (const ws of users.slice(0, 6)) {
+    const value = last(ws, 'state').value;
+    assert.equal(value.hand.length, 18);
+    assert.equal('spectatorHands' in value, false);
+    assert.equal(JSON.stringify(value.hand).includes('must-not-leak'), false);
+  }
 });
 test('leaving waiting room frees seat and deletes empty room without leaking identity', async () => {
   const f = await setup(),

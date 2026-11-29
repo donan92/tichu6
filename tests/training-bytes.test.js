@@ -131,18 +131,27 @@ test('frozen decisions survive failed persistence and cold repository restoratio
   assert.equal(trainingArchiveBytes(restored.training), oracle(pending));
 });
 
-// Deliberately independent, slow JSON oracle for the original eviction policy.
+// Deliberately independent JSON oracle: retain newest finished/pending pools.
 function referenceCap(archive) {
   while (
     Buffer.byteLength(JSON.stringify(archive)) > 80 * 1024 &&
     archive.sessions.length
   ) {
-    const session = archive.sessions[0];
-    if (archive.sessions.length > 1) archive.sessions.shift();
+    const complete = archive.sessions.filter((session) => session.outcome);
+    const pending = archive.sessions.filter((session) => !session.outcome);
+    const pool =
+      complete.length && pending.length
+        ? Buffer.byteLength(JSON.stringify({ sessions: pending })) > 40 * 1024
+          ? pending
+          : complete
+        : archive.sessions;
+    const session = pool[0];
+    if (pool.length > 1)
+      archive.sessions.splice(archive.sessions.indexOf(session), 1);
     else if (session.events.length) {
       session.events.shift();
       session.truncated = true;
-    } else archive.sessions.shift();
+    } else archive.sessions.splice(archive.sessions.indexOf(session), 1);
   }
   return archive;
 }
@@ -193,4 +202,44 @@ test('pruning removes an event even when false-to-true metadata alone reaches th
   );
   assert.deepEqual(archive, expected);
   assert.equal(archive.sessions[0].events.length, 1);
+});
+
+test('completed and pending pools preserve exact newest prefixes against the JSON oracle', () => {
+  const seed = record();
+  for (const completed of [
+    [true, false],
+    [false, true, false, true],
+    [true, true],
+    [false, false],
+  ]) {
+    const archive = {
+      sessions: completed.map((done, index) => ({
+        id: `round-${index}`,
+        createdAt: 1,
+        updatedAt: 1,
+        events: Array.from({ length: 120 + index * 7 }, (_, event) => ({
+          ...seed,
+          recordId: `${index}-${event}`,
+        })),
+        ...(done ? { outcome: structuredClone(outcome) } : {}),
+      })),
+    };
+    const expected = referenceCap(structuredClone(archive));
+    const actual = loadTrainingArchive(archive, 1);
+    assert.deepEqual(actual, expected);
+    assert.equal(trainingArchiveBytes(actual), oracle(actual));
+    assert.ok(trainingArchiveBytes(actual) <= 80 * 1024);
+    if (completed.includes(true) && completed.includes(false)) {
+      assert.ok(
+        actual.sessions.some(
+          (session) => session.outcome && session.events.length,
+        ),
+      );
+      assert.ok(
+        actual.sessions.some(
+          (session) => !session.outcome && session.events.length,
+        ),
+      );
+    }
+  }
 });

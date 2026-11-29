@@ -926,6 +926,58 @@ describe('Vue interaction regressions', () => {
     });
     expect(wrapper.find('[role="status"]').exists()).toBe(false);
   });
+  it('shows dealt spectator hands as static cards across deal and finish updates', async () => {
+    const game = round();
+    game.spectator = true;
+    game.seat = -1;
+    game.hand = [];
+    const hands = Array.from({ length: 6 }, (_, seat) =>
+      Array.from({ length: 18 }, (_, index) => ({
+        id: `spectator-${seat}-${index}`,
+        rank: 2 + (index % 13),
+        suit: (seat + Math.floor(index / 13)) % 4,
+      })),
+    );
+    game.spectatorHands = hands.map((hand) => hand.slice(0, 10));
+    const wrapper = mount(GameView, {
+      props: { game },
+      global: { plugins: plugins() },
+    });
+    wrappers.push(wrapper);
+    const panels = () => wrapper.findAll('.spectator-hands .hand-panel');
+    expect(panels()).toHaveLength(6);
+    expect(wrapper.findAll('.spectator-hands .card')).toHaveLength(60);
+    expect(wrapper.findAll('.spectator-hands button')).toHaveLength(0);
+    expect(wrapper.findComponent(HandCards).exists()).toBe(false);
+    expect(wrapper.findComponent(GameControls).findAll('button')).toHaveLength(
+      0,
+    );
+    panels().forEach((panel, seat) => {
+      expect(panel.get('h3').text()).toContain(game.names[seat]);
+      expect(panel.findAll('.card')).toHaveLength(10);
+    });
+
+    await wrapper.setProps({
+      game: { ...game, phase: 'play', spectatorHands: hands },
+    });
+    expect(wrapper.findAll('.spectator-hands .card')).toHaveLength(108);
+    await wrapper.setProps({
+      game: {
+        ...game,
+        phase: 'play',
+        spectatorHands: hands.map((hand, seat) => (seat === 2 ? [] : hand)),
+      },
+    });
+    expect(panels()[2].text()).toContain(i18next.t('play.spectatorFinished'));
+    expect(wrapper.findAll('.spectator-hands button')).toHaveLength(0);
+
+    // Receiving the same fields must never render opponents' cards for a player.
+    await wrapper.setProps({
+      game: { ...game, spectator: false, seat: 0, hand: hands[0] },
+    });
+    expect(wrapper.find('.spectator-hands').exists()).toBe(false);
+    expect(wrapper.findComponent(HandCards).props('hand')).toEqual(hands[0]);
+  });
   it('offers no action buttons or private cards to spectators', () => {
     const game = round();
     game.spectator = true;

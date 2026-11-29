@@ -333,7 +333,7 @@ test('tichu allowed after passing but not after playing, no double declaration',
   assert.throws(() => act(s, 1, { type: 'tichu' }));
   assert.throws(() => act(s, 0, { type: 'tichu' }));
 });
-test('deterministic full rounds finish, conserve cards and award 200 or triple 300', () => {
+test('deterministic full rounds conserve cards and award card points plus declarations', () => {
   for (let seed = 1; seed <= 20; seed++) {
     let x = seed;
     const cards = [...all];
@@ -359,7 +359,13 @@ test('deterministic full rounds finish, conserve cards and award 200 or triple 3
       assert.equal(new Set(physical.map((c) => c.id)).size, 108);
     }
     assert.ok(steps < 2000);
-    assert.ok([200, 300].includes(s.scores[0] + s.scores[1]));
+    const declarationPoints = s.callResults.reduce(
+      (sum, result) => sum + result.delta,
+      0,
+    );
+    assert.ok(
+      [200, 300].includes(s.scores[0] + s.scores[1] - declarationPoints),
+    );
   }
 });
 test('1000 point target requires unequal scores', () => {

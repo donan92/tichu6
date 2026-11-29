@@ -18,3 +18,9 @@ updates:
       interval: daily
       timezone: Asia/Seoul
     versioning-strategy: increase
+  - package-ecosystem: uv
+    directory: /research/torch
+    schedule:
+      interval: daily
+      timezone: Asia/Seoul
+    open-pull-requests-limit: 5

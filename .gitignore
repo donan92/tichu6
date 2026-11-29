@@ -15,5 +15,11 @@ worker-configuration.d.ts
 training-export*.json
 training-dataset/
 
+# Private research inputs, credentials and long-running experiment artifacts.
+.research-private/
+
+# Local Python research environments and caches
 .venv/
 __pycache__/
+.pytest_cache/
+.ruff_cache/

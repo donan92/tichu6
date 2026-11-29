@@ -3,14 +3,28 @@ import {
   currentTrickStarter,
   exchangeReview,
   points,
-  view,
   visibleHistory,
   visibleLog,
 } from '../../src/game.js';
-import type { GameView } from '../../src/types';
+import type { Card, GameView } from '../../src/types';
 import type { GameState, Room } from '../types.ts';
 import type { RoomRepository } from '../persistence/room.repository.ts';
 import type { Connections } from '../transport/connections.ts';
+
+// An authorized hand projection must not inherit future private card metadata.
+// Reading just the dealt cards also avoids rebuilding six complete public views.
+function dealtHand(state: GameState, seat: number): Card[] {
+  const cards =
+    state.phase === 'grand'
+      ? state.hands[seat].filter((card) => state.first[seat].includes(card.id))
+      : state.hands[seat];
+  return cards.map(({ id, rank, suit, special }) => ({
+    id,
+    rank,
+    suit,
+    ...(special ? { special } : {}),
+  }));
+}
 
 // Explicit allowlist: adding a private engine/storage field cannot expose it.
 export function publicView(s: GameState): GameView {
@@ -106,12 +120,13 @@ export class Snapshots {
     const seat = watch ? -1 : r.members.findIndex((m) => m?.hash === hash);
     const snapshot = publicView(r.state);
     snapshot.names = r.members.map((m, i) => (m ? r.state.names[i] : ''));
+    const state = r.state;
+    if (watch && state.phase !== 'lobby') {
+      snapshot.spectatorHands = state.hands.map((_, i) => dealtHand(state, i));
+    }
     if (seat >= 0) {
       snapshot.seat = seat;
-      snapshot.hand =
-        r.state.phase === 'lobby'
-          ? r.state.hands[seat]
-          : view(r.state, seat).hand;
+      snapshot.hand = dealtHand(state, seat);
       snapshot.exchangeReview = exchangeReview(r.state, seat);
     }
     const manual = r.state.phase === 'lobby' && r.teamMode === 'manual';

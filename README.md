@@ -6,6 +6,8 @@ Vue 3·TypeScript·Pinia 화면과 Vite 정적 빌드는 Cloudflare Pages, 게�
 
 시작 화면과 공개 대기실의 **봇 5명과 연습하기** 버튼으로 혼자 연습할 수 있습니다. 다른 다섯 좌석은 봇이 자동으로 플레이합니다.
 
+우측 상단 스피커 버튼에서 배경음·효과음을 각각 켜거나 끄고 음량을 조절합니다. 대기실은 정박 재즈 신스, 게임 중에는 고음을 줄인 반주가 재생됩니다. 첫 화면 조작 후 소리가 시작되며 다른 탭으로 이동하면 멈춥니다. 설정은 기기에 저장됩니다. 구현과 검증 범위는 [사운드 문서](docs/AUDIO.md)를 참고하세요.
+
 작은 화면에서는 손패 18장을 6열×3줄로 표시합니다. 카드 선택은 테두리와 순서 표시로 확인하며, 가로로 스크롤하거나 겹친 카드를 펼칠 필요가 없습니다. 카드 그림 원본·스프라이트와 재생성 방법은 [에셋 문서](src/assets/cards/README.md)에 있습니다.
 
 우측 상단 스피커 버튼에서 배경음·효과음을 각각 켜거나 끄고 음량을 조절합니다. 대기실은 정박 재즈 신스, 게임 중에는 고음을 줄인 반주가 재생됩니다. 첫 화면 조작 후 소리가 시작되며 다른 탭으로 이동하면 멈춥니다. 설정은 기기에 저장됩니다. 구현과 검증 범위는 [사운드 문서](docs/AUDIO.md)를 참고하세요.
@@ -13,7 +15,7 @@ Vue 3·TypeScript·Pinia 화면과 Vite 정적 빌드는 Cloudflare Pages, 게�
 ## 참가와 복구
 
 - 초대 코드 없이 공개 대기실에서 방을 선택합니다. 전체 접속자는 플레이어·관전자를 합쳐 최대 100명, 방은 최대 20개, 플레이어는 방마다 6명입니다.
-- 방 제목은 자동 생성하고 닉네임은 영문 대소문자·숫자만 사용해 1~8자로 지정합니다 (공백·한글·특수문자 불가). 닉네임은 대소문자 구분 없이 중복을 금지하며, 접속이 끊겨도 방에 남아 있는 사람의 이름은 보호합니다. 관전자는 공개된 카드·점수·차례·남은 장수만 볼 수 있습니다. 손패·교환 선택·교환 내역·인증 정보는 서버에서 전송하지 않습니다.
+- 방 제목은 자동 생성하고 닉네임은 영문 대소문자·숫자만 사용해 1~8자로 지정합니다 (공백·한글·특수문자 불가). 닉네임은 대소문자 구분 없이 중복을 금지하며, 접속이 끊겨도 방에 남아 있는 사람의 이름은 보호합니다. 관전자는 각 플레이어의 현재 손패·공개 카드·점수·차례를 볼 수 있습니다. 라지 티츄 단계에는 첫 10장만 공개하며, 교환 선택·교환 내역·인증 정보는 공개하지 않습니다.
 - 참가 키는 브라우저 localStorage에 저장하고 서버에는 SHA-256 해시만 보관합니다. 초대 링크에 참가 키를 넣지 않습니다.
 - 새로고침은 자동 복구합니다. 기존 방 정보가 없는 재접속도 서버가 참여 중인 방으로 복구합니다. 진행 중인 게임이 있으면 다른 방 입장·관전·생성을 할 수 없으며, 먼저 게임을 포기해야 합니다.
 - 같은 브라우저의 다른 탭으로 복귀하면 기존 연결을 교체합니다. 여러 명 테스트는 별도 브라우저 프로필을 사용하세요.
@@ -126,6 +128,14 @@ or stopping opponents with at most two cards. Mandatory wishes and immediate
 finishes take precedence; a hand consisting only of a bomb can finish on lead.
 These are heuristics using the bot's own cards, received exchange cards and public
 state, not a measured win-rate guarantee or access to other players' hidden hands.
+
+Bots can declare Large Tichu from their first ten visible cards and Small Tichu
+after exchange, before their first play. The declaration helper evaluates a
+disjoint hand plan and control-card strength; it also recognizes an immediately
+playable whole hand. These are provisional strategy estimates, not learned win
+probabilities. Existing declarations and a decided first finisher prevent new
+wagers. Real bot seats can declare; human timeout, idle and disconnected-seat
+takeovers never create voluntary declarations. Saved calls survive reconnects.
 
 게임 플레이는 반시계 방향으로 진행합니다. 내 다음 좌석은 테이블 오른쪽에 표시되며, 관전자에게도 같은 방향으로 표시됩니다.
 

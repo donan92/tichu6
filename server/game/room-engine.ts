@@ -5,7 +5,7 @@ import {
   startRound,
   BOT_POLICY_VERSION,
 } from '../../src/game.js';
-import { errorEvent } from '../../src/messages.js';
+import { AppError, errorEvent } from '../../src/messages.js';
 import type { GameAction, RoundState } from '../../src/types';
 import type { GameState } from '../types.ts';
 
@@ -40,16 +40,24 @@ export class RoomEngine {
         state: GameState;
         seat: number;
         action: GameAction;
+        allowDeclarations?: boolean;
       };
       try {
         input = JSON.parse(raw);
         if (input.operation === 'bot') {
+          if (
+            input.allowDeclarations !== undefined &&
+            typeof input.allowDeclarations !== 'boolean'
+          )
+            throw new AppError('error.invalidRequest');
           const decisionKey = `${BOT_POLICY_VERSION}:${key}`;
           if (this.decision?.key !== decisionKey) {
             this.decision = {
               key: decisionKey,
               value: {
-                action: botAction(input.state as RoundState, input.seat),
+                action: botAction(input.state as RoundState, input.seat, {
+                  allowDeclarations: input.allowDeclarations ?? true,
+                }),
               },
             };
           }

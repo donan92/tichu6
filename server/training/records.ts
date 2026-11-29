@@ -616,28 +616,80 @@ export function appendTrainingDecision(
 
 function enforceByteCap(archive: TrainingArchive) {
   let bytes = trainingArchiveBytes(archive);
-  while (bytes > TRAINING_MAX_BYTES && archive.sessions.length > 1) {
-    const session = archive.sessions.shift()!;
-    bytes -= trainingSessionBytes(session) + 1;
+  if (bytes <= TRAINING_MAX_BYTES) return;
+  const metadataBytes = trainingArchiveBytes({ ...archive, sessions: [] });
+  const entries = archive.sessions.map((session) => ({
+    session,
+    bytes: trainingSessionBytes(session),
+    removedEvents: 0,
+    discarded: false,
+  }));
+  const pools = [true, false].map((completed) => {
+    const members = entries.filter(
+      (entry) => Boolean(entry.session.outcome) === completed,
+    );
+    return {
+      entries: members,
+      first: 0,
+      bytes:
+        metadataBytes +
+        members.reduce((sum, entry) => sum + entry.bytes, 0) +
+        Math.max(0, members.length - 1),
+    };
+  });
+  const [completed, pending] = pools;
+  let count = entries.length;
+  while (bytes > TRAINING_MAX_BYTES && count) {
+    const completedCount = completed.entries.length - completed.first;
+    const pendingCount = pending.entries.length - pending.first;
+    // Reserve room for both the newest finished round and an in-progress one.
+    // A pool's exact JSON size determines which side gives up its oldest data.
+    const pool =
+      completedCount && pendingCount
+        ? pending.bytes > TRAINING_MAX_BYTES / 2
+          ? pending
+          : completed
+        : completedCount
+          ? completed
+          : pending;
+    const poolCount = pool.entries.length - pool.first;
+    const entry = pool.entries[pool.first];
+    const session = entry.session;
+    const eventsLeft = session.events.length - entry.removedEvents;
+    if (poolCount > 1 || !eventsLeft) {
+      bytes -= entry.bytes + Number(count > 1);
+      pool.bytes -= entry.bytes + Number(poolCount > 1);
+      entry.discarded = true;
+      pool.first++;
+      count--;
+      continue;
+    }
+    if (session.truncated !== true) {
+      const before = trainingSessionMetadataBytes(session);
+      session.truncated = true;
+      const delta = trainingSessionMetadataBytes(session) - before;
+      bytes += delta;
+      pool.bytes += delta;
+      entry.bytes += delta;
+    }
+    const removed =
+      trainingEventBytes(session.events[entry.removedEvents]) +
+      Number(eventsLeft > 1);
+    bytes -= removed;
+    pool.bytes -= removed;
+    entry.bytes -= removed;
+    entry.removedEvents++;
   }
-  if (bytes <= TRAINING_MAX_BYTES || !archive.sessions.length) return;
-  const session = archive.sessions[0];
-  if (session.events.length) {
-    const metadataBefore = trainingSessionMetadataBytes(session);
-    session.truncated = true;
-    bytes += trainingSessionMetadataBytes(session) - metadataBefore;
-    // Count the exact prefix once. Re-summing the remaining session and shifting
-    // its array for every removed event makes oversized restores quadratic.
-    let removed = 0;
-    do {
-      bytes -= trainingEventBytes(session.events[removed]);
-      if (session.events.length - removed > 1) bytes--;
-      removed++;
-    } while (bytes > TRAINING_MAX_BYTES && removed < session.events.length);
-    session.events.splice(0, removed);
+  // Each event is counted once and each surviving array is spliced once. Keep
+  // the archive array identity and order without repeated shifts or rescans.
+  let retained = 0;
+  for (const entry of entries) {
+    if (entry.discarded) continue;
+    if (entry.removedEvents)
+      entry.session.events.splice(0, entry.removedEvents);
+    archive.sessions[retained++] = entry.session;
   }
-  // Preserve the original empty-session behavior, including oversized metadata.
-  if (bytes > TRAINING_MAX_BYTES) archive.sessions.shift();
+  archive.sessions.length = retained;
 }
 
 export function finalizeTrainingSession(

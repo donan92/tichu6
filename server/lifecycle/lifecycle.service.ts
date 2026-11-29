@@ -153,7 +153,14 @@ export class LifecycleService {
         ) {
           at = Math.min(
             at,
-            now + botDelay(s, await this.executor.bot(r.id, s, i), now),
+            now +
+              botDelay(
+                s,
+                await this.executor.bot(r.id, s, i, {
+                  allowDeclarations: Boolean(m.bot),
+                }),
+                now,
+              ),
           );
         } else if (needs)
           at = Math.min(

@@ -2,7 +2,7 @@
 import { computed, ref, watch, onBeforeUnmount } from 'vue';
 import { useText } from '../composables/useText';
 import { useSessionStore } from '../stores/session';
-import { LABEL, team } from '../game.js';
+import { LABEL, team, sortCards } from '../game.js';
 import type { RoundView } from '../types';
 import { combinationMessage, sortCombinationCards } from '../combinations';
 import ExchangeReview from '../components/ExchangeReview.vue';
@@ -246,12 +246,42 @@ const tableNote = computed(() =>
       <div class="controls hand-controls">
         <GameControls :game="game" :small-call-target="smallCallTarget" />
       </div>
-      <HandCards
-        :hand="game.hand"
-        :spectator="game.spectator"
-        :round-key="`${game.roomId ?? 'practice'}:${game.round}`"
-      />
-      <div ref="smallCallTarget" class="hand-secondary-actions" />
+      <template v-if="!game.spectator">
+        <HandCards
+          :hand="game.hand"
+          :round-key="`${game.roomId ?? 'practice'}:${game.round}`"
+        />
+        <div ref="smallCallTarget" class="hand-secondary-actions" />
+      </template>
+      <p v-else-if="!game.spectatorHands?.length" class="empty-hand">
+        {{ t('play.private') }}
+      </p>
+    </section>
+    <section
+      v-if="game.spectator && game.spectatorHands?.length"
+      class="spectator-hands"
+      :aria-label="t('play.spectatorView')"
+    >
+      <section
+        v-for="(hand, index) in game.spectatorHands"
+        :key="index"
+        class="hand-panel"
+      >
+        <h3>
+          {{ game.names[index] }} ·
+          {{ t('play.cardCount', { count: hand.length }) }}
+        </h3>
+        <div class="hand">
+          <PlayingCard
+            v-for="card in sortCards(hand)"
+            :key="card.id"
+            :card="card"
+          />
+          <p v-if="!hand.length" class="empty-hand">
+            {{ t('play.spectatorFinished') }}
+          </p>
+        </div>
+      </section>
     </section>
     <ExchangeReview
       v-if="!game.spectator && game.exchangeReview?.length"

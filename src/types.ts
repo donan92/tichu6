@@ -64,6 +64,7 @@ export interface PublicBase {
   inviteCode?: string;
   title?: RoomTitle;
   spectator?: boolean;
+  spectatorHands?: Card[][];
   leader?: number;
   isHost?: boolean;
   teamMode?: 'random' | 'manual';

@@ -1,5 +1,2798 @@
 # Project status / resume point
 
+## Trunk-based integration checkpoint — November 29
+
+- The user requires all development to use `main` as the canonical trunk.
+  Integrated checkpoint `d8440d2` and its research history with current main
+  `a935033` in an isolated worktree. AGENTS and CONTRIBUTING now record this
+  workflow; retain short-lived isolation only when needed for safe integration.
+- Preserve main's 100-identity/20-room limits, current mobile UI/audio recovery,
+  preparation/turn timing, corrected settlement, private rooms, per-room compute
+  isolation and byte-accounting optimizations. Merge the rule-based bot
+  declaration policy, authenticated spectator hand projection and completed-round
+  training-record retention. The learned experimental model remains research-only.
+- Declaration permission is carried through internal engine requests/cache keys;
+  human timeout/disconnect fallback cannot declare on the player's behalf.
+  Spectator projection exposes only dealt card fields (first ten during Large),
+  never exchange choices/receipts or credentials; players receive only their hand.
+  Byte-cap pruning retains completed/pending pools with linear removal and a
+  cached-size fast path. Added integration regressions cover these boundaries.
+- Node 26 validation passed: check, 281 unit + 113 UI tests, full format check,
+  build and exact-byte/pruning tests. Explicit-GC ownership test retained zero
+  states/sockets/engines after creating 300 each. Python Ruff/format/syntax,
+  locked dependency validation and 215 tests passed; five opt-in GPU tests skipped.
+- Real local Worker suites passed: capacity/authorization/reconnect/bots,
+  idle expiration, preparation/turn/Dragon/Dog flow and private-room access.
+  Initial flow/capacity runs were interrupted by source hot-reload/alarm
+  cancellation; both passed after freezing code and starting fresh Workers.
+  Local Workers were stopped. No production load or physical-device test.
+- This is a saved integration checkpoint, not a release: package version stays
+  0.8.51, use `[CF-Pages-Skip]`, and do not deploy the backend. Ignore rules still
+  exclude private datasets, weights, environments and generated outputs. Both
+  Python projects retain daily uv dependency updates. Closed studies stay frozen.
+
+## User-requested WIP checkpoint — November 29
+
+- Save the existing working tree on `feature/calc-offline`, including research
+  history and unfinished UI/audio/strategy changes, as a backup checkpoint.
+  This is not a main merge, version change, production release or renewed study.
+- Respect `.gitignore`: private research artifacts/model weights, environment
+  files, local dependencies, generated types/builds and caches stay local.
+  Read-only review found no credential/private-record candidates in the 50
+  changed/new files or 395 unique unpublished text blobs across 106 commits.
+- Validation passed: `npm run check`, 233 unit + 72 UI tests, `npm run build`,
+  `git diff --check`, and a real Worker integration run on isolated localhost
+  port 18959/storage covering capacity races, spectator/player isolation,
+  authorization, reconnect, bot fill, exchange and forfeit. Worker stopped.
+- The initial sandbox test run could not create its local Unix socket; the
+  complete test suite passed with local socket access. Repository-wide
+  `npm run format:check` failed with `Too many properties to enumerate`.
+  An explicit list of all 385 Git candidate files passed the same Prettier
+  check with existing ignore rules, without traversing private research outputs.
+- Resume from this branch's snapshot; reconcile with current main before any
+  release. Closed experiments remain frozen and the research model is not
+  connected to gameplay. The preceding research completion remains unchanged.
+
+## Structure TEST passed; research program closed — November 29 07:20 KST
+
+- Supervisor **73835 exited 0**. The registered invocation finished at
+  **05:34:40 KST**: all 16 stages passed, **329,728 worlds / 659,456 branches**,
+  109,027,506 accepted actions. Four MPS networks completed 2,048 updates.
+- Independent TEST of **1,536 hands** gained **+2.927246 own-team points per
+  hand**, 95% interval **[+1.777659, +4.084127]**, with **253 Small declarations**.
+  Structured selected epoch 32; raw selected epoch 0 (never declare). Absolute
+  and paired gates passed, but they are the same contrast against this zero
+  fallback. This is not full-game win-rate or production-policy superiority.
+- Independent read-only closure review verified four source phases, 47 fit files,
+  4,608 TEST evidence files, model/decision/statistics bindings, all 24 runtime
+  files, two dependencies and committed protocol. No discrepancy or new replay,
+  inference, bootstrap, training, application change or deployment.
+- See [final result and retrospective](../research/torch/STRUCTURE_FEATURE_RESULTS.md).
+  Validation MSE still rose late; program-wide repeated-comparison error was not
+  controlled. Fresh replication, actual declaration-policy comparison and mixed
+  callers/human teams remain future work. Preserve all closed artifacts.
+- No research jobs remain. The complete registered 12-hour launch window no
+  longer fits before the unchanged **November 29 16:47 KST** cutoff. Close the
+  current research program and automation 24; do not shorten limits, repeat TEST
+  or start another attempt merely to fill the remaining time. No deployment.
+
+## Structure validation data ready; models fitted — November 29 05:20 KST
+
+- TRAIN and both VALIDATION data audits passed. All **317,440 worlds /
+  634,880 paired branches** are ready: TRAIN 262,144; validation planning
+  49,152 and independent evaluation 6,144. Validation contains **768 distinct
+  own-hand contexts**; simulation worlds are not independent hand samples.
+- Verified-input sealing completed **05:19:47 KST**. Four 6,401-parameter MPS
+  models completed 32 epochs each / 2,048 total updates; fit stage ended
+  **05:20:25 KST**. Bounded independent review verified three input files and
+  all 47 fit artifacts. No replay, inference or statistical rerun was added.
+- Structured epoch 32 provisionally gained **+3.044434 own-team points per
+  hand**, validation interval **[+1.650391, +4.506897]**, 127/768 Small Tichu
+  calls. Selector chose structured 32 and raw 0. This is checkpoint-selection
+  validation, not final TEST or full-game improvement evidence.
+- Sole supervisor **73835** continues stage 10, independent model audit.
+  At this snapshot no model-audit completion, TEST context or failure exists.
+  Keep the frozen conditional TEST workflow and 13:33 KST invocation deadline,
+  within the original November 29 16:47 KST program cutoff. No deployment.
+
+## Structure trial TRAIN generated; audit active — November 29 03:22 KST
+
+- Sole supervisor **73835 remains running**. TRAIN generated **262,144 worlds /
+  524,288 paired branches** from4,096own hands, with86,667,760accepted actions.
+  Generation finished **03:02:19 KST** in **89.28 minutes**, then stage02 began
+  the exclusive sixteen-worker independent audit.
+- At03:22:34 there were **66,903 replay-start receipt directories (25.52%)**,
+  zero fully published shards and no global audit completion. This live count
+  describes replay starts, not verified data or whole-study completion.
+- Bounded independent read-only review confirmed start/claim/context/manifests/
+  generation/stage bindings,24runtime files,2dependencies and committed protocol.
+  No discrepancy, parent/shard failure or fit directory. VALIDATION generation
+  and actual gradient fitting remain pending; no new policy score exists yet.
+  Keep the frozen invocation and13:33:02 deadline within the original16:47 cutoff.
+
+## Fresh hand-structure comparison launched — November 29 01:34 KST
+
+- Registered `research/torch/STRUCTURE_FEATURE_COMPARISON.md` in **93561d5**
+  after independent method/protocol review. Raw118 already contains the known
+  own-hand information; the new hypothesis is whether explicit natural-card
+  interactions improve learning. Add64 rule facts versus64 zero-padded inputs:
+  rank counts, pair/triple/exact-four availability and natural run lengths/ends.
+  No strategic payoff or fixed action preference is imposed; Phoenix is not
+  substituted in these derived features. Both arms retain all raw observations.
+- Both arms use **182→32→16→1, 6,401 parameters**, MSE, identical fresh hands,
+  matched seeds/initialization/shuffle and32epochs per seed. Four models would
+  perform2,048updates. Nominal capacity is matched, active feature count is not;
+  interpret this as one feature-addition recipe, not a general architecture claim.
+- **184 manual tests** passed (source20, auditor/pool52, runner37, learner31,
+  independent model/statistics44). Natural-run presence patterns were exhaustively
+  checked on synthetic masks; separate MPS12checkpoint/NumPy288row checks and
+  257-observation predictor batch checks passed. Six component approvals bind
+  24runtime/review files and both Python dependency manifests before enrollment.
+- Sole supervisor **73835** started **01:33:02 KST**, with690,368,008,192free
+  bytes. All **4,864 TRAIN/VALIDATION contexts** are sealed. At01:34:10, TRAIN
+  had2,073published world files and2,073receipts; these are unaudited live counts.
+  No failure record or actual fitting yet. Maximum6,400hands/329,728worlds;
+  eight source workers alternate with sixteen exclusive audit workers.
+- Structured must pass unchanged VALIDATION mean>=1, lower95>0,32calls before
+  any TEST. A single paired TEST requires absolute usefulness AND positive
+  structured-minus-raw lower95. No TEST planning, retries, feature/threshold
+  tuning, closed-data/weights reuse or deployment. All older studies are frozen.
+- Invocation deadline **November29 13:33:02 KST**; global cutoff remains
+  **November29 16:47 KST**. Private runtime `structure-feature-comparison/` is
+  now frozen. Whole approval SHA
+  `cfa2f9a0e4b159c20c4301956923cdfa1f2910518ca1251bae15f142a9d90798`.
+  Continue existing two-hour read-only checks; never launch another job over it.
+
+## Matched loss comparison closed; neither learner passed — November 29 01:20 KST
+
+- Supervisor **45719 exited 0**, completed **November 28 23:25:40.858 KST**.
+  All 11 executed stages passed integrity checks: **317,440 worlds / 634,880
+  branches**, four 4,353-parameter MPS models, 32 epochs each and **2,048 updates**.
+  Independent read-only review verified all 47 fit artifacts, model/source seals,
+  runtime/dependency/protocol hashes and TEST absence; no recomputation or replay.
+- Epoch-32 MSE gained **+0.132650**, 95% interval **[-0.909851, +1.202820]**,
+  46/768 calls. Weighted BCE gained **+0.087077**, interval **[-0.392253, +0.541992]**,
+  9/768 calls. Both made zero validation calls through epoch 16. Neither met the
+  fixed +1/positive-lower-bound/32-call gate; both selected zero, no TEST opened.
+  These validation observations do not establish an incremental loss benefit.
+- Teacher policy gained **+3.460286**, interval **[+1.934408, +5.070048]**,148calls.
+  Both learners reduced TRAIN loss while VALIDATION loss rose late. The larger
+  old/new validation numbers come from different fresh hands; do not describe
+  their difference as a measured degradation from training longer.
+- Learner process **4.145 seconds**, parent fit **37.425 seconds**; generation
+  **108.62 minutes**, audit **115.77 minutes**. Data work dominates elapsed time.
+  Four fitted networks do not imply a deployed or improved bot. No deployment.
+- This invocation and all earlier artifacts are closed/frozen. Active source/fit
+  jobs are zero. A prospective review considers one distinct raw-versus-derived
+  hand-structure representation test; no new data/fit/invocation yet. More epochs
+  or simply enlarging the same network are not supported remedies. Preserve the
+  original November 29 16:47 KST cutoff and all no-retry/no-retuning requirements.
+
+## VALIDATION generated; final data audit active — November 28 23:22 KST
+
+- Sole supervisor **45719 remains running**. TRAIN and VALIDATION planning
+  audits passed: **262,144 + 49,152 worlds**. Independent evaluation generated
+  all **6,144 worlds**; total generated is **317,440 worlds / 634,880 branches**.
+  Its sixteen audit shards published successfully; the global final reread and
+  completion barrier were still pending at this snapshot. No overall failure.
+- TRAIN audit parent stage took **90.26 minutes** and completed 22:38:42 KST.
+  VALIDATION planning generation/audit took **17.66 / 19.92 minutes**. Independent
+  value generation took **2.03 minutes**; its audit began **23:18:22 KST**.
+- Bounded independent review confirmed stages 01–06, cumulative budgets,
+  completed verified-file hashes, decision/evaluation barrier and unchanged
+  24-file runtime. No replay, model inference, statistical recalculation or
+  runtime edits were performed. Actual fitting/model scores remain pending.
+  Keep the sole coordinator, fixed deadlines and existing two-hour updates.
+
+## TRAIN generated; independent audit active — November 28 21:15 KST
+
+- Sole supervisor **45719 remains running**. TRAIN generation finished at
+  **21:08:26 KST**: **262,144 worlds / 524,288 paired branches** from 4,096
+  own hands, with 86,727,107 accepted actions. Generation stage took
+  **88.93 minutes**; this is data generation, not neural training.
+- Stage 02 began immediately and runs the sixteen-worker independent audit.
+  At 21:15:14 there were **22,760 replay-start receipt directories (8.68%)**,
+  zero published complete shards and no global audit completion. This live
+  progress count is not certified data or an end-to-end completion percentage.
+- A separate bounded read-only review confirmed context/generation/stage
+  bindings, all 24 runtime files, two dependencies and the committed protocol.
+  No discrepancy or failure record; no new replay, inference or statistics.
+  VALIDATION generation and actual fitting remain pending. Preserve the frozen
+  invocation, its November 29 07:39:30 deadline and the original program cutoff.
+
+## Matched decision-loss comparison launched — November 28 19:40 KST
+
+- Previous distillation is closed: VALIDATION generation/audit and fitting
+  finished, but +0.852865 points missed the fixed +1 gate. No TEST was drawn.
+  Its data/models remain immutable; the follow-up uses an entirely fresh
+  namespace and tests a different learning objective without lowering gates.
+- Registered `research/torch/DECISION_LOSS_COMPARISON.md` in **456d9f1**, with
+  pre-draw per-hand overlap clarification in **0f1d51c**. Six independent
+  component approvals bind 24 runtime/review files and both Python manifests.
+  **163 manual tests** pass: source20, auditor/pool52, coordinator37, learner24,
+  model/statistics30. Separate MPS fixtures passed 12-checkpoint and 288-row
+  independent NumPy checks. Review fixed missing seal chronology validation.
+- Sole supervisor **45719** started **19:39:30 KST**, with 709,456,265,216 free
+  bytes. All **4,864 TRAIN/VALIDATION own-hand contexts** are sealed. At 19:40:13,
+  TRAIN planning had 792 published world files and 792 receipts; these live
+  counts are not verified data. No failure record or actual fit exists yet.
+- Both MSE and score-loss-weighted BCE use identical fresh hands, matched
+  initial weights/shuffles, 4,353-parameter models and 32 epochs per seed.
+  Four models total would perform 2,048 updates. A non-futile BCE selection
+  opens one paired TEST, requiring both absolute usefulness and improvement
+  over MSE. No TEST planning, retries, threshold tuning or closed-data reuse.
+- Maximum **6,400 own hands / 329,728 worlds / 659,456 branch rounds**; eight
+  source workers alternate with sixteen audit workers. Invocation deadline is
+  **November 29 07:39:30 KST**, within unchanged **November 29 16:47 KST** cutoff.
+  Read saved receipts only; do not start a second generator, auditor or fit.
+- Private runtime/output: `decision-loss-comparison/` under the existing
+  adaptive-program directory. Whole approval SHA
+  `8aab682167dfafe3bb85d6250ae5d4a32a73050f5522fb9e366eb42731cb45bf`.
+  Runtime is now frozen. Continue the existing two-hour checks. No deployment,
+  application/version changes or empirical performance claim for the new study.
+
+## Neural distillation completed; practical gate missed — November 28 19:22 KST
+
+- Supervisor **42798 exited 0**; the sole invocation completed at **18:03:11
+  KST**. All 11 executed stages passed integrity checks: **317,440 worlds /
+  634,880 paired branches**, including TRAIN and both VALIDATION phases. A
+  bounded read-only review confirmed the completion/model-seal/selection/audit
+  chain, all 26 fit-artifact hashes and absence of TEST contexts or inference.
+- Two **4,353-parameter MPS models** actually trained for **32 epochs each**,
+  **1,024 optimizer updates** total. The learner process recorded 3.216 seconds;
+  the parent fit stage took 36.118 seconds. Generation took 149.77 minutes and
+  all audit stages 115.32 minutes; this was not hours of continuous GPU training.
+- Epoch 32 declared on **45/768** VALIDATION hands and gained **+0.852865 own-team
+  points per hand**, 95% interval **[+0.027629, +1.724447]**. It satisfied call
+  count and positive-lower-bound checks but missed the preregistered **+1-point
+  mean gate**. Earlier checkpoints declared zero times. The audited selector
+  chose epoch zero and stopped for futility **without any TEST**. Analytic zero
+  for the fallback is not measured TEST performance; no model was deployed.
+- The fresh planning teacher declared on 153/768 hands and gained **+4.038086**,
+  interval **[+2.395813, +5.764221]**, on separate evaluation worlds. TRAIN MSE
+  fell from 0.103355 at epoch 16 to 0.069677 at epoch 32, while VALIDATION MSE
+  rose from 0.129659 to 0.135351. More epochs are not an established remedy.
+- This study and its artifacts are now closed and frozen. Active research/
+  fitting jobs: **zero**. A prospective independent review is examining whether
+  a fresh, matched loss-objective comparison is useful; no new data or fitting
+  is authorized by that proposal yet. Original November 29 16:47 KST cutoff,
+  no-retry, no-deployment and no-retuning requirements remain unchanged.
+
+## TRAIN verified; VALIDATION generation active — November 28 17:18 KST
+
+- Sole supervisor **42798** generated **262,144 TRAIN worlds / 524,288 paired
+  branches**, then passed the full independent 16-worker audit and final input
+  reread at **17:16:26 KST**. Parent stage 02 also passed at **17:17:06 KST**.
+  A separate read-only review confirmed counts, barrier/source bindings and the
+  21,645,619-byte verified artifact hash without replay or model inference.
+- Measured parent-stage times: generation **131.48 minutes**, audit **89.27
+  minutes**. Current audit throughput is 48.94 worlds/second, versus 9.60 in
+  the earlier serial planning study. This is a descriptive comparison across
+  different datasets, not a matched whole-pipeline speedup benchmark.
+- Stage 03 now generates **49,152 VALIDATION planning worlds** for the 768
+  previously sealed hands. Its audit, teacher decision seal and 6,144 separate
+  evaluation worlds must finish before fitting. **No actual neural fit yet**;
+  no failure record. Keep the sole frozen invocation and all original deadlines.
+
+## Scheduled read-only check — November 28 15:08 KST
+
+- Sole supervisor **42798 remains running** in TRAIN planning generation.
+  The live scan observed **150,258 / 262,144 world files (57.32%)** and
+  150,260 receipts; these non-atomic publication counts are not audit results.
+- No failure record or fit directory exists. Independent audit and actual
+  neural fitting remain pending; no stage has completed and no performance
+  claim or new timing extrapolation is warranted. Continue the frozen run.
+
+## Fresh neural distillation launched with parallel audit — November 28 13:37 KST
+
+- Registered `research/torch/NEURAL_DISTILLATION_STUDY.md` in **54aebb9** and
+  independently approved the complete runtime before drawing any new hand.
+  Six component approvals bind 24 runtime/review files and two Python dependency
+  manifests. **144 manual tests** pass: source 20, coordinator 32, auditor/pool
+  50, learner 17 and independent model/statistics 25. Separate actual-MPS
+  synthetic fitting passed independent checks of six checkpoints and 144 NumPy
+  forward rows; these engineering fixtures are not actual-study training.
+- Integrated **eight source workers and sixteen exclusive audit workers**,
+  preserving complete replay checks, durable receipts, input rereads and fixed
+  task identities. Full-size metadata fixtures fit every fixed shard quota and
+  the parent 128 MiB reservation. Review corrected bootstrap column placement,
+  partial-write accounting and premature TEST access before any actual draw.
+- One supervisor, exec **42798**, started **13:36:21 KST**, with
+  729,334,407,168 free bytes. All **4,864 TRAIN/VALIDATION contexts** are sealed.
+  At 13:37:16 KST, TRAIN planning had 197 world files and 197 receipt files;
+  no failure record was present. Generation is active; the neural fit has not
+  started. The 12-hour invocation deadline is **November 29 01:36:21 KST**,
+  within the unchanged program cutoff **November 29 16:47 KST**.
+- The fresh maximum is **6,400 hands / 428,032 worlds / 856,064 branch rounds**.
+  The earlier proposal's aggregate arithmetic was wrong; allocations are
+  unchanged. Two 4,353-parameter models learn 64-world teacher targets after
+  input verification. VALIDATION/TEST use eight separate value worlds per hand;
+  an unsuccessful validation gate ends before TEST, without a retry or retuning.
+- Whole-runtime approval SHA
+  `4f6136870b044bca9b12e305c9f0a2a73c834af5bd6578adbae67546a1da23cc`.
+  Runtime and outputs in private `neural-distillation/` are now frozen. The
+  existing two-hour check must read saved stage/phase receipts; never launch a
+  second generator, auditor, fit or analysis. All prior studies remain closed.
+  No deployment, application change or version bump. The measured 5.36× manual
+  replay gain is not yet a measured whole-study speedup or model improvement.
+
+## Local throughput improvement — November 28
+
+- Verified 16 physical CPU cores (12 performance + four efficiency), 64 GiB
+  RAM and no competing training process. The preceding study's serial auditor
+  dominated elapsed time: 96.6 minutes auditing versus 18.4 minutes generation.
+- Implemented a new private bounded worker pool and measured 512 manual world
+  replays per setting, retaining full checks and durable receipts. One/four/
+  eight/twelve/sixteen workers took **53.23 / 18.07 / 11.87 / 10.43 / 9.93 seconds**.
+  All results matched; sixteen achieved **5.36×** serial throughput. The bounded
+  benchmark completed in 148.51 seconds with 1.50 GiB sampled peak process RSS.
+- Fifteen helper tests and syntax checks pass; independent source review found
+  no blocking issue for the manual benchmark. No closed study was replayed.
+  `research/torch/LOCAL_THROUGHPUT.md` records measured scope and integration gaps.
+- Next fresh runtime should use an exclusive **16-worker audit stage** after
+  eight-worker generation, preserving seeds, canonical merge, durability and
+  whole-source final verification. Extra worker-data/heap and pre-write disk
+  bounds need complete integration tests/review before new actual data. This
+  transport is not yet the actual-study auditor; there are zero new neural jobs.
+- The old nine-hour TRAIN estimate could become roughly three hours if this
+  component gain transfers, before preparation/margin; it is not a measured ETA.
+  The November 29 16:47 KST cutoff is unchanged. Continue prospective fresh
+  distillation registration and integration, with the existing two-hour check.
+
+## Planning screen passed / Neural next-step review — November 28 11:42 KST
+
+- Supervisor **46196 exited 0** and completed at **11:22:48 KST**. All six
+  stages passed: **55,296 worlds / 110,592 branch rounds** generated and
+  independently verified. The actual planning policy declared on 170 of 768
+  hands; across all hands its independently evaluated gain versus never
+  declaring was **+4.33105 own-team points**, 95% interval
+  **[+2.69204, +6.02952]**. The preregistered exploratory practical gate passed.
+- A separate read-only review confirmed completion/statistics/decision-seal and
+  verified-source hash bindings without new replay, inference or statistical
+  computation. Always declaring averaged -34.07064 points; this descriptive
+  baseline was not substituted for the registered policy.
+- This is a simulator-policy result under one fixed caller and native
+  continuations. **No neural model was fitted or deployed** in this screen.
+  It does not establish neural distillation, human-team/full-match strength or
+  program-wide multiple-testing control. The closed experiment's runtime and
+  all data remain immutable; opened evaluation hands must not become training.
+- Current research/training jobs are zero. The user's question about when
+  neural learning can resume prompted a prospective independent review of
+  fresh teacher-to-model distillation, using the positive screen as motivation.
+  New data, model and evaluation contracts still need registration and runtime
+  checks before fitting. Global cutoff: November 29 16:47 KST, unchanged.
+
+## Two-hour check / Planning verified, evaluation active — November 28 11:09 KST
+
+- Supervisor **46196** is still running without a failure record. Planning
+  generation completed **49,152 worlds / 98,304 branch rounds**, with
+  16,265,738 accepted actions and 1,077,339,921 world bytes. Generation used
+  981.376 seconds; these are simulated branches, not complete matches.
+- The independent planning audit **passed at 11:08:59 KST**, verifying all
+  49,152 prefixes and 98,304 branches. Its parent stage also exited successfully;
+  this is stronger than observing completed per-world receipts. The verified
+  planning artifact is 3,854,535 bytes and passed the final bounded reread.
+- All **768 decisions** were constructed, checked and sealed before evaluation.
+  The decision-audit completion and parent stage are successful. Global seal SHA
+  `d70fd13e2f411f4b5676802bd98a3191f19e6819b71b6eac96492a00a630eec9`.
+  A separate read-only status review confirmed these phase transitions without
+  another replay, whole-dataset rehash, analysis or test run.
+- Evaluation generation began **11:09:34 KST**. Its 6,144 independent worlds,
+  source audit and final statistics remain pending at this observation. No
+  playing-strength result exists yet; models fitted/gradient updates remain
+  zero. Keep the single invocation and frozen artifacts unchanged; its deadline
+  remains 15:27:16 KST, with the program ending November 29 16:47 KST.
+
+## Two-hour check / Conditional planning started — November 28 09:27 KST
+
+- Registered the distinct, independently reviewed planning-policy screen in
+  **b4e0328** (`CONDITIONAL_PLANNING_SCREEN.md`). It samples possible hidden
+  hands at decision time rather than fitting another value predictor. There are
+  768 fresh own-hand contexts, 64 planning worlds and eight disjoint evaluation
+  worlds per context: **55,296 worlds / 110,592 paired branch rounds** maximum.
+  Decisions use exact positive planning-gain sums and are globally sealed before
+  evaluation. No old outcomes or favorable hands are reused; no neural fitting.
+- Five independent component approvals and **93 manual/synthetic tests** pass:
+  source 16, coordinator 28, independent auditor 28, Python statistics 21.
+  Review fixed a planning-data wrapper mismatch before actual data and added
+  cross-module 768-row evidence, nondegenerate bootstrap and cumulative-budget
+  fixtures. Ruff, Python syntax and protocol formatting pass. Approval SHA
+  `11022c0cb32c126a1938ec55bf1db221a7a6471859b7964e00373930c72a457b`
+  binds 18 runtime/review files and two dependency manifests.
+- One supervisor, exec **46196**, started **09:27:16 KST** after confirming
+  733,184,000,000 free bytes. All 768 contexts are sealed; eight source actors
+  are generating planning worlds. Initial observation found 661 published
+  worlds and no failure. This invocation ends by **15:27:16 KST**; the global
+  November 29 16:47 KST cutoff is unchanged. Models fitted/gradient updates: zero.
+- Read existing phase/audit/stage receipts and completion/failure files in the
+  new private `conditional-planning/full/`. Runtime and outputs are frozen;
+  never launch a second producer, audit, analysis or fitting job. Any result is
+  an exploratory single-caller screen, not proof of neural, human-team or live
+  performance. No deployment, application change or version bump occurred.
+
+## Progress summary / Replication completed — November 28 07:16 KST
+
+- Supervisor **79696 exited 0**; the fresh technical replication completed at
+  **06:51:16 KST**. All 5,120 TRAIN/VALIDATION contexts, 40,960 hidden worlds
+  and **81,920 branch rounds** were generated and independently replayed.
+  Source and model integrity checks passed; all five stage receipts succeeded.
+- Two 16,385-parameter PyTorch models actually trained on MPS for 32 epochs
+  each, **1,024 total optimizer updates**. The supervisor spent about 13.9
+  minutes generating, 71.4 minutes auditing and 5.5 seconds in the fit process;
+  this was not 85 minutes of continuous gradient training.
+- No trained checkpoint passed the prespecified validation gate. Epoch 16
+  called on 84/1,024 hands and gained -0.80383 team points per context, 95%
+  interval [-1.82678, +0.17578]; epoch 32 called on 240/1,024 and gained
+  **-4.97498**, interval [-6.74936, -3.22504]. Earlier saved checkpoints made
+  zero validation calls. The audited selector therefore chose epoch zero and
+  ended as planned **futility**. No TEST contexts or predictions were produced;
+  unchanged-policy gain zero is analytic, not a measured TEST result.
+- Read-only result review confirmed all 26 fit-artifact hashes and the
+  completion/model-seal/selection/model-audit bindings without another replay,
+  fit, forward pass or statistics run. All outputs remain frozen; do not retry
+  or tune this population. The original metadata-failed pilot remains FAILED.
+- Current research and training jobs are **zero**. No model was deployed and
+  no application source or version changed. Remaining program time ends
+  November 29 16:47 KST; the next step is evidence-based method review, not an
+  automatic restart. Keep the existing two-hour check-in and all unrelated WIP.
+
+## Fresh technical replication — November 28 05:25 KST
+
+- Independent methodological review permits one explicitly disclosed technical
+  replication of the same unanswered question, because the original metadata
+  failure preceded all fitting/TEST and no outcome-tail inspection informed the
+  change. **ddc29a0** records the broader-program amendment, original failure
+  and `SELECTIVE_PRE_CALL_REPLICATION.md`. Scientific settings and the global
+  cutoff are unchanged; all original failed outputs remain unusable and frozen.
+- The new sibling `selective-pre-call-replication/` uses a fresh namespace and
+  keeps each artifact's initial read cap bound to its hash. The real source-audit
+  completion path is shared with the manual 4,096-entry manifest test, covering
+  a successful >1 MiB read/recheck/completion and suppression on changed or
+  oversized evidence. **108 runtime synthetic tests** and six independent
+  component reviews pass; another 12 future-only reader fixtures also pass.
+  Whole approval binds 21 files and two dependencies, SHA
+  `bfb5a8a7420047ac9aa3a42b68b2469a6044c0a5681fbab5c77cf6aa7060e6c4`.
+- One supervisor, exec **79696**, started **05:25:47 KST**, with
+  739,059,822,592 free bytes and the MPS preflight passing. All 5,120
+  TRAIN/VALIDATION contexts are sealed and eight source actors are running.
+  This invocation ends by **13:25:47 KST**; the overall program still ends
+  November 29 16:47 KST. No additional automatic retry is authorized.
+- Fitted study models and TEST predictions are still **zero** at this handoff.
+  Read existing receipts/stage/completion/failure files; do not invoke another
+  producer, fit, audit or evaluation. New runtime, reviews and outputs are now
+  frozen too. No measured performance gain, deployment or application change.
+
+## Two-hour check / Selective pilot technical failure — November 28 05:12 KST
+
+- Supervisor **25737 exited 1** at **04:43:03 KST**. Source generation completed
+  all 5,120 TRAIN/VALIDATION contexts, **40,960 worlds / 81,920 branch rounds**
+  in 835.102 seconds. These generated outcomes are not an approved training set.
+- The independent TRAIN audit replayed all 32,768 prefixes and 65,536 branches,
+  with 32,768 durable world receipts, but then **failed its final file recheck**.
+  `splits/train/contexts-manifest.json` is 1,178,627 bytes. Its initial read uses
+  the intended 8 MiB allowance; the final `get(name)` call drops that allowance
+  and applies the default 1 MiB. The failure is an auditor implementation defect,
+  not evidence about model quality, capacity or overfitting.
+- The original full audit remains **FAILED**. There is no TRAIN completion,
+  shared verified-input seal, VALIDATION audit, fit, model seal or TEST directory.
+  Provisional `verified-train.json` and `verified-worlds-train.json` were written
+  before the failing recheck and must not be fed to a learner. Existing phase
+  receipts do not authorize a second audit or relabeling this attempt as passed.
+- Running research jobs, fitted study models, gradient updates and TEST model
+  predictions are **zero**. Freeze the original runtime, reviews and outputs;
+  never resume or repair this population. Separate read-only postmortem and
+  manual large-manifest regression work belongs in the new private sibling
+  `adaptive-2026-11-26/selective-postmortem/`. A future study requires an explicit
+  methodological decision and its own registration; no new invocation yet.
+
+## Two-hour check / Selective pre-exchange learning — November 28 03:13 KST
+
+- Independently reviewed and registered the separate selective-declaration
+  protocol in **3e66819** (`SELECTIVE_PRE_CALL_PILOT.md`). It uses fresh own-hand
+  contexts, eight conditional hidden worlds per hand, and paired pre-exchange
+  Small/no-call outcomes under exact pinned-main `a187b82` continuations. No old
+  TEST hands, weights or favorable diagnostic cases become training examples.
+- Fixed maxima are 4,096 TRAIN / 1,024 VALIDATION / 2,048 TEST contexts and
+  114,688 branch rounds. The neural policy learns equally weighted eight-world
+  means. Whole-face-hand grouping prevents physical-copy or seat variants from
+  crossing splits. Two 16,385-parameter PyTorch models retain an exactly zero
+  initial policy; no qualifying validation checkpoint means planned futility
+  before any TEST context, prediction or outcome, rather than another refit.
+- The protocol explicitly fixes ridge normal equations, both models' upfront
+  initialization, seed fitting order, raw-point ensemble arithmetic and one CPU
+  inference thread. MPS remains required for fitting. These specifications and
+  all selection criteria were fixed before any new registered source draw.
+- All six independent component reviews pass in the new private
+  `adaptive-2026-11-26/selective-pre-call/` directory. **104 distinct synthetic
+  tests** pass: 14 source, 17 CPU learner + one explicit MPS fixture, 22 source
+  auditor, 25 model/statistics and 25 coordinator. Reviews fixed missing review
+  coverage, pre-write pool checks, child lifecycle/failure accounting and a
+  one-ULP deadline arithmetic mismatch. These checks are engineering evidence,
+  not measured playing strength. Whole-runtime approval binds exactly 21 files
+  plus two dependency manifests; SHA
+  `0018ab6b73c16856eaae6197aa9edf8d1f5ecf25b7360132c5e87e7c838d554e`.
+- The final learner also passed root's separate actual-MPS manual fixture
+  (two seeds, one optimizer step each); it used no registered study hands.
+  Current checkout check, formatting, 233 unit + 72 UI tests and build pass.
+  A sandbox-denied local Unix socket required rerunning the same tests outside
+  the sandbox; that run passed. Build retains the nonfatal Wrangler preferences
+  log warning. No application source or release version changed in this work.
+- One actual supervisor, exec **25737**, started **November 28 03:32:46 KST**
+  after its MPS/free-disk preflight (741,260,500,992 available bytes). All 5,120
+  TRAIN/VALIDATION contexts and their shared barrier are sealed; eight actors
+  are generating the paired world records. Read `full/stages`, split receipts
+  and completion/failure files for current progress. Do not start another
+  producer, fit or audit. Runtime, reviews, tests and original outputs are frozen.
+- **Actual fitted study models and TEST predictions remain zero** at this
+  handoff. Source verification precedes fitting; model verification precedes any
+  TEST sampling, and audited epoch-zero selection ends before TEST. No measured
+  new performance or research deployment yet. This invocation ends by November
+  28 11:32:46 KST (eight-hour cap); the overall program's November 29 16:47 KST
+  cutoff and two-hour reports remain unchanged.
+
+## Two-hour check / Pre-exchange conditional worlds — November 27 23:05 KST
+
+- Registered the distinct no-fit diagnostic **7267a66** after independent review.
+  It holds 128 own-hand/first-ten contexts fixed, samples 32 remaining-deck worlds
+  each, and compares pre-exchange Small, post-exchange Small and no declaration.
+  All 128 contexts are sealed before any outcome. Native play remains exact
+  pinned-main `a187b82`; earlier closed studies and application WIP are unchanged.
+- Review caught fixed-seat allocation in uncertainty estimates: bootstrap now
+  preserves 22/22/21/21/21/21 contexts by seat. Pooled cross-half covariance may
+  include seat effects and is not proof of hand-only signal or profitable calls.
+  The timing screen requires at least +5 own-team points, positive lower 95%
+  bound and both fixed-half means positive; it is separate from repeatability.
+- Five independent component approvals and **76 synthetic tests** pass:
+  14 source, 25 coordinator, 22 statistics and 15 auditor. These include all 648
+  non-triple settlements, triple/caller outcomes, 108-card/200-point conservation,
+  real-engine manual traces through durable JS receipts into Python, and failure,
+  time, byte and one-invocation controls. Whole-runtime approval binds 18 files
+  plus two dependency manifests; SHA
+  `b5002d0ec96d5fcf0e5338a92d66962abc2efd63b46c25e50e00c05b897d83c6`.
+- One supervisor, exec **87441**, started **23:25:23 KST**. All **4,096 worlds /
+  12,288 branch rounds** completed in **87.617 seconds**, with 2,018,431 accepted
+  actions and 128,714,779 world bytes. All 128 contexts were sealed beforehand.
+  The supervisor exited 0 at **23:37:00 KST**. Its sole independent audit passes
+  all 4,096 common prefixes / 12,288 branch replays in **608.849 seconds**, with
+  durable per-phase receipts and no failure. Do not invoke another producer,
+  replay, statistics pass or audit; the runtime and original outputs stay frozen.
+- The registered timing screen passes: pre-minus-post own-team points average
+  **+30.63843**, 95% interval **[+24.39078, +36.97919]**; the fixed-half means are
+  +26.34277 and +34.93408. Early-value cross-half covariance is **1,250.504**,
+  interval **[859.774, 1,647.827]**, passing the separate repeatability screen.
+  This pooled estimate includes possible seat effects; 4,096 worlds remain only
+  128 original-hand contexts, not 4,096 independent hand observations.
+- Calling on every hand still loses versus declining: pre-minus-decline
+  **-31.33423** points, interval **[-38.49756, -24.19797]**; post-minus-decline
+  **-61.97266**, interval **[-66.45020, -57.23990]**. The timing benefit therefore
+  does not establish a profitable call policy or an improvement to a trained bot.
+  Pre declaration-point differences improve relative to post by +39.30664 while
+  card-point differences decrease by -8.66821; report both rather than only wins.
+- A separate read-only review verified runtime/dependency/context/source hashes,
+  every source/phase/world receipt and all aggregate bindings, without rerunning
+  games, models or bootstrap. All artifacts total 156,393,022 bytes. Close this
+  diagnostic population; a new, fresh-hand selective pre-Small question is under
+  methodological review only. No chosen hand tails become new decision rules.
+- The independent method review conditionally supports **preregistration
+  preparation only** for the separate selective-learning proposal. Before any
+  new data/fit, fix whole-hand overlap grouping, initialization/inference,
+  validation selector and zero-policy futility, staged audit/sealing order, and
+  cumulative time/byte budgets in a new committed protocol. The private proposal
+  and `selective-learning-method-review.md/.json` record these concrete gates.
+- **Running fits, model inferences and optimizer updates are zero**. This is a
+  timing/conditional-uncertainty diagnostic, not a trained policy. Neither screen
+  authorizes automatic learning or deployment. Global Nov 29 16:47 KST cutoff
+  and two-hour reporting remain unchanged; the existing automation was updated
+  to stop describing the already-closed Small-call audit as running.
+
+## Two-hour check / Small-call outcome and overfitting — November 27 21:09 KST
+
+- Supervisor **45164 exited 0** at **19:54:54 KST**. Its one independent audit
+  passes in **953.234 seconds**: all 7,168 prefixes, 21,504 stored branches,
+  six checkpoints/twelve model states and 4,096 TEST role decisions verified.
+  All per-deal/model/decision receipts are durable. Completion/statistics/selected
+  artifact hashes match; no producer or audit failure exists. Do not rerun them.
+- The selected neural policy made **zero calls in 4,096 TEST opportunities**:
+  own-team gain **0**, bootstrap interval **[0, 0]**, against always declining.
+  All predictions were finite and negative (maximum -14.7724 points). This is
+  exact behavioral equality on this sample, not proof of equality on every hand.
+  Ridge called once and lost 100 points: mean **-0.024414**, interval
+  **[-0.073242, 0]**. Neural-minus-ridge lower bound is zero, not positive.
+  Integrity passes; the primary practical gate and neural incremental gate fail.
+- Preserved checkpoints now expose an overfitting/generalization-gap pattern in
+  both seeds and their ensemble. From epoch 4 to 64, TRAIN MSE falls
+  **0.616228 → 0.046929**, while VALIDATION MSE rises **0.654458 → 0.951976**.
+  VALIDATION policy gain falls **0 → -7.597656** own points per opportunity;
+  TRAIN gain rises to +18.657227. The first observed reversal is checkpoint
+  4→8; missing intermediate checkpoints prevent an exact onset claim.
+- The fixed validation-MSE selector correctly retained epoch four, which already
+  declined every TRAIN/VALIDATION opportunity. Its validation MSE was only
+  0.000664 below the TRAIN-mean constant and 0.002818 above ridge. This supports
+  closing the fixed pilot, not selecting another endpoint/threshold from TEST.
+  The cause cannot be isolated to capacity, data volume or label noise from
+  these records alone; no further fit or TEST inference was performed.
+- Independent read-only reviews are `small-call-pilot/result-review.md/.json`
+  and `learning-retrospective.md`. All raw artifacts/runtime remain immutable.
+  **This post-exchange pilot is closed**, with zero running jobs/fits and no
+  deployment. Independent triage is considering a distinct pre-exchange card
+  transfer mechanism; no new dataset or fit is authorized without its own
+  reviewed registration and concrete engineering checks.
+- Only research documents/operational state changed. Application/audio WIP and
+  the unrelated 95 unstaged STATUS lines remain preserved. Global Nov 29
+  16:47 KST cutoff and the existing two-hour automation remain unchanged.
+
+## Two-hour check / Small declaration learning — November 27 19:05 KST
+
+- Fetched current main **a187b82** and independently compared its shared engine,
+  native policy and authoritative server call paths with the frozen reference.
+  Main is `structure-gentle-v1`; the old reference has different caller/bomb and
+  Dog/Dragon behavior. The old +0.26855 score is not current-production evidence.
+  Current-main deployment is documented as v0.8.42; this turn's read-only HTTP
+  checks returned 403, so live Worker bytes were not independently verified.
+- Main does not autonomously declare Small; earlier learners only chose play/pass
+  after forced call scenarios. Independent review selected a distinct missing
+  decision: whether one designated seat should call Small immediately after
+  exchange, with every continuation fixed to exact current-main native play.
+- Independently reviewed and registered **1e8a82d** (`SMALL_CALL_PILOT.md`):
+  4,096 TRAIN / 1,024 VALIDATION / 2,048 TEST physical deals, two separate calling
+  roles and one shared no-call control, 21,504 total branch rounds. Two fixed
+  neural seeds and a linear benchmark use own 18 faces/public opening position;
+  no hidden hands, seed, future outcomes or other exchanges enter inference.
+  Models/checkpoints are fixed before any TEST outcomes. The whole-deal primary
+  practical gate remains +1 own point and positive lower 95% confidence bound.
+- Private engineering is in `adaptive-2026-11-26/small-call-pilot/`. All six
+  independent protocol/component reviews and **70 synthetic checks** pass
+  (40 JavaScript, 29 CPU Python, one separate actual-MPS fixture). Whole-runtime
+  `code-review.json` binds 23 files, SHA
+  `38aeb3f2ca767c5394ba7e2fa0bc62111e9cd05c2902310a06bf5fe344d5f7ad`.
+- One actual supervisor started at **19:36:34 KST**, exec session **45164**,
+  output `small-call-pilot/full`. All **7,168 deals / 21,504 branch rounds**
+  completed in 143.382 cumulative generation seconds, with 216,682,370 source
+  bytes. Hardware is 16 logical CPUs / 64 GiB; generation uses eight CPU workers.
+  The fixed two-model MPS fit completed in 2.396 seconds, 1,024 optimizer steps
+  per seed, retaining all six checkpoints. Validation MSE selected epoch four.
+  This small 62-input declaration task is not a large general gameplay model.
+- The selected artifact was sealed before TEST. All 2,048 TEST deals completed;
+  its one independent source/model/statistics audit is **running automatically**
+  under the same supervisor. Do not invoke another audit or repeat traces.
+  Read existing `full/audit/receipts`, `completion.json` or `failure.json` on the
+  next check. Raw outcomes and selected epoch do not establish playing strength.
+  Running fits are zero; no final performance claim or model deployment yet.
+- Current checkout check, format, 233 unit + 72 UI tests and build pass. Build
+  retains its nonfatal Wrangler preferences-log EPERM warning. No application,
+  deployment or release version changes; the 95 pre-existing unstaged STATUS
+  additions and all unrelated WIP remain outside this research change.
+
+## Two-hour check / paired actual team-score screen — November 27 15:09 KST
+
+- Independently reviewed and registered `NATIVE_OUTCOME_SCREEN.md` in **ba70783**.
+  A fresh fixed 512-deal population crosses A/B candidate roles and control versus
+  one-shot intervention: 2,048 complete round executions, all using the frozen
+  corrected-scoring native policy outside the single public endgame choice.
+- The primary unit is actual own-team round points, averaged over both roles
+  within each deal. A fixed 10,000-resample whole-deal bootstrap and prospective
+  mean-at-least-one-point / lower-95%-bound-above-zero gate determine whether a
+  separate full-match review is warranted. Old conditional regrets are not its
+  expected effect, and no current-production strength or declaration benefit is
+  implied. First-four/call outcomes and total-score parity must be audited.
+- The policy retains an already-optimal native action, allows at most one attempt
+  per round, and qualifies overrides within 250ms inclusive of public preparation
+  and durable evidence. Late eligibility results consume the opportunity; an
+  uncertified fallback uses the original special-capable native action. Shared
+  state/edge/time/artifact caps make the whole study incomplete, never a favorable
+  completed-prefix result. Exact runtime review preceded the actual invocation.
+- Private `native-outcome` engineering and exact independent reviews pass with
+  **72 synthetic tests** (48 JavaScript, 24 Python), including fixed manual full
+  rounds through actual policy/observer/Writer interfaces and independent saved
+  trace/graph replay. The whole runtime binds 28 code/dependency files and six
+  review records. This is engineering evidence, not measured playing strength.
+- The one registered producer completed all **512 deals / 2,048 rounds** in
+  **293.511 seconds** at `native-outcome/full`: 290,462 states / 345,704 edges,
+  1,559,111,107 bytes before completion. Completion hash matches; no failure file.
+  Its numeric result remains provisional pending the separate independent audit.
+- The one independent audit **passes**, session **39362**, in **237.301 seconds**:
+  all 2,048 stored-source replays, 614 graph checks and 512 deal pairs verified.
+  Every source/graph receipt is durable; there is no failure file. This new full
+  audit does not retroactively repair the old native-regret audit's retention gap.
+- Actual own-team gain is **+0.2685546875 points per registered round**, with
+  whole-deal 95% interval **[+0.1025390625, +0.4736328125]**. Eleven deal clusters
+  improved, 501 were unchanged, none worsened in this sample. The positive lower
+  bound passes, but the mean fails the prospective **at least +1 point** floor.
+  `integrityPassed: true` and `outcomeScreenPassed: false` remain separate.
+- Of 1,024 intervention rounds: 410 had no opportunity, 505 retained an optimal
+  native action, 16 changed action, and 93 used native fallback (87 search caps,
+  four decision timeouts, two late final qualifications). All stayed in the
+  primary denominator. Six of 527 complete solves were too late to use; all 87
+  partial solves stayed unusable. No late override was applied.
+- The read-only all-16-case retrospective is at private
+  `native-outcome/outcome-retrospective.md`: 11 actual gains, five ties, no losses;
+  seven successful responses over finished teammates' tops, four lead changes
+  and five response-to-pass changes. One immediate finish was deliberately
+  delayed for a better final score. These are specific outcomes, not new rules.
+- This one-shot branch is **closed under its failed practical gate**: no added
+  deals, looser caps, fitted case-derived heuristic, integration or full-match
+  rescue. Frozen-native round improvement is not current-production, human-game,
+  match-win or neural-model strength. No fitting job or deployment is running.
+  Next is independent review of a genuinely distinct, higher-coverage question
+  grounded in current code and prior failure mechanisms before any new data/fit.
+- Current checkout checks pass: check, format, 233 unit plus 72 UI tests, and build.
+  Tests used authorized local IPC; build has the same nonfatal Wrangler log-path
+  warning. Application/audio WIP and all closed experiments remain unchanged.
+  Global November 29 16:47 KST cutoff and two-hour reports remain unchanged.
+
+## Two-hour check / public native comparison — November 27 13:03 KST
+
+- The new private `adaptive-2026-11-26/native-regret/adapter.mjs` preserves the
+  acting hand's real IDs/order and calls the frozen native policy with a new
+  public-only allowlist state. Other hands expose lengths only; unknown exchanges
+  and private captured bags never enter it. In the certified ordinary-card domain,
+  native wish/target output is irrelevant to the meaningful play/pass action.
+- Independent source/code review and **23 synthetic tests** pass, including
+  180 paired witness/seat comparisons, copy/order ties, mandatory wishes,
+  pass-only states, old special tops, negative piles and poison getters.
+  No actual-record inference or source game was used for this adapter evidence.
+- Registered `research/torch/NATIVE_REGRET_DIAGNOSTIC.md` as **ec43295** after
+  independent design review. Fixed 256 fresh native rounds with an explicit
+  seven-context declaration mixture; choose each round's first eligible state
+  over all turns, seal its public input/native action, then finish all native
+  source rounds before searching. The producer's 600s includes source generation;
+  independent verification has a separate 600s bound and at most one replay of
+  each saved source trace. Combined artifacts are bounded to 1GiB.
+- Final exact runtime review and **63 synthetic tests** passed: adapter 23,
+  source 12, runner 15 and auditor 13. The one producer completed 256 rounds in
+  64.163s: 178 SOLVED, 78 NO_OPPORTUNITY, zero unknowns; 121,296 states and
+  146,818 edges, 616,764,234 output bytes. The later graph-only verification below
+  confirms five positive local regrets totaling 100.
+- The original independent audit **failed** in `stored-graphs` after 40.007s:
+  strict comparison distinguishes JSON `0` from computed B-team `-0`. All 256
+  allowed stored-source replays completed before that phase, but their detailed
+  result arrays were not durably saved. Preserve the original code/output/failure;
+  no source may be replayed again. `source-phase-attestation.json/.md` records the
+  original execution evidence and this limit, not a completed end-to-end PASS.
+- Registered graph-only repair **8f61ce3**, independent exact-code review and ten
+  synthetic tests precede the one continuation. It completed in **8.991s** and
+  verified all unchanged 178 graphs, public bindings, native children, ties and
+  summaries. Source replay/search/model calls added: **0**. Positive regrets are
+  20/40/20/10/10; sum/256 is 0.390625 points of conditional minimax regret, not
+  measured team-score improvement. Artifacts are `native-regret/graph-continuation`.
+  `graphVerificationPassed: true` and `originalFullAuditPassed: false` deliberately
+  remain separate; source-history evidence is the original counters/attestation,
+  with no retained detailed per-source audit bundle. Do not rerun this study/audit.
+- Checkout checks pass: `npm run check`, format, build, 233 unit and 72 UI tests.
+  Local-IPC tests required an authorized rerun after sandbox EPERM; build finished
+  despite a nonfatal Wrangler preferences-log permission warning. All prior
+  studies and unrelated application/audio work remain unchanged. Running fits: 0.
+- This asks whether native choices sacrifice guaranteed round margin in a narrow
+  public domain. Positive regret is a local counterexample, not expected team
+  gain or stronger match play. Capped/NOT_RUN regrets stay unknown; no automatic
+  fit or deployment follows. Global November 29 16:47 KST cutoff remains fixed.
+- The read-only five-case retrospective is complete at private
+  `native-regret/decision-retrospective.md`: two optimal teammate overcalls and
+  three optimal passes against opposing singles; no missed immediate hand exit.
+  Fifth/sixth-place point transfers and negative captured totals matter, but these
+  cases do not justify an unconditional pass/overcall rule. Next is independent
+  design review for a fresh paired actual-team-score comparison, with a separate
+  complete-match evaluation only if warranted; neither is registered or running.
+
+## Two-hour check / restricted public endgame search — November 27 11:04 KST
+
+- The registered protocol was clarified **before actual data** in **6b546dd**:
+  research/input/provenance/graph/solution work remains deadline-bound; only
+  bounded retained-metadata shutdown records may finish afterward within the
+  existing 8MiB reserve. A payload that misses persistence qualification cannot
+  be committed as SOLVED. A global cap remains an incomplete run.
+- Final independent runtime review passes, with **68 synthetic tests**:
+  quotient 28, search 16, coordinator 15 and separate graph verifier 9. The
+  graph verifier received another independent code review. No application source
+  or old model/experiment was changed.
+- The one fixed actual-record pass finished in **10.626s**: 256 existing TRAIN
+  groups / 1,024 decisions, **18 SOLVED in 18 groups**, 1,006 EXCLUDED and no
+  UNSOLVED/NOT_RUN cases. First exclusion reasons are 977 not-two-active,
+  27 more-than-eight and two special-remains. Search expanded **10,091 states /
+  12,283 transitions**. Per-case median/max time was 0.0195s/0.651s; max states
+  4,430, output 51,217,838 bytes. All registered resource bounds were respected.
+- Output is private `adaptive-2026-11-26/public-endgame/full`.
+  **Independent `full-audit.json` passes**: 6,503 frozen bindings, all artifact
+  bytes/hashes, independently reconstructed public ledgers/exclusions and all
+  18 graphs' physical-subset action completeness, transitions, separate minimax
+  values and all optimal root ties. Audit added no source game, search rerun,
+  predictor inference or gradient update.
+- Coverage is **18/1,024 retained decisions (1.76%)**, not game-wide frequency:
+  the inherited query reservoir omits pass-only states. This is exact restricted
+  round-margin search feasibility, not superiority to a policy or match optimality.
+  New complete source games, terminal source replays, predictor inference and
+  gradient updates are all zero. Running fits remain **0**; no deployment.
+- Next: review whether a narrowly grounded fresh policy comparison is warranted.
+  Do not automatically generate labels,
+  fit a model, widen the domain or repeat this completed pass. Preserve the
+  November 29 16:47 KST global cutoff and requested two-hour reports.
+- `public-endgame/next-method-review.md` and its independent review support a
+  separate local-regret question conditionally. First prove a public-only frozen
+  native play/pass adapter with preserved own card IDs/order and poison-field
+  tests; do not call private `botWish` and merely discard its output. A future
+  fixed 256-round probe needs all-turn first-eligible selection from six legitimate
+  observers, action/certificate sealing before search, source-inclusive deadlines
+  and separate unknown/capped denominators. It is **not registered or running**.
+  A local regret is a counterexample, not expected-score or match-win improvement.
+
+## Restricted public endgame feasibility — November 27 09:07 KST
+
+- Implemented private `adaptive-2026-11-26/public-endgame/quotient.mjs` with an
+  explicit public-state allowlist. Remaining hands must be certified, ordinary,
+  structurally bomb-free and at most eight cards total. Reachable phases are
+  two-active play, one/two-active trick, then one-active round termination.
+  All six played flags are true; no Dragon/Dog is in the current top/pile.
+  Existing Phoenix/Mahjong tops/piles and public wish state remain supported.
+- Dependency analysis finds legality, projected transitions and terminal round
+  delta depend on retained public fields and captured point totals in this domain.
+  No private captured bags, native policy, hidden exchange IDs or invented cards
+  enter the quotient. It enumerates all face submultisets plus accepted pass and
+  forced collection; representative generators alone do not define its action set.
+- Independent feasibility review passes, bound to the frozen three-file engine
+  closure and exact helper/test hashes. **28 synthetic tests** cover 648 nontriple
+  finish orders, paired full-deck states with different hidden bags/copy aliases,
+  2,726 accepted engine transitions, negative Phoenix points, effective Phoenix
+  tops, wishes, finished collectors, personal calls and the 1000:1000 tie.
+  Unexpected engine exceptions cannot count as expected illegal actions.
+  These are bounded differential tests plus source reasoning, not a universal
+  formal proof or proof of every synthetic state's complete historical prefix.
+- Registered `research/torch/PUBLIC_ENDGAME_SEARCH_DIAGNOSTIC.md` as **63d1d00**
+  after independent protocol review. Next is one fixed pass over the same first
+  256 TRAIN groups/all retained decisions. Coverage is conditional on the parent's
+  non-pass/non-Dog-query reservoir, not frequency across all turns or games.
+  Full-width team minimax, exact action sets and independent graph verification
+  are required. Per-case limits: 20,000 states/200,000 edges/30s; total limits:
+  1,000,000 states/10,000,000 edges/600s/1GiB, with UNSOLVED on a case cap and
+  NOT_RUN after a total cap. No heuristic leaf or partial value counts as solved.
+- Search runtime and synthetic tests are being prepared; **actual data search
+  has not started**, and running fits remain **0**. Exact-code review must precede
+  dispatch. No new source games, predictor inference, gradients, policy integration
+  or deployment are part of this diagnostic. Preserve the November 29 16:47 KST
+  global cutoff and requested two-hour reports.
+
+## Exact public-accounting diagnostic — November 27 07:33 KST
+
+- Registered `research/torch/PUBLIC_ACCOUNTING_DIAGNOSTIC.md` as **482d635**
+  after independent protocol review. Pure face counts and conservative own-sent
+  lower bounds certify only zero-free-slot or sole-free-slot target hands.
+  Every other target stays UNKNOWN; physical copy IDs and hidden hands never
+  construct certificates. The closed GRU gate remains failed.
+- Independent concrete-code review passes; **17 JS + 11 Python synthetic tests**
+  cover both exactness rules, duplicate ambiguity, poison isolation, Phoenix/bombs,
+  actual CLI sealing and metric hierarchy. New private helpers are isolated in
+  `adaptive-2026-11-26/public-accounting`; no application implementation changed.
+- The single fixed read-only pass completed **256 existing TRAIN groups**,
+  1,024 decisions / 1,719 queries / 8,595 target cells in **14.30s**. All public
+  certificates were sealed before the separate witness-verification phase.
+  Independent `independent-result-audit.json` passes: 6,490 bindings, all ledger
+  derivations, 1,334 exact/finished labels, 6,876 bit-identical CPU probability rows
+  and independent hierarchical metrics/strata. New games/gradients/heldout parses: 0.
+- Of 7,350 active query-target cells, **89 (1.21%)** in 43 groups were exact;
+  7,261 remain UNKNOWN. Finished 1,245 cells are separate. Sole-free-slot logic
+  covers 84 exact cells; own exchange knowledge adds 5 in two groups.
+  All certified faces/labels match the witness. Frozen-model classification errors
+  on those 89 cells are 19/18 (control/memory seed184211) and 16/17 (seed152793).
+- This exposes a narrow deterministic-information gap on reused TRAIN, not fresh
+  predictive generalization or stronger game play. No automatic feature fit,
+  action rule, policy integration, deployment or failed-gate rescue follows.
+  Current running fits: **0**. Next review must account for the low coverage and
+  distinguish knowing remaining hands from knowing all rule-relevant state.
+  Read `public-accounting/next-method-review.md` and its independent review.
+  Review supports only a next source/synthetic public-state sufficiency study:
+  structural hereditary bomb absence, all-six-seat declaration ineligibility,
+  public transition/reward equivalence without private captured bags, and complete
+  face-submultiset/pass/forced-collect action checks. That proof is not implemented
+  yet; no actual search, teacher labels or fitting follows before it and a separate
+  bounded registration. Global November 29 16:47 KST cutoff and two-hour reports
+  remain unchanged.
+
+## Two-hour check / combination predictor result — November 27 07:06 KST
+
+- The fixed pilot finished at **03:55 KST**, in 1,251.19s: 6,144 source rounds,
+  four actual-MPS fits × 2,048 updates. The runner and caffeinate have exited.
+  Source generation took 733.79s and fits 280.78s combined. Full output remains
+  private `adaptive-2026-11-26/combination-prediction/full`; no retry or extension.
+- Independent `full-audit.json` passes: 6,468 bindings, 1,003,071 source actions,
+  matching initialization/sampling schedules, actual Adam counts and all endpoints
+  sealed before heldout use. All 54,112 validation/test prediction rows reproduce
+  exactly on CPU; independent NumPy hierarchical metrics/bootstrap agree.
+  Audit added zero new source rounds or gradient updates.
+- **Information gate fails.** All 1,024 test groups pass coverage, but average
+  Brier is control 0.128093 versus memory 0.129356 (lower is better).
+  Difference +0.001263, 95% +0.000868..+0.001652; seed effects
+  +0.003121/-0.000595. The constant comparison improves (-0.119080), but cannot
+  rescue the incremental-memory failure. No policy integration or deployment.
+- Read-only first-256-TRAIN-group retrospective (1,024 decisions/1,719 queries)
+  also finds mixed memory advantage. Both predictors learned, and the GRU branch
+  is active; zeroing it harms its own model while chronology reversal is mixed.
+  This is not evidence of useful memory beyond control or a unique failure cause.
+  Only final checkpoint/progress survives, so a learning plateau or overfit onset
+  cannot be inferred. Preserve immutable progress history in any future fitting
+  design. See `endpoint-retrospective.md/.json` and `research/torch/RETROSPECTIVE.md`.
+- Current running fits: **0**. This pilot is closed; do not add epochs, pick the
+  favorable seed or expand its opened test. The next proposed bounded question
+  is exact public-card accounting on existing TRAIN data, with no new source
+  rounds or gradients. Require separate protocol/independent review before that
+  diagnostic, and do not equate certified-subset prediction with team strength.
+  Global November 29 16:47 KST cutoff and requested two-hour reports remain.
+
+## Two-hour check / observable combination prediction — November 27 03:35 KST
+
+- Registered `research/torch/COMBINATION_PREDICTION_PILOT.md` as **5d451d5**
+  before fresh data/fitting. This separate information pilot asks whether public
+  chronology plus own exchange memory improves another seat's beating-combination
+  availability prediction. Passes remain probabilistic evidence, not absence.
+  Hidden synthetic hands provide detached labels only. It does not predict actual
+  responses or establish stronger team play; the failed legal-support gate remains
+  closed. The user's teammate/opponent inference feedback motivates this question.
+- Independent exact-code review passes. Verification: 20 JS data tests, 18 model/
+  fitter CPU and actual-MPS synthetic tests, 8 evaluator tests and 39 coordinator
+  tests; helper lint/syntax/format checks pass. No application implementation changed.
+- Actual engineering smoke completed **48 source rounds and four 16-update MPS
+  fits in 15.81s**. Independent `combination-prediction/smoke-audit.json` passes:
+  257 hash bindings, 8,041 source actions, paired initializations/sample schedules,
+  optimizer update counts and all endpoints sealed before heldout evaluation.
+  CPU reproduced all 428 heldout prediction rows; independent NumPy recomputation
+  matched hierarchical losses, diagnostics and joint group bootstrap. Audit used
+  zero new source rounds/gradients. A second reviewer checked the audit helper and
+  its five pure tests. Smoke efficacy was not used to select settings.
+- Started the fixed full pilot at **03:34 KST** (runner PID 84982, caffeinate 84983):
+  6,144 source rounds = 4,096 TRAIN / 1,024 validation / 1,024 sealed test;
+  four sequential MPS fits, seeds 184211/152793 × memory/masked control,
+  2,048 updates each, batch 128. Four actors are generating source data; counters
+  are increasing and no full gradient fit has started at this status snapshot.
+  See private `adaptive-2026-11-26/combination-prediction/launcher.json`,
+  `full/status.json`, `full-console.log` and `program.json` for current state.
+- The runner automatically merges data, fits TRAIN-only endpoints, seals them,
+  audits saved features/labels and evaluates fixed endpoints. Whole pilot limit
+  is four hours (November 27 07:34 KST); global November 29 16:47 KST cutoff
+  remains unchanged. Do not duplicate launch, resume partial fits, replace failed
+  cases, retune from smoke/test, or extend a failed gate. Independently audit full
+  artifacts before interpreting results. A prediction pass permits only a fresh
+  policy-integration proposal with separate team-outcome validation. No deployment.
+
+## Two-hour check / observer-only hand inference — November 27 01:40 KST
+
+- Implemented an immutable full observer record: chronological public actions,
+  own first ten/original eighteen/current hand and own exchange memory. Raw
+  opponent targets, hidden hands, future data and source identifiers are excluded.
+  Public card order and pile are reconstructed from observable events. Ordinary
+  passes do not assert missing combinations; mandatory wishes use the engine.
+- `research/torch/LEGAL_SUPPORT_FEASIBILITY.md` was registered as 35ee88e,
+  with boundary clarification bcd6073 before data. The independent proposal is
+  q conditioned on full legal/public replay, not an opponent-policy posterior.
+  Private implementation/artifacts are in `adaptive-2026-11-26/legal-support`.
+- Independent code review and 41 JS / 24 Python tests pass, including tiny exact
+  proposal counts, unavailable-data noninterference, source parity, CLI transport,
+  fatal-error separation and artifact-binding guards. ESLint, syntax and formatting
+  pass for the new helpers. Application code and unrelated WIP were untouched.
+- Engineering smoke completed two cases / four source executions, 21 proposals /
+  eight accepts in 1.24s; independent `smoke-audit.json` passes. Full fixed study
+  completed 14 cases / 28 source executions, 658 proposals / 224 accepts and
+  38,952 attempted prefix actions in 7.94s, with 1,850 inference requests.
+- Independent `full-audit.json` passes: 158 bindings, every proposal reproduced,
+  224 accepted worlds replayed, 2,482 score rows and 224 full-Q comparisons exact.
+  Audit prefix replays are separate verification work, not independent games;
+  there were zero extra complete source/terminal-counterfactual games or gradients.
+- Final screen **fails**, unchanged: integrity and throughput pass, but case 6
+  has one current card-face allocation; the other 13 have 7–16. This case has
+  focal seat 3 with four cards and only teammate seat 5 with thirteen remaining.
+  Public deck accounting fixes those thirteen cards: allocationWays=1, independently
+  explaining the single current allocation. Sixteen latent exchange/first-ten
+  worlds are not sixteen different current hands. Do not weaken the gate, replace
+  this case, expand samples or proceed to the conditional-gap study from it.
+- The record/legality tooling is verified, not a trained belief capability or
+  evidence of stronger play. Running gradient jobs: **0**; no deployment.
+  Next read-only comparison in `legal-support/next-method-review.md` recommends
+  a separate supervised combination-availability pilot: hidden hands as labels
+  only, full observable memory versus masked memory, whole-deal splits and an
+  unopened prediction test. Independent review is complete and requires exact
+  query/label semantics, finished-seat handling, masked-length privacy, matched
+  model/budget, grouped splits/bootstrap and execution/time accounting before
+  registration and any fresh collection or fitting;
+  prediction gains would still need separate fresh team-outcome validation.
+  Three-day cutoff November 29 16:47 KST and two-hour reports remain unchanged.
+
+## User feedback / combination inference — November 26
+
+- Added the user's team/opponent hand-inference objective to
+  `research/torch/STRATEGY_OBJECTIVE.md`: use observed combinations, contextual
+  passes and own exchange memory to investigate leads opponents cannot answer
+  and teammates can use. Treat this as probabilistic strategic advice, not a
+  hard rule; an ordinary pass does not prove a missing combination.
+- Feasibility and independent review are complete. The actual private review
+  path is `adaptive-2026-11-26/feasibility-review.md`. Before a new diagnostic,
+  specify the exact proposal distribution, separate throughput/diversity gates
+  and prove the full observer collector does not expose hidden or future data.
+  Program/automation pointers include this feedback. No new sampling or fitting
+  has occurred; this is a design direction, not implemented belief capability.
+
+## Two-hour check / captured-score result — November 26 22:54 KST
+
+- Captured-score input pilot completed at 21:36 KST (38m56s); both processes
+  exited. Independent full audit passes: 70 frozen files, 39 artifacts,
+  144,384 stored feature rows, 8,192 pairs / 64,000 anchors, four actual-MPS
+  128-update fits and 4,096 evaluation games. All sources and outputs remain
+  unchanged; audit is private `capture-input-pilot/independent-full-audit.json`.
+- Outcome gates fail: capture minus initial +1.309 points (paired 95%
+  -7.647..10.157), minus masked control -1.592 (-5.850..2.676).
+  Lineage changes are +4.902 / -2.285; teacher-reference gap is -26.641.
+  No replication, runtime extension, checkpoint replacement or deployment.
+- Read-only endpoint review finds no collapse: anchors retain 98.69/99.09%
+  ordering. New public inputs are present in about 87% of TRAIN states and P
+  becomes nonzero, but its direct effect changes only two/one restricted-pair
+  choices. Full policy argmax is not stored and cannot be inferred from pairs.
+  The complete learned pair changes have mixed local outcomes across lineages.
+  See `research/torch/RETROSPECTIVE.md` and private endpoint retrospective.
+- Next bounded question: compare the first actual changed choice followed by
+  incumbent continuation against applying the fitted policy throughout a round.
+  `POLICY_COMPOSITION_DIAGNOSTIC.md` specifies first 56 existing TRAIN worlds
+  per lineage, original source verification and five scored paths (672 replay
+  executions total). Control contrasts are diagnostic; the primary screen
+  requires supported first-change benefit and supported subsequent loss.
+  No new fitting or independent performance samples. Protocol independently
+  reviewed and committed as 0d2d7e5 before execution.
+- Diagnostic runner/actor passed 49 Python and 11 JS pure tests, plus Ruff,
+  syntax, format, independent source/model preparation and code review.
+  Integration tests caught and resolved config-transport/object-key-order and
+  verification-schema mismatches before any actual replay.
+- Actual CPU smoke completes 14 source worlds / 84 executions in 10.66s.
+  Independent `policy-composition/smoke-audit.json` verifies 135 bindings,
+  original traces/retained states, 40 first-divergence records, 1,520 stored
+  float32 scores, 30 unchanged paths, 10,484 inference requests and statistics.
+  This is engineering evidence; smoke efficacy never selects settings.
+- Full diagnostic completed at 23:21 KST in 64.18s; both processes exited.
+  Independent `policy-composition/full-audit.json` passes for 112 TRAIN worlds /
+  672 executions, 135 immutable bindings, 298 first-divergence records / 8,724
+  scores, 262 unchanged paths and 77,418 inference requests. No fitting occurred.
+- Mechanism screen fails: first change +15.179 points (95% -7.237..38.395),
+  subsequent effect +5.179 (-10.357..23.042). Divergence counts 41/31 meet the
+  count criterion, but no supported subsequent loss is observed. Do not infer
+  compounding failure or launch policy-refresh fitting from this result.
+- Next work is read-only information-reliability feasibility review, assigned to
+  `preference_design`, recorded at private `information-reliability-feasibility.md`.
+  Assess complete public history, own exchange knowledge and mandatory-wish
+  constraints before proposing any hidden-world sampling. Legal support is not
+  automatically a valid posterior. No gradient job is currently running; a new
+  diagnostic needs a defensible design, preregistration and independent review.
+  Private program state and automation24 record this next step; global deadline
+  and two-hour reports remain unchanged.
+
+## Continued learning / public captured-score input — November 26 20:10 KST
+
+- The user withdrew an accidental background-sound question and requested
+  continued learning. No audio/UI work was changed by this continuation.
+- Corrected-scoring challenger pilot is complete, independently audited and
+  closed: 8,192 pairs, 64,000 anchors, four 128-update MPS fits and 4,096
+  evaluation games. Candidate minus initial +1.455 (95% -7.044..9.785), minus
+  control -0.811 (-8.790..7.139). Gates fail; no expansion or deployment.
+  Private `challenger-pilot/independent-full-audit.json` binds all results.
+- Read-only retrospective shows limited policy change (roughly 3% of TRAIN
+  argmax), about 37% tied challenger targets and about 49% identical alternatives.
+  No initial minibatch's inherited-Adam direction increased outcome loss; reset
+  would also multiply update size. Do not assume collapse, optimizer failure or
+  insufficient runtime. See `research/torch/RETROSPECTIVE.md` and private
+  `challenger-pilot/retrospective.md` for evidence and limitations.
+- Public captured-score ownership is omitted from current frozen model inputs.
+  Its relevance diagnostic was preregistered in
+  `CAPTURE_CONTEXT_DIAGNOSTIC.md` (04f961b), then code/smoke/full audited.
+  Private `capture-context/full` exactly replays 112 existing TRAIN rounds,
+  448 states and 1,133 branches. Original traces/returns and all 51 parent
+  sources remain unchanged. This is replay diagnosis, not fresh evaluation.
+- Already-captured point contributions affect action gaps in 39/46 distinct
+  source rounds, passing the predefined five-round-per-lineage relevance screen.
+  `capture-context/independent-full-audit.json` binds the exact completion,
+  manifest, events, report and screen. This supports a new information-input
+  experiment, not a claim of improved play or proof of the earlier failure cause.
+- Conditional next pilot preregistered as 3573355:
+  `CAPTURE_INPUT_PILOT.md`. Private `capture-input-pilot` adds six seat-relative
+  public point inputs through a zero-initialized projection; control masks them
+  to zero in the same architecture. Both arms share fresh data, original
+  MLP/Adam, fixed heads, 128 updates, anchors and evaluation conditions.
+  Model/fitter synthetic CPU/MPS checks, adapter reviews and 39 coordinator
+  guard tests pass. Global November 29 16:47 KST deadline is unchanged.
+- Actual MPS engineering smoke completed in 27.06 seconds: two lineages each
+  with 28 pairs, 256 anchors, two eight-update fits and 56 evaluation games.
+  Independent audit verifies 70 frozen files, 39 artifacts, all 1,136 stored
+  feature rows, initializer/Adam/head preservation and paired statistics.
+- Separate initial-policy parity replays the same 28 tasks in both formats,
+  56 executions total: 1,944 queries / 7,087 option rows have identical original
+  inputs, full scores, choices and final results. It adds no independent
+  performance samples. Independent parity addendum passes; all smoke efficacy
+  remains excluded from setting selection.
+- Full capture-input pilot launched November 26 20:57 KST, PID 30916 with
+  caffeinate 30917. The exact audited source is frozen; process and growing
+  data journal verified. Generation/update cap is November 27 00:57 KST;
+  read-only evaluation may drain afterward within the global deadline.
+  `capture-input-pilot/launcher.json` binds both audits and completion hashes.
+  Private `program.json` and existing two-hour automation 24 now point here.
+- Next: independently audit the full fixed endpoint and its 4,096 evaluation
+  games before any replication. Failed gates close this pilot; no automatic
+  extension or deployment. Application WIP remains untouched. Workspace checks,
+  233 unit + 72 UI tests, format and build pass. One sandbox-blocked Unix-socket
+  test passed when the same suite ran with the required local socket access.
+
+## Two-hour check / corrected-scoring challenger pilot — November 26 18:40 KST
+
+- Original four learners are complete, with zero recorded errors. Final counts:
+  CPU 744,751 cycles, original GPU 697,651 rounds, enhanced 324,321 and calls
+  348,067. Independent final audit verifies all 70,000 raw evaluation rounds,
+  35 condition summaries/intervals, call-scenario reports, 57 frozen source
+  hashes and selected-weight provenance. All promotion gates failed; no model
+  was deployed. Every result is **legacy scoring**, not current-rule strength.
+  Audit: private `monitor/independent-final-audit-2026-11-26-1840.json`.
+- CPU selected warm-411 cycle 566,417; all three GPU teacher/student selections
+  retained their initial bests. All 25 recorded processes exited and locks are
+  absent. Do not restart these closed runs. GPU training checkpoints deliberately
+  precede finalization; terminal status, final reports and raw coverage establish
+  completion. The exact last gradient timestamp was not logged; the dispatch
+  cutoff and already-issued-work drain are verified, not a hard 18:00 stop.
+- Corrected-scoring coverage completed and passed independent audit: 112 source
+  rounds, 448 retained decisions, 56 shared deal clusters, 2,224 distinct branches
+  plus 16 separate repeat probes. All 49 source hashes, 3,426 feature rows,
+  frozen scores/choices and stored summaries reproduced. Audit: private
+  `adaptive-2026-11-26/coverage-scoring-v2/independent-full-audit.json`.
+- Challenger B minus uniform C is conditionally +12.254 points, shared-deal
+  cluster 95% interval 1.941..22.481; each lineage's interval includes zero.
+  B still trails incumbent A by 15.737 points and has 83 strict sign reversals
+  across continuations. This supports testing alternative sampling, not a
+  strength claim or treating B as correct. Do not reuse inspected data for fit.
+- Fresh one-factor fitting pilot preregistered in `CHALLENGER_PILOT_PLAN.md`,
+  commits dc0126d/e716fcc: uniform versus highest-scored distinct challenger,
+  actual corrected-rule terminal returns, matched initializers/anchors/updates.
+  Two seeds, 4,096 pairs and 32,000 anchors each; 128 MPS updates per arm;
+  256 mirrored evaluation pairs per seed. Team-margin gates use a fixed 50:50
+  lineage-stratified bootstrap. Tactical frequencies are diagnostics only.
+- Additive private code lives in `adaptive-2026-11-26/challenger-pilot` over
+  the unchanged 49-file corrected-scoring source. Engineering review and a
+  separate 28-pair / 256-anchor / eight-update MPS smoke precede full launch.
+  Four-hour pilot cap and global November 29 16:47 KST cutoff apply.
+  No production change or release is included in this research preparation.
+- Retain three failed engineering attempts and their source snapshots: strict
+  legacy initializer verification rejected the scoring migration before data;
+  the next attempt finished one lineage but expected wrong evaluation filenames;
+  the third generated seven source rounds that all hashed into one partition.
+  Repairs preserve actual legacy ancestry with a scoped verifier, use the
+  evaluator's real artifact contract, and preflight only planned source IDs for
+  the small smoke split. No outcome-based tuning or full-pilot setting changed.
+  Clarifications committed as e8e25b9, 81c11cf and b12c39a.
+- Final coordinator/source checks: 68 synthetic tests, 23 Python and four JS
+  data-adapter tests, Ruff/format/syntax and independent code/property reviews
+  passed. `smoke-balanced-v4` completes in 26.61 seconds: two lineages each
+  generate 28 pairs/256 anchors, four fits execute eight updates on actual MPS,
+  and eight policy/lineage combinations complete 112 evaluation games. All
+  completion artifacts are saved. Independent end-to-end audit passed at
+  `challenger-pilot/independent-smoke-audit.json`: source/ancestry, raw choices,
+  preserved heads/Adam, sampling, actual MPS cap metadata, raw games and
+  stratified summaries reproduced. Smoke efficacy is not a selection signal.
+- Full pilot launched **19:13:49 KST**, with generation/update cutoff
+  **23:13:49 KST**. Read `challenger-pilot/launcher.json` and `full/status.json`;
+  initial PID 82139 and caffeinate 82140 are live, first lineage data generation
+  is progressing. Manifest confirms 4,096/32,000/128/256 and no smoke split
+  preflight for the full run. Automation 24 retains the requested two-hour
+  reports and the global November 29 cutoff, with current pointers and rules.
+- Next check: audit complete new-rule data, fixed fitting contracts and all
+  4,096 evaluation games before deciding replication eligibility. If gates fail,
+  close and diagnose this method; do not silently extend it. Passing authorizes
+  only separately registered replication, never automatic deployment.
+
+## Corrected fifth/sixth scoring and research migration — November 26
+
+- User identified the just-shipped scoring fix. Main commit 4444b66 / v0.8.32
+  sends fifth-place captures to the first finisher's team and sixth-place
+  captures plus hand points to the sixth player's opposing team. First–fourth
+  captures, triple victory and individual declarations retain their rules.
+- Independently ran the release worktree's game tests: 30 passed, including all
+  648 non-triple finish orders and negative Phoenix captures. Earlier coverage
+  used a seat order where old and new recipient teams happened to coincide.
+- Ported only that scoring block and its permutation regression into this
+  research checkout; preserve unrelated WIP. Current research engine game tests
+  also pass 30/30. Do not copy the release's separate score-history code into
+  this older engine or recalculate already completed rounds.
+- All four active frozen learners and the completed first coverage diagnostic
+  still use the old rule. Preserve them as legacy-scoring runs through their
+  existing stop/finalization path, with no current-rule performance claim.
+  Never mix their return labels/replay with new-rule training. Their weights
+  can only serve as explicitly identified pretrained initializers.
+- Earlier studies and the 512-match declaration comparison also used legacy
+  scoring. Preserve their measured outcomes, but do not use them as evidence
+  of corrected-rule playing strength. Legal-action and implementation checks
+  remain distinct from those performance claims.
+- The three-day deadline and two-hour cadence remain unchanged. The next
+  diagnostic moves to private `adaptive-2026-11-26/coverage-scoring-v2`, using
+  the exact scoring-only patch over study13's base snapshot. Verify original
+  source hashes plus the one override, preserve all other bytes, run scoring
+  regressions and a new smoke, then use fresh namespaces for new outcomes and
+  evaluation. The old `coverage-pilot` and its outputs remain untouched.
+- Research port/protocol commit: 440b4f3. `npm run check`, all 233 unit and
+  72 UI tests, `format:check` and build passed. The first full test attempt hit
+  sandbox socket EPERM; the same suite passed with local IPC enabled. Private
+  derivative also passes 3,888 non-triple fixtures across 648 orders, negative
+  points at all three transfer locations and declaration variants, plus 72
+  triple-order parity checks. No new deployment was made by this research port.
+- Corrected-scoring diagnostic is now running from
+  `coverage-scoring-v2/launcher.json` (initial PID 38821/caffeinate 38822),
+  output `full/`, with fresh namespaces and the unchanged 20-minute cap.
+  Independent migration/code and smoke audits passed: 14 sources, 56 retained
+  decisions, 290 distinct branches and two determinism probes. Effective engine
+  hash is `47789f76bb488a6c0a25ef9ffeff8d381cc62ac6db0581b065f7a3b2ab4561b9`.
+  No new weights have been fitted yet. Next check audits only the v2 diagnostic
+  for further learning; old diagnostic effectiveness is no longer a selection
+  basis. Original learners still finish their registered legacy run at 18:00.
+
+## Three-day staged research program — November 26 16:47 KST
+
+- The user requested three more days and then explicitly selected the proposed
+  staged strategy. Program deadline: **November 29 16:47 KST**, epoch
+  **1795938420**. Private control record:
+  `.research-private/adaptive-2026-11-26/program.json`. Automation 24 now follows
+  this program, preserving the requested two-hour reports and concise context.
+- This authorizes a research budget, not an automatic extension of each run.
+  The original four learners still stop new work today at **18:00 KST** and
+  complete their registered final evaluations. No new deadline-extension script
+  was run. Their frozen sources, bests and unopened final sets remain intact.
+- Allocate 2–4 hours to a one-factor pilot, 6–12 hours to replication only if
+  improvement is supported, and the remaining total 72-hour budget to verified
+  methods. Preserve failures; no repeated checkpoint fishing or deployment.
+- First preparation: a training-only competitive-action coverage diagnostic.
+  Two frozen full223 initializers, 56 fresh source rounds each, at most four
+  retained decisions per round. Compare incumbent choice, highest-scored
+  feature-distinct alternative and uniform alternative under both incumbent and
+  matched teacher continuations. This tests alternative coverage and conditional
+  outcome sensitivity, not hidden-world uncertainty or playing strength.
+- Reuse study13's frozen source helpers in private `coverage-pilot`; no current
+  application changes enter this diagnostic. Bound generation to 20 minutes,
+  2,688 unique branches plus 16 separate determinism checks. Code review and
+  small smoke precede the full diagnostic. Subsequent fitting needs a separate
+  frozen protocol and fresh namespaces; never fit on this inspected diagnostic.
+- Protocol committed as 55e7891; 99bf6c8 clarifies shared initial deals across
+  lineages before full generation. Original plan bytes and smoke plan hash are
+  preserved in `coverage-pilot/plan-before-clarification.md` and
+  `plan-clarification.json`; no sampling, code or statistical rule changed.
+- Independent code and smoke audits passed. Smoke: 14 source rounds, 7 shared
+  initial-deal clusters, 56 retained decisions, 268 distinct branches plus two
+  determinism probes; 18.40 seconds. All 49 frozen source hashes, full223 model
+  ancestry, old argmax parity, hidden-input checks and publication hashes passed.
+  Stored summaries were independently reproduced. Smoke effectiveness was not
+  used to select settings. Audit artifacts are under `coverage-pilot`.
+- Full training-only diagnostic launched with reviewed unchanged scripts:
+  `coverage-pilot/launcher.json`, PID 23143/caffeinate 23144, output `full/`.
+  Read the current pointer and `completion.json`/`failure.json`; `progress.json`
+  is only the last sampling snapshot and can still say running after completion.
+  This is generation/diagnosis, not a newly fitted or improved policy.
+- Next scheduled check: audit full coverage results, review original learners'
+  independent finals separately, then preregister a fresh-data one-factor fitting
+  comparison if coverage evidence justifies it. New tactical frequencies are
+  explanatory only; require paired team-outcome evidence before longer stages.
+
+## Two-hour check / approaching the training cutoff — November 26 16:36 KST
+
+- Audit `monitor/2026-11-26-1635.json`: 29/29 processes healthy, 57 frozen
+  source hashes and all checkpoint/best hashes valid, errors 0. RSS 9.12 GiB,
+  swap 0, no thermal warning. All four deadlines remain 18:00 KST; final
+  manifests are still unopened. No restarts, model changes or deployment.
+- CPU 702,462 cycles/model; original GPU 661,417 rounds, enhanced 303,740,
+  calls 326,969. Since 14:37: +59,765 CPU cycles/model and +110,572 GPU rounds.
+- CPU validation 688,126: warm mean +2.20703 (previous -7.26563), random
+  -1.92057 (previous +2.18099). Warm522/633 set new bests -1.01563/+6.83594.
+  All six current individual paired intervals include zero. The family leading
+  the last check now trails; no consistent superiority follows from this cycle.
+- Latest GPU teacher/student: original -182.92969/-174.33594, enhanced
+  -171.93359/-89.60938, calls -230.17578/-122.65625. Original and calls-student
+  recover somewhat; enhanced declines. No GPU best changed from initialization.
+- Keep the registered runs and all bests intact until the explicit cutoff.
+  Previously audited failed studies remain closed. No further fitting experiment
+  was launched. Review automatically selected, unopened final evaluations after
+  18:00; generation/training must not be silently extended to obtain a gain.
+- Frozen runners stop issuing new training work at 18:00, then finish the
+  already-issued cycle/actor rounds and their associated updates before final
+  evaluation. This is a graceful cutoff, not a claim of zero gradients at exactly
+  18:00. Do not restart or extend dispatch. Preserve and report the actual last
+  training timestamp and final-selection provenance at completion.
+- Independent read-only endpoint audit passed: private
+  `monitor/endpoint-readiness-2026-11-26-1635.json`. After final validation,
+  CPU selects one best model for 10,000 final rounds; each GPU run evaluates
+  its teacher/student bests for 20,000, totaling 70,000 rounds. These are
+  no-gradient evaluations, with exclusive manifests and selected-weight hashes;
+  resume after opening a final manifest is blocked. Evaluation may outlast 18:00.
+  At the next check, expected process exit can make audit-hourly's ps call fail:
+  allow an empty process list and inspect saved status, hashes, final completion
+  and raw condition/index coverage instead. Never restart an opened final set.
+
+## Two-hour check / anchor-cap study audited — November 26 14:40 KST
+
+- Live audit `monitor/2026-11-26-1437.json`: 29/29 processes, 57 frozen source
+  hashes and all checkpoint/best hashes valid; errors 0, RSS 8.27 GiB, swap 0,
+  no thermal warning. All four deadlines remain 18:00 KST and finals unopened.
+  CPU 642,697 cycles/model, original GPU 609,758 rounds, enhanced 274,373,
+  calls 297,423. Since 12:28: +64,962 CPU cycles/model and +120,279 GPU rounds.
+- CPU validation 627,238: warm mean -7.26563 (previous -0.97005), random
+  +2.18099 (previous -9.70703). Random522/633 set bests +5.29297/+7.28516,
+  but both individual paired intervals include zero. Warm411's previous best
+  remains saved. This is mixed development evidence, not established strength.
+- GPU teacher/student: original -185.31250/-181.19141, enhanced
+  -171.28906/-82.73438, calls -227.94922/-138.43750. Enhanced improves since
+  its preceding validation; original and calls-student decline. Initial GPU
+  bests remain preferable. Round margins are not full-match win rates.
+- Study13 full independent audit passed: both initializer lineages, actual MPS
+  reference/zero initial gradients, fixed heads, 128-step schedules, 4,096 game
+  records and original gates reproduced. Separate complete data audit covers
+  160,768 stored rows (144,384 excluding repeated teacher inputs), mismatch 0.
+  Private artifacts: `anchor-margin-2026-11-26/independent-audit.json` and
+  `full-data-verification-1436.json`. Original study/source files unchanged.
+- Candidate minus initial -4.03320, paired 95% -11.63159..3.65259; minus
+  control +10.22461, -1.12305..21.73901; minus teacher reference -19.47266,
+  -32.54907..-5.62378. Both seeds decline versus initial. Behavioral guards
+  pass, performance gates fail: needs_revision, no confirmation or deployment.
+- Retrospective: capped anchors preserve 98.96%/98.95% of training pair choices
+  versus control 96.86%/96.71%, but heldout ordering barely changes and score
+  does not improve. More preservation alone is not a supported next remedy.
+  Label reliability and full-option coverage remain hypotheses to test before
+  another intervention; this check launches no new fit or gameplay evaluation.
+  Continue original learners through 18:00, review new validation at the next
+  two-hour check, then verify sealed finals after training stops.
+
+## User-authorized extension to18:00 / checks every two hours — November26 12:29 KST
+
+- User explicitly extended training to November26 **18:00 KST**, epoch
+  **1795683600**, and requested two-hour checks to reduce token use. This
+  supersedes the previous13:46:24 stop instruction for the four ongoing learners
+  and future work within this budget. Do not silently extend beyond18:00.
+- The four learners were gracefully stopped after saving their current state.
+  Original launcher/status/manifest/checkpoint and referenced model, Adam,
+  replay and best payloads were backed up with verified hashes under private
+  deadline-extension-2026-11-26. Only the checkpoint deadline was amended;
+  enhanced's supervisor deadline was also updated. All other checkpoint fields
+  remained identical. Same frozen sources/runtime/settings resumed with
+  --resume; no model reset, opened final set or new game code was introduced.
+- Independent extension-script review and syntax check passed. Amendment is
+  recorded in deadline-extension-2026-11-26/amendment.json, verified-running.
+  This is an explicit duration amendment after development observations, not
+  an unchanged24-hour experiment. Original artifacts remain available.
+- Current launcher pointers record CPU7900/caffeinate7901, originalGPU7902/7903,
+  enhanced supervisor7904/7905 with learner7910, and calls7906/7907. Read the
+  pointer files rather than relying on these historical PID values.
+- Live audit monitor/2026-11-26-1228.json:29/29 processes,57 frozen source hashes,
+  all checkpoint/best hashes valid, errors0 and all four finals unopened.
+  Every live deadline is18:00. CPU577,267→577,735 cycles, originalGPU553,210→
+  553,574 rounds, enhanced242,204→242,415, calls265,075→265,286 after resuming.
+- The finite anchor-cap study13 completed needs_revision/development-complete
+  while this change ran. Its registered source, budget and outputs were not
+  rewritten; full result/data audits are the next scheduled research task.
+  Do not restart it. Previously completed declaration evaluation remains final.
+- Automation24 was updated and verified ACTIVE with two-hour checks, concise
+  change-only reports and compact saved instructions. Preserve the same metrics/evaluation
+  conditions. Further experiments must fit within18:00; final read-only
+  verification may finish afterward. No release or production deployment.
+
+## Hourly check / first anchor-cap seed audited — November26 12:19 KST
+
+- monitor/2026-11-26-1215.json verifies29/29 original processes,57 frozen source
+  hashes and all checkpoint/best hashes; errors0,RSS7.35GiB,swap0,no thermal
+  warning. CPU570,885 cycles/model, originalGPU547,101 RL rounds,
+  enhanced239,391,calls261,735. All original final sets remain unopened.
+- CPU validation566,417 is complete for all six models. Warm411/522/633:
+  +7.94922/-11.95313/+1.09375, mean-0.97005 (previous-5.16927). Random:
+  -9.94141/-15.70313/-3.47656, mean-9.70703 (previous-10.70313). Warm411/633
+  and random633 set per-model bests, but both522 models declined. Warm411's
+  paired95% interval-2.81250..19.98047 still includes0; repeated development
+  checkpoint selection is not independent superiority evidence.
+- New calls validation257,548:teacher-231.97266/student-132.48047, changes
+  -3.47656/-4.70703 since the prior validation. Initial bests remain unchanged.
+  OriginalGPU and enhanced validations are unchanged since11:15. No consistent
+  neural improvement or automatic production promotion is established.
+- Study13 remains data-52793, with1,024 pair events and4,057 anchor events at
+  12:17. The first seed84211 is fully published; do not fit partial second data
+  or tune from first-seed performance. Original13:46:24 deadline unchanged.
+- Independent first-seed audit passed49/46 source hashes, ancestry, complete
+  data, actualMPS reference/cap/zero-gradient checks,128-step sampler, fixed heads
+  and2,048 stored evaluation games. It reports partial:true without interpreting
+  partial efficacy. Separate data verifier checked80,384 stored feature rows
+  (72,192 excluding duplicated teacher inputs), mismatch0, and31 data hashes.
+  Files: anchor-margin-2026-11-26/independent-partial-seed84211.json and
+  partial-data-verification-1215.json. audit-full.py is ready for terminal state;
+  neither source nor original outputs were changed.
+- Next: after the second seed is completely published, verify its remaining
+  80,384 rows and run the full independent audit. Interpret both seeds together
+  under their registered gates, preserve failures, and use STRATEGY_OBJECTIVE.md
+  only for separately registered future comparisons. Do not inject the new
+  declaration helper into existing frozen runs. Continue hourly reporting and
+  final-set review; no new experiment or deadline extension was launched here.
+
+## Declaration comparison complete — November26 12:12 KST
+
+- Commit30264fd adds voluntary bot calls and the strategy-advice distinction;
+  381bd6b repairs the original GPU actor's future evaluation teacher lookup.
+  Neither commit is pushed or deployed. Application/audio WIP remains unstaged.
+- Fixed comparison completed256 mirrored pairs/512 full matches/4,453 rounds.
+  Declaration-enabled team won260 and lost252:50.78125%, paired95%49.80469..
+  51.95313. Mean final team score margin+5.27344,95%0.70313..10.21484.
+  The score signal is favorable in this one setup; the win-rate interval includes
+  50%, so do not claim established match-strength improvement or promotion.
+- Small:67 calls,43 successes/24 failures, net declaration points+1,900.
+  Large:only2 calls, both successful,+400; this sample cannot establish reliable
+  Large-call strength. No threshold was tuned from these evaluation results.
+- Initial5-minute engineering bound stopped at149 complete pairs/298 matches,
+  illegal0, source hashes unchanged. Before reading performance, a separate
+  independently reviewed continuation preserved that prefix and ran only the
+  remaining214 matches with the same frozen policy/deals. The12-minute overall
+  cap and original13:46:24 cutoff were respected. Original artifacts unchanged;
+  combined status complete, sourceUnchanged/originalUnchanged true, errors0.
+- Artifacts: .research-private/declaration-policy-2026-11-26/{evaluation,
+  continuation}. Root independently recomputed512 unique raw match records,
+  score/win/round/call totals and all256 paired deck prefixes. One fixed synthetic
+  opponent and no human-team test limit interpretation; no auto deployment.
+- Next: continue the existing frozen learning runs to their original deadline.
+  Study13 had reached second-seed generation. New strategic research must follow
+  STRATEGY_OBJECTIVE.md; learned declaration choice remains future work. The
+  implemented declaration helper is a heuristic, not a trained probability head.
+
+## Voluntary bot declarations — implemented locally, November26 12:03 KST
+
+- User requires bots to call Small/Large Tichu when their hand supports a fast
+  exit. Added pure src/bot-declaration.js and BOT_POLICY_VERSION
+  structure-gentle-declarations-v3. Large evaluates only the visible first10;
+  Small waits until exchange completes and the bot has not played. A currently
+  legal whole-hand finish can trigger Small even without high-card controls.
+  Calls persist; the next scheduler step plays without repeating the call.
+- The provisional policy reuses research control weights5.5/7, disjoint bomb
+  counting and an estimated hand partition. These are heuristic estimates, not
+  trained probabilities, guaranteed independent controls or a proven improvement.
+  A teammate declaration increases the score hurdle rather than legally banning
+  another call. Existing own calls, prior plays and decided first-out block it.
+- Only real bot seats create voluntary calls. Human timeout, idle/disconnected
+  takeover and human-only legacy rooms pass allowDeclarations:false. The shared
+  engine declaration signature was updated in game.d.ts. Existing language-pack
+  log messages handle the visible declaration; no new UI strings or protocol.
+- New tests cover first-ten privacy, hidden-hand access rejection, late/duplicate
+  calls, immediate full-hand exit, declaration then play after serialization,
+  persisted server calls and human takeover behavior. Card-score conservation
+  now subtracts separately reported declaration points. Final npm check,
+  232 unit tests+72 UI tests, format:check and build passed. Real local Worker
+  flow checks passed disconnect/reconnect, timeout and collection behavior;
+  declaration persistence itself was checked through the repository/service.
+- Future research source manifests include the new helper. Five teacher
+  play/pass label lookups explicitly suppress declarations so Small does not
+  become a missing label. Related Python59/JS25 checks passed. Actual future
+  ancillary/rollout policies can differ under a new source snapshot; review
+  their protocol before launch. No running frozen training source was changed.
+- Independent review also caught the original GPU actor's evaluation-only
+  teacher lookup skipping strong hands when the teacher proposes Small. It now
+  requests a play/pass choice explicitly;21 related actor/data regressions and
+  scoped lint/format checks passed after that fix. This changes future research
+  source only; active actors still use their original frozen snapshots.
+- A fixed512-match comparison of declarations on/off is running in private
+  declaration-policy-2026-11-26/evaluation with mirrored deals and source hashes.
+  Do not claim effectiveness from implementation tests or partial scores. The
+  research branch is based on older application code and contains unrelated
+  work; release requires applying only this feature onto current main, required
+  release notes and backend/frontend verification. No push or deployment yet.
+
+## Strategy advice is not a game rule — November26 11:50 KST
+
+- User explicitly permits rebuilding strategy for better score and clarifies
+  that tactical advice is not a rule. Added research/torch/STRATEGY_OBJECTIVE.md
+  and linked it from the training README. Only engine legality, scoring and
+  information boundaries constrain play; preserving bombs/combinations,
+  passing over teammates and immediate finishing remain testable hypotheses.
+- Future protocols must select on independently measured team outcomes, report
+  round score margins separately from full-match win rates and treat tactical
+  frequencies/teacher agreement as diagnostics, not mandatory behavior. Keep
+  already registered study gates/results intact; any new outcome-focused test
+  needs a separate preregistration and fresh evaluation games.
+- The four original learners and study13 remain unchanged. Study13's first-seed
+  journal has1,024 pair events and7,385 anchor events at this check; these are
+  generation progress counts, not completed fit/evaluation results. Original
+  generation/update deadline remains13:46:24 KST; no new training or deployment
+  is claimed by this documentation update. Preserve unrelated application WIP.
+- Next: audit study13 when complete, then choose any further experiment by
+  team-outcome evidence and remaining budget rather than imitation agreement.
+  Verification for this change is documentation consistency/formatting only;
+  no runtime behavior changed.
+
+## Margin result / initial-gap anchor comparison — November26 11:18 KST
+
+- Original-run audit `monitor/2026-11-26-1115.json`:29/29 processes,57 source
+  hashes and all checkpoint/best hashes valid, errors0, RSS7.34GiB, swap0/no
+  thermal warning. CPU541,048 cycles/model, originalGPU517,867 RL rounds,
+  enhanced225,909, calls246,287. Original final sets remain unopened and the
+  generation/update deadline remains November26 13:46:24 KST (1795668384.678).
+- New originalGPU validation515,656:teacher-183.47656/student-178.08594,
+  descriptive changes-1.99219/+5.83984 versus the prior validation. Enhanced
+  validation220,598:teacher-175.07813/student-89.06250, changes-6.73828/-5.35156.
+  CPU and calls validation remain as reported10:06. GPU bests stay initial;
+  CPU bests remain intermediate. No consistent improvement is established.
+- Study12 `margin-preservation-2026-11-26` completed10:30:31 `needs_revision`.
+  Candidate vs initial+2.51953 (paired95% -9.78735..14.88281), seeds+8.69141/
+  -3.65234; vs control+9.43359 (-0.71606..19.52295); vs teacher-29.51172
+  (-42.49097..-15.94702). Missed-finish+2.14693pp in84211 exceeds the unchanged
+  2pp guard. No confirmation/deployment; preserve completed outputs, no restart.
+- Full independent audit reproduces48/46 source hashes, initial ancestry,
+  shared target/anchor contracts,128-step RNG and fixed heads,144,384 unique
+  derived rows and4,096 games. Separate full-data-verification.json covers
+  all160,768 stored rows including duplicated labels; zero feature mismatches.
+  Wider heldout gaps did not give consistent ordering gains, and the candidate
+  heldout hinge loss exceeds initial in both seeds. Training-pair finish choices
+  remain136/159 and128/150, so they cannot explain the gameplay guard causally.
+- Training-only anchor diagnosis shows fixed0.1 margin pressure despite correct
+  initial ordering on14,148/32,000 (44.2125%) and14,568/32,000 (45.525%) pairs.
+  Mean anchor loss can fall while1,161/1,148 rankings reverse. Evidence:
+  study12/anchor-margin-pressure.json and train-strategy-diagnostic.json.
+  Private `margin-optimizer-diagnostic-2026-11-26/{summary,anchor-summary}.json`
+  binds all-training CPU gradients and eight same-initial-state Adam probes.
+  Weighted anchor/outcome norm ratios1.818/1.404; cosines-.07945/+.07082 are
+  mostly orthogonal, not consistently conflicting. These are not MPS update
+  trajectories or proof of failure causation. Adam reset lacks supporting
+  evidence and is not applied; full reset could enlarge initial steps5-6times.
+- New protocol `research/torch/ANCHOR_MARGIN_STUDY.md` committedc21a139 before
+  generation. Only anchor target changes: fixed.1 versus min(.1, original full223
+  gap), with identical relative-hinge outcome loss, coefficient.25, original
+  Adam,128steps/batch256/sampler917 and fresh4096pairs/32000anchors per seed.
+  Reduced penalty on low-gap pairs is intentional and may weaken retention;
+  do not describe it as unchanged strength or guaranteed improvement.
+- Implementation uses an independent frozen copy of the verified initializer
+  before resumed weights load; it consumes no RNG and is outside the optimizer.
+  Group current/reference gaps first for exact zero initial loss/gradients.
+  No zero clamp or epsilon; report negative/tied reference gaps and enforce the
+  existing order tolerance. Candidate reference metadata is independently bound
+  to initializer, MLP, heads, data and device before matched-contract checks.
+  Default fixed arithmetic/contracts remain unchanged. New CPU diagnostics
+  distinguish fixed/capped training-anchor losses from MPS fitting telemetry.
+- Validation:215Python passed+5 defaultMPSskips, explicitCPU/MPS focused33passed
+  (zero gradients, immutable reference, exact resume, same sampling),211JS+
+  72UI, npm check/build/format, Ruff/format/syntax and independent code review
+  passed. Unrelated application/audio WIP remains preserved and unstaged.
+
+- ActualMPS engineering smoke `anchor-margin-smoke-2026-11-26` completed with
+  independent-audit.json and data-verification.json passing.49launcher/46study
+  hashes,112pairs+112anchors per seed,four128-step fits,112games,1344 stored
+  feature rows (896unique), actualMPS reference hashes/raw stats and exact0
+  initial loss/gradient verified. No smoke-based tuning or efficacy claim.
+- **Full study13 launched11:17:01:** private
+  `anchor-margin-2026-11-26/{launcher.json,source,study/study.json}`;
+  supervisor71359/caffeinate71360, phase data-84211. Independent16-check
+  launch-verification.json confirms49/46 source hashes equal audited smoke,
+  fresh namespace, complete initial ancestry, full4096/32000/256/1000 counts
+  and original deadline. Retained journal188→208 pairs in five seconds; no
+  actor errors. Source and settings are frozen. Do not restart completed runs.
+- Next: audit complete datasets/fits and4,096 development rounds, including
+  frozen-reference provenance, same sampling and both anchor losses. Only an
+  unchanged all-gates-passing candidate receives fresh confirmation. Preserve
+  original four bests/finals and other WIP. Automation24 remains ACTIVE for
+  hourly reports and final review; no auto deployment or deadline extension.
+
+## Hourly progress / second margin-study seed — November26 10:06 KST
+
+- Audit `monitor/2026-11-26-1005.json`:29/29 original processes,57 source hashes
+  and all checkpoint/best hashes valid, errors0, RSS7.45GiB, swap0/no thermal
+  warning. CPU505,887 cycles/model, originalGPU483,636 RL rounds,
+  enhanced210,325, calls227,416. All original final sets remain unopened;
+  original November26 13:46:24 generation/update deadline unchanged.
+- CPU validation505,733 completed across all six models: warm411/522/633
+  -10.09766/-3.78906/-1.62109, mean-5.16927 versus previous-6.97917; random
+  -15.48828/-13.08594/-3.53516, mean-10.70313 versus-4.32943. Warm and random633
+  set new per-model validation bests, whose updated hashes were verified.
+  Other bests stay unchanged. Mixed seed/family changes are not evidence of
+  consistent improvement; these remain development checkpoint observations.
+- Calls validation225,180 gives teacher/student-228.49609/-127.77344,
+  descriptive changes+4.96094/+12.79297 from the preceding validation.
+  Both remain below their preserved initial bests-76.01563/-62.42188.
+  This partial recovery is not established improvement or release eligibility.
+  OriginalGPU and enhanced validation/bests are unchanged since09:22.
+- Margin-preservation study12 is healthy, supervisor28201/caffeinate28202,
+  second generation actor40736, phase data-52793. Seed84211 completed all
+  4,096 pairs and32,000 anchors (1,024+8,000 source rounds), two128-step fits
+  and2,048 development rounds. Data generation took1,984.84 seconds.
+- Independent `seed-84211-integrity-audit.json` passes39 checks:48launcher/
+  46study hashes and smoke equality, complete ancestor/initial/Adam contracts,
+  same incumbent target bytes and objective-only difference, full128-step RNG,
+  fixed scalar heads, actual8-tensor MLP updates,72,192 unique derived-feature
+  rows, heldout hinge arithmetic and2,048 raw game records to reports.
+  Teacher targets were unused by fit and diagnostics. Whole-study selection
+  and partial score interpretation remain deferred until both seeds finish.
+- Root `progress-1004.json` confirms seed52793 has1,984/4,096 pairs across496
+  source rounds, with anchors not yet started. Source and running settings stay
+  frozen; this is expected serial generation, not a stall. Partial records do
+  not enter fitting. Do not retune from first-seed scores or start another fit.
+- Separate `progress-data-audit-1003.json` confirms80,384 stored derived rows
+  for the first seed with zero mismatches (72,192 unique rows when duplicated
+  teacher labels are counted once),31 data-source hashes per seed and target
+  isolation. At10:05:02 second-seed journal reached2,144/4,096 pairs across536
+  source rounds; schema/counters only were inspected, no partial-label analysis.
+- Next: let the registered comparison finish, audit all second-seed data and
+  both completed reports, then independently recompute every unchanged gate.
+  Preserve rejected models and original bests. Continue hourly reporting and
+  sealed final review; no deployment or deadline extension.
+
+## Continued learning / sufficient-margin preservation — November26 09:23 KST
+
+- Original-run audit `monitor/2026-11-26-0922.json`:29/29 processes,57 source
+  hashes and all checkpoint/best hashes valid, errors0, RSS7.37GiB, swap0,
+  no thermal warning. CPU483,856 cycles/model, originalGPU462,018 RL rounds,
+  enhanced200,376, calls216,070. Original finals remain unopened; unchanged
+  generation/update deadline November26 13:46:24 KST (1795668384.678).
+- New originalGPU validation456,220:teacher-181.48438/student-183.92578,
+  changes+14.06250/-1.42578 versus previous. Enhanced validation193,174:
+  teacher-168.33984/student-83.71094, changes-1.69922/-9.19922. CPU latest
+  warm/random means remain-6.97917/-4.32943 and three updated CPU bests remain
+  preserved. Calls validation unchanged. These are development observations;
+  all three GPU families still retain their initial best checkpoints.
+- Full continuation study11 completed08:44 `needs_revision`:4,096 evaluation
+  rounds; candidate vs initial-13.70117 (paired95% -25.26074..-2.76343), both
+  seeds negative; vs teacher-continuation control+1.05469 (-7.51953..9.89258);
+  vs teacher reference-42.36328 (-55.19629..-28.87402). Missed-finish increase
+  +4.67 percentage points in84211 fails the2-point guard. No confirmation or
+  deployment. Preserve `incumbent-continuation-2026-11-26`; do not restart.
+- Independent audit reproduces source/data/model provenance,128-step RNG
+  schedule, fixed heads,4096-game reports and selection. Derived-input audit
+  verifies160,768 stored rows (144,384 unique excluding duplicated target
+  labels), no mismatches. Common-heldout MSE falls but ordering does not improve
+  consistently; lower fitting loss did not establish stronger gameplay.
+- Training-only loss diagnosis is private
+  `incumbent-loss-diagnostic-2026-11-26/summary-final.json`, with independently
+  reproduced scalar counts at the completed study's `root-gap-crosscheck.json`.
+  Exact ties29-31%, already sufficient non-tied margins20-23%; their squared-
+  error contraction is a hypothesis to test, not a proven failure cause.
+  Other strata also lose rankings; fixed-state finish choices barely change.
+- Protocol `research/torch/MARGIN_PRESERVATION_STUDY.md` preregistered6a55ee5
+  before new data. Reuse full223 bomb-reserve initializers84211/52793, fixed
+  residual/reserve heads and original MLP/Adam. Both arms fit identical fresh
+  incumbent.jsonl bytes and anchors; only relative MSE vs signed squared hinge
+  differs. Hinge removes exact-tie/sufficient-margin outcome gradients with
+  whole-batch normalization. Same128updates/batch256/anchor0.25/seed917.
+  Teacher targets remain generated provenance, never fit or diagnostic input.
+- Implementation preserves default221/continuation behavior, adds explicit
+  full223 objective selection and single-target common-heldout hinge diagnostics.
+  Validation:184Python+2 defaultMPSskips, explicitCPU/MPS4passed,211JS+72UI,
+  npm check/build/format, Ruff/format/syntax passed. Unrelated application/audio
+  changes remain unstaged; live research source retains the original engine.
+- ActualMPS smoke `margin-preservation-smoke-2026-11-26` completed112pairs+
+  112anchors/seed,four128-step fits,112games. Independent audit and full data
+  audit pass:48launcher/46study hashes,1344 stored feature rows (896 unique),
+  same dataset/samples/ancestors/fixed heads, hinge calculations and selection.
+  Smoke scores are engineering evidence only; no tuning from those results.
+- **Full comparison started09:21:36:** private
+  `margin-preservation-2026-11-26/{launcher.json,source,study/study.json}`;
+  supervisor28201/caffeinate28202/Node28216, phase data-84211. Independent
+  `launch-verification.json` passes16checks: exact smoke source, full counts
+  4096pairs/32000anchors/256evaluation/1000conditional confirmation per seed,
+  source/ancestor hashes, original deadline and growing retained journal
+  (328 to348 pairs in five seconds). No log errors. No setting changes.
+- Next: audit completed data/fits/4096 development rounds and independently
+  reproduce all initial/control/team-behavior/teacher-reference gates. Only
+  all-pass candidates receive unchanged fresh confirmation; no auto deployment.
+  Keep original four runs and failed studies intact. Automation24 remains
+  ACTIVE for hourly progress and final review; do not extend the deadline.
+
+## Hourly training review and method clarification — November26 08:06 KST
+
+- Latest original-run audit `monitor/2026-11-26-0805.json`:29/29 processes,
+  57 source hashes and every checkpoint/best hash valid, errors0, RSS7.34GiB,
+  swap0/no thermal warning. CPU444,572 cycles/model, originalGPU424,522 RL,
+  enhanced183,291, calls195,418. Original finals remain unopened;13:46:24 KST
+  generation/update deadline unchanged.
+- **New CPU validation444,233:** warm means -11.21094/-2.01172/-7.71484
+  (411/522/633), average-6.97917 versus prior-8.18359. Random means
+  -1.23047/-7.81250/-3.94531, average-4.32943 versus prior-10.84635.
+  random522,warm522,random633 set new per-model validation bests, with valid
+  updated best hashes. Other bests remain preserved. These are development
+  checkpoint-selection observations, not sealed-test or superiority evidence.
+- Correction: prior summaries saying all original runs remain below an initial
+  best were too broad. The three GPU families retain initial bests; CPU bests
+  were already intermediate checkpoints and three now improve again. Do not
+  repeat the all-model initial-best claim. CPU warm411 regressed in this latest
+  cycle, so the average recovery is not a consistent gain across all seeds.
+- New calls validation192,835:teacher-233.45703/student-140.56641 versus prior
+  -233.55469/-136.97266;changes+0.09766/-3.59375 are descriptive, not significant
+  improvement. OriginalGPU-195.54688/-182.50 and enhanced-166.64063/-74.51172
+  unchanged. All three GPU best checkpoints remain at their initial validation.
+- Full continuation study remains healthy, supervisor87381/caffeinate87382,
+  Node87398. `progress-audit-0803.json` verifies47 frozen and31 generation-source
+  hashes, ancestor artifacts and journal schema/bounds. First seed completed
+  all4,096 paired examples/1,024 source rounds;21,796/32,000 preservation anchors
+  at08:03:46, then25,532/32,000 at08:05:38. Current phase remains data-84211
+  until anchors, validation and publication finish. No fitting uses partials.
+- Recent anchor throughput32.94/sec; first data roughly5minutes remaining at
+  08:03:46, projected remaining two-seed data about38minutes excluding fitting/
+  evaluation. This is a local-rate estimate, not a deadline guarantee. New
+  process group uses~0.389GiB and~100% one-core-equivalent CPU, mainly Node83.9%.
+  No evidence currently justifies changing frozen serial settings or restarting.
+- Deadline review confirms generation checks on Node turns and Python I/O, and
+  each fitting step checks wall time before starting. Bounded in-flight update
+  completion/checkpoint and already prepared evaluation/read-only diagnostics
+  may finish after deadline by explicit protocol. This is not a timeout defect.
+- User asked whether the DeepMind method is implemented. Exact referenced work
+  remains unspecified; clarification requested. Explained AlphaZero comparison:
+  current DMC-inspired self-play/action-value learning and teacher distillation
+  do not implement its policy/value-guided MCTS and search-policy training loop.
+  The current counterfactual paired continuations are not MCTS. DeepNash's
+  imperfect-information approach is relevant literature, not an implemented
+  algorithm or proof of suitability for decentralized three-player teams.
+- Next: retain running study unchanged, audit completed data/fits/development
+  results and recompute all gates. Do not tune from partial outcomes. Follow the
+  user's specific DeepMind reference when supplied; no new algorithm launch is
+  implied by the question. Automation24 stays ACTIVE for hourly reports/finals.
+
+## Continued learning / matched incumbent continuation — November26 07:35 KST
+
+- User asked to continue training. Original four immutable runs remain active
+  until November26 13:46:24 KST.07:26 audit verified29/29 processes,57 source
+  hashes and all checkpoint/best hashes; errors0, RSS7.38GiB, swap0 and no thermal
+  warning. CPU424,665 cycles/model, originalGPU405,087 RL rounds, enhanced174,304,
+  calls185,272. All original final namespaces remain unopened.
+- New originalGPU validation396,946: teacher/student-195.55/-182.50; enhanced
+  validation165,777:-166.64/-74.51. CPU warm mean-8.18 and calls-233.55/-136.97
+  unchanged. No original learner exceeds its preserved initial best. Partial
+  recoveries and lower losses do not establish stronger gameplay.
+- Read-only outcome audit complete:55 action pairs from28 source rounds and
+  seven shared deal clusters per lineage;11 strict continuation preference
+  reversals,26 including ties. Four identical-action repeats,55 hidden-input
+  checks and64 wrapper parity checks pass. This establishes conditional label
+  dependence, not learnability or a causal explanation of prior failures.
+- Preserve failed NumPy summary serialization artifacts and identical technical
+  recovery at private `outcome-signal-2026-11-26/recovery/`. Recovery journaled
+  raw84 events before summaries; independent review recomputed all aggregates
+  and verified source/ancestor hashes and original15-minute deadline. Replay
+  adds no new independent samples and no pilot record enters fitting.
+- New protocol committed687c9c5: `research/torch/INCUMBENT_CONTINUATION_STUDY.md`.
+  Compare teacher vs frozen incumbent continuation on identical first moves,
+  full223 inputs and matched4,096 fresh paired decisions per lineage84211/52793.
+  Separate32,000 fresh incumbent anchors per seed; fixed0.25 preservation,
+  128updates,256batch, original warmMLP Adam. Both learned scalar heads fixed.
+  Four-policy256 mirrored pairs/seed; all old guards plus teacher-reference
+  gate required before unchanged1,000-pair confirmation. No automatic release.
+- Reused fitter has explicit full223 opt-in; default221 path exactly matches
+  previous frozen fitter across17 state/numeric checks. Real CPU+MPS exact
+  interruption/resume tests pass. Fresh anchors, lineage/ancestor/scalar hashes,
+  canonical choices, source-round splits and matched sample draws are verified.
+  Review fixed mislabeled model-seed acceptance and raw validation before
+  float32 conversion. Raw synthetic evidence is fsynced before aggregation;
+  incomplete outputs are preserved and cannot enter fitting.
+- Validation:165Python tests+1 default MPS skip; explicitCPU/MPS resume2passed;
+  211JS+72UI tests, npm check/build/format, Ruff/format/syntax passed. Preserve
+  unrelated audio/UI/server WIP. Frozen source copies reuse the original game
+  engine instead of incorporating concurrent application edits.
+- Small actualMPS end-to-end run completed at private
+  `incumbent-continuation-smoke-2026-11-26/{launcher.json,source,study}`:
+  112paired decisions+112anchors per lineage, four128-step fits,112 evaluation
+  rounds; terminal needs_revision. Smoke checks plumbing, not performance;
+  no settings are changed from those scores. Independent54-check audit passed,
+  47launcher/45study hashes and all model/data/evaluation contracts verified.
+  Derived-feature audits found zero mismatches across1,344 stored rows (896
+  unique pair/anchor rows when repeated labels are counted once).
+- **Full study launched07:35:** private
+  `incumbent-continuation-2026-11-26/{launcher.json,source,study/study.json}`;
+  supervisor87381/caffeinate87382, phase data-84211. Verified running with
+  retained completed source pairs and no log errors. `launch-verification.json`
+  confirms fresh namespace, full4,096/32,000/256/1,000 counts, frozen47/45hashes,
+  identical source to verified smoke, valid two model lineages and deadline.
+  Automation24 updated and ACTIVE for hourly reporting and final review.
+  Next: monitor generation/fit/evaluation from its frozen source, independently
+  audit completed full outputs and reproduce selection. Preserve failed/partial
+  artifacts and all old runs. Do not tune from smoke or interim game results.
+
+## Continued learning / bomb reserve feature — November26 06:29 KST
+
+- User asked to keep learning. Original four frozen runs remain healthy.06:28
+  audit:29/29 processes,57 source hashes and all checkpoint/best hashes valid,
+  errors0, RSS7.39GiB, swap0/no thermal warnings. CPU394,480 cycles/model, original
+  GPU376,425 RL rounds, enhanced161,276, calls169,410. Latest validations and
+  preserved bests unchanged from06:13; all original final sets remain unopened.
+- Completed residual calibration is recorded in67fe414. Its learning-relative
+  improvement is+25.52 (95%11.41..40.00), but teacher reference remains42.59 points
+  better, so no confirmation/deployment. The next diagnosis used **training-only**
+  source decisions; heldout summaries stayed separate. About69% of remaining
+  teacher disagreements have identical residual-play phi and cannot be fixed
+  by further rescaling that same coefficient.
+- A specific bomb issue supports one bounded feature test: teacher retains a
+  bomb while model loses it in208/210 decisions versus reverse4/5; teacher
+  pass/model bomb105 per seed all outside opponent<=2-card urgency. Only32/28
+  equal-phi errors are separated, so this is not a general fix.139 currently
+  correct teacher-matching decisions also consume a bomb: no fixed prohibition
+  or positive-sign constraint. Evidence is private calibration study's
+  `residual-error-diagnostic.json`; protocol `research/torch/BOMB_RESERVE_STUDY.md`.
+- **Completed new study:** `.research-private/bomb-reserve-2026-11-26/`,
+  `launcher.json`, frozen `source`, output `study`, pointer `study/study.json`.
+  Former supervisor57764/caffeinate57765; final `needs_revision`, no restart.
+  Fresh4,096 groups/1,025 rounds,3,261 train/835 heldout and4,096 games completed.
+  New scalars0.105572/0.100988; all prior weights and residual scalars unchanged.
+  Original four long runs still continue until November26 13:46:24 KST.
+- Freeze the complete previous222-input calibrated model, including its learned
+  residual coefficient. Append one binary feature: any legal bomb in the own
+  remaining hand (ordinary rank>=4 exact-four subset or five distinct same-suit
+  consecutive ranks; no specials). Fit only new scalar with unchanged exact
+  training-only expected hinge; zero-head matched control. No manual penalty,
+  learning-rate choice or refit of old weights. All previous score/team/reference
+  gates and independent confirmation requirements remain. This is initializer
+  repair, not evidence that pure imitation exceeds its teacher.
+- Generic fitter/driver/evaluator reuse explicit bomb modes, preserving prior
+  defaults. Review caught an upstream-artifact revalidation gap; fixed and
+  tested checks now bind previous report/completion/warm ancestor at entry,
+  completed resume and before publication. Frozen application source copies
+  exclude concurrent audio/UI/server changes; no production deployment.
+- Validation:129 Python,207 JS+72 UI, Ruff/format/syntax and npm check/build/format
+  passed. Local socket test needed permission and then passed. Actual MPS smoke
+  at `bomb-reserve-smoke-2026-11-26/` completed112 groups/four fits/112 games;
+  independent audit verified41 launcher/39 study hashes, all762 feature rows,
+  whole prior tensors/coefficients and identical initial/control records.
+- Read-only actual MPS parity at `bomb-parity-2026-11-26/actual-mps/summary.json`:
+  old222/new223 zero-head policy match across28 games/1,818 decisions/6,728 rows,
+  GPU scores/transcripts/results exactly. Nonzero formula probe error0. Previous
+  full training21,743 coefficient terms and exact solver output also match the
+  frozen predecessor. Probe coefficient is not a fitted candidate or tuning.
+- Full candidate versus prior calibrated initial/control **+25.41 points**
+  (paired95%14.67..36.20), seeds+33.87/+16.95. All behavior guards pass: partner
+  overcall-0.23/-0.23pp, missed finish+0.17/+1.24pp, team first-out+2.73/+3.13pp.
+  Learning gate passes, but teacher-reference change-18.18 (95%-31.13..-4.95),
+  seeds-11.58/-24.79, fails the reference gate. **No confirmation or deployment**.
+  Do not sum this gain with the preceding study's25.52 as a paired cumulative
+  estimate: their game decks differ.
+- Independent47-check full audit passed:41/39 source hashes, smoke identity,
+  all31,086 phi/binary values, frozen ancestry/base/old scalar, publication/splits,
+  1,024 identical initial/control records and exact selection reproduction.
+  Evidence `independent-launch-audit.json`; results in BOMB_RESERVE_STUDY.md.
+- Read-only `study/bomb-contribution-diagnostic.json`: train choice changes
+  157/169, teacher corrections104/103 versus regressions23/29. Bomb use274→182/
+  288→187 and last-bomb destruction96→32/29 fall; proper teacher bomb→pass
+  regressions21/27 remain. Fixed-state immediate-finish choices do not change;
+  this does not negate increased missed-finish rates on different game paths.
+  Heldout improves2.75/1.80pp with4/7 regressions;202/216 and219/240 remaining
+  errors have equal reserve bits, so this scalar cannot distinguish them.
+  These are teacher-relative diagnostics, not a causal explanation of the gap.
+- Next: review an outcome-based improvement from the stronger frozen initializer
+  rather than indefinitely adding teacher rules or retuning opened coefficients.
+  Existing outcome tooling is221-only and must not silently omit either learned
+  head; verify full-policy continuation/adapter compatibility before a new
+  registered comparison. No further experiment is launched yet. Preserve old
+  failures, bests, final sets and concurrent WIP. Automation24 remains active
+  through original finals; original four runs continue normally.
+
+## Continued learning / frozen-base scalar calibration — November26 06:18 KST
+
+- User asked to continue. Original four frozen learners remain healthy and
+  unchanged.06:13 audit verified29 processes,57 source hashes and all checkpoint/
+  best hashes, errors0, RSS7.28GiB, swap0/no thermal warning: CPU387,136 cycles/model,
+  GPU369,441 RL rounds, enhanced158,053, calls165,573. Original deadline remains
+  November26 13:46:24 KST; no extension or automatic deployment.
+- **Completed study:** `.research-private/structure-calibration-2026-11-26/`,
+  `launcher.json`, frozen `source`, output `study`, pointer `study/study.json`.
+  Former supervisor46488/caffeinate46489. Final `needs_revision`; do not restart.
+  Fresh4,096 groups/1,026 source rounds,3,288 train/808 heldout, all7 declaration
+  contexts,31,646 feature rows independently recomputed with zero mismatches.
+  Frozen warm bases84211/52793, scalar coefficients-1.064022/-1.079313 fitted by
+  exact training-only expected-hinge minimization. No base-network updates.
+- All4,096 development games completed. Candidate versus initial/control
+  **+25.52 points (paired95%+11.41..+40.00)**, seeds+31.76/+19.28. Missed finishes
+  improve6.14/3.75pp, team-first-out improves14.26/12.50pp; partner-overcall rises
+  0.72/0.55pp within2pp guards. Learning gate passes. Initial/control1,024 records
+  are exactly equal: duplicate integrity checks, not independent baselines.
+- Same-adapter teacher reference remains **42.59 points better** (candidate
+  minus reference95%-55.82..-28.91), both seeds negative. Reference gate fails:
+  **no confirmation or deployment**. Heldout teacher-choice agreement improved
+  59.16/58.91% to71.41/70.30%, but imitation gains do not prove teacher/human
+  superiority. Preserve all original bests and completed failed studies.
+- Independent44-check full audit verifies36 launcher/34 study source hashes,
+  source splits, coefficients/base/weights/completion and reproduced selection.
+  Solver oracle:1,000 random exact-rational cases plus analytic edges. Actual
+  MPS smoke112games/four fits and separate28-game parity audit:2,238 decisions/
+  7,930 candidate rows, initial/control and candidate-formula errors0. See
+  `research/torch/STRUCTURE_CALIBRATION_STUDY.md` and `RETROSPECTIVE.md`.
+- 109 Python,198 JS+72 UI tests, Ruff/syntax/format, npm check/build/format passed.
+  Models/sources are frozen private copies; concurrent UI/audio/server WIP is
+  preserved. Research source is not a service release or deployment candidate.
+- Monitoring correction: compact stdout omitted CPU validations although JSON
+  had them.04:36's unchanged-CPU statement was stale. Latest warm mean-8.18 at
+  cycle382,184 versus immediate previous-11.67 at319,477; -21.57 was older256,724.
+  Latest warm arms+0.41/-16.78/-8.18; these are descriptive, not significant wins.
+  Private `audit-hourly.py` now prints per-model cycle/score and same-cycle means;
+  mixed/incomplete cycles yield null means. Verified by
+  `.research-private/monitor/cpu-stdout-fix-verification.json`. Read
+  `runs.cpu.latestEvaluations` in timestamped audits. Frozen learners unchanged.
+- Latest other validations: GPU teacher/student-188.22/-186.25, enhanced
+  -168.81/-71.02, calls-233.55/-136.97. All remain below preserved initial bests;
+  compare only within each protocol. Loss/volume/occupancy are not playing gains.
+- Next: read-only remaining-choice diagnosis, separating training-only evidence
+  from heldout diagnostics, for equal-phi alternatives, public tactical context
+  and high-card/control preservation. Do not refit using opened game scores,
+  weaken gates or extend evaluation until significant. A further experiment
+  requires a supported single hypothesis, fresh namespace/data/decks and review.
+  Original four runs continue; automation24 remains active until their finals
+  and all active studies finish and are reviewed.
+
+## Continued learning / residual-hand feature — November26 04:36 KST
+
+- User asked to continue. Original four frozen learners remain healthy and
+  unchanged.04:36 audit verified29 processes, all source/checkpoint/best hashes,
+  errors0, swap0/no thermal warning: CPU336,367 cycles/model, GPU320,994 RL rounds,
+  enhanced135,839, calls139,360. Latest validation scores are unchanged from the
+  preceding04:00 review; preserved initial/best models have not been overwritten.
+- Mean-negative study is now **complete**, `needs_revision`,3,072 games. Versus
+  initial+11.93 (95%−1.49..25.83), versus random control+1.56 (−9.30..12.50).
+  Missed-finish increases2.21/2.05 percentage points fail both guards. All hashes
+  and selection were independently reproduced. Preserve it; no confirmation or
+  deployment. Common heldout accuracy did not consistently improve. Late
+  random-control training loss improved while heldout hinge slightly worsened;
+  do not assume longer fitting fixes this or select a viewed earlier checkpoint.
+- Fresh learner-state audits rejected the simple harder-on-own-states hypothesis:
+  initial teacher agreement is about six percentage points higher on own states.
+  Instead, same-card-count disagreements left0.902/0.921 more estimated residual
+  plays,95%0.772..1.044/0.813..1.032.14 mirrored-deal clusters/205 and227 decisions;
+  lead-only counts9/7 are too small. The metric is teacher-aligned, not causal
+  game-performance evidence. Private `learner-structure-audit-2026-11-26/` holds
+  source manifests, aggregate summaries and exact replay checks.
+- **Completed new study:** `.research-private/structure-feature-2026-11-26/`,
+  `launcher.json`, frozen `source`, output `study`, pointer `study/study.json`.
+  Former supervisor9634/caffeinate9635, initial generator9641. All33
+  launcher hashes match. `needs_revision`; do not restart. See
+  `research/torch/STRUCTURE_FEATURE_STUDY.md` and the retrospective.
+- All4,096 games completed. Candidate versus initial+13.78 (95%0.04..27.67),
+  versus control−0.67 (−6.61..5.43), versus teacher reference−52.01
+  (−65.69..−38.34). Per-seed initial changes−2.27/+29.82 fail consistency;
+  behavior guards pass. No confirmed feature advantage, confirmation or deployment.
+  Independent29-check audit reproduced all source/data/fit/sampler/selection
+  contracts and all31,002 feature values (zero mismatches). Dataset3,227 train/
+  869 heldout groups; candidate scalar≈−0.0337, control0. Existing four long
+  runs continue under their frozen settings.
+- Read-only `study/head-contribution-diagnostic.json`: removing the head from
+  the same jointly trained base changes only6/869 heldout choices per seed
+  (0.69%), correcting3/3 teacher choices and worsening0/1. Median head span
+  0.00187 versus base top-two gaps0.08544/0.07415. About half the wrong-base
+  choices have equal teacher/selected phi and cannot be resolved by this scalar.
+  This is not a causal retraining ablation or proof the feature is useless.
+  Next hypothesis, **not launched**: keep the warm base fixed and fit only the
+  scalar using a fresh training-only convex hinge objective, deterministic1D
+  minimization and minimum-|w| tie rule. Review/validate a separate protocol
+  before execution; no manually chosen scaling or tuning on opened game/heldout
+  results. Do not blindly lengthen whole-network training.
+- Fresh4,096 teacher groups, same221 base rows/labels/whole-round split, two
+  warm initializers/Adam,128 updates/batch256/random-negative hinge. The candidate
+  receives one canonical greedy residual-play-count scalar through a learned
+  zero-initialized head; identical control feeds zero. Existing rows already
+  encode remaining cards; this tests computational/sample-efficiency assistance,
+  not recovering missing information. No fixed strategy penalty or rule change.
+- Development now includes initial/control/candidate and a frozen teacher-choice
+  reference using the same target/wish adapter:256 fresh mirrored pairs per
+  initial seed. All prior score/team guards remain, plus positive paired95%
+  improvement versus the reference and nonnegative reference change per seed.
+  Passing only the learner comparison is insufficient for stronger-than-reference
+  claims or confirmation. All gates are required before unchanged-candidate
+  1,000-pair/seed confirmation. The reference is not the native ancillary policy.
+- 88 Python,198 JS+72 UI tests, Ruff/syntax, npm check/build/format passed. The
+  socket actor regression required local socket permission; it then passed.
+  Independent reviews passed. Actual MPS smoke: four4-update fits,112 games,
+  common88 train/24 heldout groups, identical group/negative hashes. Actual
+  8-update MPS audit: frozen legacy equals new base; zero-feature control base
+  parameters/Adam equal exactly; candidate paused3/resumed8 equals uninterrupted
+  weights, optimizer, RNG and diagnostics. Completed smoke/audit are not training
+  runs to restart. Private base: `structure-feature-smoke-2026-11-26/`, subpaths
+  `study/` and `mps-resume-check/`. Original and zero-feature actor trajectories match.
+- Local200-decision benchmark: extra feature calculation mean1.062ms/p954.310ms;
+  this is not production Worker latency. Explicit feature/mode/source hashes
+  prevent loading a candidate without its extra head. Old221-anchor diagnostics
+  are marked base-only compatibility, not full-feature strategy preservation.
+- Continue hourly evidence-led improvements until the original November26
+  13:46:24 KST deadline. No automatic deployment. Preserve all failures/final sets,
+  concurrent UI/audio/server WIP and existing healthy runs. Automation24 remains
+  active until original finals and all active studies are complete and reviewed.
+
+## Hourly review / mean-negative estimator — November26 04:00 KST
+
+- Original four learners remain healthy.03:59 audit verified29 processes and all
+  source/checkpoint/best hashes, errors0, swap0/no thermal warning. CPU317,700
+  cycles/model, original GPU303,045 RL rounds, enhanced127,512, calls129,522.
+  Latest GPU teacher/student-194.92/-186.35, enhanced-160.66/-76.54: both declined
+  further. Calls latest-223.24/-116.17: teacher worse, student partly recovered
+  from-127.21 but still below initial-62.42. CPU has no newer completed score.
+  Best artifacts remain intact; compare scores only within each frozen protocol.
+- Hard-negative study completed3,072 games and failed: vs initial-14.87
+  (95%-28.56..-0.26), vs random control-19.01 (-32.43..-5.68). Team-first-out
+  declined3.13/3.71 percentage points, failing its guard. Independent audit
+  reproduced source/data/weights/checkpoint/manifest/sampler hashes and selection.
+  Preserve this run; no confirmation or deployment.
+- Common871-group heldout: max hinge improved but expected random hinge and
+  average pairwise ordering worsened in both seeds. Top1 did not improve
+  consistently; immediate-finish choices were slightly better, not the cause of
+  the score decline. This is an objective tradeoff, not universal value collapse.
+  Private `hard-negative-2026-11-26/study/common-imitation-diagnostic.json` records
+  strata and0..128-step trajectories. Random imitation had modest train/heldout
+  gains, so duration conclusions from older counterfactual fitting do not transfer
+  automatically to this protocol. Do not cherry-pick a viewed intermediate model.
+- **Active:** `.research-private/mean-negative-2026-11-26/launcher.json`, frozen
+  `source`, output `study`, pointer `study/study.json`. Supervisor97417,
+  caffeinate97418, initial generator97435 in `childPid`. All28 launcher hashes
+  verified; generation advancing without errors. `--comparison mean-negative`.
+- Same fresh4,096 canonical full-option groups, two warm models/Adam,128 updates,
+  batch256, same source splits/group draws/uniform-negative draws/all-row forwards.
+  Compare one random alternative with the mean of every distinct non-teacher
+  hinge, normalized by each state's candidate count minus one. This equals the
+  random arm's expected objective, reducing conditional negative-sampling noise;
+  it is not a new target or a guarantee of stronger play. No extra anchor loss.
+  Mean negative hash uses a documented-1 sentinel, never an inference index.
+- A training-only16-batch/eight-draw audit found random-gradient squared deviation
+  relative to mean-gradient squared norm0.1918/0.1301. This supports testing the
+  estimator but does not establish lower overall SGD noise or playing gains.
+  See `research/torch/MEAN_NEGATIVE_STUDY.md`; game/behavior/confirmation gates
+  and the original13:46:24 KST deadline remain unchanged.
+- Suit augmentation remains deferred. A separate private audit found mapped
+  actions/features legal/equivariant when preserving physical card order, but
+  canonically sorting the transformed hands changed representative candidate
+  sets16.81% and teacher choices7.79%. Do not claim exact live-teacher label
+  equivariance. Aggregate: `hard-negative-2026-11-26/study/suit-invariance-audit.json`.
+- Independent review passed.77 Python tests,188 JS+72 UI tests, Ruff/syntax,
+  npm check/build and format:check passed. Both old random/hard modes match their
+  frozen versions bitwise after8 CPU updates. Actual mean MPS smoke completed
+  four4-update fits/84 games, common88 train/24 heldout groups, matching sample
+  hashes and correctly distinct negative metadata. Actual MPS8-update run paused
+  at3 resumed with parameter difference0 and identical sample/negative hashes.
+- Continue hourly retrospective-led work before the original deadline, then
+  finish pending evaluations. Keep all original finals/bests and failed studies,
+  preserve concurrent UI/audio/server WIP, and do not deploy candidates automatically.
+  Automation24 remains active until every original final and active study is reviewed.
+
+## Hourly review / hard-negative imitation — November26 02:55 KST
+
+- Original four learners are healthy:02:42 audit verified29 processes, all source,
+  checkpoint and best hashes, errors0, swap0/no thermal warning. CPU277,179
+  cycles/model; original GPU264,687 RL rounds, enhanced109,988, calls108,808.
+  Latest CPU validation at256,724: warm mean-21.57 versus previous-16.53;
+  individual-18.26/-29.34/-17.11. Random mean-16.74. These are descriptive
+  three-seed averages, not independent algorithm trials. GPU latest evaluations
+  unchanged since the previous review; best artifacts remain preserved.
+- Data-scale study finished3,072 games: diverse vs initial+20.63 (95%8.93..32.52),
+  vs control+0.20 (-10.04..10.61), both behavior guards pass, `needs_revision`.
+  Independent audit reproduced hashes, selection, source splits and sampling.
+  Actual unique rows increased3,288→12,020/12,026, but common heldout ranking
+  barely changed (+0.022 percentage points, round-block95%-0.472..0.508).
+  Lower MSE and a smaller train/heldout gap did not establish stronger play.
+  Preserve this completed run; no confirmation or deployment.
+- A training-only full-choice audit found527 usable decisions after collapsing
+  indistinguishable feature rows. Initial teacher top-choice agreement62.62/60.72%,
+  falling to38.52/35.56% for more than eight options. Random-negative hinge can
+  be zero despite a wrong top choice in about4.8–6.2% of all states. This motivates
+  an isolated full-choice imitation comparison, not a claim that the teacher is
+  optimal. See `research/torch/RETROSPECTIVE.md` and `HARD_NEGATIVE_STUDY.md`.
+- **Active:** `.research-private/hard-negative-2026-11-26/launcher.json`, frozen
+  `source`, output `study`, pointer `study/study.json`. Supervisor73519,
+  caffeinate73520, initial generator73524 in `childPid`. All28 launcher hashes
+  verified, generation advancing with no errors. Old sources/runs remain intact.
+- Fresh4,096 full-choice teacher groups; same warm initializers/Adam, source-round
+  splits,128 updates/batch256 and all-option forward computation in both arms.
+  Compare random distinct alternative versus highest-scored distinct alternative
+  using0.1 margin hinge. Both consume the same group/uniform draws; actual selected
+  negative hashes intentionally differ. No outcome-regression or extra anchor
+  objective; this tests learning the teacher policy, not self-improvement beyond
+  it. Deduplicate float32-equal rows, skip singleton groups, exclude teacher and
+  padding from negatives. Existing play adapters and game rules are unchanged.
+- Same fresh256 mirrored pairs/model/seed and score/team-behavior gates. Only
+  qualifiers continue unchanged to1,000 fresh confirmation pairs/seed. Built-in
+  fit reports give top1/margin/anchor diagnostics; shared-heldout candidate-count,
+  expected random-hinge and finish-strata audits remain required retrospectively.
+- Independent final review passed.73 Python tests,188 JS+72 UI tests, Ruff,
+  syntax, npm check/build and format:check passed. Actual MPS smoke: four4-update
+  fits/84 games, shared104 train/8 heldout groups, matching group/draw hashes and
+  different negatives. Actual MPS8-update run interrupted after3 resumed with
+  maximum parameter difference0 and identical sampling/negative hashes.
+  Sandbox Wrangler log-write warnings did not prevent successful type/build checks.
+- New training still stops November26 13:46:24 KST; finish pending evaluations.
+  Continue hourly retrospective-led improvements before that deadline, preserve
+  original final sets/bests, and do not deploy research candidates automatically.
+  Automation24 stays active until all original finals and active studies are
+  complete and reviewed. Preserve concurrent audio/UI/server WIP; research only.
+
+## Continued training / data-diversity comparison — November26 02:00 KST
+
+- User asked to continue training. Original four runs remain active and unchanged.
+  Private audit `monitor/2026-11-26-0158.json` verified29 expected processes,
+  all source/checkpoint/best hashes, errors0, swap0 and no thermal warning.
+  CPU254,657 cycles/model, original GPU243,199 RL rounds, enhanced100,009,
+  declarations97,030. Reported process RSS7.45GiB covers those original runs only.
+- Latest original GPU validation at218,261 rounds: teacher-189.28/student-173.38,
+  slightly less negative than before, still far behind preserved initial bests.
+  Declaration validation at95,098: teacher-201.25/student-127.21; student worsened
+  from-110.47. No original best was replaced by these worse latest weights.
+- Pair-selection study completed3,072 games, independently verified hashes and
+  selection. Focused vs initial+35.36 (95%22.40..48.66), vs control+5.59
+  (-5.35..16.72), guards pass, `needs_revision`, no confirmation or deployment.
+  Its absolute margin-37.95 is still below the evaluation opponents. See
+  `research/torch/PAIR_SELECTION_STUDY.md` and private common-outcome-diagnostic.
+- Common heldout ranking did not improve consistently. Focused seed52793
+  step16→128 increased training accuracy56.93→57.88% but heldout fell54.02→52.61%;
+  seed84211 plateaued. These are generalization concerns, not proof of classic
+  overfitting. Do not select a favorable intermediate checkpoint retrospectively.
+- **Active new comparison:** `.research-private/data-scale-2026-11-26/launcher.json`,
+  frozen `source`, output `study`, pointer `study/study.json`. Supervisor51975,
+  caffeinate51976, initial generator51982 in `childPids.teacher-random`.
+  All25 frozen source hashes verified; generation is advancing without errors.
+  Only generator/fit/study and the new protocol differ from the prior source.
+- `--comparison data-scale`: generate a fresh master16,384 focused action pairs;
+  small-data control uses the first quarter of complete source-round groups,
+  larger candidate uses all training groups. Record actual row/group counts.
+  Same full-master heldout is excluded from both. Keep128 updates, batch256,
+  two warm initializers/Adam/32,000 anchors, relative MSE and anchor0.25 fixed.
+  Match quantile draws and anchor hashes; actual row indices differ intentionally.
+  Contract equality permits only the dataset prefix to differ. See
+  `research/torch/DATA_SCALE_STUDY.md` for gates, limitations and preregistration.
+- Independent code/design reviews found no remaining blocker. Actual MPS smoke
+  completed four4-update fits and84 games: common28 heldout rows, training16 vs84
+  rows, matched quantile/anchor hashes and different actual sample hashes.
+  Actual MPS8-update interrupted-after3 resume matched uninterrupted weights
+  exactly (maximum difference0). Old frozen/default legacy fitting was also
+  compared directly: weights, schedule and diagnostics identical after8 CPU steps.
+- Checks:62 Python tests, Ruff/compile/format, npm check,180 JS+71 UI tests,
+  build and format:check passed. A sandbox Wrangler log-write warning did not
+  prevent type generation or build. Research-only changes; no release or deploy.
+  Preserve all concurrent audio/UI/server WIP and other STATUS sections.
+- Continue hourly review of four originals plus active data-scale study. Failure
+  triggers another evidence-led isolated intervention before the unchanged
+  November26 13:46:24 KST deadline; no new training afterward, finish pending
+  evaluations. Preserve all prior failures and final sets. Automation24 remains
+  active until original finals and every active improvement study are reviewed.
+
+## Hourly review / decision-pair comparison — November26 01:02 KST
+
+- Anchor comparison completed all3,072 games, hashes verified independently.
+  Weaker preservation failed: candidate minus control-14.82 (95% -27.25..-2.66),
+  minus initial-1.88 (-14.70..11.05). Lower fit error and larger plays did not
+  improve game score. Keep anchor0.25. Archived study is not restarted.
+- A training-only audit of528 sampled source states found uniform pairs included
+  the heuristic's choice in53.6%; with more than8 candidates, only19/153=12.4%.
+  This supports testing pair selection, not a claim that focusing it will help.
+  See `research/torch/PAIR_SELECTION_STUDY.md` and the private anchor diagnostics.
+- **Active:** `.research-private/pair-selection-2026-11-26/launcher.json`, frozen
+  `source`, output `study`, pointer `study/study.json`. Supervisor15968 and
+  caffeinate15969; generation initially15973/15974 in `childPids` (a map).
+  All25 source hashes and owned PIDs verified. Original four learners unchanged.
+- `--comparison pair-selection` compares uniform pairs against heuristic choice
+  plus a random alternative, retaining true outcomes/ties/negative effects. Same
+  source namespace/states/splits, initial weights/Adam, relative MSE, anchor0.25,
+  128 updates, batch256. Generate4,096 pairs per arm with two owned CPU workers.
+  Match full state/history fingerprints, public context, special presence and
+  source-round splits before fitting; match batch hashes. No hidden model inputs.
+- Existing score/team-behavior gates remain:256 matched deck pairs/model/seed,
+  qualifying fixed candidates get1,000 fresh pairs/seed. Compare both models on
+  the same heldout rows for fit diagnostics; their own differing pair-distribution
+  errors are not directly comparable. Dog/Mahjong ancillary policy differences
+  from the heuristic remain identical in both arms and are an unresolved limit.
+- Actual MPS smoke passed all four4-update arms and84 games.112 pairs/28 source
+  rounds in each dataset matched full fingerprints, with common88/24 splits;
+  weights used expected relative loss and anchor0.25, same sample hashes.
+  Uniform generation exactly matched the old implementation in seven contexts.
+- Checks:56 Python,180 JS and66 UI tests; Ruff, npm check and build pass.
+  First full test hit an unrelated, concurrently edited audio-dialog unmount
+  failure; its owner fixed it and the repeat passed. No audio/UI edits by this
+  research task. Keep the sound section and other unrelated WIP intact.
+  No release, push or production deployment.
+- Original00:40 audit:29 processes, all source/checkpoint/best hashes pass,
+  errors0, swap0/no thermal warning. CPU214,146 cycles/model; original205,020 RL,
+  enhanced82,538, calls76,346. New CPU warm mean-26.34 to-16.53, individual
+  -24.28/-6.86/-18.46: recovery, not established advantage over the comparator.
+  GPU/calls latest unchanged then. Later enhanced validation at83,133 rounds
+  declined to teacher-143.91/student-62.66; initial bests remain preserved.
+  Audit `monitor/2026-11-26-0040.json` is private.
+- Next: monitor active pair comparison, diagnose matched game results and common
+  heldout ordering. If rejected before the original deadline, continue a new
+  isolated, reviewed intervention. No tuning on opened confirmation/final sets.
+  All new training stops November26 13:46:24 KST; pending evaluations finish.
+  Automation24 continues hourly until every original final and active study is
+  complete and reviewed. Preserve all prior failures and immutable best models.
+
+## Sound settings and jazz-synth audio — November26 01:00 KST
+
+- Implemented the requested upper-right speaker button and native sound modal:
+  independent BGM/SFX switches and sliders, card preview, local persistence,
+  Korean/English labels, Escape/backdrop/button dismissal and focus restoration.
+- Added the approved straight-time jazz-synth lobby/game arrangements, with
+  lower game-register content and a 1.45 kHz low-pass. Original local Web Audio
+  synthesis; no external generation, credits, network audio assets or server
+  changes. See `docs/AUDIO.md` for cue coverage and architecture.
+- Public accepted snapshots drive prioritized effects; baselines/reconnects and
+  revision gaps are silent. Deal cues allow randomized start seats. The five-second
+  warning is local-turn-only, excluding spectators and reconnect grace. Hidden
+  tabs suspend sound. Pending render tokens prevent muted or stale audio starting.
+- Regression tests caught/fixed volume changes restarting music and a closed
+  dialog cleanup call breaking practice tests. Checks passed: npm run check
+  (including strict server types), 180 unit tests, final 66 UI tests, build and
+  format:check. Wrangler could not write its external log under the sandbox;
+  type generation/typechecks and builds still exited successfully.
+- Local browser: desktop and 375/320px modal layout, controls, preview, saved
+  values after reload, practice game-track label, repeated Escape/focus restoration
+  and keyboard navigation; no browser errors observed. Physical iPhone Safari,
+  device listening balance and production playback remain unverified.
+- No version bump, commit, push or deployment. Existing research, game/UI and
+  server WIP and active training remain untouched by this work. Next: listen on
+  a real device and review the local sound implementation before release; follow
+  the version/release-note checklist when shipping. No backend deploy needed for
+  this audio-only change.
+
+## Continued training / anchor comparison — November26 00:28 KST
+
+- User asked to continue learning. Original four runs remain active and unchanged;
+  audit `.research-private/monitor/2026-11-26-0021.json` verified all29 processes,
+  source/checkpoint/best hashes, errors0, swap0 and no thermal/performance warning.
+  CPU204,280 cycles/model; original GPU195,954 RL; enhanced78,305; calls71,320.
+- New calls validation at63,185 rounds is worse: teacher-207.89, student-110.47
+  versus previous-166.76/-70.45 and preserved initial-76.02/-62.42. Do not replace
+  bests with latest. Original GPU/enhanced latest validation unchanged.
+- Counterfactual `source-v2/study-v2` is complete, `needs_revision`: two seeds,
+  3,072 evaluation games, all source/data/weight/manifest hashes independently
+  verified. Relative candidate vs initial +7.54 (95% -5.57..21.66), vs absolute
+  control -2.45 (-16.01..10.81). Both intervals include0; no confirmation or deploy.
+- Its4,096 pairs include1,282 ties. Heldout non-tied ordering accuracy changed
+  51.99/52.16% to51.64/51.81%, despite lower relative MSE. Cards per play declined
+  in both seeds. Error reduction did not establish better choices or team play.
+- Training-only16-batch gradient diagnostic: value/weighted-anchor norm means
+  .02099/.04047 and .01643/.02506, cosine-.807/-.811. This shows opposing learning
+  signals, not proof that weakening preservation improves performance. Evidence:
+  `counterfactual-2026-11-25/study-v2/gradient-diagnostic.json` under private outputs.
+- Launched the next single-factor comparison: retain relative MSE, reduce anchor
+  coefficient0.25 to0.0625. Fresh4,096 pairs shared between arms, identical two
+  warm initializers/Adam/32,000 anchors/128 updates/batch256/sample schedule.
+  Read `research/torch/ANCHOR_STUDY.md`. No objective or optimizer change.
+- **Active:** `.research-private/anchor-2026-11-26/launcher.json`, frozen `source`,
+  output `study`, pointer `study/study.json`. Supervisor96640/caffeinate96641,
+  initial generator96647. Latest verification: all25 source hashes match, both
+  parent and child alive,456 pairs generated. Follow actual pointer afterward.
+- Root driver adds `--comparison anchor-strength`; manifest records exact arms,
+  fits use those coefficients, selection names control/candidate and `vsControl`.
+  Independent review found no blocker. Same score and team-behavior gates,256
+  mirrored pairs/model/seed; qualifying fixed candidates receive1,000 new pairs
+  per seed. Nonzero anchor is not a guarantee that prior strategy is preserved.
+- Actual MPS smoke completed four4-update arms and84 games; per-seed schedules
+  match and reports show intended coefficients.54 Python tests,177 JS+57 UI,
+  Ruff check/format, npm check, format:check and build passed.
+  No transport change, release, push or deployment; unrelated WIP preserved.
+- Automation24 now follows the active anchor study and reviews ordered-choice
+  accuracy, gradient conflict, anchor agreement, game scores and team behavior.
+  Earlier counterfactual/recovery studies and smoke are completed, not restarted.
+  If the new candidate fails, continue a separate evidence-led intervention before
+  the unchanged **November26 13:46:24 KST** deadline. Then stop new training and
+  finish pending evaluations; delete automation only after all runs are reviewed.
+
+## Recovery review and action-relative study — November26 00:03 KST
+
+- Recovery comparison is complete: all six arms / two initial seeds reached
+  2,048 RL rounds, errors0; `needs_revision`, no confirmation. Student quarter
+  vs initial +40.98 (95%27.91..54.36), vs control +11.68 (-1.46..25.15);
+  sixteenth +39.26 (26.78..51.47), vs control +9.96 (-2.85..22.48).
+  Independent raw-score/hash review reproduced selection. Neither qualifies;
+  teacher gains do not override the student endpoint. Recovery seed namespaces
+  were verified distinct, so no repeated-deck CI correction is needed. Behavior
+  guards pass but tactics are not uniformly better.
+- Implemented the contingent fixed-rollout experiment. **Active supervisor79110,
+  caffeinate79111, generator79115**. Exact launcher:
+  `.research-private/counterfactual-2026-11-25/launcher.json`; frozen `source-v2`,
+  output `study-v2`, pointer `study-v2/study.json`. Latest check: all24 source
+  hashes match, parent/child alive,1,532 of4,096 pairs generated. Follow actual
+  pointer; do not assume later stages still use that generator PID.
+- Compare two legal actions from the same pre-action state with fixed heuristic
+  continuation and true terminal team rewards. Public inputs only; no human
+  records. Two warm initial seeds, absolute versus relative loss,128 updates,
+  batch256, matched optimizer/anchors/data. See COUNTERFACTUAL_PLAN.md.
+- Review fixes: separate evaluation decks per model seed, byte-preserving
+  completed-fit resume, kernel supervisor lock, initializer seed/warm/model
+  contract checks, all-seven scenario coverage, duplicate-report rejection.
+  Evaluator persists indexed partial results, validates owned tasks and performs
+  inference only. Declaration/exchange choices remain heuristic.
+- Actual smoke caught a final-result/normal-exit polling race. A forced-timeout
+  test then caught shutdown waiting for clients before closing them. Both are
+  fixed and tested. First `source`/`study` was stopped during data generation,
+  **before gradient updates**; partial data/source remain archived. Never resume
+  it; see `launcher-before-timeout-fix.json` and `study/aborted-review.json`.
+- Final frozen `source-v2` passed `smoke-v3`: four4-update MPS arms and84 games.
+  A separate MPS test stopped at3/resumed to8 updates with exactly matching
+  uninterrupted weights (max difference0) and batch hashes. Actual evaluator
+  timeout stopped at26/256 games in2.13seconds, then resumed to256 preserving all
+  prior results. Smoke performance is not strength evidence.
+- Checks:53 Python,177 JS and57 UI tests pass; Ruff check/format, npm check,
+  format:check and build pass. No protocol change or extra Worker integration.
+  No version bump, push or deployment. Preserve unrelated UI/server/engine WIP;
+  private outputs remain untracked.
+- Original four runs at23:45 healthy/errors0: all29 expected processes and source,
+  checkpoint/best hashes verified. CPU186,258 cycles/model; GPU179,174 RL /
+  720,692 updates; enhanced70,482/285,924; calls62,428/253,708. New original GPU
+  validation at162,410 rounds: teacher-199.14/student-184.59, much worse than
+  preserved initial-25.04/-17.62. Enhanced/calls validation unchanged at that
+  audit. Evidence: `.research-private/monitor/2026-11-25-2345.json`.
+- Next: verify frozen data and arm hashes, matched schedules and256 paired game
+  evaluations per model/seed. Only a candidate passing both score and behavior
+  gates gets1,000 fresh confirmation pairs per seed. This is fresh-deck
+  confirmation of the same two trained seeds, not a third training seed.
+  If it needs revision before the original deadline, diagnose and implement
+  another isolated, reviewed experiment. Never change active frozen sources or
+  tune on final data. Automation24 has the new paths and recovery instructions.
+- Deadline remains **November26 13:46:24 KST**. Stop new learning then and finish
+  pending evaluations. Delete hourly automation24 only after all original finals
+  and active improvements finish and are reviewed.
+
+## Hourly learning / independent review — November25 22:45 KST
+
+- Original four runs healthy/errors0. At22:38 CPU152,705 cycles/model, original
+  GPU150,703 RL rounds /606,808 updates per network, enhanced57,408 /233,628,
+  calls46,240 /188,956. All29 expected original processes, frozen-source,
+  committed-checkpoint and best hashes passed. Private audit:
+  .research-private/monitor/2026-11-25-2238.json. No recovery/restart/deployment.
+- New CPU validation at133,808: random411/522/633=-18.52/-34.82/-36.31;
+  warm411/522/633=-27.97/-22.38/-28.67. Warm mean -39.10→-26.34, random mean
+  -43.38→-29.88, still below comparator. Original GPU latest unchanged
+  -201.15/-191.17. New enhanced validation at57,967 rounds completed by22:44:
+  teacher -139.49 (95% -150.47..-128.93), student -55.04 (-64.04..-46.19),
+  worse point estimates than -113.73/-40.45. Best initial models preserved.
+- Calls latest unchanged -166.76/-70.45. Seven training scenarios each6,605–6,606
+  rounds, own-call decisions644,961, partner1,444,909. Enhanced/calls buffers
+  remain opponent-balanced; anchors32,000 each. Update37.01/29.22ms,
+  inference1.73/1.87ms, queue4.11/3.46ms; overlapping timings are not utilization.
+  Original-process RSS8.47GiB excludes the new recovery family; swap0, no warning.
+- Recovery supervisor23652 is healthy. Seed84211 control and quarter completed
+  2,048 rounds each, no final sets opened. Control student -76.02→-43.13;
+  quarter student -76.02→-26.60. Quarter vs initial paired+49.41 (95%31.99..66.82),
+  vs control+16.52 (-3.73..36.27): superiority over control is NOT established.
+  Quarter teacher -48.79→-35.21, vs control+48.48 (27.36..69.75).
+  Quarter student team first-out34.77%→44.14%, missed finish14.20%→11.10%,
+  nonfinishing partner overcall0%→0.056%. Initializer/weight/replay/best hashes
+  verified; private review-2239.json and paired-quarter-84211-review.json.
+- At22:44 the first-seed sixteenth arm(child36325) was validating at1,024 rounds.
+  Second seed pending; no candidate chosen and no new experiment launched from
+  partial results. Preserve original conditions/deadline and complete the study.
+- Independent code review found no current invalidation, but a hard-crash window:
+  report could exist before its completion checkpoint. Fixed ROOT recovery.py
+  only: identical canonical report is reused without rewrite; changed content,
+  types, extra fields or duplicate keys fail closed. Regressions simulate that
+  exact window and confirm one completion, unchanged weights/no gradients/replay.
+  Active frozen source remains unchanged; never silently patch it or delete its
+  report to recover. Future source snapshots can use the tested correction.
+- Added explicit independent final behavior audit requirement: screening guards
+  do not certify the later score-selected confirmation checkpoint. Prepared
+  COUNTERFACTUAL_PLAN.md for a matched fixed-rollout absolute-vs-relative target
+  study ONLY IF completed recovery results require it. Proposed, not launched.
+- Checks:29 Python tests,172 JS+57 UI; Ruff, formatting, ESLint/types and build
+  pass. Wrangler sandbox log warning did not block types/build. No server protocol
+  change or new Worker integration. Original November26 13:46:24 KST unchanged.
+
+## Autonomous recovery study / review fixes — November25 22:14 KST
+
+- User authorized autonomous model improvements until the original deadline,
+  then requested review and feedback implementation. Added an isolated matched
+  update-reuse study; existing four frozen learners remain untouched/running.
+  Their source/checkpoint/best hashes all passed at22:14, errors0,29 expected
+  original processes alive. Audit: .research-private/monitor/2026-11-25-2214.json.
+- New supervisor PID23652, caffeinate23653; launcher/source/command in
+  .research-private/recovery-2026-11-25/launcher.json. Active frozen source is
+  source, output study, pointer study/study.json. First child23668, actors
+  23676–23679; warm243/1,000 at22:14:33, errors0, all processes/source hashes
+  verified. Always follow current pointer, not these initial PID assumptions.
+- Compare4 updates/round,1/round,1/4 rounds, batch2,048, two model seeds, same
+  per-seed warm initializer/optimizers/decks/conditions,2,048 RL rounds per arm.
+  Development validation0/1,024/2,048 rounds,256 mirrored pairs/network, tactical
+  counters and call scenarios. Exact protocol/gates: research/torch/RECOVERY.md.
+  No new playing-strength result yet; successful smoke is not performance proof.
+- Lower reuse must beat initial and control with paired evidence, avoid declines
+  on either model seed and pass teammate-overcall/missed-finish/team-first-out
+  guards. Only qualifying settings start a fresh third-seed independent long
+  confirmation; no forced winner. Failed selection writes needs_revision, which
+  automation24 is instructed to analyze and follow with another isolated tested
+  improvement before the original November26 13:46:24 KST deadline. No automatic
+  production deployment. Development evaluation never opens sealed final decks.
+- Review/actual GPU test found a missing subclass actor acknowledgement return:
+  worker receivednull and exited. Fixed and added zero-gradient/ack regression.
+  Pinned Node26.10.0 for supervisor/actors and runtime-checked resume; protected
+  sources, seeds, weights/results, exposure and duplicate-writer conditions.
+  Initial failed source-smoke/smoke is preserved as engineering evidence only.
+- Fixed source-smoke-v2/smoke-v2: all six actual MPS arms completed4 RL rounds,
+  errors0 and identical per-seed initial validation. Resume check stopped at21,
+  restored exactly to56 RL rounds, errors0,70 teacher/student updates each; all
+  seven call scenarios present in warm/train/evaluation. Separate final-path
+  smoke completed with behavior reports for all10 teacher/student configurations.
+  Do not restart any completed smoke/diagnostic or interpret its scores as strength.
+- Checks:24 Python tests,172 JS unit+57 UI; Ruff check/format, targeted syntax,
+  ESLint/strict types/release checks, formatting and build passed. Build emitted
+  a sandbox Wrangler log-file warning while types/build succeeded. No transport
+  change, so no additional Worker integration needed. Prior unrelated UI/server/
+  engine/locale changes remain unstaged. No release/version bump or deployment.
+- Automation24 remains hourly but now explicitly performs retrospective-driven
+  development, not just status polling. Preserve original four runs and any
+  current recovery child; continue until deadline and pending evaluations finish.
+
+## Performance trend / retrospective update — November25 21:56 KST
+
+- User requested the time series and confirmation of substantive retrospectives.
+  Re-read actual four run statuses and validation histories. All running/errors0;
+  CPU131,531 cycles/model, original132,480 RL rounds, enhanced48,839, calls35,913.
+- Declaration first post-RL validation completed21:48 at33,590 rounds: teacher
+  -166.76 (95% -184.47..-149.09), student -70.45 (-88.13..-52.28), versus initial
+  -76.02/-62.42. Student own-team Small successes24→27/148 and Large34→52/146,
+  while opposing Large successes27→34/73. Overall score did not improve; individual
+  call metrics are insufficient. Best initial teacher/student remain selected.
+- Updated research/torch/RETROSPECTIVE.md with within-run time series, the CPU
+  seed averages, new declaration outcome and explicit limits. Hourly status
+  checks differ from roughly two-hour validation; no interpolated hourly scores.
+  Retention/diversity and declaration coverage did not resolve teacher regression.
+  Next proposed causal studies: update-to-new-data ratio, then credit assignment;
+  these are not launched and no ongoing run was changed. No production deploy.
+- Documentation-only update; Prettier and diff checks. Existing unrelated changes
+  and the original November26 13:46:24 KST deadline are preserved.
+
+## Hourly learning check — November25 21:47 KST
+
+- All four learners remain active, errors0;29 expected processes present. All
+  frozen-source, committed-checkpoint and best-model hashes passed. Status ages
+  0–4s, checkpoints1–280s. No restart, source/condition/weight change, final-set
+  opening or deployment. Original November26 13:46:24 KST deadline unchanged.
+  Private audit: .research-private/monitor/2026-11-25-2146.json.
+- CPU126,111 cycles/model (+41,312 since20:28), latest validation unchanged.
+  Original GPU127,279 RL rounds /513,112 updates per network (+38,475 rounds).
+  New256-pair validation at107,970 rounds: teacher -201.15 (95% -211.15..-191.21),
+  student -191.17 (-200.86..-181.23). Previous -202.30/-197.32: small point-estimate
+  recovery, not established improvement; initial best -25.04/-17.62 preserved.
+- Enhanced46,415 RL rounds /189,656 updates each (+17,813 rounds). First post-RL
+  validation at31,415: teacher -113.73 (-124.96..-102.66), student -40.45
+  (-50.00..-30.98), versus initial -20.86/-20.04. Diversified replay plus frozen
+  strategy anchors have not prevented deterioration. Heuristic action agreement
+  67.46%→41.86% teacher,67.80%→63.12% student; disagreement alone is not an error.
+  Best initial models remain intact. This reinforces, but does not isolate, the
+  retention/credit-assignment concerns in RETROSPECTIVE.md; no single-cause claim.
+- Calls33,590 RL rounds /138,356 updates each entered first post-RL validation
+  at21:46;201/1,024 evaluation rounds completed at21:46:55. No complete new score
+  yet. At the audit, seven scenarios each4,786–4,787 rounds; own-call neural
+  decisions461,076, partner1,033,745. Checkpoint32,280 actual recent replay has
+  524,288 rows: self100/20045,929/43,282; partner93,745/97,127;
+  opponent86,045/85,609. Historical reservoir overlap excluded. Own/partner
+  Small/Large contexts are present. Declaration choice itself remains heuristic.
+- Enhanced/calls buffers each1,048,576 occupied slots and32,000 anchors; opponent
+  sampling remains balanced. Mean update35.59/28.37ms, inference1.66/1.81ms,
+  queue3.99/3.39ms. Actor wait91.5%/90.6% overlaps across workers and is not GPU
+  utilization. Selected-process RSS7.34GiB, swap0, no thermal/performance warning.
+- Completed human candidate remains separate, with no reliable strength gain.
+  Retention fix46d866e still not deployed by this task. Continue hourly checks;
+  no user action needed. Documentation-only update: diff/format checks, no
+  application tests rerun or modification to ongoing training sources.
+
+## Recent six-human game — captured and adapted (November25 21:36 KST)
+
+- User explicitly requested recent human logs and confirmed a round had ended.
+  Authenticated export at21:14 returned0 completed rounds. Bounded capture later
+  obtained a newly completed six-human-seat round at21:35:45:94 records,92 human
+  and2 automatic. Original earlier rounds were not recovered. Raw export is
+  truncated; do not describe it as every round or a full-match replay.
+- Private artifacts: .research-private/human-live-capture-2026-11-25/ contains
+  captured.json, examples.json, model/training-report.json and evaluation-report.
+  Capture PID96495 exited successfully. Tokens/raw hands/anonymous grouping IDs
+  remain ignored and owner-only; no production rollback or room-state edits.
+- Actual human training:41 legal choices,1 anonymous match/round,3 passes,
+  18 Adam steps (1e-5). Excluded2 bot records,11 unsupported-stage decisions,
+  1 out-of-turn play and39 forced choices. One legal human choice was added to
+  representative candidates. All41 examples are truncated records; current-pile
+  and public-history63 input columns are permanently disconnected in this
+  separate projected student, not fabricated. Synthetic64,000-row prior anchor
+  limits drift. Human validation/test partitions empty; no heldout strength claim.
+- Training-set action agreement21/41→23/41, actual parameter change verified.
+  Fresh matched synthetic audit completed1,536 rounds: no-call adapted margin
+  -62.62 vs projected prior -63.28, paired change+0.66 (95% -11.99..13.09);
+  declaration curriculum -88.98 vs -88.09, change-0.90 (-19.11..17.54).
+  No reliable strength improvement. Retain candidate privately, do not deploy.
+  This human round contains no own/partner Small/Large examples; existing frozen
+  declaration learner continues. All four long learners remain separate.
+- Retention bug reproduced: after126 moves, completed round87 retained records;
+  next round's first action evicted the only completed export. Fixed locally by
+  sharing unchanged80KiB bound between completed/pending pools. Same schema,
+  expiry, consent and authentication. Not a complete replay store; truncation
+  still possible. **Server fix is NOT deployed.** Files: server/training/records.ts,
+  tests/training.test.js, scripts/check-training.mjs. Promote these separately
+  onto current main if releasing; do not deploy this old research branch or its
+  unrelated UI/rule/server edits. Current origin/main is v0.8.13/5d527f3.
+- Checks:171 JS unit+57 UI,17 Python tests; ESLint/types, Ruff/syntax/format/build.
+  Actual local Worker training test153 moves passed, including non-consent,
+  spectator secrecy, authenticated export and retaining outcome after next deal.
+  Synthetic pipeline smoke60 choices/24 updates and84 diagnostic rounds passed;
+  explicitly tagged synthetic-smoke, distinct from the real human candidate.
+  More evidence/commands/limitations: research/human/README.md.
+
+## Hourly learning check — November25 20:28 KST
+
+- All four learners remain active/errors0;29 expected learner/actor/supervisor/
+  caffeinate processes present. Frozen-source, committed-checkpoint and best
+  hashes passed for every run; no restart, condition change, or final set opened.
+  Original November26 13:46:24 KST deadline unchanged. Audit snapshot:
+  .research-private/monitor/2026-11-25-2026.json.
+- CPU84,799 cycles/model (+34,502 since19:21). New256-pair validation at70,592:
+  random411 -23.79, random522 -47.58, random633 -58.77; warm411 -45.47,
+  warm522 -25.72, warm633 -46.11. All recovered from their previous validation
+  means but remain negative; initial warm best -17.66/-22.17/-31.78 retained.
+  Random-arm bests improved, not evidence of superiority over the comparator.
+- Original GPU88,804 RL rounds /359,212 updates each (+34,865 rounds since19:21).
+  No new validation; last teacher/student -202.30/-197.32, best -25.04/-17.62.
+  Next validation scheduled21:06:35 KST. Enhanced28,602 RL rounds /118,404 updates
+  each;1,048,576 replay slots now full,32,000 anchors. Still only initial validation
+  -20.86/-20.04; next20:39:57. Do not treat full replay as unique experiences or
+  claim retention solved the observed diagnostic decline.
+- Calls11,763 RL rounds /51,048 updates each, including4,000 warm-up updates.
+  Seven scenarios each1,680–1,681 rounds; neural decisions under own calls154,721,
+  partner347,495. Actual checkpoint replay at11,405 rounds:284,078 recent rows,
+  self100/200=24,269/22,373, partner100/200=49,728/52,061,
+  opponent100/200=47,252/47,674; history overlap excluded. Coverage verified.
+- Calls initial256-pair validation completed: teacher -76.02, student -62.42.
+  Own-team Small success14/148 vs24/148; Large42/146 vs34/146, teacher/student.
+  These include deliberately forced calls on weak hands; they are INITIAL values,
+  not post-RL deterioration or a direct comparison with other experiments.
+  First post-RL validation scheduled21:46:33 KST; scenario-specific score reports
+  exist for all seven cases. Both best initial checkpoints preserved.
+- Enhanced/calls mean update33.73/28.51ms, inference1.56/1.81ms, queue3.83/3.42ms.
+  Actor wait91.2%/90.7% is summed overlapping round time, not GPU utilization.
+  Selected process RSS7.46GiB, swap0, no thermal/performance warning. Continue
+  hourly monitoring; no production deployment and no new user action needed.
+
+## Score-decline retrospective / declaration curriculum — November25
+
+- Completed a fresh read-only comparison of eight initial/latest frozen models:
+  64 mirrored pairs each,1,024 rounds. Original teacher/student paired declines
+  -158.52/-182.50 points; enhanced teacher -45.86, student +2.42 with CI crossing0.
+  Original teacher nonfinishing partner-overcall rate0%→16.1%, team first-out
+  28.1%→6.3%. These are behavioral findings, not a proven single causal mechanism.
+  Detailed report/limits: research/torch/RETROSPECTIVE.md and committed aggregate
+  research/diagnostics/retrospective-2026-11-25.json. Private snapshots under
+  .research-private/retrospective-2026-11-25; no final-test namespaces opened.
+- Audited65,536 original replay rows: own-call0, partner-call0, opponent-call1,033.
+  Added optional seven-scenario curriculum for own/partner/opponent Small/Large
+  calls and no forced call. Actor applies real legal declarations, uses public
+  call features, scores actual caller-only ±100/±200, and reports scenario scores
+  plus call success. Learns play/pass after calls, NOT whether to declare.
+  Own/partner labels are relative to the first controlled seat; no-forced-call
+  still allows natural opponent calls. See research/torch/CALL_SCENARIOS.md.
+- Full actual MPS pipeline passed14 warm+28 RL rounds, all scenarios; separate
+  interrupted/resumed execution saved at34 and completed exactly168 RL rounds,
+  errors0. Actual recent replay audit837 retained rows: self100/200=73/72,
+  partner100/200=143/143, opponent100/200=166/132. Reservoir overlap excluded.
+  Evaluation cannot enter replay/anchors; new settings/initializers are guarded.
+- New detached learner PID61101, caffeinate61102, four actors61124–61127.
+  .research-private/calls-2026-11-25/launcher.json records exact command; frozen
+  source-v2; output/status.json and checksummed checkpoint.json. The source
+  directory named source is the completed first engineering smoke, NOT the live
+  learner. Never restart it. New run uses1,000 warm rounds, combined replay/anchor,
+  256 validation/1,000 final pairs and original November26 13:46:24 KST deadline.
+  Current local rules/caller-support heuristic also differ from older frozen
+  sources; this is not a single-factor causal comparison or evidence of strength.
+- Latest new-run snapshot: validation, 1000 warm, 0 RL, errors0 (2026-11-25T10:45:12.277681+00:00). Continue initial validation and RL;
+  preserve best weights. Automation24 now monitors all four active experiments
+  hourly, including declaration coverage/scenario scores. Do not repeat final
+  tests or stop the monitor until all four runs finish. Old CPU/GPU/enhanced
+  source and best hashes verified; no existing learner was restarted or changed.
+- Checks passed:168 JS unit+57 UI tests,15 Python tests, ESLint/strict types,
+  Ruff/format/syntax, project formatting and build. No protocol/UI changes in
+  this research patch; no additional Worker integration needed. No deployment.
+  Preserve unrelated UI/server/rule/locale edits and research/strategy files.
+
+## Hourly learning check — November25 19:21 KST
+
+- All three learners and16 actors plus supervisors/caffeinate are alive (23
+  expected processes present). Status timestamps fresh, errors0, no recovery.
+  All frozen-source, committed-checkpoint and best-model hashes verified.
+  No final sets opened; original November26 13:46:24 KST deadline unchanged.
+- CPU cycle50,297/model, +32,759 since18:18 report. Latest validation unchanged;
+  best warm model remains initial -17.66. Old GPU53,939 RL rounds /219,752 updates
+  each, +38,904 rounds /155,616 updates since18:18. New256-pair validation at
+  round45,165 deteriorated further: teacher -202.30 (95% -212.11..-193.20),
+  student -197.32 (95% -206.92..-187.56); best initial -25.04/-17.62 preserved.
+- Enhanced12,082 RL rounds /52,324 updates each (includes4,000 initial warm-up
+  updates), +11,617 rounds since18:41 snapshot. Replay599,208 occupied slots;
+  recent/history overlap, not599,208 unique experiences. Four opponent groups
+  sampled nearly equally;32,000 anchors retained, current anchor loss0.000394.
+  No post-RL validation yet; only initial -20.86/-20.04. Do not infer strength
+  from low anchor loss, slot count or the earlier32-pair pilot.
+- Enhanced timing averages: update30.66ms, inference batch1.40ms, queue3.58ms;
+  actor wait90.7% of summed round time. Parallel waits overlap. Total selected
+  process RSS5.82GiB; swap0 and no thermal/performance warning. No deployment,
+  hyperparameter change or experiment restart. Continue hourly monitoring.
+
+## Bomb timing / caller support — local fix, not deployed (2026-11-25)
+
+- User emphasized team control, helping a calling teammate, and fewer plays to
+  finish. Existing ten-point pile threshold explains the reported K→bomb path.
+  Implemented `structure-gentle-caller-support-v2`: before first-out, an uncalled
+  bot preserves response bombs for a calling teammate who has not passed;
+  mandatory wishes, immediate finishing and opponents <=2 cards keep priority.
+  Caller priority ends after passing or after first-out. General no-call
+  decisions and the previously evaluated combination scorer are unchanged.
+- Rejected two broader variants after full evaluation. Strict two-play/urgent
+  variant: match margin -180.94, win26.6%. Opening-restraint variant: match margin
+  -25.04 (95% -47.66..-2.54), win44.5%. Both used new seed namespaces and fixed
+  conditions;8,540 total rounds across their round/match evaluations, errors0.
+  Do not describe their results as measurements of the narrower final guard.
+- Evidence, limits and reproduction: `research/bomb-timing/README.md` and evaluator.
+  Final guard has no human-team win-rate evidence. No-call gentle-policy parity
+  remains exact. Ten targeted regression tests include caller opportunity/pass,
+  failed calls, teammate Dragon control, urgent defense, legal made-hand exit,
+  wishes, finishing, ordinary responses and hidden-hand access rejection.
+- Checks:164 unit+57 UI tests passed; ESLint/types, formatting, build and actual
+  local Worker flow checks passed. Frozen CPU/GPU/extended training sources,
+  deadlines and weights were not altered; this policy is not in those runs.
+- Stage/commit only the bot-policy hunks in src/game.js. Its separate uncommitted
+  wish-priority rule belongs to other work and must be preserved, as must the
+  other UI/server/locale edits. No app version bump, push or deployment here.
+
+## Experience diversity / strategy retention / profiling — running (2026-11-25)
+
+- User authorized implementing all three improvements with more careful validation.
+  See `research/torch/IMPROVEMENT.md` for exact profiles and limitations. Added
+  1,048,576-slot opponent-balanced recent/reservoir replay, frozen warm-up pair
+  ranking loss for teacher/student, and phase-scoped timing/coverage metrics.
+  No private human records or production model changes.
+- New schema2 handles complete replay/anchor/RNG/optimizer recovery. Thirteen
+  Python tests passed. All four actual MPS smoke profiles completed; a separate
+  combined stop/resume run restored at22 RL rounds and completed exactly24,
+  errors0. Evaluation rows never enter replay/anchors (explicit regression test).
+- New detached study parent PID26261, caffeinate26262. Launcher at
+  `.research-private/enhanced-2026-11-25/launcher.json`; frozen `source-v2`;
+  pointer `study/study.json` gives current child/profile/command. Four pilot arms
+  share exact initial weights/optimizers/examples and deck namespace; 256 RL
+  rounds/arm,32 validation pairs,8 final diagnostic pairs/configuration.
+  Combined is predeclared primary, not picked from pilot scores. It then starts
+  fresh replay under an independent namespace,256 validation/1000 final pairs,
+  at the original November26 13:46:24 KST deadline. Do not restart active writers.
+- All four pilot arms completed256 RL rounds/errors0. Verified identical initial
+  validation and initializer hashes. Latest teacher/student mean margins:
+  control -107.03/-35.00, diverse -128.12/-86.56, anchored -14.06/+14.84,
+  combined +2.97/-13.59. Both anchored/combined confidence intervals include0;
+  no established superiority. Short pilot does not fill the expanded buffer.
+  Full intervals/provenance are in IMPROVEMENT.md and private pilot-summary.json.
+- Extension child PID29652 started under `study/extended-combined` with32,000
+  frozen anchor pairs and shared initial weights. At18:39 KST it is performing
+  independent256-pair initial validation before further RL; errors0.
+  Never treat its inherited4,000 warm-up updates as newly completed RL updates.
+- Control timings: actor inference wait136.90s / summed actor round153.87s
+  (~89%); synchronized updates20.24s/1024 batches, inference9.92s/7240 batches,
+  replay sample/transfer enqueue0.88s. Parallel actor waits overlap; these
+  totals cannot be summed to infer GPU utilization. Profile before tuning.
+- Existing CPU/GPU frozen sources and deadline unchanged; automation24 now
+  monitors all three runs hourly and stops only once all final reports complete.
+  No swap use or thermal warning at18:36 KST. No process restart was needed.
+- Application checks: npm check,154 unit+57 UI tests, formatting and build passed.
+  Fixed only attribute ordering in concurrently edited GameControls.vue to clear
+  its lint warning; preserve all other UI/server/locale/user changes. Research
+  does not change transport; no new Worker integration was needed for this task.
+
+## User tactical guidance — research candidate (2026-11-25)
+
+- Added isolated `research/strategy/` policy/evaluator and six tactical/privacy
+  regression tests. Covers exchange support, preserving combinations/control,
+  weak public teammate evidence and avoiding Phoenix-over-K except necessary
+  situations. See its README for assumptions and limitations.
+- Initial fixed candidate loses to production on 256 mirrored pairs/512 rounds:
+  mean round margin -70.04 (95% -80.31..-60.27), win rate24.61%; baseline margin
+  -53.42. Do not promote or use as an unquestioned teacher. Evaluation complete:768 mirrored pairs/1,536 rounds, errors0; calls-opponent
+  margin -67.73. Private report: `.research-private/user-strategy-2026-11-25/report.json`.
+  No tuning on this run.
+- Six new tests pass; check, formatting and build passed (Wrangler emitted a
+  sandbox log-file warning but generated types successfully). Initial full tests had two dog/dragon UI failures while separate UI work was
+  changing; a later full npm test passed (152 unit and55 UI tests). Preserve all
+  unrelated UI/engine/locale changes; they are not part of this research change.
+  No production deployment.
+- Both frozen 24-hour training sources remain unchanged. Next: ablate tactical
+  preferences on fresh seeds; validate before producing supervised/ranking data.
+  A training anchor is proposed, not implemented in the running learners.
+
+## CPU/GPU resource expansion — running (2026-11-25)
+
+- User check-in November25 17:08 KST: CPU13,565 updates/model (81,390 total),
+  GPU9,192 RL rounds,40,764 updates each for teacher/student; both running/errors0.
+  Latest256-pair mixed-opponent validation deteriorated: teacher -25.04→-173.34,
+  student -17.62→-158.87 mean round margin after8,770 RL rounds. Warm CPU arms
+  also fell below their initial imitation checkpoints. Best checkpoints retained;
+  lower loss is not improved playing strength. No parameter changes or deployment.
+- User explicitly requested hourly reports. Heartbeat24 changed from two-hour
+  to hourly, unmuted; report routine progress and score changes each hour, and
+  delete the monitor once both final evaluations are complete. Deadline unchanged.
+
+- Heartbeat24, November25 15:51 KST: CPU cycle8920 and GPU3,185 RL rounds /
+  16,736 teacher+student updates; both running, errors0. Status timestamps fresh,
+  checkpoint ages7s/20s; all checkpoint and frozen-source hashes verified.
+  Both learners,12 GPU actors and caffeinate processes alive; no thermal warning.
+  Final sets unopened; original deadline unchanged. No recovery or user action
+  needed. Counters are progress, not playing-strength evidence.
+
+- User explicitly requested maximum useful local compute, allowed Python/other
+  libraries, then authorized a larger teacher with small-model distillation.
+- Hardware: M4 Max,16 CPU cores (12P+4E),40 GPU cores,64GiB RAM. Original run
+  used roughly one CPU core/350MB; no swap-out or thermal warning observed.
+- **Do not restart the old serial PID80214/output/source.** Stopped cleanly at
+  cycle2536 and preserved as an archive. Active CPU run is PID**87842**, with
+  caffeinate PID87843, frozen `source-parallel`, `output-parallel`, and
+  `launcher-parallel.json` under `.research-private/day-2026-11-25/`.
+  Resume using `--resume --parallel` there. Six worker threads own six models;
+  migration.json audits old checkpoint/hash and unchanged learning sources.
+  Adam/weights match serial execution exactly in two-round regression test.
+  Observed separate-interval throughput1.99→5.00 cycles/sec (~2.5×).
+- **GPU teacher PID91365**, caffeinate91366,12 Node actors. Frozen source,
+  output, process.log and launcher.json in `.research-private/teacher-2026-11-25/`.
+  Full recovery command is in launcher.json; use that source plus `--resume`.
+  Started November25 14:46:24 KST. Both runs retain the original deadline
+  November26 13:46:24 KST; final evaluation follows. Neither is complete yet.
+- PyTorch2.15.0/Python3.14.3, Metal GPU confirmed available. Teacher6,750,209
+  parameters; student53,249. Large2048-row updates measured45.6ms CPU vs8.3ms
+  MPS (~5.5× kernel speedup); small model favored CPU. GPU experiment uses a
+  separate namespace, synthetic games only, bounded replay, validation-selected
+  checkpoints, sealed final tests, no automatic production replacement.
+- GPU smoke completed imitation, RL, real student gradients, separate teacher/
+  student evaluation and TF.js student export; prediction parity error1.49e-8.
+  Fixed orderly-stop socket shutdown ordering; subsequent interrupted-checkpoint
+  smoke resumed through complete final evaluation/export. GPU runs save Adam,
+  RNG, replay and unfinished tasks; async restart is not bitwise reproducible.
+- Source/docs: research/day/README.md and research/torch/README.md. Python uv
+  manifest/lock, Ruff/pytest/syntax CI and daily uv Dependabot entry added locally;
+  configurations are not active on GitHub until merged. Frontend/Worker unchanged.
+- Resource check after GPU launch:14 active training/actor processes, about
+  3.55GiB summed RSS; machine-wide GPU utilization snapshot64%, MPS driver
+  allocation about1.04GiB, no thermal warning. Snapshot is not sustained load.
+  GPU warm-up advanced beyond820 rounds/3,280 updates for both teacher/student,
+  CPU run beyond6,300 cycles, errors0 on both.
+- Final checks:198 JS tests (144 unit+54 UI),5 Python tests, ESLint/types, Ruff,
+  Python syntax, format and build passed. GPU full-pipeline and stop/resume
+  smoke passed. No application deployment or model-strength claim.
+- Heartbeat24 updated to inspect both active paths and never restart the old
+  serial archive. Review final-report.json only after complete=true; compare
+  teacher and distilled student strength separately, not training loss.
+
+## 24-hour current-rule learning — running (2026-11-25)
+
+- User requested 24 hours of learning after the rule fixes, then asked to use
+  yesterday's human play as reference. This authorizes this new run; older
+  notes saying no new training was authorized are superseded for this run only.
+- Branch `research/day-training-current-rules`, base `6269cc2` (v0.8.11).
+  Protocol and recovery instructions: `research/day/README.md`.
+- Started **2026-11-25 13:46:24 KST**, training deadline
+  **2026-11-26 13:46:24 KST** (24-hour budget includes warm-up/validation).
+  Final validation and sealed evaluation continue afterward. Not completed.
+- Detached low-priority Node PID **80214**; process-scoped caffeinate PID
+  **80215**. Source frozen under `.research-private/day-2026-11-25/source`;
+  output under `.research-private/day-2026-11-25/output`; process.log and
+  launcher.json are in the parent directory. Use absolute paths when resuming.
+  Do not modify frozen source or start another writer.
+- Six DMC models (three seeds × random/warm arms), fresh namespaces and decks;
+  warm-up uses 1,000 production-bot rounds. RL updates are paired across arms.
+  256-pair validation, immutable best weights, 1,000 sealed pairs per final
+  configuration; no model promotion or production deployment authorized here.
+- Checkpoint includes Adam moments, weights, counters and hashes. Two atomic
+  slots allow resume from the last committed generation at the original
+  deadline. See README before recovery; an opened final test cannot be rerun.
+- Confirmed warm-up advanced beyond 230 rounds, all three warm models changed
+  weights, checkpoint generation 10, errors 0, RSS about 327 MB. Full smoke and
+  interrupted-checkpoint resume both completed through final evaluation.
+- Automated heartbeat **24**, every two hours, 13 occurrences; checks this run,
+  can recover a stopped pre-deadline run after verifying source/checkpoint,
+  and reports final results without deploying. Stop it once the run is done.
+- Human export: 1 completed round, 69 human decisions; anonymous match-group
+  split yielded train=69/validation=0/test=0. All 57 play/pass decisions legal;
+  17/18 plays in representative model candidates. Small sample and absent
+  pile/history inputs make it a reference only, not neural training data.
+  Export has no timestamps: cannot assert all or only yesterday's games.
+- Configured operator export authentication (previously absent) as required to
+  retrieve requested records. Credential and raw files are owner-only in ignored
+  `.research-private/`; never output or commit them. Secret-only Worker version
+  `7bbfb946-06b5-4c28-bed3-3a7d5f6c0593` active; health OK, unauthenticated export
+  returns403. Game code and v0.8.11 frontend unchanged.
+- Checks: lint/types/release check, 197 tests (143 unit + 54 UI), format/build
+  passed. Research-only source changes; no application protocol modifications.
+- Next: inspect live status/heartbeat, preserve sealed evaluations, summarize
+  final-report.json only after complete=true. Keep the machine powered on;
+  idle sleep is prevented during this process, shutdown/reboot is not.
+
+## Special-card confirmation, wished-bomb priority and spectator hands — local work
+
+- User replaced the earlier automatic-bomb request: no new automatic submission. On the current player's turn, UI announces a required beating bomb containing the wish. Engine rejects out-of-turn interruptions while that legal response exists; missing/weaker wished bombs do not reserve priority. Rejection preserves state, and fulfillment clears the restriction. Existing turn/trick timeout behavior remains.
+- Mahjong wish now uses a three-column button modal; Dog/Mahjong/Dragon play and Dragon recipient/collection require explicit confirmation. Cancel/Escape preserve choices, focus returns, and revision/phase/turn/selection changes invalidate pending confirmation.
+- User explicitly changed spectator policy: authenticated room spectators receive six dealt hands through `spectatorHands`; grand shows only the first ten. Player snapshots do not contain opponents' hands. Exchange receipts/choices, credentials and identities remain private, and spectator actions remain forbidden. Updated AGENTS/README accordingly.
+- Local real Worker18949 passed capacity, seat races, spectator hand exposure/player isolation, authorization, reconnect, bots, exchange and forfeit checks. Browser375x667 verified wish grid fits without overflow, selection closes, confirmation opens and cancellation restores focus. Actual iPhone/Samsung hardware not tested.
+- No merge, version bump or deployment in this task. Preserve unrelated research/strategy changes and concurrent status entries. Final `npm run check`, all 211 tests (154 unit + 57 UI), `npm run format:check`, and `npm run build` passed.
+
+## Approved clear turn chime — isolated release
+
+- Exact approved 0.7-second MP3 replaces turn cue; own-turn transitions take
+  priority over play/pass, including exchange and collection. Tests cover
+  initial, duplicate and skipped snapshots and spectator exclusion.
+- Isolated release checkout /private/tmp/tichu6-audio-release passed check,
+  155 unit + 92 UI tests, format:check and build. Main commit2981406.
+  v0.8.28 deployed: production HTML/JS/turn MP3 match tested build; Worker
+  health ok/protocol6. Physical iPhone listening unverified.
+- Copied only owned audio asset/event/test files here; unrelated work preserved.
+
 ## v0.8.51 — training pruning, deployed and verified (2026-11-29)
 
 - User authorized implementation and deployment. Isolated `codex/training-linear-pruning` from main `f0728f2`; original research WIP preserved.

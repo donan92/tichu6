@@ -1,6 +1,7 @@
 import { AppError, event } from './messages.js';
 import { chooseStructureOption } from './bot-structure.js';
-export const BOT_POLICY_VERSION = 'structure-gentle-v1';
+import { shouldDeclareTichu } from './bot-declaration.js';
+export const BOT_POLICY_VERSION = 'structure-gentle-declarations-v3';
 // The rules engine has no DOM or networking dependencies.
 export const LABEL = { 1: '1', 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
 export const team = (seat) => seat % 2;
@@ -846,8 +847,26 @@ function botWish(s, seat) {
   }
   return 14;
 }
-export function botAction(s, seat) {
-  if (s.phase === 'grand') return { type: 'grand', call: false };
+export function botAction(s, seat, { allowDeclarations = true } = {}) {
+  const declarationContext = {
+    legalPlays,
+    phase: s.phase,
+    ownCall: s.calls[seat],
+    hasPlayed: s.played[seat],
+    ready: s.ready[seat],
+    partnerCalled: partners(seat).some((i) => s.calls[i]),
+    firstOutDecided: s.finish.length > 0,
+  };
+  if (s.phase === 'grand')
+    return {
+      type: 'grand',
+      call:
+        allowDeclarations &&
+        shouldDeclareTichu(
+          s.hands[seat].filter((c) => s.first[seat].includes(c.id)),
+          { ...declarationContext, kind: 'large' },
+        ),
+    };
   if (s.phase === 'trick')
     return { type: 'collect', target: recipientSeats(s, seat, 'dragon')[0] };
   if (s.dogPending === seat)
@@ -869,15 +888,31 @@ export function botAction(s, seat) {
       : shapes;
   if (!options.length) return { type: 'pass' };
   const finishing = options.find((o) => o.cards.length === hand.length);
+  if (
+    allowDeclarations &&
+    shouldDeclareTichu(hand, {
+      ...declarationContext,
+      kind: 'small',
+      immediateFinish: Boolean(finishing),
+    })
+  )
+    return { type: 'tichu' };
   if (s.top && !desired.length && !finishing && team(s.last) === team(seat))
     return { type: 'pass' };
   const urgent = s.hands.some(
     (h, i) => team(i) !== team(seat) && h.length > 0 && h.length <= 2,
   );
   if (s.top && !desired.length && !finishing) {
-    // Spend bombs to take valuable tricks or stop an opponent about to finish.
+    // Preserve a calling teammate's chance to respond before spending a bomb.
+    // Once first-out is decided, the caller no longer needs that priority.
+    const waitingCaller =
+      !s.finish.length &&
+      !s.calls[seat] &&
+      partners(seat).some(
+        (i) => s.calls[i] && s.hands[i].length && !s.passed.includes(i),
+      );
     options = options.filter(
-      (o) => !o.play.bomb || urgent || points(s.pile) >= 10,
+      (o) => !o.play.bomb || urgent || (points(s.pile) >= 10 && !waitingCaller),
     );
     if (!options.length) return { type: 'pass' };
   }

@@ -19,7 +19,8 @@ The static preview runs on port 5173; Wrangler uses 8787. See README for selecti
 
 ## Changes and pull requests
 
-- Create a topic branch and keep the change focused.
+- Use trunk-based development with `main` as the shared integration branch. Keep commits focused and integrate validated checkpoints into `main`; avoid long-lived feature/research branches. Use a temporary isolated worktree for conflicts or concurrent work and return to `main` after integration.
+- For a checkpoint without a production release, use the existing `[CF-Pages-Skip]` commit marker. Never treat a saved checkpoint as a verified deployment.
 - Describe the user-visible problem and behavior, meaningful verification, and any migration or compatibility impact.
 - Cover server authorization and malformed requests when changing the protocol. Cover hidden-card privacy when changing snapshots.
 - Keep existing game-rule tests green; rule changes need an explicit product decision.
@@ -39,6 +40,7 @@ Include the visible version, browser, the action that failed, expected/actual be
 - Keep JavaScript and Python libraries on the latest stable releases, including major versions. Do not use prereleases or floating CDN/latest URLs in production.
 - Dependabot checks npm and GitHub Actions daily and opens update PRs. Commit manifest and lockfile updates together; require tests, syntax checks, build, and applicable Worker integration checks before merging. Failed upgrades must be repaired, not silently ignored or pinned indefinitely.
 - Python performance-analysis dependencies are managed in `scripts/performance/pyproject.toml` and `uv.lock`. Update both together; CI checks Ruff, syntax and graph generation, and Dependabot checks uv daily. Keep virtual environments and raw heaps out of Git.
+- Python training uses `research/torch/pyproject.toml` and `uv.lock`, a dedicated Python CI job and daily uv Dependabot checks. Run `uv sync --project research/torch --locked`, Ruff and pytest as documented in `research/torch/README.md`. Keep manifests and locks together; do not commit environments, checkpoints or private records.
 - Automated update PRs are not automatic production releases. Do not claim updates are active until the configuration is on the default branch.
 
 ## Languages

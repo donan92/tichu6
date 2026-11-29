@@ -99,6 +99,7 @@ test('engine keeps the first cleanup alarm, extends expiry in the committed resu
     operation: 'bot',
     state: first.state,
     seat: 0,
+    allowDeclarations: false,
   });
   assert.deepEqual(result.action, { type: 'grand', call: false });
   assert.equal(f.writes(), 1);
