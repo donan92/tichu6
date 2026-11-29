@@ -2,6 +2,21 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Wider study closed without promotion (Nov 30, 08:34 KST):**12390 actually
+  exited0; all45 screen/15 replication cells and both reports sealed. Selected
+  distilled team80.74% vs retained79.58%; paired margin+18.22 [10.17,26.69]99%,
+  win+1.16pp [−0.0123,+2.3193]pp fails the registered positive-win-bound gate.
+  Matched outcome-only80.65%; distillation-specific win benefit unestablished.
+  No rerolls, extra pairs or relaxed gates. See WIDE_DISTILLATION_RESULTS.md.
+  Preferred neural remainsc0d2b139…threshold5. Actual pool closed; queued11741
+  now replays existing calibrated matches using the exact application. Its actual
+  exit is still required before fresh-policy engineering. Frozen iteration runtime
+  has94 sources, sources.json SHA244c18e7…042ad;808569e pushed, Verify46322922619
+  and Python46322922583 passed (b8ef106 CI also passed). All current app sources
+  remain unchanged. Planned iteration reference/data/fit/gates are already fixed;
+  no final deals, version bump or deployment. Training cutoff12:46:55 and final
+  release deadline15:46:55 KST remain unchanged.
+
 - **Fresh-policy iteration preregistered, not started (Nov 30, about 08:21 KST):**
   POLICY_ITERATION.md fixes one65,536/8,192-round continuation-data study using
   the strongest independently qualified reference after the wider study exits.
