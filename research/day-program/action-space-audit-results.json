@@ -1,0 +1,72 @@
+{
+  "purpose": "Engineering coverage diagnostic; no claim that omitted actions are better",
+  "scenarios": {
+    "natural": {
+      "mirroredRoundPairs": 16,
+      "rounds": 32,
+      "moves": 5346,
+      "counts": {
+        "playDecisions": 2164,
+        "declarations": 1,
+        "chooserInvoked": 772,
+        "learnedMultipleChoice": 613,
+        "legalPass": 1837,
+        "chooserWithLegalPassOmitted": 504,
+        "passWithLegalCardAlternative": 191,
+        "teammateLeadPassWithCards": 172,
+        "opponentLeadPassWithBomb": 19,
+        "chooserWithBombOptionsRemoved": 41,
+        "forcedFinishingPlay": 79,
+        "finishingBeforeCallingTeammate": 0
+      }
+    },
+    "small": {
+      "mirroredRoundPairs": 16,
+      "rounds": 32,
+      "moves": 5523,
+      "counts": {
+        "playDecisions": 2220,
+        "declarations": 0,
+        "chooserInvoked": 748,
+        "learnedMultipleChoice": 579,
+        "legalPass": 1909,
+        "chooserWithLegalPassOmitted": 490,
+        "passWithLegalCardAlternative": 273,
+        "teammateLeadPassWithCards": 207,
+        "opponentLeadPassWithBomb": 66,
+        "chooserWithBombOptionsRemoved": 65,
+        "forcedFinishingPlay": 83,
+        "finishingBeforeCallingTeammate": 0
+      }
+    },
+    "large": {
+      "mirroredRoundPairs": 16,
+      "rounds": 32,
+      "moves": 5343,
+      "counts": {
+        "playDecisions": 2195,
+        "declarations": 0,
+        "chooserInvoked": 746,
+        "learnedMultipleChoice": 591,
+        "legalPass": 1879,
+        "chooserWithLegalPassOmitted": 489,
+        "passWithLegalCardAlternative": 194,
+        "teammateLeadPassWithCards": 158,
+        "opponentLeadPassWithBomb": 36,
+        "chooserWithBombOptionsRemoved": 52,
+        "forcedFinishingPlay": 85,
+        "finishingBeforeCallingTeammate": 0
+      }
+    }
+  },
+  "limits": [
+    "Counts cover candidate-team on-turn play decisions, not all six actors or full matches",
+    "Pass legality is checked by the authoritative engine; card alternatives use its legalPlays enumerator",
+    "Off-turn bomb interrupts, exchange, declaration choice, wish and recipient selection are outside this audit",
+    "Forced declaration rounds are shifted stress cases, not human calling frequencies"
+  ],
+  "policy": {
+    "modelSHA256": "4027ff645df1fc5dab3ec530c8853697433560e4bf8ec445c7b9ae5fc496ff8c",
+    "threshold": 10
+  }
+}

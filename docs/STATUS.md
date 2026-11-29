@@ -7,7 +7,22 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 19:11 KST):** declaration data **43641
+- **Latest continuation (Nov 29, about 19:21 KST):** curriculum **77375 verified
+  live**, 16 actors, 23/135 comparisons complete; no partial ranking or selection.
+  Audited the current chooser boundary on 96 fresh engineering rounds with the
+  retained natural model. Natural sample: 613/2,164 play decisions reached a
+  multi-option learned choice; 504 invoked choosers omitted a legal pass, 191
+  automatic passes had legal card alternatives, and 41 invoked choosers omitted
+  some legal bombs. Counts overlap and do not prove omitted actions are better.
+  Existing heuristics gate these actions before neural scoring, so more chooser
+  training alone cannot learn them. `ACTION_SPACE_AUDIT.md` and aggregate JSON
+  record scope and evidence; no production guard changed. Tests verify accepted
+  passes and unchanged authoritative traces under instrumentation.
+  **318 unit + 113 UI**, check/typecheck, format and build passed. No Python change.
+  After the complete curriculum analysis, consider a bounded paired-counterfactual
+  probe of omitted actions before any expanded-action training; preserve engine
+  rules and the retained good card policy. Final confirmation/release remain due.
+- **Previous continuation (Nov 29, about 19:11 KST):** declaration data **43641
   exited 0**. TRAIN 32,768 games / 196,585 choices / 691,744 branches;
   stress validation 4,096 games / 24,573 choices / 86,412 branches. Both audits
   and 12 replays per split passed. Own-Large coverage is now 32,755 TRAIN and

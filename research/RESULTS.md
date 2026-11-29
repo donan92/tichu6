@@ -29,6 +29,7 @@
 - [선언 보강 데이터 완료와 역할별 분포](day-program/DECLARATION_DATA_RESULTS.md)
 - [일반 대국 보존을 확인하는 대조 학습 설계](day-program/CURRICULUM_FIT.md)
 - [대조 학습 GPU 완료와 검증 지표의 한계](day-program/CURRICULUM_FIT_RESULTS.md)
+- [현재 신경망이 바꿀 수 없는 행동 범위](day-program/ACTION_SPACE_AUDIT.md)
 - [실제 로컬 Worker 추론 비용과 결과 일치](day-program/WORKER_PROBE.md)
 - [독립 최종 확인과 배포 기준](day-program/FINAL_CONFIRMATION.md)
 - [현재 실행 상태와 재개 지점](../docs/STATUS.md)
