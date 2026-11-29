@@ -1,4 +1,4 @@
-"""Frozen residual fit, parity and all seventeen development policies."""
+"""Registered residual or stronger-parent fit, parity and complete comparison."""
 
 import argparse
 import os
@@ -24,6 +24,20 @@ CORE = (
     "research/day-program/simulation-act.js",
     "research/duplicate-plan/strategy.js",
 )
+PARENT_CORE = CORE + (
+    "src/messages.js",
+    "research/day-program/choice-data.mjs",
+    "research/day-program/choice-generator.mjs",
+    "research/day-program/choice-audit.mjs",
+)
+PROGRAMS = {
+    "residual": {"seeds": SEEDS, "snapshots": SNAPSHOTS, "thresholds": (20, 40)},
+    "parent": {
+        "seeds": (202611301, 202611302),
+        "snapshots": (1, 2, 4),
+        "thresholds": (10, 20),
+    },
+}
 
 
 def references(root):
@@ -41,14 +55,15 @@ def references(root):
     return parent, {str(p): digest(p) for p in (prior_path, path, reference)}
 
 
-def catalog(root, fit):
+def catalog(root, fit, kind="residual"):
+    program = PROGRAMS[kind]
     parent, artifacts = references(root)
     status = read(fit / "status.json")
     if status["status"] != "complete":
         raise ValueError("Incomplete residual fit")
     models, provenance = [], []
-    for seed in SEEDS:
-        for epoch in SNAPSHOTS:
+    for seed in program["seeds"]:
+        for epoch in program["snapshots"]:
             stem = f"{seed}-{epoch:02}"
             path, parity = fit / f"model-{stem}.json", fit / f"parity-{stem}.json"
             model = read(path)
@@ -58,12 +73,14 @@ def catalog(root, fit):
             if read(parity)["modelSHA256"] != digest(path):
                 raise ValueError("Residual portability fixture differs")
             artifacts.update({str(p): digest(p) for p in (path, parity)})
-            for threshold in (20, 40):
+            for threshold in program["thresholds"]:
                 models.append(
                     {
-                        "kind": "residual",
+                        "kind": "residual" if kind == "residual" else "neural",
                         "path": str(path),
-                        "parentPath": parent["path"],
+                        **(
+                            {"parentPath": parent["path"]} if kind == "residual" else {}
+                        ),
                         "parameters": parent["parameters"],
                         "threshold": threshold,
                     }
@@ -75,7 +92,7 @@ def catalog(root, fit):
     return models, provenance, artifacts
 
 
-def receipt_ready(root, receipt):
+def receipt_ready(root, receipt, directory="residual-data"):
     if not receipt.exists():
         return False
     evidence = read(receipt)
@@ -83,13 +100,17 @@ def receipt_ready(root, receipt):
         raise ValueError("Data process did not exit successfully")
     for split in ("train", "validation"):
         for name in ("manifest.json", "audit.json"):
-            path = root / "residual-data" / split / name
+            path = root / directory / split / name
             if digest(path) != evidence["outputs"][split][name]:
                 raise ValueError("Data changed after verified process exit")
     return True
 
 
-def run(runtime, root, out, actors, receipt):
+def run(runtime, root, out, actors, receipt, kind="residual"):
+    if kind not in PROGRAMS or not 1 <= actors <= 16:
+        raise ValueError("Unknown registered program or actor count")
+    program = PROGRAMS[kind]
+    data_root = root / f"{kind}-data"
     sources = verify_runtime(runtime)
     parent, pinned = references(root)
     out.mkdir(parents=False, exist_ok=False)
@@ -101,34 +122,65 @@ def run(runtime, root, out, actors, receipt):
         "referenceArtifacts": pinned,
         "phases": [],
         "completed": [],
+        "kind": kind,
     }
     bridge = None
     try:
         atomic(out / "status.json", state)
-        while not receipt_ready(root, receipt):
+        while not receipt_ready(root, receipt, data_root.name):
             if time.time() >= TRAINING_END:
                 raise TimeoutError("Training cutoff reached while waiting")
             time.sleep(10)
         artifacts = dict(pinned)
+        data_status = read(data_root / "status.json") if kind == "parent" else None
+        if data_status is not None:
+            if data_status["status"] != "complete":
+                raise ValueError("Parent data pipeline incomplete")
+            for name in PARENT_CORE:
+                if sources[name] != data_status["sources"][name]:
+                    raise ValueError("Generated policy/engine/features changed")
+            artifacts[str(data_root / "status.json")] = digest(
+                data_root / "status.json"
+            )
         for split, purpose in (("train", "training"), ("validation", "validation")):
-            directory = root / "residual-data" / split
+            directory = data_root / split
             manifest, audit = (
                 read(directory / "manifest.json"),
                 read(directory / "audit.json"),
             )
-            config = manifest["config"]
             if (
                 manifest["status"] != "complete"
                 or not audit["passed"]
                 or audit["manifestSHA256"] != digest(directory / "manifest.json")
-                or config["purpose"] != purpose
-                or not config["variedContext"]
-                or config["modelSHA256"] != digest(Path(parent["path"]))
             ):
-                raise ValueError("Invalid residual data boundary")
-            for name in CORE:
-                if sources[name] != manifest["sources"][name]:
-                    raise ValueError("Generated policy/engine/features changed")
+                raise ValueError("Invalid data boundary")
+            if kind == "residual":
+                config = manifest["config"]
+                if (
+                    config["purpose"] != purpose
+                    or not config["variedContext"]
+                    or config["modelSHA256"] != digest(Path(parent["path"]))
+                ):
+                    raise ValueError("Invalid residual data boundary")
+                for name in CORE:
+                    if sources[name] != manifest["sources"][name]:
+                        raise ValueError("Generated policy/engine/features changed")
+            else:
+                expected = {
+                    "continuation": "neural-parent-v1",
+                    "parentSHA256": digest(Path(parent["path"])),
+                    "parentThreshold": 10,
+                    "modelSHA256": digest(root / "neural-scale/reference.json"),
+                    "games": 32768 if split == "train" else 4096,
+                    "namespace": f"day-parent-{'TRAIN' if split == 'train' else 'validation'}-20261129-v1",
+                }
+                if any(manifest.get(key) != value for key, value in expected.items()):
+                    raise ValueError("Invalid parent continuation data boundary")
+                if digest(directory / "parent.json") != expected["parentSHA256"]:
+                    raise ValueError("Sealed parent changed")
+                artifacts[str(directory / "parent.json")] = digest(
+                    directory / "parent.json"
+                )
             for name in ("manifest.json", "audit.json"):
                 artifacts[str(directory / name)] = digest(directory / name)
         deadline = min(TRAINING_END, time.time() + 3 * 3600)
@@ -153,19 +205,34 @@ def run(runtime, root, out, actors, receipt):
             "fit",
             [
                 sys.executable,
-                str(runtime / "research/torch/train_day_residual.py"),
+                str(
+                    runtime
+                    / f"research/torch/train_day_{'residual' if kind == 'residual' else 'choice'}.py"
+                ),
                 "--train",
-                str(root / "residual-data/train"),
+                str(data_root / "train"),
                 "--validation",
-                str(root / "residual-data/validation"),
+                str(data_root / "validation"),
                 "--out",
                 str(fit),
                 "--deadline",
                 str(deadline),
+                *(
+                    []
+                    if kind == "residual"
+                    else [
+                        "--seeds",
+                        ",".join(map(str, program["seeds"])),
+                        "--epochs",
+                        "4",
+                        "--snapshots",
+                        "1,2,4",
+                    ]
+                ),
             ],
         )
-        for seed in SEEDS:
-            for epoch in SNAPSHOTS:
+        for seed in program["seeds"]:
+            for epoch in program["snapshots"]:
                 stem = f"{seed}-{epoch:02}"
                 phase(
                     f"parity-{stem}",
@@ -176,7 +243,7 @@ def run(runtime, root, out, actors, receipt):
                         str(fit / f"parity-{stem}.json"),
                     ],
                 )
-        models, provenance, fitted = catalog(root, fit)
+        models, provenance, fitted = catalog(root, fit, kind)
         atomic(
             out / "manifest.json",
             {
@@ -206,7 +273,7 @@ def run(runtime, root, out, actors, receipt):
                     atomic(out / "status.json", state)
                     count = min(128, pairs - start)
                     result = bridge.request(
-                        namespace=f"day-residual-development-20261129-v1:{name}",
+                        namespace=f"day-{kind}-development-20261129-v1:{name}",
                         models=[model],
                         pairs=count,
                         pairStart=start,
@@ -246,6 +313,7 @@ if __name__ == "__main__":
     for name in ("runtime", "root", "out", "receipt"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--actors", type=int, choices=range(1, 17), default=16)
+    parser.add_argument("--kind", choices=PROGRAMS, default="residual")
     args = parser.parse_args()
     run(
         args.runtime.resolve(),
@@ -253,4 +321,5 @@ if __name__ == "__main__":
         args.out.resolve(),
         args.actors,
         args.receipt.resolve(),
+        args.kind,
     )

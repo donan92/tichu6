@@ -21,9 +21,11 @@ export function analyzeDevelopment(
   bootstrap = {},
   kind = 'curriculum',
 ) {
-  assert.ok(['curriculum', 'residual'].includes(kind));
+  assert.ok(['curriculum', 'residual', 'parent'].includes(kind));
   const residual = kind === 'residual',
-    count = residual ? 17 : 27;
+    parent = kind === 'parent',
+    singleReference = residual || parent,
+    count = residual ? 17 : parent ? 13 : 27;
   const manifestBytes = readFileSync(resolve(root, 'manifest.json'));
   const manifest = JSON.parse(manifestBytes);
   const status = read(resolve(root, 'status.json'));
@@ -45,25 +47,32 @@ export function analyzeDevelopment(
   for (const [path, expected] of Object.entries(manifest.artifacts))
     assert.equal(hash(readFileSync(path)), expected, 'Input artifact changed');
   let index = 0;
-  if (residual) {
-    for (const seed of [202611299, 202611300])
-      for (const epoch of [1, 2, 4, 8])
-        for (const threshold of [20, 40]) {
+  if (singleReference) {
+    for (const seed of residual
+      ? [202611299, 202611300]
+      : [202611301, 202611302])
+      for (const epoch of residual ? [1, 2, 4, 8] : [1, 2, 4])
+        for (const threshold of residual ? [20, 40] : [10, 20]) {
           const p = manifest.provenance[index],
             model = manifest.models[index];
           assert.deepEqual(
             [p.seed, p.epoch, p.threshold],
             [seed, epoch, threshold],
           );
-          assert.equal(model.kind, 'residual');
+          assert.equal(model.kind, residual ? 'residual' : 'neural');
           assert.equal(model.threshold, threshold);
-          assert.equal(model.parentPath, manifest.models[16].path);
-          assert.deepEqual(model.parameters, manifest.models[16].parameters);
+          if (residual)
+            assert.equal(model.parentPath, manifest.models[count - 1].path);
+          else assert.equal(model.parentPath, undefined);
+          assert.deepEqual(
+            model.parameters,
+            manifest.models[count - 1].parameters,
+          );
           index++;
         }
-    assert.equal(manifest.models[16].kind, 'neural');
-    assert.equal(manifest.models[16].threshold, 10);
-    assert.deepEqual(manifest.provenance[16], {
+    assert.equal(manifest.models[count - 1].kind, 'neural');
+    assert.equal(manifest.models[count - 1].threshold, 10);
+    assert.deepEqual(manifest.provenance[count - 1], {
       kind: 'retained-natural',
       scaleIndex: 16,
     });
@@ -97,7 +106,9 @@ export function analyzeDevelopment(
       'Small/Large diagnostics are forced-call rounds; positive margin is not a match win',
       residual
         ? 'Residual policies retain the same parent and are compared on paired decks'
-        : 'Matched replay/control comparisons hold initial seed and natural minibatch order fixed',
+        : parent
+          ? 'Stronger-parent students are compared with the retained parent on paired decks'
+          : 'Matched replay/control comparisons hold initial seed and natural minibatch order fixed',
       'No final confirmation population is used and no deployment decision is automatic',
     ],
   };
@@ -169,8 +180,8 @@ export function analyzeDevelopment(
         mode === 'match' ? 'full-1000-point-match' : 'forced-declaration-round',
       candidates: batches.map((values, modelIndex) => {
         const stats = statistics(values);
-        const references = residual
-          ? [16]
+        const references = singleReference
+          ? [count - 1]
           : [
               24,
               25,
@@ -194,7 +205,7 @@ export function analyzeDevelopment(
           return {
             referenceIndex,
             matchedOtherArm:
-              !residual &&
+              !singleReference &&
               modelIndex < 24 &&
               referenceIndex < 24 &&
               Math.abs(modelIndex - referenceIndex) === 12,
@@ -241,6 +252,8 @@ export const analyzeCurriculum = (root, runtime, bootstrap = {}) =>
   analyzeDevelopment(root, runtime, bootstrap, 'curriculum');
 export const analyzeResidual = (root, runtime, bootstrap = {}) =>
   analyzeDevelopment(root, runtime, bootstrap, 'residual');
+export const analyzeParent = (root, runtime, bootstrap = {}) =>
+  analyzeDevelopment(root, runtime, bootstrap, 'parent');
 
 if (
   process.argv[1] &&
@@ -259,7 +272,7 @@ if (
   console.log(
     JSON.stringify({
       output: process.argv[4],
-      policies: kind === 'residual' ? 17 : 27,
+      policies: output.scenarios.team.candidates.length,
       scenarios: 5,
     }),
   );

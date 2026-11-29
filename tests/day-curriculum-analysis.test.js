@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import {
   analyzeCurriculum,
   analyzeResidual,
+  analyzeParent,
 } from '../research/day-program/curriculum-analysis.mjs';
 
 const sha = (raw) => createHash('sha256').update(raw).digest('hex');
@@ -27,14 +28,17 @@ function fixture(kind = 'curriculum') {
     writeFileSync(resolve(root, name), JSON.stringify(value));
   const models = [],
     provenance = [];
-  if (kind === 'residual') {
-    for (const seed of [202611299, 202611300])
-      for (const epoch of [1, 2, 4, 8])
-        for (const threshold of [20, 40]) {
+  if (kind !== 'curriculum') {
+    const residual = kind === 'residual';
+    for (const seed of residual
+      ? [202611299, 202611300]
+      : [202611301, 202611302])
+      for (const epoch of residual ? [1, 2, 4, 8] : [1, 2, 4])
+        for (const threshold of residual ? [20, 40] : [10, 20]) {
           models.push({
-            kind: 'residual',
+            kind: residual ? 'residual' : 'neural',
             path: `/private/${seed}-${epoch}.json`,
-            parentPath: '/private/natural.json',
+            ...(residual ? { parentPath: '/private/natural.json' } : {}),
             parameters: [1, 2],
             threshold,
           });
@@ -77,7 +81,9 @@ function fixture(kind = 'curriculum') {
   for (const [name, [count, mode]] of Object.entries(scenarios))
     for (let index = 0; index < models.length; index++) {
       const replay =
-        kind === 'residual' ? index < 16 : index >= 12 && index < 24;
+        kind !== 'curriculum'
+          ? index < models.length - 1
+          : index >= 12 && index < 24;
       const margins =
         mode === 'match'
           ? replay
@@ -157,6 +163,33 @@ test('curriculum analysis preserves matched controls, round ties and all five un
       10,
     );
     assert.ok(!JSON.stringify(report).includes('/private/'));
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test('stronger-parent analysis preserves all thirteen candidates and rejects wrong identity', () => {
+  const f = fixture('parent');
+  try {
+    const report = analyzeParent(f.root, f.runtime, { resamples: 100 });
+    for (const scenario of Object.values(report.scenarios)) {
+      assert.equal(scenario.candidates.length, 13);
+      for (const candidate of scenario.candidates) {
+        assert.equal(candidate.comparisons.length, 1);
+        assert.equal(candidate.comparisons[0].referenceIndex, 12);
+        assert.equal(candidate.comparisons[0].matchedOtherArm, false);
+      }
+    }
+    assert.equal(
+      report.scenarios.team.candidates[0].comparisons[0].meanMarginChange,
+      7.5,
+    );
+    assert.ok(!JSON.stringify(report).includes('/private/'));
+    const file = resolve(f.root, 'manifest.json'),
+      data = JSON.parse(readFileSync(file));
+    data.provenance[0].seed = 202611299;
+    writeFileSync(file, JSON.stringify(data));
+    assert.throws(() => analyzeParent(f.root, f.runtime, { resamples: 100 }));
   } finally {
     rmSync(f.root, { recursive: true, force: true });
   }

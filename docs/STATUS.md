@@ -7,6 +7,29 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 29, about 20:53 KST):** parent data **1594 verified
+  live**, generator **84854**, 16 actors, immutable runtime unchanged; continue
+  without duplicating. Implemented the registered parent mode in the existing
+  shared fit/comparison pipeline and analyzer: 7 phases, 65 comparisons, 78 actor
+  requests; 13,312 full matches + 6,656 forced-call rounds. Synthetic orchestration
+  tests verify counts, artifact identity, source/hash/exit gates and complete
+  cleanup. Extended analyzer reproduces every existing residual statistic exactly.
+  Actual engineering MPS fit **55764 exited 0**, separate 512/4-game engineering
+  splits, seed 703/epoch 1; 80-row JS parity max error 8.53e-14. This is plumbing
+  validation, not model-quality evidence. **330 unit + 113 UI / 266 Python
+  (5 optional skips)**, check/typecheck, format/build and Ruff passed.
+  **Queued parent pipeline 3902**, PID **88877**, verified waiting;
+  `runtime-parent-pipeline/` (64 hashed files), `parent/status.json`, root
+  `parent-pipeline.log`. It pins the reference now, waits for
+  `parent-data/exit-receipt.json`, then fits two seeds/three snapshots on MPS,
+  checks all six parities and evaluates all thirteen policies. **Do not create
+  the receipt until actual data session 1594 exits 0.** Receipt format: exitCode 0
+  plus SHA256s under outputs[train|validation][manifest.json|audit.json].
+  After actual 3902 succeeds, run its frozen `curriculum-analysis.mjs` with
+  `<parent-output> <runtime-parent-pipeline> <new-summary.json> parent`.
+  Next prepare actual RoomEngine/DO preflight while data runs; the previous bare
+  Worker probe and in-memory injection tests are insufficient production proof.
+  Final confirmation population remains unopened; selection and release still due.
 - **Latest continuation (Nov 29, about 20:44 KST):** residual **78297 exited 0**;
   all 85 comparisons/hash/count checks passed. `RESIDUAL_RESULTS.md` and all-cell
   JSON retain 17,408 full matches + 8,704 forced-call rounds. Every residual has
