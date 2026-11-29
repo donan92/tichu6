@@ -4,8 +4,8 @@ The separate choice calibration selected expanded student9 at threshold5, with
 independent team80.11%, mixed61.87%, duo69.19% against the incumbent on synthetic
 development matches. See CHOICE_CALIBRATION_RESULTS.md. The app now uses this
 exact preferred finalist; this remains a Pages-skipped checkpoint. Production
-is unchanged and final confirmation is unopened. The wider-teacher study may
-replace it only through its separately registered independent gates.
+is unchanged and final confirmation is unopened. The wider-teacher study closed without promotion. One preregistered fresh-policy
+iteration may replace it only through separate independent gates.
 
 - Policy `neural-choice-c0d2b139ff363bf5-t5-v1`.
 - Raw artifact `c0d2b139ff363bf53b49eb536824a7910a3a13ced21e3d8f5a8778e21284d9d5`.
@@ -18,10 +18,11 @@ replace it only through its separately registered independent gates.
 - Real SQLite Worker90 fixtures: warm57107/restored47898 exited0, workers
   79628/62127 stopped143. Total2,148 requests; ordinary p955/5ms, dense21/21ms,
   maximum25ms. Local elapsed timing only. See student5-worker-preflight.json.
-- Full replay11741 is queued behind the wider study's closed actor pool. It will
-  reproduce the selected model's12,288 existing full matches and1,024 diagnostic
-  rounds; no new strength deals. It checks actual source hashes before starting.
-  **This replay is pending, not passed. Do not change its source/model meanwhile.**
+- Full replay11741 actually exited0:12,288 full matches+1,024 diagnostic rounds,
+  17,041,510 actions exactly reproduced with16 actors in482.92 seconds, peak
+  process RSS2.35 GiB. Source/artifact hashes remained intact. This establishes
+  application equivalence, not additional strength evidence. See
+  student5-application-trace-parity.json and sealed exit receipt.
 - Full25735 exited0:366 unit+122 UI, format/build and real Worker flow/idle.
   Check85538 passed (Wrangler log path emitted sandbox EPERM, typecheck exited0).
   The initial test sandbox socket denial was rerun successfully with local access.

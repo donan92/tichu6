@@ -11502,6 +11502,12 @@
       "code": 143
     }
   },
-  "fullTraceReplayPending": true,
-  "releaseAuthorized": false
+  "fullTraceReplayPending": false,
+  "releaseAuthorized": false,
+  "fullTraceReplay": {
+    "report": "student5-application-trace-parity.json",
+    "verifiedSession": 11741,
+    "exitCode": 0,
+    "sha256": "35d29c365c5493f13c336b0a196ec5bb409353352a0ccbbcf9dc229c9ccebdbd"
+  }
 }

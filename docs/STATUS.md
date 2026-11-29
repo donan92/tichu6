@@ -2,6 +2,42 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Operational soak correction (Nov 30, about08:51 KST):** source review showed
+  hibernation heartbeat does not renew the intentional30-minute user-idle clock.
+  Stopped preliminary hour-run33557 and Worker28958, both actual143, before
+  observer expiry; no pass claimed. Runner now models active spectators reselecting
+  their room once/minute, skipping match recreation. Product idle policy unchanged.
+  Revised one-hour62599 runs on dedicated Worker26033/fresh v2 persistence with
+  frozen source manifest. Full16942 check/test/format/build passed366 unit+122 UI;
+  revised script additionally passed ESLint/format. The local synthetic pilot
+  remains valid only for its120-second scope. Main527c65a Verify46324453729 and
+  Python46324453711 passed. Fresh-policy supervisor3006 continues unchanged.
+
+- **Last fixed fresh-policy iteration started (Nov 30, 08:47 KST):** engineering
+  47966 actually exited0;2,048 TRAIN/256 validation rounds audited, all five portable
+  models passed640 parity vectors, MPS fit completed. Actual collection171.714s;
+  registered1.3×forecast7,143.3024s plus5,400s evaluation reserve fit the03:16:55 UTC
+  completion cap. Receipt sealed before launching full supervisor3006. Full run
+  uses65,536/8,192 rounds, exact frozen94 sources, same student5 threshold5 reference,
+  fixed eight final students and unchanged gates. No scope/budget relaxation.
+  One-hour bot-heavy local soak33557 also started on dedicated Worker28958 with
+  separate fresh persistence, source-hash manifest and100 server bots; still pending.
+  Earlier pilot Worker34102 actually stopped143. Full JS checks16942 running.
+  Replay/source documents will be checkpointed, no version change or deployment.
+
+- **Exact student replay completed (Nov 30, 08:44 KST):**11741 actually exited0;
+  12,288 full matches+1,024 diagnostic rounds,17,041,510 exact actions in482.92s,
+  16 actors,2.35 GiB peak RSS. Report copied and exit receipt sealed; candidate
+  application evidence now complete. No new strength data or final deals.
+  Fresh-policy engineering47966 now generates2,048/256 rounds using frozen94-source
+  runtime; full iteration still conditional on measured forecast. Local bot-heavy
+  pilot98316 exited0:100 identities,20 rooms,100 server bots,120s,20 owner reconnects,
+  172 action submissions,0 stale retries,4,370 snapshots,min38 revisions/room.
+  No full round/match ended in this short pilot, so continuation requires a longer
+  run. New local-only soak script validates projections, repeats rounds/matches and
+  reconnects; do not claim the one-hour soak passed before actual completion.
+  Wider rejection checkpoint527c65a pushed. Still0.8.51, no release.
+
 - **Wider study closed without promotion (Nov 30, 08:34 KST):**12390 actually
   exited0; all45 screen/15 replication cells and both reports sealed. Selected
   distilled team80.74% vs retained79.58%; paired margin+18.22 [10.17,26.69]99%,
