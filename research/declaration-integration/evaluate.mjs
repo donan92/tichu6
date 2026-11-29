@@ -43,12 +43,16 @@ const SOURCE_FILES = [
   'research/declaration-integration/PLAN.md',
 ];
 const hash = (data) => createHash('sha256').update(data).digest('hex');
-const sources = () =>
+const sources = (paths = SOURCE_FILES) =>
   Object.fromEntries(
-    SOURCE_FILES.map((path) => [path, hash(readFileSync(resolve(ROOT, path)))]),
+    paths.map((path) => [path, hash(readFileSync(resolve(ROOT, path)))]),
   );
 
-export function playMatch({ namespace, pair, scenario }, candidateTeam) {
+export function playMatch(
+  { namespace, pair, scenario },
+  candidateTeam,
+  choose = learnedSmallAction,
+) {
   let state = newGame(),
     moves = 0,
     calls = [];
@@ -75,7 +79,7 @@ export function playMatch({ namespace, pair, scenario }, candidateTeam) {
       const candidate =
         team(seat) === candidateTeam &&
         (scenario === 'team' || seat === candidateTeam + 2 * (pair % 3));
-      const learned = candidate ? learnedSmallAction(state, seat) : null;
+      const learned = candidate ? choose(state, seat) : null;
       const action = learned || botAction(state, seat);
       if (learned) modelCalls.add(`${state.round}:${seat}`);
       trace.update(JSON.stringify({ round: state.round, seat, action }) + '\n');
@@ -109,8 +113,8 @@ export function playMatch({ namespace, pair, scenario }, candidateTeam) {
   };
 }
 
-export function playPair(task) {
-  const matches = [playMatch(task, 0), playMatch(task, 1)];
+export function playPair(task, choose = learnedSmallAction) {
+  const matches = [playMatch(task, 0, choose), playMatch(task, 1, choose)];
   const [a, b] = matches.map((match) => match.decks);
   assert.deepEqual(
     a.slice(0, Math.min(a.length, b.length)),
@@ -156,7 +160,11 @@ export function summarize(pairs) {
   );
 }
 
-async function run() {
+export async function runEvaluation({
+  prefix = 'six-t-main-declaration-integration-2026-11-29',
+  extraSources = [],
+  candidateUrl = null,
+} = {}) {
   const args = process.argv.slice(2);
   const smoke = args.includes('--smoke');
   const outArg = args.indexOf('--out');
@@ -168,7 +176,7 @@ async function run() {
   );
   const out = resolve(args[outArg + 1]);
   mkdirSync(out, { recursive: true });
-  const namespace = `six-t-main-declaration-integration-2026-11-29-${smoke ? 'smoke' : 'final'}-v1`;
+  const namespace = `${prefix}-${smoke ? 'smoke' : 'final'}-v1`;
   const count = smoke ? 2 : 512;
   const tasks = ['team', 'mixed'].flatMap((scenario) =>
     Array.from({ length: count }, (_, pair) => ({
@@ -177,7 +185,8 @@ async function run() {
       scenario,
     })),
   );
-  const source = sources(),
+  const sourcePaths = [...SOURCE_FILES, ...extraSources];
+  const source = sources(sourcePaths),
     started = Date.now();
   writeFileSync(
     resolve(out, 'manifest.json'),
@@ -224,7 +233,7 @@ async function run() {
         () =>
           new Promise((resolveWorker, reject) => {
             const worker = new Worker(new URL(import.meta.url), {
-              workerData: { source },
+              workerData: { source, sourcePaths, candidateUrl },
             });
             workers.add(worker);
             let stopping = false;
@@ -263,7 +272,11 @@ async function run() {
           }),
       ),
     );
-    assert.deepEqual(sources(), source, 'Source changed during evaluation');
+    assert.deepEqual(
+      sources(sourcePaths),
+      source,
+      'Source changed during evaluation',
+    );
     assert.equal(results.length, tasks.length);
     assert.equal(
       new Set(results.map((row) => `${row.scenario}:${row.pair}`)).size,
@@ -313,17 +326,21 @@ async function run() {
 }
 
 if (!isMainThread) {
-  assert.deepEqual(sources(), workerData.source);
+  assert.deepEqual(sources(workerData.sourcePaths), workerData.source);
+  const choose = workerData.candidateUrl
+    ? (await import(workerData.candidateUrl)).learnedSmallAction
+    : learnedSmallAction;
+  assert.equal(typeof choose, 'function', 'Candidate policy export missing');
   parentPort.on('message', (task) => {
     if (task === null) {
       parentPort.close();
       return;
     }
-    parentPort.postMessage(playPair(task));
+    parentPort.postMessage(playPair(task, choose));
   });
 } else if (
   process.argv[1] &&
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
-  await run();
+  await runEvaluation();
 }

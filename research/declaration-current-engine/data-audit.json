@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "files": {
+    "train.jsonl": "cb80c29559abb0671b1f83cea4b28570d7ee99cac559f4733af52a6a243bf51c",
+    "validation.jsonl": "a391bf7e9dd5f22c3b784453a6eee2ed6473c0d210e0fa80974a2a5080595a2a"
+  },
+  "replayedContexts": 32,
+  "replayedBranches": 768,
+  "auditedAt": "2026-11-29T05:51:03.243Z"
+}
