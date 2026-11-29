@@ -2,6 +2,28 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Fourteen-hour review (Nov 30, 05:48 KST):** see
+  `research/day-program/FOURTEEN_HOUR_REVIEW.md` and `fourteen-hour-progress.json`.
+  **32634 actually exited 0**, all four phases passed. TRAIN **327,680 rounds
+  /1,800,606 choices /6,374,283 rows**, validation **40,960 /224,935 /796,220**.
+  Split audit **16137** and validation coverage **24951 exited 0**; zero shared
+  exact initial-deal hashes. Both coverage reports and split evidence are saved;
+  Large contexts remain sparse, with role counts/limits documented. Standard
+  data exit receipt sealed only after all checks. Queued **36296** then fitted
+  all **16 snapshots on MPS**, **12.17 GiB** cached tensors, peak RSS **15.79 GiB**,
+  peak recorded MPS allocation **12.45 GiB**, zero swap. These memory measurements
+  overlap on unified memory. Batch benchmark MPS **705,289 vs CPU 248,343 groups/s**;
+  load **155.25 s**, update epochs **61.54 s**. Initial parameters exactly retained.
+  All **17 portability checks /2,176 vectors** passed and log hashes match exports.
+  Current actual learner **36296** is in full comparison, actor **14160** with
+  16 workers /about 1,564% CPU; snapshot **7/100 cells**, later **16/100 at 05:52**.
+  Deadline **07:41:43 KST**. No incomplete ranking. After actual learner exit 0,
+  seal its receipt, run frozen expanded analysis and start registered independent
+  replication from the 77-source runtime. No final/replication population opened.
+  **3e4a71e** Verify/Python CI passed; local **353 unit +113 UI**, check/format/build
+  passed. Cloudflare read-only auth **31465 exited 0**, valid login reported;
+  no deployment. Next major review **07:46:55 KST**, original final deadlines
+  unchanged. Application integration, final confirmation and verified release due.
 - **Split-integrity follow-up (Nov 30, about 05:08 KST):** added the read-only
   `research/day-program/choice-split-audit.mjs TRAIN VAL REPORT` sidecar. It
   requires both complete audits bound to their manifests, rechecks shard hashes,

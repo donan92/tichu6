@@ -1,0 +1,22 @@
+{
+  "purpose": "Audited TRAIN/validation initial-deal separation, not strength evidence",
+  "auditorSHA256": "f1dce0d574f6dcb5ab6100407c9fff64268dbc4dd3279d96acd9690b442d6538",
+  "train": {
+    "namespace": "day-expanded-parent-TRAIN-20261129-v2",
+    "games": 327680,
+    "samples": 1800606,
+    "rows": 6374283,
+    "manifestSHA256": "5dd1308fc4571678d1f97a21a728c3bff79e7c7deaf88bff3311b2ab19b66bb0",
+    "auditSHA256": "5ca36e1f7a2b77393da89018eb1833aa54c1b1493bd06f8175f1db9c71531e92"
+  },
+  "validation": {
+    "namespace": "day-expanded-parent-validation-20261129-v2",
+    "games": 40960,
+    "samples": 224935,
+    "rows": 796220,
+    "manifestSHA256": "55b93396c47ce9232230cb1c8c94d71323d82603d2272e54a521447114876c4b",
+    "auditSHA256": "ed3352be65238f6b693ad3c59088f732a38c04d3c495255e55affdcea87bb5c1"
+  },
+  "disjointInitialDeals": true,
+  "limitation": "This compares exact first-round physical-card permutations; later states or related hands are not asserted unique."
+}

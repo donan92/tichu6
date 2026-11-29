@@ -1,0 +1,89 @@
+{
+  "scope": "Descriptive sampled-choice coverage, not coverage of all legal hands/actions or human play",
+  "manifestSHA256": "55b93396c47ce9232230cb1c8c94d71323d82603d2272e54a521447114876c4b",
+  "games": 40960,
+  "choices": 224935,
+  "rows": 796220,
+  "categories": {
+    "lead": 79835,
+    "response": 80159,
+    "bomb": 62027,
+    "caller": 2914
+  },
+  "rounds": {
+    "1": 28003,
+    "2": 28192,
+    "3": 28094,
+    "4": 28295,
+    "5": 29245,
+    "6": 30968,
+    "7": 30321,
+    "8": 21817
+  },
+  "mixtures": {
+    "0": 56288,
+    "1": 56195,
+    "2": 56132,
+    "3": 56320
+  },
+  "handSizes": {
+    "2": 8666,
+    "3": 10050,
+    "4": 9609,
+    "5": 9318,
+    "6": 11042,
+    "7": 11610,
+    "8": 11723,
+    "9": 11340,
+    "10": 10525,
+    "11": 11414,
+    "12": 13707,
+    "13": 16170,
+    "14": 10822,
+    "15": 7386,
+    "16": 9305,
+    "17": 17259,
+    "18": 44989
+  },
+  "calls": {
+    "none": 222021,
+    "opponent.small": 1402,
+    "teammate.small": 1038,
+    "own.small": 405,
+    "opponent.large": 49,
+    "teammate.large": 23,
+    "own.large": 16
+  },
+  "actionRows": {
+    "single": 497038,
+    "straight": 17044,
+    "pairs": 24959,
+    "fullhouse": 93064,
+    "bomb": 44679,
+    "dog": 7453,
+    "triple": 23973,
+    "pair": 88010
+  },
+  "choiceHasAction": {
+    "single": 184289,
+    "straight": 12464,
+    "pairs": 20364,
+    "fullhouse": 50043,
+    "bomb": 33712,
+    "dog": 7453,
+    "triple": 21085,
+    "pair": 62932
+  },
+  "outcomes": {
+    "allTied": 47903,
+    "alternativeBetter": 96939,
+    "alternativeWorse": 121866
+  },
+  "sampledOracleRoundMargin": 44.64596438971258,
+  "limitations": [
+    "Choices within a game are correlated; counts are not independent sample sizes",
+    "Call-role counts overlap; a choice can contain calls from several roles",
+    "Only 2–4 sampled alternatives per choice, with deterministic reference continuation",
+    "Oracle round-margin advantage uses hidden simulator outcomes and is not achievable policy performance"
+  ]
+}

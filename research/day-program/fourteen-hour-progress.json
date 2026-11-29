@@ -1,0 +1,63 @@
+{
+  "observedAt": "2026-11-29T20:48:30.757752+00:00",
+  "elapsedGoalHours": 14.026599375605583,
+  "data": {
+    "trainRounds": 327680,
+    "validationRounds": 40960,
+    "trainChoices": 1800606,
+    "validationChoices": 224935,
+    "outcomeRows": 7170503,
+    "actualSession": 32634,
+    "actualExitCode": 0,
+    "receiptSHA256": "98fd6d3d529efea1c9be0835cd41f9a55340c6e80315c1786a58f8c915c96ea6",
+    "splitAuditSHA256": "7784b6e2ed6bb9e2b915bb492be90a429374143d45e875a6fbf730f784f0a52f",
+    "initialDealOverlap": 0
+  },
+  "learning": {
+    "actualLiveSession": 36296,
+    "phase": "comparison",
+    "comparisonCellsComplete": 7,
+    "comparisonCellsTarget": 100,
+    "actorPid": 14160,
+    "deadlineUTC": "2026-11-29T22:41:43.203586+00:00",
+    "snapshots": 16,
+    "portableParitiesPassed": 17,
+    "device": "mps",
+    "cachedOnMPS": true,
+    "tensorGiB": 12.17125964537263,
+    "peakRssGiB": 15.786239624023438,
+    "peakSnapshotMpsGiB": 12.448853731155396,
+    "updateSeconds": 61.53689308417961,
+    "initialParameterEquality": true,
+    "timings": {
+      "load-train": 137.93562100001145,
+      "load-validation": 17.314072582987137,
+      "benchmark": 0.7074607079848647,
+      "prepare-cache": 4.978914125007577,
+      "teacher-predictions": 0.19625204103067517,
+      "initial-validation": 0.10895166697446257
+    },
+    "latestMemory": {
+      "totalBytes": 68719476736,
+      "availableBytes": 45354854645,
+      "freePercent": 66,
+      "swapBytes": 0
+    },
+    "fitStatusSHA256": "5d997a83f6f42bc2c576b6d0cef34ef59b2f8a584b365534a77f7435bf3b05b0",
+    "benchmark": [
+      {
+        "device": "cpu",
+        "groupsPerSecond": 248343.140112038
+      },
+      {
+        "device": "mps",
+        "groupsPerSecond": 705288.8056521837
+      }
+    ],
+    "portableRowsChecked": 2176,
+    "portableMaxError": 1.4210854715202004e-13
+  },
+  "productionPolicyChanged": false,
+  "finalPopulationOpened": false,
+  "nextMajorReviewUTC": "2026-11-29T22:46:55+00:00"
+}
