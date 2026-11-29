@@ -1,5 +1,27 @@
 # Project status / resume point
 
+## User-requested WIP checkpoint — November 29
+
+- Save the existing working tree on `feature/calc-offline`, including research
+  history and unfinished UI/audio/strategy changes, as a backup checkpoint.
+  This is not a main merge, version change, production release or renewed study.
+- Respect `.gitignore`: private research artifacts/model weights, environment
+  files, local dependencies, generated types/builds and caches stay local.
+  Read-only review found no credential/private-record candidates in the 50
+  changed/new files or 395 unique unpublished text blobs across 106 commits.
+- Validation passed: `npm run check`, 233 unit + 72 UI tests, `npm run build`,
+  `git diff --check`, and a real Worker integration run on isolated localhost
+  port 18959/storage covering capacity races, spectator/player isolation,
+  authorization, reconnect, bot fill, exchange and forfeit. Worker stopped.
+- The initial sandbox test run could not create its local Unix socket; the
+  complete test suite passed with local socket access. Repository-wide
+  `npm run format:check` failed with `Too many properties to enumerate`.
+  An explicit list of all 385 Git candidate files passed the same Prettier
+  check with existing ignore rules, without traversing private research outputs.
+- Resume from this branch's snapshot; reconcile with current main before any
+  release. Closed experiments remain frozen and the research model is not
+  connected to gameplay. The preceding research completion remains unchanged.
+
 ## Structure TEST passed; research program closed — November 29 07:20 KST
 
 - Supervisor **73835 exited 0**. The registered invocation finished at
@@ -2075,6 +2097,62 @@
   evaluations. Preserve all prior failures and final sets. Automation24 remains
   active until original finals and every active improvement study are reviewed.
 
+## v0.8.27 pass swoosh and Safari resume — deployed
+
+- User requests a short pass swoosh and reports silence after switching from
+  another app back to iPhone Safari. Replaced pass.mp3 with a short filtered
+  paper-swish edit of the original card recording; no runtime synthesis.
+- Pass now takes priority over the own-turn cue, including the final pass into
+  trick collection. Repeated/initial snapshots remain silent.
+- Recovery now observes visibility, pageshow/pagehide, focus and AudioContext
+  state changes. Foreground resume waits for a pending suspend, discards stale
+  attempts and times out a stuck resume. A subsequent trusted touch/click can
+  recreate an interrupted context; the modal exposes Resume sound when needed.
+- Tests reproduce interruption without a visibility event, suspend/resume races,
+  permanently pending resume and gesture recovery. This is not physical iPhone
+  confirmation; real-device listening and app-switch testing remain required.
+- Validation: check,155 unit +91 UI tests,format:check and build passed.
+  Pass MP3 decodes cleanly with peak-15.01dBFS. Frontend only; backend unchanged.
+  Real iPhone app-switch verification remains outstanding.
+- Commit2fb1265 is on main. Cloudflare production1d55ea97.tichu6.pages.dev
+  serves HTML/JS/CSS and pass MP3 identical to the tested build. Production
+  browser shows0.8.27 and the modal/preview without errors. Worker health
+  remains ok/protocol6; no server deploy or live-room changes.
+- Verify45653380812 passed through local Worker and idle checks; final flow
+  verification was still running at this documentation update.
+
+## v0.8.26 audio files — deployed
+
+- User reports crackling on iPhone and requests audio files rather than code
+  synthesis. The exact device-specific cause is not established; no claim that
+  file conversion alone proves an iPhone fix.
+- Exported the approved arrangements and revised cues once on the development
+  machine, encoded18 local MP3 assets at44.1kHz (2.91MB total). Original exported
+  PCM has0 clipped samples. Removed all runtime oscillators/noise generation and
+  OfflineAudioContext code. Files are fetched and decoded at the playback
+  context's sample rate; per-source fades avoid abrupt interrupted waveforms.
+- Web Audio remains only for file playback and independent gain controls. Uses
+  playback latency hint; preserves mute, persistence, visibility and stale-load
+  guards. Assets are original project audio, not new third-party recordings.
+- v0.8.25 commit1562078 was deployed to Cloudflare341ea14b-9f64-432c-99dd-36cb6c2e7ba5;
+  production HTML/JS/CSS matched, speaker modal and version verified in-browser.
+  Verify45650682181 passed all integrations. Separate GitHub Pages45650681724
+  failed with HTTP500; retry API also returned500. Actual Cloudflare site works.
+- v0.8.26 check,155 unit +86 UI tests,format and build passed. All18 MP3s
+  decode to finite samples; maximum peak-6.98dBFS with no clipping. Built-preview
+  browser verified music/effect controls and practice track transition without
+  console warnings/errors. Preserve backend version
+  2d2f7696-95b4-4c8f-8f67-1b2a12a52933. Real iPhone listening remains required.
+- Released aaa60fb to main. GitHub push-triggered runs did not appear during
+  verification after the prior GitHub Pages HTTP500; used the identical tested
+  dist for direct Cloudflare production deployment a81cc475.tichu6.pages.dev.
+  Live HTML,JS,CSS and all18 MP3 files matched local bytes. Production browser
+  shows0.8.26 and sound modal/preview without errors. Worker health remains
+  ok/protocol6; no backend deployment or live-room mutation.
+- GitHub CI for aaa60fb has not run yet; local checks above passed. Do not
+  describe the earlier0.8.25 CI run as covering0.8.26. User must recheck on iPhone;
+  crackling elimination is not claimed from desktop or waveform checks.
+
 ## Hourly review / decision-pair comparison — November26 01:02 KST
 
 - Anchor comparison completed all3,072 games, hashes verified independently.
@@ -2122,6 +2200,34 @@
   All new training stops November26 13:46:24 KST; pending evaluations finish.
   Automation24 continues hourly until every original final and active study is
   complete and reviewed. Preserve all prior failures and immutable best models.
+
+## Sound settings and jazz-synth audio — November26 01:00 KST
+
+- Implemented the requested upper-right speaker button and native sound modal:
+  independent BGM/SFX switches and sliders, card preview, local persistence,
+  Korean/English labels, Escape/backdrop/button dismissal and focus restoration.
+- Added the approved straight-time jazz-synth lobby/game arrangements, with
+  lower game-register content and a 1.45 kHz low-pass. Original local Web Audio
+  synthesis; no external generation, credits, network audio assets or server
+  changes. See `docs/AUDIO.md` for cue coverage and architecture.
+- Public accepted snapshots drive prioritized effects; baselines/reconnects and
+  revision gaps are silent. Deal cues allow randomized start seats. The five-second
+  warning is local-turn-only, excluding spectators and reconnect grace. Hidden
+  tabs suspend sound. Pending render tokens prevent muted or stale audio starting.
+- Regression tests caught/fixed volume changes restarting music and a closed
+  dialog cleanup call breaking practice tests. Checks passed: npm run check
+  (including strict server types), 180 unit tests, final 66 UI tests, build and
+  format:check. Wrangler could not write its external log under the sandbox;
+  type generation/typechecks and builds still exited successfully.
+- Local browser: desktop and 375/320px modal layout, controls, preview, saved
+  values after reload, practice game-track label, repeated Escape/focus restoration
+  and keyboard navigation; no browser errors observed. Physical iPhone Safari,
+  device listening balance and production playback remain unverified.
+- No version bump, commit, push or deployment. Existing research, game/UI and
+  server WIP and active training remain untouched by this work. Next: listen on
+  a real device and review the local sound implementation before release; follow
+  the version/release-note checklist when shipping. No backend deploy needed for
+  this audio-only change.
 
 ## Continued training / anchor comparison — November26 00:28 KST
 
@@ -3469,3 +3575,14 @@ Release verification:
 - User explicitly changed spectator policy: authenticated room spectators receive six dealt hands through `spectatorHands`; grand shows only the first ten. Player snapshots do not contain opponents' hands. Exchange receipts/choices, credentials and identities remain private, and spectator actions remain forbidden. Updated AGENTS/README accordingly.
 - Local real Worker18949 passed capacity, seat races, spectator hand exposure/player isolation, authorization, reconnect, bots, exchange and forfeit checks. Browser375x667 verified wish grid fits without overflow, selection closes, confirmation opens and cancellation restores focus. Actual iPhone/Samsung hardware not tested.
 - No merge, version bump or deployment in this task. Preserve unrelated research/strategy changes and concurrent status entries. Final `npm run check`, all 211 tests (154 unit + 57 UI), `npm run format:check`, and `npm run build` passed.
+
+## Approved clear turn chime — isolated release
+
+- Exact approved 0.7-second MP3 replaces turn cue; own-turn transitions take
+  priority over play/pass, including exchange and collection. Tests cover
+  initial, duplicate and skipped snapshots and spectator exclusion.
+- Isolated release checkout /private/tmp/tichu6-audio-release passed check,
+  155 unit + 92 UI tests, format:check and build. Main commit2981406.
+  v0.8.28 deployed: production HTML/JS/turn MP3 match tested build; Worker
+  health ok/protocol6. Physical iPhone listening unverified.
+- Copied only owned audio asset/event/test files here; unrelated work preserved.
