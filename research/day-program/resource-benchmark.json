@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "actors": 8,
+      "repeat": 0,
+      "rounds": 512,
+      "elapsedMs": 3708.532167,
+      "roundsPerSecond": 138.0600132192409,
+      "peakRss": 736034816
+    },
+    {
+      "actors": 8,
+      "repeat": 1,
+      "rounds": 512,
+      "elapsedMs": 3709.257834000001,
+      "roundsPerSecond": 138.03300361244175,
+      "peakRss": 741195776
+    },
+    {
+      "actors": 8,
+      "repeat": 2,
+      "rounds": 512,
+      "elapsedMs": 3645.423500000001,
+      "roundsPerSecond": 140.45007390773662,
+      "peakRss": 743653376
+    },
+    {
+      "actors": 12,
+      "repeat": 0,
+      "rounds": 512,
+      "elapsedMs": 2933.0772080000006,
+      "roundsPerSecond": 174.56069639200575,
+      "peakRss": 796753920
+    },
+    {
+      "actors": 12,
+      "repeat": 1,
+      "rounds": 512,
+      "elapsedMs": 2794.442208999999,
+      "roundsPerSecond": 183.22082251370696,
+      "peakRss": 1072250880
+    },
+    {
+      "actors": 12,
+      "repeat": 2,
+      "rounds": 512,
+      "elapsedMs": 2783.1388750000006,
+      "roundsPerSecond": 183.96494856908637,
+      "peakRss": 1073446912
+    },
+    {
+      "actors": 14,
+      "repeat": 0,
+      "rounds": 512,
+      "elapsedMs": 3007.917958000002,
+      "roundsPerSecond": 170.21740856935955,
+      "peakRss": 1084735488
+    },
+    {
+      "actors": 14,
+      "repeat": 1,
+      "rounds": 512,
+      "elapsedMs": 2884.3622079999986,
+      "roundsPerSecond": 177.508912916668,
+      "peakRss": 1244217344
+    },
+    {
+      "actors": 14,
+      "repeat": 2,
+      "rounds": 512,
+      "elapsedMs": 2882.4635830000007,
+      "roundsPerSecond": 177.62583472680768,
+      "peakRss": 1246167040
+    },
+    {
+      "actors": 16,
+      "repeat": 0,
+      "rounds": 512,
+      "elapsedMs": 2678.047957999999,
+      "roundsPerSecond": 191.18402957293125,
+      "peakRss": 1263566848
+    },
+    {
+      "actors": 16,
+      "repeat": 1,
+      "rounds": 512,
+      "elapsedMs": 2349.063833,
+      "roundsPerSecond": 217.9591685876507,
+      "peakRss": 1403633664
+    },
+    {
+      "actors": 16,
+      "repeat": 2,
+      "rounds": 512,
+      "elapsedMs": 2315.3355420000007,
+      "roundsPerSecond": 221.1342549329724,
+      "peakRss": 1405648896
+    }
+  ],
+  "outcomeParity": true
+}

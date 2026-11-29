@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import {
+  act,
+  botAction,
+  deck,
+  newGame,
+  startRound,
+  team,
+} from '../../src/game.js';
+import { declarationDeal } from '../bots/verify-declarations.mjs';
+import { createChooser } from './policy.js';
+
+export function simulatePair({
+  namespace,
+  pair,
+  parameters,
+  mode = 'round',
+  scenario = 'team',
+}) {
+  assert.ok(typeof namespace === 'string' && namespace.length <= 200);
+  assert.ok(Number.isSafeInteger(pair) && pair >= 0);
+  assert.ok(['round', 'match'].includes(mode));
+  assert.ok(['team', 'mixed'].includes(scenario));
+  const chooser = createChooser(parameters),
+    results = [];
+  for (const candidateTeam of [0, 1]) {
+    let state = newGame(),
+      moves = 0;
+    const trace = createHash('sha256');
+    do {
+      assert.ok(state.round < 80, 'Match exceeded 80 rounds');
+      state = startRound(
+        state,
+        declarationDeal(deck(), namespace, pair, state.round + 1),
+      );
+      let roundMoves = 0;
+      while (!['roundEnd', 'matchEnd'].includes(state.phase)) {
+        assert.ok(++roundMoves <= 2000, 'Round exceeded 2,000 actions');
+        const seat =
+          state.phase === 'grand'
+            ? state.ready.findIndex((ready) => !ready)
+            : state.phase === 'exchange'
+              ? state.exchanges.findIndex((exchange) => !exchange)
+              : state.phase === 'trick'
+                ? state.last
+                : state.turn;
+        const candidate =
+          team(seat) === candidateTeam &&
+          (scenario === 'team' || seat === candidateTeam + 2 * (pair % 3));
+        const action = botAction(
+          state,
+          seat,
+          candidate ? { chooseOption: chooser } : {},
+        );
+        trace.update(
+          JSON.stringify({ round: state.round, seat, action }) + '\n',
+        );
+        state = act(state, seat, action);
+      }
+      moves += roundMoves;
+    } while (mode === 'match' && state.phase !== 'matchEnd');
+    const margin =
+      state.scores[candidateTeam] - state.scores[1 - candidateTeam];
+    if (mode === 'match') assert.notEqual(margin, 0);
+    results.push({
+      margin,
+      win: margin > 0 ? 1 : margin < 0 ? 0 : 0.5,
+      rounds: state.round,
+      moves,
+      traceSHA256: trace.digest('hex'),
+    });
+  }
+  return { pair, results };
+}

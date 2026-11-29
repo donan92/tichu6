@@ -1,5 +1,51 @@
 # Project status / resume point
 
+## ACTIVE one-day model improvement and production release goal — November 29
+
+- New explicit user goal: work for one day toward the best evidence-supported
+  model, then deploy and verify production; do not overreach. Additional explicit
+  requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
+  authorization; previous failed studies remain closed and their final sets
+  cannot be reused. **The goal is active and production release is still due.**
+- Window: Nov 29 15:46:55 → Nov 30 15:46:55 KST (UTC 06:46:55). Reserve final
+  three hours for confirmation/integration/release. `research/day-program/PLAN.md`
+  records the complete scope, resource limits, neural plus compact-policy tracks,
+  final comparisons and release requirements. Do not narrow the goal to this pilot.
+- Fresh hardware reading: 16 cores, 64 GiB RAM, 621 GiB free disk, no swap I/O.
+  Same-outcome concurrency benchmark: 8/12/14/16 actors achieved respectively
+  138.84/180.48/175.05/209.19 rounds/sec. Selected **16 actors** for the CPU-only
+  first pilot; all concurrency levels exactly reproduced the same trajectories.
+  Aggregate: `research/day-program/resource-benchmark.json`.
+- First compact-policy pilot is **running** in exec session **52573**, supervisor
+  PID **60855**, actor bridge PID **60857**. A live `ps` reading found ~1553% CPU
+  and ~1.5 GiB actor RSS, with no memory pressure. Do not restart from a stale
+  status file: re-poll the session or those actual processes first.
+- Private runtime (17 hash-bound files) and results:
+  `.research-private/day-program-20261129/runtime-pilot/`, `cma-pilot/`, and
+  `cma-pilot.log`. Program bounds and next step are in `program.json` alongside
+  them. Running code is isolated from edits on main. Caffeinate prevents idle
+  sleep only while the job runs. Optimizer/RNG checkpoints are written each
+  completed generation; no automatic unverified restart.
+- Pilot spec `PILOT.md`: maintained pycma 4.6.0, two seeds, population 24, up to
+  16 generations/seed, 128 fresh mirrored round pairs per model, full-match
+  development checks every eight generations. Nine policy coefficients learn
+  the joint tradeoff between planning, high cards and bombs. This is development,
+  not final performance evidence or a deployment gate. At latest observation,
+  two generations / 12,288 rounds had completed; actual progress is in the live run.
+- New pool/optimizer bridge tests cover initializer parity, mirrored baseline,
+  serial/parallel equivalence, real Python→Node interaction and checkpointability.
+  Fixed a graceful-close pipe leak before launch; the repaired bridge exits 0.
+  Checks passed: npm check, 295 unit + 113 UI tests, format check, build, locked uv
+  metadata, Ruff and 222 Python tests (five existing opt-in GPU tests skipped).
+  CMA manifest and uv.lock changed together. No gameplay default/version change.
+- **Next:** verify pilot liveness/progress; build and register the separate neural
+  action-value data/learner track while this CPU search runs. Use current-engine
+  paired action continuations, visible information only, game-group splits and
+  MPS batches; do not repeat the narrow declaration-only study. Review pilot
+  development outcomes to allocate the remaining day, keep an independent final
+  population unopened, then finish actual release and live verification. Record
+  evidence-based changes; optimize useful throughput rather than filling RAM.
+
 ## Bot application evaluation closed — November 29
 
 - Completed the user's requested continuation through numerical portability,
