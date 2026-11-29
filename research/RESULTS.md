@@ -26,6 +26,7 @@
 - [확대 데이터 모델의 모든 저장 시점 검증 계획](day-program/SCALE_DEVELOPMENT.md)
 - [확대 데이터 모델의 전체 대국 결과와 회고](day-program/SCALE_DEVELOPMENT_RESULTS.md)
 - [합법적 선언 상황을 보강하는 데이터 계획](day-program/DECLARATION_CURRICULUM.md)
+- [일반 대국 보존을 확인하는 대조 학습 설계](day-program/CURRICULUM_FIT.md)
 - [실제 로컬 Worker 추론 비용과 결과 일치](day-program/WORKER_PROBE.md)
 - [독립 최종 확인과 배포 기준](day-program/FINAL_CONFIRMATION.md)
 - [현재 실행 상태와 재개 지점](../docs/STATUS.md)

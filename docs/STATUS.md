@@ -7,7 +7,26 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 18:38 KST):** scale-development **69572
+- **Latest continuation (Nov 29, about 18:44 KST):** declaration data session
+  **43641 verified live**, still generating TRAIN with 16 actors from its unchanged
+  frozen runtime. Prepared `CURRICULUM_FIT.md` and `train_day_curriculum.py`:
+  matched control (natural only) / replay (.75 natural + .25 stress), seeds
+  202611297/298, epochs 1/2/4; all natural batches/order/optimizer-step counts match.
+  Train-only moments and all six split-overlap checks; separate natural/stress
+  validation and portability fixtures. A synthetic-compute actual-MPS smoke of
+  both arms passed all twelve JS parity checks; this is not gameplay evidence.
+  Added separately labeled legal single-caller round diagnostics to research
+  simulation. Direct/parallel/archive-pruned equality passed for all six caller
+  seats and both kinds; retained real neural policy's normal full-match traces
+  match the previous frozen runtime across team/mixed/duo. Production unchanged.
+  **Next implement/test the fixed 27-policy comparison catalog and orchestrator,
+  then freeze and queue real fitting after data generation/audits finish.** Do not
+  launch fitting before that plan is executable, and do not duplicate data actors.
+  **314 unit + 113 UI / 244 Python (5 optional skips)**, full check/typecheck,
+  format, build and Ruff passed. The smoke artifacts remain private in the
+  temporary `tichu6-curriculum-mps-smoke-f75xmp8a/fit` directory.
+  Main 20f00a8 Verify/Python CI passed. Final confirmation/release still due.
+- **Previous continuation (Nov 29, about 18:38 KST):** scale-development **69572
   exited 0**, all 23 policies / 17,664 full matches complete. See
   `SCALE_DEVELOPMENT_RESULTS.md` and full aggregate JSON. Natural-data reference
   retained: seed **202611296 / epoch 4 / threshold 10**, team **75.98%**, mixed

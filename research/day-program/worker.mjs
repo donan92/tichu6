@@ -14,8 +14,8 @@ function policy(specification) {
     let action;
     if (Array.isArray(specification)) {
       const chooser = createChooser(specification);
-      action = (state, seat) =>
-        botAction(state, seat, { chooseOption: chooser });
+      action = (state, seat, options = {}) =>
+        botAction(state, seat, { ...options, chooseOption: chooser });
     } else if (specification.kind === 'neural') {
       action = neuralPolicy(
         JSON.parse(readFileSync(specification.path, 'utf8')),

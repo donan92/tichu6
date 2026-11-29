@@ -21,11 +21,18 @@ export function simulatePair({
   actionForCandidate,
   actionForOpponent,
   fastHistory = false,
+  declaration = null,
 }) {
   assert.ok(typeof namespace === 'string' && namespace.length <= 200);
   assert.ok(Number.isSafeInteger(pair) && pair >= 0);
   assert.ok(['round', 'match'].includes(mode));
   assert.ok(['team', 'mixed', 'duo'].includes(scenario));
+  assert.ok(declaration === null || ['small', 'large'].includes(declaration));
+  assert.ok(
+    !declaration || mode === 'round',
+    'Declaration stress is a round diagnostic',
+  );
+  const caller = pair % 6;
   const chooser = actionForCandidate ? null : createChooser(parameters),
     results = [];
   const step = fastHistory ? simulationAct : act;
@@ -42,8 +49,13 @@ export function simulatePair({
       let roundMoves = 0;
       while (!['roundEnd', 'matchEnd'].includes(state.phase)) {
         assert.ok(++roundMoves <= 2000, 'Round exceeded 2,000 actions');
-        const seat =
-          state.phase === 'grand'
+        const forceSmall =
+          declaration === 'small' &&
+          state.phase === 'exchange' &&
+          !state.calls[caller];
+        const seat = forceSmall
+          ? caller
+          : state.phase === 'grand'
             ? state.ready.findIndex((ready) => !ready)
             : state.phase === 'exchange'
               ? state.exchanges.findIndex((exchange) => !exchange)
@@ -56,16 +68,29 @@ export function simulatePair({
             (scenario === 'mixed'
               ? seat === candidateTeam + 2 * (pair % 3)
               : seat !== candidateTeam + 2 * (pair % 3)));
+        const policyOptions = { allowDeclarations: !declaration };
         const action =
-          candidate && actionForCandidate
-            ? actionForCandidate(state, seat)
-            : team(seat) !== candidateTeam && actionForOpponent
-              ? actionForOpponent(state, seat)
-              : botAction(
-                  state,
-                  seat,
-                  candidate ? { chooseOption: chooser } : {},
-                );
+          declaration && state.phase === 'grand'
+            ? {
+                type: 'grand',
+                call: declaration === 'large' && seat === caller,
+              }
+            : forceSmall
+              ? { type: 'tichu' }
+              : candidate && actionForCandidate
+                ? actionForCandidate(state, seat, policyOptions)
+                : team(seat) !== candidateTeam && actionForOpponent
+                  ? actionForOpponent(state, seat, policyOptions)
+                  : botAction(state, seat, {
+                      ...policyOptions,
+                      ...(candidate ? { chooseOption: chooser } : {}),
+                    });
+        if (declaration && !forceSmall)
+          assert.notEqual(
+            action.type,
+            'tichu',
+            'Stress policy ignored disabled extra declarations',
+          );
         trace.update(
           JSON.stringify({ round: state.round, seat, action }) + '\n',
         );
@@ -73,6 +98,10 @@ export function simulatePair({
       }
       moves += roundMoves;
     } while (mode === 'match' && state.phase !== 'matchEnd');
+    if (declaration) {
+      assert.equal(state.calls.filter(Boolean).length, 1);
+      assert.equal(state.calls[caller], declaration === 'large' ? 200 : 100);
+    }
     const margin =
       state.scores[candidateTeam] - state.scores[1 - candidateTeam];
     if (mode === 'match') assert.notEqual(margin, 0);
@@ -82,6 +111,16 @@ export function simulatePair({
       rounds: state.round,
       moves,
       traceSHA256: trace.digest('hex'),
+      ...(declaration
+        ? {
+            declaration: {
+              kind: declaration,
+              seat: caller,
+              callerOnCandidateTeam: team(caller) === candidateTeam,
+              successful: state.finish[0] === caller,
+            },
+          }
+        : {}),
     });
   }
   return { pair, results };

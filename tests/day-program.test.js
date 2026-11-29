@@ -111,3 +111,62 @@ test('bounded evaluation chunks preserve global deck IDs and exact paired outcom
     await pool.close();
   }
 });
+
+test('legal declaration stress is mirrored, caller-balanced and separately identified', async () => {
+  const pool = new ActorPool(2);
+  try {
+    for (const declaration of ['small', 'large']) {
+      const request = {
+        namespace: `unit-call-stress-${declaration}`,
+        models: [BASELINE],
+        pairs: 6,
+        declaration,
+        fastHistory: true,
+      };
+      const result = await pool.evaluate(request);
+      for (const row of result.models[0]) {
+        const direct = simulatePair({
+          namespace: request.namespace,
+          pair: row.pair,
+          parameters: BASELINE,
+          declaration,
+        });
+        assert.deepEqual(row, direct);
+        assert.equal(row.results[0].margin + row.results[1].margin, 0);
+        assert.equal(row.results[0].traceSHA256, row.results[1].traceSHA256);
+        assert.equal(row.results[0].declaration.seat, row.pair % 6);
+        assert.notEqual(
+          row.results[0].declaration.callerOnCandidateTeam,
+          row.results[1].declaration.callerOnCandidateTeam,
+        );
+      }
+    }
+    await assert.rejects(
+      pool.evaluate({
+        namespace: 'bad',
+        models: [BASELINE],
+        pairs: 1,
+        mode: 'match',
+        declaration: 'large',
+      }),
+    );
+    assert.throws(() =>
+      simulatePair({
+        namespace: 'bad',
+        pair: 0,
+        parameters: BASELINE,
+        declaration: 'unknown',
+      }),
+    );
+    assert.throws(() =>
+      simulatePair({
+        namespace: 'ignores-declarations',
+        pair: 0,
+        declaration: 'large',
+        actionForCandidate: () => ({ type: 'tichu' }),
+      }),
+    );
+  } finally {
+    await pool.close();
+  }
+});

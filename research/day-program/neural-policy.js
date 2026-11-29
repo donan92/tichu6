@@ -65,8 +65,9 @@ export function neuralPolicy(model, parameters, threshold = 0) {
     throw TypeError('Invalid threshold');
   const predict = predictor(model),
     reference = createChooser(parameters);
-  return (state, seat) =>
+  return (state, seat, { allowDeclarations = true } = {}) =>
     botAction(state, seat, {
+      allowDeclarations,
       chooseOption: (hand, shapes, options, context) => {
         const base = reference(hand, shapes, options, context);
         if (options.length < 2) return base;
