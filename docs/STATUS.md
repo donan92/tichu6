@@ -2,6 +2,22 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Expanded comparison complete (Nov 30, about 06:10 KST):** actual learner
+  **36296 exited 0**, all **100 cells /20,480 full matches /10,240 stress rounds**
+  analyzed. See `research/day-program/EXPANDED_LEARNING_RESULTS.md` and the
+  complete aggregate JSON. Lower validation loss did not establish better match
+  play: 15/16 new snapshots have lower observed team margin and all have lower
+  duo margin; most intervals span zero. Registered selection **[16,17,18,19,9]**
+  began independent development replication under actual **26361 /PID23092**,
+  actor **23107**, frozen 77-source runtime. About **1,540% CPU**, zero swap.
+  Deadline **07:38:35 KST**. Initial launch failed before creating outputs/deals
+  because receipt creation used a wrong status-field name; corrected to verify
+  all 100 completed entries and sealed the receipt from the actual observed exit.
+  No population reroll or runtime change. Wait for actual 26361 exit, analyze
+  with frozen `replication-analysis.mjs`, apply unchanged registered selection
+  gates, then prepare exact shipping-policy integration/preflight. Never rank
+  incomplete results. Final populations unopened; no policy/version deployment.
+  Next major review **07:46:55 KST**, cutoff/release deadlines unchanged.
 - **Fourteen-hour review (Nov 30, 05:48 KST):** see
   `research/day-program/FOURTEEN_HOUR_REVIEW.md` and `fourteen-hour-progress.json`.
   **32634 actually exited 0**, all four phases passed. TRAIN **327,680 rounds

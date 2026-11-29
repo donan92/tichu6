@@ -1,0 +1,3643 @@
+{
+  "purpose": "Complete expanded DEVELOPMENT study; no final confirmation or release authorization",
+  "analysisSHA256": "6109b988864458424c419140ec9b99a38e3e5d7824441dd8dfbf488a942ac14f",
+  "manifestSHA256": "ebc7c06c30dbca4ba4ee8959f57310f87c2f1e6d75c6b79749eec7cd03cfa416",
+  "verifiedLearnerSession": 36296,
+  "exitCode": 0,
+  "completedCells": 100,
+  "fullMatches": 20480,
+  "stressRounds": 10240,
+  "initialValidation": {
+    "loss": 0.09466998279094696,
+    "restrictedChoices": [
+      {
+        "threshold": 0,
+        "meanAdvantage": 0.8146798014640808,
+        "changeRate": 0.2787471936337164
+      },
+      {
+        "threshold": 5,
+        "meanAdvantage": 0.9945984482765198,
+        "changeRate": 0.11991464200769111
+      },
+      {
+        "threshold": 10,
+        "meanAdvantage": 0.8186809420585632,
+        "changeRate": 0.05857692222197524
+      },
+      {
+        "threshold": 20,
+        "meanAdvantage": 0.5403783321380615,
+        "changeRate": 0.022873274501522663
+      }
+    ]
+  },
+  "history": [
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 0,
+      "seed": 202611305,
+      "epoch": 1,
+      "trainLoss": 0.09438211535082819,
+      "validation": {
+        "loss": 0.09430764615535736,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.038344383239746,
+            "changeRate": 0.26312490274968325
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1291261911392212,
+            "changeRate": 0.1046391179674128
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8951475024223328,
+            "changeRate": 0.05452686331606909
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5301086902618408,
+            "changeRate": 0.0210105141485318
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 10.094536781311035,
+        "sampledRankingAgreement": 0.8961389064788818
+      }
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 0,
+      "seed": 202611305,
+      "epoch": 2,
+      "trainLoss": 0.09427771779645358,
+      "validation": {
+        "loss": 0.0942663848400116,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.0581278800964355,
+            "changeRate": 0.2604441283037322
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1180118322372437,
+            "changeRate": 0.10273634605552716
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8722964525222778,
+            "changeRate": 0.05375775223953587
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5270856022834778,
+            "changeRate": 0.020859359370484807
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 11.24151611328125,
+        "sampledRankingAgreement": 0.8827972412109375
+      }
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 0,
+      "seed": 202611306,
+      "epoch": 1,
+      "trainLoss": 0.09438138189824011,
+      "validation": {
+        "loss": 0.09430460631847382,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.0377219915390015,
+            "changeRate": 0.2635605841687599
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1138328313827515,
+            "changeRate": 0.1051237024029164
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.893546998500824,
+            "changeRate": 0.054704692466712605
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5341987609863281,
+            "changeRate": 0.02098383977593527
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 10.191941261291504,
+        "sampledRankingAgreement": 0.8955209255218506
+      }
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 0,
+      "seed": 202611306,
+      "epoch": 2,
+      "trainLoss": 0.09427764113140157,
+      "validation": {
+        "loss": 0.0942673608660698,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.0325205326080322,
+            "changeRate": 0.26001733834218776
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1170783042907715,
+            "changeRate": 0.10242069931313491
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8855447173118591,
+            "changeRate": 0.05372663213817325
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5326427817344666,
+            "changeRate": 0.020926045301976125
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 11.111231803894043,
+        "sampledRankingAgreement": 0.8797608017921448
+      }
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 1,
+      "seed": 202611305,
+      "epoch": 1,
+      "trainLoss": 0.09449815123041488,
+      "validation": {
+        "loss": 0.09439320117235184,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 0.9706359505653381,
+            "changeRate": 0.2659523862449152
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.0921821594238281,
+            "changeRate": 0.10686642807922289
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8224153518676758,
+            "changeRate": 0.0544468401982795
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5470468997955322,
+            "changeRate": 0.021148331740280524
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 5.452437877655029,
+        "sampledRankingAgreement": 0.9425167441368103
+      }
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 1,
+      "seed": 202611305,
+      "epoch": 2,
+      "trainLoss": 0.09444488364103629,
+      "validation": {
+        "loss": 0.09435708820819855,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.0070464611053467,
+            "changeRate": 0.2643385867028253
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1049413681030273,
+            "changeRate": 0.105457132060373
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8361971378326416,
+            "changeRate": 0.05402894169426723
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5445573329925537,
+            "changeRate": 0.02098828550470136
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 6.040916919708252,
+        "sampledRankingAgreement": 0.9380710124969482
+      }
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 1,
+      "seed": 202611306,
+      "epoch": 1,
+      "trainLoss": 0.09449781931463515,
+      "validation": {
+        "loss": 0.09438938647508621,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 0.9799275398254395,
+            "changeRate": 0.2672149732144842
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.083957552909851,
+            "changeRate": 0.10751995020783782
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8363749384880066,
+            "changeRate": 0.05458910351879432
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5445128679275513,
+            "changeRate": 0.021086091537555293
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 5.532111644744873,
+        "sampledRankingAgreement": 0.9431524872779846
+      }
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 1,
+      "seed": 202611306,
+      "epoch": 2,
+      "trainLoss": 0.094445037302803,
+      "validation": {
+        "loss": 0.09435759484767914,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 0.9972214102745056,
+            "changeRate": 0.26334718918798766
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1198346614837646,
+            "changeRate": 0.1047902727454598
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8329961895942688,
+            "changeRate": 0.05371329495187498
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5464245080947876,
+            "changeRate": 0.021041634249894414
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 5.866883754730225,
+        "sampledRankingAgreement": 0.9356791973114014
+      }
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 0,
+      "seed": 202611305,
+      "epoch": 1,
+      "trainLoss": 0.09425185945473574,
+      "validation": {
+        "loss": 0.09417103230953217,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.1179229021072388,
+            "changeRate": 0.2675617400582391
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1200568675994873,
+            "changeRate": 0.10479471847422589
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8851890563964844,
+            "changeRate": 0.05401560450796897
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5528263449668884,
+            "changeRate": 0.020232511614466403
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 12.777619361877441,
+        "sampledRankingAgreement": 0.8459066152572632
+      }
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 0,
+      "seed": 202611305,
+      "epoch": 2,
+      "trainLoss": 0.09405770101907104,
+      "validation": {
+        "loss": 0.09406717866659164,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2024362087249756,
+            "changeRate": 0.2622624313690622
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1707826852798462,
+            "changeRate": 0.10118923244492853
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.9209771752357483,
+            "changeRate": 0.05232622757685554
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5455353856086731,
+            "changeRate": 0.019979105074799386
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 13.54670238494873,
+        "sampledRankingAgreement": 0.845235288143158
+      }
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 0,
+      "seed": 202611306,
+      "epoch": 1,
+      "trainLoss": 0.094251385640138,
+      "validation": {
+        "loss": 0.09416203200817108,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.144019365310669,
+            "changeRate": 0.2689399159757263
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1396626234054565,
+            "changeRate": 0.10699535421343943
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8473559021949768,
+            "changeRate": 0.05446906884210994
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5297974944114685,
+            "changeRate": 0.020401449307577743
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 12.54061508178711,
+        "sampledRankingAgreement": 0.8605997562408447
+      }
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 0,
+      "seed": 202611306,
+      "epoch": 2,
+      "trainLoss": 0.09405822348932338,
+      "validation": {
+        "loss": 0.09406788647174835,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.1574898958206177,
+            "changeRate": 0.26754840287194076
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.168381929397583,
+            "changeRate": 0.10592393358081223
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.9189321398735046,
+            "changeRate": 0.05377553515460022
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5517149567604065,
+            "changeRate": 0.019934647787138507
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 12.7581148147583,
+        "sampledRankingAgreement": 0.8398070335388184
+      }
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 1,
+      "seed": 202611305,
+      "epoch": 1,
+      "trainLoss": 0.09444508917301284,
+      "validation": {
+        "loss": 0.09425496309995651,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.0960500240325928,
+            "changeRate": 0.2653611043190255
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1368173360824585,
+            "changeRate": 0.10350101140329429
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8615822196006775,
+            "changeRate": 0.05273968035210172
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5481138825416565,
+            "changeRate": 0.020428123680174274
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 7.123907089233398,
+        "sampledRankingAgreement": 0.9150243401527405
+      }
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 1,
+      "seed": 202611305,
+      "epoch": 2,
+      "trainLoss": 0.09431945701521541,
+      "validation": {
+        "loss": 0.09420356899499893,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.1908773183822632,
+            "changeRate": 0.2611376619912419
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.122413158416748,
+            "changeRate": 0.10108698068330851
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8944806456565857,
+            "changeRate": 0.05194389490297197
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5522928833961487,
+            "changeRate": 0.019939093515904595
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 7.165767192840576,
+        "sampledRankingAgreement": 0.917211651802063
+      }
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 1,
+      "seed": 202611306,
+      "epoch": 1,
+      "trainLoss": 0.09444446886177744,
+      "validation": {
+        "loss": 0.09427406638860703,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.1074755191802979,
+            "changeRate": 0.2656811967901838
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.097739338874817,
+            "changeRate": 0.10649743259163759
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8232600688934326,
+            "changeRate": 0.05421121657367684
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5431346893310547,
+            "changeRate": 0.020659301576010848
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 6.73367166519165,
+        "sampledRankingAgreement": 0.9237824082374573
+      }
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 1,
+      "seed": 202611306,
+      "epoch": 2,
+      "trainLoss": 0.09432072373104197,
+      "validation": {
+        "loss": 0.09419405460357666,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.145086407661438,
+            "changeRate": 0.2657167626203125
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1341054439544678,
+            "changeRate": 0.10485695867695112
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8816769123077393,
+            "changeRate": 0.053099784382154847
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5682530403137207,
+            "changeRate": 0.020090248293951587
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 6.995280742645264,
+        "sampledRankingAgreement": 0.91375732421875
+      }
+    }
+  ],
+  "scenarios": {
+    "team": [
+      {
+        "index": 0,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 247.6171875,
+          "meanMargin95": [221.93359375, 273.125],
+          "positiveMarginRate": 0.755859375,
+          "positiveMarginRate95": [0.72265625, 0.7890625],
+          "positive": 387,
+          "tied": 0,
+          "negative": 125,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -5.5078125,
+          "marginChange95": [-29.90234375, 19.58984375],
+          "positiveMarginRateChange": -0.001953125,
+          "positiveMarginRateChange95": [-0.037109375, 0.037109375]
+        }
+      },
+      {
+        "index": 1,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 251.23046875,
+          "meanMargin95": [226.1328125, 275.859375],
+          "positiveMarginRate": 0.75390625,
+          "positiveMarginRate95": [0.720703125, 0.787109375],
+          "positive": 386,
+          "tied": 0,
+          "negative": 126,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -1.89453125,
+          "marginChange95": [-26.54296875, 23.45703125],
+          "positiveMarginRateChange": -0.00390625,
+          "positiveMarginRateChange95": [-0.0390625, 0.03515625]
+        }
+      },
+      {
+        "index": 2,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 248.30078125,
+          "meanMargin95": [222.578125, 273.515625],
+          "positiveMarginRate": 0.75,
+          "positiveMarginRate95": [0.716796875, 0.783203125],
+          "positive": 384,
+          "tied": 0,
+          "negative": 128,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -4.82421875,
+          "marginChange95": [-28.6328125, 19.8046875],
+          "positiveMarginRateChange": -0.0078125,
+          "positiveMarginRateChange95": [-0.041015625, 0.02734375]
+        }
+      },
+      {
+        "index": 3,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 241.38671875,
+          "meanMargin95": [215.7421875, 266.875],
+          "positiveMarginRate": 0.748046875,
+          "positiveMarginRate95": [0.712890625, 0.78125],
+          "positive": 383,
+          "tied": 0,
+          "negative": 129,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -11.73828125,
+          "marginChange95": [-37.1484375, 13.96484375],
+          "positiveMarginRateChange": -0.009765625,
+          "positiveMarginRateChange95": [-0.044921875, 0.02734375]
+        }
+      },
+      {
+        "index": 4,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 244.6875,
+          "meanMargin95": [218.828125, 269.78515625],
+          "positiveMarginRate": 0.7421875,
+          "positiveMarginRate95": [0.70703125, 0.77734375],
+          "positive": 380,
+          "tied": 0,
+          "negative": 132,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -8.4375,
+          "marginChange95": [-29.78515625, 14.55078125],
+          "positiveMarginRateChange": -0.015625,
+          "positiveMarginRateChange95": [-0.048828125, 0.01953125]
+        }
+      },
+      {
+        "index": 5,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 250.33203125,
+          "meanMargin95": [225.33203125, 275.48828125],
+          "positiveMarginRate": 0.75,
+          "positiveMarginRate95": [0.716796875, 0.78515625],
+          "positive": 384,
+          "tied": 0,
+          "negative": 128,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -2.79296875,
+          "marginChange95": [-23.76953125, 19.62890625],
+          "positiveMarginRateChange": -0.0078125,
+          "positiveMarginRateChange95": [-0.04296875, 0.029296875]
+        }
+      },
+      {
+        "index": 6,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 247.34375,
+          "meanMargin95": [221.8359375, 272.20703125],
+          "positiveMarginRate": 0.748046875,
+          "positiveMarginRate95": [0.712890625, 0.783203125],
+          "positive": 383,
+          "tied": 0,
+          "negative": 129,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -5.78125,
+          "marginChange95": [-25.6640625, 15.56640625],
+          "positiveMarginRateChange": -0.009765625,
+          "positiveMarginRateChange95": [-0.041015625, 0.021484375]
+        }
+      },
+      {
+        "index": 7,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 248.92578125,
+          "meanMargin95": [224.35546875, 272.98828125],
+          "positiveMarginRate": 0.76171875,
+          "positiveMarginRate95": [0.73046875, 0.794921875],
+          "positive": 390,
+          "tied": 0,
+          "negative": 122,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -4.19921875,
+          "marginChange95": [-24.921875, 17.734375],
+          "positiveMarginRateChange": 0.00390625,
+          "positiveMarginRateChange95": [-0.029296875, 0.0390625]
+        }
+      },
+      {
+        "index": 8,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 235.25390625,
+          "meanMargin95": [208.33984375, 261.46484375],
+          "positiveMarginRate": 0.72265625,
+          "positiveMarginRate95": [0.689453125, 0.755859375],
+          "positive": 370,
+          "tied": 0,
+          "negative": 142,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -17.87109375,
+          "marginChange95": [-43.203125, 7.5390625],
+          "positiveMarginRateChange": -0.03515625,
+          "positiveMarginRateChange95": [-0.072265625, 0.00390625]
+        }
+      },
+      {
+        "index": 9,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 256.09375,
+          "meanMargin95": [231.11328125, 280.3515625],
+          "positiveMarginRate": 0.7421875,
+          "positiveMarginRate95": [0.708984375, 0.7734375],
+          "positive": 380,
+          "tied": 0,
+          "negative": 132,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 2.96875,
+          "marginChange95": [-23.125, 28.359375],
+          "positiveMarginRateChange": -0.015625,
+          "positiveMarginRateChange95": [-0.052734375, 0.021484375]
+        }
+      },
+      {
+        "index": 10,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 240.15625,
+          "meanMargin95": [214.9609375, 265.703125],
+          "positiveMarginRate": 0.734375,
+          "positiveMarginRate95": [0.701171875, 0.765625],
+          "positive": 376,
+          "tied": 0,
+          "negative": 136,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -12.96875,
+          "marginChange95": [-40.13671875, 14.1015625],
+          "positiveMarginRateChange": -0.0234375,
+          "positiveMarginRateChange95": [-0.0625, 0.013671875]
+        }
+      },
+      {
+        "index": 11,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 245.33203125,
+          "meanMargin95": [222.34375, 268.61328125],
+          "positiveMarginRate": 0.732421875,
+          "positiveMarginRate95": [0.69921875, 0.765625],
+          "positive": 375,
+          "tied": 0,
+          "negative": 137,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -7.79296875,
+          "marginChange95": [-35.17578125, 19.296875],
+          "positiveMarginRateChange": -0.025390625,
+          "positiveMarginRateChange95": [-0.064453125, 0.015625]
+        }
+      },
+      {
+        "index": 12,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 244.1015625,
+          "meanMargin95": [218.33984375, 268.53515625],
+          "positiveMarginRate": 0.728515625,
+          "positiveMarginRate95": [0.6953125, 0.76171875],
+          "positive": 373,
+          "tied": 0,
+          "negative": 139,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -9.0234375,
+          "marginChange95": [-30.1171875, 13.57421875],
+          "positiveMarginRateChange": -0.029296875,
+          "positiveMarginRateChange95": [-0.0625, 0.00390625]
+        }
+      },
+      {
+        "index": 13,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 250.91796875,
+          "meanMargin95": [226.42578125, 275.01953125],
+          "positiveMarginRate": 0.73828125,
+          "positiveMarginRate95": [0.705078125, 0.771484375],
+          "positive": 378,
+          "tied": 0,
+          "negative": 134,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -2.20703125,
+          "marginChange95": [-24.4140625, 20.48828125],
+          "positiveMarginRateChange": -0.01953125,
+          "positiveMarginRateChange95": [-0.0546875, 0.017578125]
+        }
+      },
+      {
+        "index": 14,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 247.20703125,
+          "meanMargin95": [221.89453125, 272.01171875],
+          "positiveMarginRate": 0.75,
+          "positiveMarginRate95": [0.716796875, 0.783203125],
+          "positive": 384,
+          "tied": 0,
+          "negative": 128,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -5.91796875,
+          "marginChange95": [-27.9296875, 16.34765625],
+          "positiveMarginRateChange": -0.0078125,
+          "positiveMarginRateChange95": [-0.041015625, 0.02734375]
+        }
+      },
+      {
+        "index": 15,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 245.09765625,
+          "meanMargin95": [220.95703125, 269.6484375],
+          "positiveMarginRate": 0.744140625,
+          "positiveMarginRate95": [0.712890625, 0.775390625],
+          "positive": 381,
+          "tied": 0,
+          "negative": 131,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -8.02734375,
+          "marginChange95": [-32.91015625, 16.796875],
+          "positiveMarginRateChange": -0.013671875,
+          "positiveMarginRateChange95": [-0.048828125, 0.021484375]
+        }
+      },
+      {
+        "index": 16,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 253.125,
+          "meanMargin95": [229.35546875, 276.5234375],
+          "positiveMarginRate": 0.7578125,
+          "positiveMarginRate95": [0.724609375, 0.7890625],
+          "positive": 388,
+          "tied": 0,
+          "negative": 124,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 0,
+          "marginChange95": [0, 0],
+          "positiveMarginRateChange": 0,
+          "positiveMarginRateChange95": [0, 0]
+        }
+      },
+      {
+        "index": 17,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 243.828125,
+          "meanMargin95": [219.43359375, 268.69140625],
+          "positiveMarginRate": 0.74609375,
+          "positiveMarginRate95": [0.712890625, 0.77734375],
+          "positive": 382,
+          "tied": 0,
+          "negative": 130,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -9.296875,
+          "marginChange95": [-34.296875, 16.6796875],
+          "positiveMarginRateChange": -0.01171875,
+          "positiveMarginRateChange95": [-0.046875, 0.025390625]
+        }
+      },
+      {
+        "index": 18,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 258.7109375,
+          "meanMargin95": [234.16015625, 282.08984375],
+          "positiveMarginRate": 0.771484375,
+          "positiveMarginRate95": [0.73828125, 0.8046875],
+          "positive": 395,
+          "tied": 0,
+          "negative": 117,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 5.5859375,
+          "marginChange95": [-16.015625, 27.67578125],
+          "positiveMarginRateChange": 0.013671875,
+          "positiveMarginRateChange95": [-0.017578125, 0.046875]
+        }
+      },
+      {
+        "index": 19,
+        "statistics": {
+          "pairs": 256,
+          "outcomes": 512,
+          "meanMargin": 251.71875,
+          "meanMargin95": [227.44140625, 276.09375],
+          "positiveMarginRate": 0.7578125,
+          "positiveMarginRate95": [0.724609375, 0.7890625],
+          "positive": 388,
+          "tied": 0,
+          "negative": 124,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -1.40625,
+          "marginChange95": [-9.04296875, 6.30859375],
+          "positiveMarginRateChange": 0,
+          "positiveMarginRateChange95": [-0.01171875, 0.01171875]
+        }
+      }
+    ],
+    "mixed": [
+      {
+        "index": 0,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 58.28125,
+          "meanMargin95": [30.0390625, 87.5390625],
+          "positiveMarginRate": 0.5703125,
+          "positiveMarginRate95": [0.52734375, 0.61328125],
+          "positive": 146,
+          "tied": 0,
+          "negative": 110,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 0.4296875,
+          "marginChange95": [-25.234375, 27.578125],
+          "positiveMarginRateChange": -0.0078125,
+          "positiveMarginRateChange95": [-0.0546875, 0.0390625]
+        }
+      },
+      {
+        "index": 1,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 52.4609375,
+          "meanMargin95": [25.234375, 80.859375],
+          "positiveMarginRate": 0.5703125,
+          "positiveMarginRate95": [0.52734375, 0.6171875],
+          "positive": 146,
+          "tied": 0,
+          "negative": 110,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -5.390625,
+          "marginChange95": [-31.875, 21.71875],
+          "positiveMarginRateChange": -0.0078125,
+          "positiveMarginRateChange95": [-0.0546875, 0.0390625]
+        }
+      },
+      {
+        "index": 2,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 57.6953125,
+          "meanMargin95": [30.5078125, 86.015625],
+          "positiveMarginRate": 0.578125,
+          "positiveMarginRate95": [0.53515625, 0.62109375],
+          "positive": 148,
+          "tied": 0,
+          "negative": 108,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -0.15625,
+          "marginChange95": [-25.1171875, 25.625],
+          "positiveMarginRateChange": 0,
+          "positiveMarginRateChange95": [-0.04296875, 0.046875]
+        }
+      },
+      {
+        "index": 3,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 52.2265625,
+          "meanMargin95": [24.0234375, 82.109375],
+          "positiveMarginRate": 0.56640625,
+          "positiveMarginRate95": [0.5234375, 0.61328125],
+          "positive": 145,
+          "tied": 0,
+          "negative": 111,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -5.625,
+          "marginChange95": [-31.6015625, 21.2109375],
+          "positiveMarginRateChange": -0.01171875,
+          "positiveMarginRateChange95": [-0.05859375, 0.03515625]
+        }
+      },
+      {
+        "index": 4,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 63.7109375,
+          "meanMargin95": [35.9375, 91.6015625],
+          "positiveMarginRate": 0.59375,
+          "positiveMarginRate95": [0.5546875, 0.63671875],
+          "positive": 152,
+          "tied": 0,
+          "negative": 104,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 5.859375,
+          "marginChange95": [-15.3125, 27.734375],
+          "positiveMarginRateChange": 0.015625,
+          "positiveMarginRateChange95": [-0.0234375, 0.0546875]
+        }
+      },
+      {
+        "index": 5,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 61.875,
+          "meanMargin95": [34.7265625, 89.2578125],
+          "positiveMarginRate": 0.59375,
+          "positiveMarginRate95": [0.55078125, 0.63671875],
+          "positive": 152,
+          "tied": 0,
+          "negative": 104,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 4.0234375,
+          "marginChange95": [-17.421875, 26.484375],
+          "positiveMarginRateChange": 0.015625,
+          "positiveMarginRateChange95": [-0.0234375, 0.05859375]
+        }
+      },
+      {
+        "index": 6,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 55.5078125,
+          "meanMargin95": [27.5390625, 83.1640625],
+          "positiveMarginRate": 0.59375,
+          "positiveMarginRate95": [0.5546875, 0.63671875],
+          "positive": 152,
+          "tied": 0,
+          "negative": 104,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -2.34375,
+          "marginChange95": [-23.671875, 19.8828125],
+          "positiveMarginRateChange": 0.015625,
+          "positiveMarginRateChange95": [-0.0234375, 0.0546875]
+        }
+      },
+      {
+        "index": 7,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 62.421875,
+          "meanMargin95": [35.3125, 89.453125],
+          "positiveMarginRate": 0.5859375,
+          "positiveMarginRate95": [0.54296875, 0.62890625],
+          "positive": 150,
+          "tied": 0,
+          "negative": 106,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 4.5703125,
+          "marginChange95": [-17.5, 27.9296875],
+          "positiveMarginRateChange": 0.0078125,
+          "positiveMarginRateChange95": [-0.03515625, 0.05078125]
+        }
+      },
+      {
+        "index": 8,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 59.7265625,
+          "meanMargin95": [30.703125, 89.4140625],
+          "positiveMarginRate": 0.5625,
+          "positiveMarginRate95": [0.51953125, 0.609375],
+          "positive": 144,
+          "tied": 0,
+          "negative": 112,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 1.875,
+          "marginChange95": [-29.6875, 33.6328125],
+          "positiveMarginRateChange": -0.015625,
+          "positiveMarginRateChange95": [-0.06640625, 0.03515625]
+        }
+      },
+      {
+        "index": 9,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 60,
+          "meanMargin95": [32.8125, 89.1015625],
+          "positiveMarginRate": 0.5625,
+          "positiveMarginRate95": [0.51953125, 0.60546875],
+          "positive": 144,
+          "tied": 0,
+          "negative": 112,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 2.1484375,
+          "marginChange95": [-28.28125, 34.140625],
+          "positiveMarginRateChange": -0.015625,
+          "positiveMarginRateChange95": [-0.05859375, 0.03125]
+        }
+      },
+      {
+        "index": 10,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 72.1484375,
+          "meanMargin95": [43.1640625, 101.5625],
+          "positiveMarginRate": 0.5859375,
+          "positiveMarginRate95": [0.5390625, 0.6328125],
+          "positive": 150,
+          "tied": 0,
+          "negative": 106,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 14.296875,
+          "marginChange95": [-13.28125, 42.3046875],
+          "positiveMarginRateChange": 0.0078125,
+          "positiveMarginRateChange95": [-0.0390625, 0.0546875]
+        }
+      },
+      {
+        "index": 11,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 63.90625,
+          "meanMargin95": [36.40625, 93.3984375],
+          "positiveMarginRate": 0.5703125,
+          "positiveMarginRate95": [0.53125, 0.61328125],
+          "positive": 146,
+          "tied": 0,
+          "negative": 110,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 6.0546875,
+          "marginChange95": [-25.078125, 37.2265625],
+          "positiveMarginRateChange": -0.0078125,
+          "positiveMarginRateChange95": [-0.0546875, 0.0390625]
+        }
+      },
+      {
+        "index": 12,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 52.4609375,
+          "meanMargin95": [24.6875, 82.03125],
+          "positiveMarginRate": 0.55859375,
+          "positiveMarginRate95": [0.515625, 0.6015625],
+          "positive": 143,
+          "tied": 0,
+          "negative": 113,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -5.390625,
+          "marginChange95": [-30.2734375, 19.21875],
+          "positiveMarginRateChange": -0.01953125,
+          "positiveMarginRateChange95": [-0.0625, 0.01953125]
+        }
+      },
+      {
+        "index": 13,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 51.2890625,
+          "meanMargin95": [25.390625, 77.734375],
+          "positiveMarginRate": 0.56640625,
+          "positiveMarginRate95": [0.52734375, 0.60546875],
+          "positive": 145,
+          "tied": 0,
+          "negative": 111,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -6.5625,
+          "marginChange95": [-28.1640625, 15.9375],
+          "positiveMarginRateChange": -0.01171875,
+          "positiveMarginRateChange95": [-0.046875, 0.0234375]
+        }
+      },
+      {
+        "index": 14,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 67.890625,
+          "meanMargin95": [40.234375, 96.09375],
+          "positiveMarginRate": 0.58984375,
+          "positiveMarginRate95": [0.55078125, 0.6328125],
+          "positive": 151,
+          "tied": 0,
+          "negative": 105,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 10.0390625,
+          "marginChange95": [-11.6796875, 32.8515625],
+          "positiveMarginRateChange": 0.01171875,
+          "positiveMarginRateChange95": [-0.03125, 0.05859375]
+        }
+      },
+      {
+        "index": 15,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 69.140625,
+          "meanMargin95": [41.3671875, 97.4609375],
+          "positiveMarginRate": 0.5859375,
+          "positiveMarginRate95": [0.546875, 0.62890625],
+          "positive": 150,
+          "tied": 0,
+          "negative": 106,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 11.2890625,
+          "marginChange95": [-12.4609375, 36.3671875],
+          "positiveMarginRateChange": 0.0078125,
+          "positiveMarginRateChange95": [-0.03515625, 0.05078125]
+        }
+      },
+      {
+        "index": 16,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 57.8515625,
+          "meanMargin95": [26.40625, 89.3359375],
+          "positiveMarginRate": 0.578125,
+          "positiveMarginRate95": [0.53125, 0.625],
+          "positive": 148,
+          "tied": 0,
+          "negative": 108,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 0,
+          "marginChange95": [0, 0],
+          "positiveMarginRateChange": 0,
+          "positiveMarginRateChange95": [0, 0]
+        }
+      },
+      {
+        "index": 17,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 52.421875,
+          "meanMargin95": [25.1171875, 80.9375],
+          "positiveMarginRate": 0.5546875,
+          "positiveMarginRate95": [0.51171875, 0.59765625],
+          "positive": 142,
+          "tied": 0,
+          "negative": 114,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -5.4296875,
+          "marginChange95": [-34.6875, 22.890625],
+          "positiveMarginRateChange": -0.0234375,
+          "positiveMarginRateChange95": [-0.06640625, 0.0234375]
+        }
+      },
+      {
+        "index": 18,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 68.4765625,
+          "meanMargin95": [38.7890625, 97.265625],
+          "positiveMarginRate": 0.6015625,
+          "positiveMarginRate95": [0.5546875, 0.64453125],
+          "positive": 154,
+          "tied": 0,
+          "negative": 102,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 10.625,
+          "marginChange95": [-10.6640625, 33.515625],
+          "positiveMarginRateChange": 0.0234375,
+          "positiveMarginRateChange95": [-0.01171875, 0.0625]
+        }
+      },
+      {
+        "index": 19,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 57.109375,
+          "meanMargin95": [26.2890625, 88.671875],
+          "positiveMarginRate": 0.5703125,
+          "positiveMarginRate95": [0.5234375, 0.61328125],
+          "positive": 146,
+          "tied": 0,
+          "negative": 110,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -0.7421875,
+          "marginChange95": [-9.1015625, 6.953125],
+          "positiveMarginRateChange": -0.0078125,
+          "positiveMarginRateChange95": [-0.01953125, 0]
+        }
+      }
+    ],
+    "duo": [
+      {
+        "index": 0,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 142.5390625,
+          "meanMargin95": [107.890625, 176.9921875],
+          "positiveMarginRate": 0.6328125,
+          "positiveMarginRate95": [0.58984375, 0.67578125],
+          "positive": 162,
+          "tied": 0,
+          "negative": 94,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -22.9296875,
+          "marginChange95": [-51.09375, 6.3671875],
+          "positiveMarginRateChange": -0.0078125,
+          "positiveMarginRateChange95": [-0.05078125, 0.03515625]
+        }
+      },
+      {
+        "index": 1,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 145.1953125,
+          "meanMargin95": [112.8125, 179.0625],
+          "positiveMarginRate": 0.6171875,
+          "positiveMarginRate95": [0.57421875, 0.66015625],
+          "positive": 158,
+          "tied": 0,
+          "negative": 98,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -20.2734375,
+          "marginChange95": [-47.6171875, 7.96875],
+          "positiveMarginRateChange": -0.0234375,
+          "positiveMarginRateChange95": [-0.06640625, 0.01953125]
+        }
+      },
+      {
+        "index": 2,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 146.9140625,
+          "meanMargin95": [113.515625, 179.296875],
+          "positiveMarginRate": 0.6328125,
+          "positiveMarginRate95": [0.58984375, 0.6796875],
+          "positive": 162,
+          "tied": 0,
+          "negative": 94,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -18.5546875,
+          "marginChange95": [-45.4296875, 9.2578125],
+          "positiveMarginRateChange": -0.0078125,
+          "positiveMarginRateChange95": [-0.05078125, 0.0390625]
+        }
+      },
+      {
+        "index": 3,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 134.140625,
+          "meanMargin95": [101.796875, 166.9921875],
+          "positiveMarginRate": 0.609375,
+          "positiveMarginRate95": [0.56640625, 0.65234375],
+          "positive": 156,
+          "tied": 0,
+          "negative": 100,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -31.328125,
+          "marginChange95": [-60.3125, -1.953125],
+          "positiveMarginRateChange": -0.03125,
+          "positiveMarginRateChange95": [-0.078125, 0.015625]
+        }
+      },
+      {
+        "index": 4,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 149.140625,
+          "meanMargin95": [113.7109375, 183.984375],
+          "positiveMarginRate": 0.6171875,
+          "positiveMarginRate95": [0.57421875, 0.66015625],
+          "positive": 158,
+          "tied": 0,
+          "negative": 98,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -16.328125,
+          "marginChange95": [-38.828125, 6.4453125],
+          "positiveMarginRateChange": -0.0234375,
+          "positiveMarginRateChange95": [-0.05859375, 0.01171875]
+        }
+      },
+      {
+        "index": 5,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 146.7578125,
+          "meanMargin95": [113.046875, 179.8828125],
+          "positiveMarginRate": 0.62890625,
+          "positiveMarginRate95": [0.5859375, 0.671875],
+          "positive": 161,
+          "tied": 0,
+          "negative": 95,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -18.7109375,
+          "marginChange95": [-39.7265625, 2.7734375],
+          "positiveMarginRateChange": -0.01171875,
+          "positiveMarginRateChange95": [-0.046875, 0.0234375]
+        }
+      },
+      {
+        "index": 6,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 153.28125,
+          "meanMargin95": [119.0234375, 187.03125],
+          "positiveMarginRate": 0.62890625,
+          "positiveMarginRate95": [0.5859375, 0.671875],
+          "positive": 161,
+          "tied": 0,
+          "negative": 95,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -12.1875,
+          "marginChange95": [-34.5703125, 10.3515625],
+          "positiveMarginRateChange": -0.01171875,
+          "positiveMarginRateChange95": [-0.046875, 0.0234375]
+        }
+      },
+      {
+        "index": 7,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 151.9140625,
+          "meanMargin95": [116.6796875, 186.9140625],
+          "positiveMarginRate": 0.63671875,
+          "positiveMarginRate95": [0.58984375, 0.6796875],
+          "positive": 163,
+          "tied": 0,
+          "negative": 93,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -13.5546875,
+          "marginChange95": [-37.65625, 9.8046875],
+          "positiveMarginRateChange": -0.00390625,
+          "positiveMarginRateChange95": [-0.046875, 0.03515625]
+        }
+      },
+      {
+        "index": 8,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 128.3203125,
+          "meanMargin95": [94.5703125, 161.40625],
+          "positiveMarginRate": 0.62109375,
+          "positiveMarginRate95": [0.578125, 0.66796875],
+          "positive": 159,
+          "tied": 0,
+          "negative": 97,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -37.1484375,
+          "marginChange95": [-64.4140625, -9.375],
+          "positiveMarginRateChange": -0.01953125,
+          "positiveMarginRateChange95": [-0.06640625, 0.02734375]
+        }
+      },
+      {
+        "index": 9,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 139.6484375,
+          "meanMargin95": [108.7109375, 171.015625],
+          "positiveMarginRate": 0.62109375,
+          "positiveMarginRate95": [0.578125, 0.6640625],
+          "positive": 159,
+          "tied": 0,
+          "negative": 97,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -25.8203125,
+          "marginChange95": [-54.4140625, 2.109375],
+          "positiveMarginRateChange": -0.01953125,
+          "positiveMarginRateChange95": [-0.06640625, 0.02734375]
+        }
+      },
+      {
+        "index": 10,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 145.5078125,
+          "meanMargin95": [113.6328125, 177.34375],
+          "positiveMarginRate": 0.62109375,
+          "positiveMarginRate95": [0.58203125, 0.66015625],
+          "positive": 159,
+          "tied": 0,
+          "negative": 97,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -19.9609375,
+          "marginChange95": [-46.015625, 5.9375],
+          "positiveMarginRateChange": -0.01953125,
+          "positiveMarginRateChange95": [-0.0625, 0.0234375]
+        }
+      },
+      {
+        "index": 11,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 148.90625,
+          "meanMargin95": [111.1328125, 185.078125],
+          "positiveMarginRate": 0.625,
+          "positiveMarginRate95": [0.578125, 0.671875],
+          "positive": 160,
+          "tied": 0,
+          "negative": 96,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -16.5625,
+          "marginChange95": [-48.9453125, 16.5625],
+          "positiveMarginRateChange": -0.015625,
+          "positiveMarginRateChange95": [-0.0625, 0.03125]
+        }
+      },
+      {
+        "index": 12,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 147.3828125,
+          "meanMargin95": [113.671875, 180.1953125],
+          "positiveMarginRate": 0.62890625,
+          "positiveMarginRate95": [0.5859375, 0.671875],
+          "positive": 161,
+          "tied": 0,
+          "negative": 95,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -18.0859375,
+          "marginChange95": [-42.03125, 6.640625],
+          "positiveMarginRateChange": -0.01171875,
+          "positiveMarginRateChange95": [-0.05078125, 0.02734375]
+        }
+      },
+      {
+        "index": 13,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 148.828125,
+          "meanMargin95": [116.25, 180.5859375],
+          "positiveMarginRate": 0.640625,
+          "positiveMarginRate95": [0.59765625, 0.68359375],
+          "positive": 164,
+          "tied": 0,
+          "negative": 92,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -16.640625,
+          "marginChange95": [-38.359375, 5.78125],
+          "positiveMarginRateChange": 0,
+          "positiveMarginRateChange95": [-0.0390625, 0.0390625]
+        }
+      },
+      {
+        "index": 14,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 148.8671875,
+          "meanMargin95": [117.7734375, 180.625],
+          "positiveMarginRate": 0.625,
+          "positiveMarginRate95": [0.58203125, 0.66796875],
+          "positive": 160,
+          "tied": 0,
+          "negative": 96,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -16.6015625,
+          "marginChange95": [-39.5703125, 6.2890625],
+          "positiveMarginRateChange": -0.015625,
+          "positiveMarginRateChange95": [-0.0546875, 0.0234375]
+        }
+      },
+      {
+        "index": 15,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 165.0390625,
+          "meanMargin95": [130.703125, 199.3359375],
+          "positiveMarginRate": 0.66015625,
+          "positiveMarginRate95": [0.61328125, 0.70703125],
+          "positive": 169,
+          "tied": 0,
+          "negative": 87,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -0.4296875,
+          "marginChange95": [-24.609375, 24.4921875],
+          "positiveMarginRateChange": 0.01953125,
+          "positiveMarginRateChange95": [-0.01953125, 0.0625]
+        }
+      },
+      {
+        "index": 16,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 165.46875,
+          "meanMargin95": [131.25, 198.5546875],
+          "positiveMarginRate": 0.640625,
+          "positiveMarginRate95": [0.59765625, 0.68359375],
+          "positive": 164,
+          "tied": 0,
+          "negative": 92,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 0,
+          "marginChange95": [0, 0],
+          "positiveMarginRateChange": 0,
+          "positiveMarginRateChange95": [0, 0]
+        }
+      },
+      {
+        "index": 17,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 143.515625,
+          "meanMargin95": [111.25, 176.875],
+          "positiveMarginRate": 0.64453125,
+          "positiveMarginRate95": [0.6015625, 0.6875],
+          "positive": 165,
+          "tied": 0,
+          "negative": 91,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -21.953125,
+          "marginChange95": [-51.0546875, 6.796875],
+          "positiveMarginRateChange": 0.00390625,
+          "positiveMarginRateChange95": [-0.04296875, 0.046875]
+        }
+      },
+      {
+        "index": 18,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 155.3125,
+          "meanMargin95": [121.7578125, 189.765625],
+          "positiveMarginRate": 0.6484375,
+          "positiveMarginRate95": [0.60546875, 0.6953125],
+          "positive": 166,
+          "tied": 0,
+          "negative": 90,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -10.15625,
+          "marginChange95": [-34.140625, 14.1015625],
+          "positiveMarginRateChange": 0.0078125,
+          "positiveMarginRateChange95": [-0.02734375, 0.046875]
+        }
+      },
+      {
+        "index": 19,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 161.8359375,
+          "meanMargin95": [126.40625, 196.0546875],
+          "positiveMarginRate": 0.640625,
+          "positiveMarginRate95": [0.59375, 0.6875],
+          "positive": 164,
+          "tied": 0,
+          "negative": 92,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -3.6328125,
+          "marginChange95": [-14.765625, 7.1875],
+          "positiveMarginRateChange": 0,
+          "positiveMarginRateChange95": [-0.01953125, 0.01953125]
+        }
+      }
+    ],
+    "small": [
+      {
+        "index": 0,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 36.9140625,
+          "meanMargin95": [20.1171875, 53.9453125],
+          "positiveMarginRate": 0.57421875,
+          "positiveMarginRate95": [0.52734375, 0.62109375],
+          "positive": 147,
+          "tied": 2,
+          "negative": 107,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 3.4765625,
+          "marginChange95": [-10.8203125, 17.4609375],
+          "positiveMarginRateChange": 0.0234375,
+          "positiveMarginRateChange95": [-0.015625, 0.0625]
+        }
+      },
+      {
+        "index": 1,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 31.015625,
+          "meanMargin95": [13.7109375, 48.671875],
+          "positiveMarginRate": 0.5625,
+          "positiveMarginRate95": [0.51171875, 0.609375],
+          "positive": 144,
+          "tied": 2,
+          "negative": 110,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -2.421875,
+          "marginChange95": [-17.8515625, 13.1640625],
+          "positiveMarginRateChange": 0.01171875,
+          "positiveMarginRateChange95": [-0.02734375, 0.05078125]
+        }
+      },
+      {
+        "index": 2,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 34.0625,
+          "meanMargin95": [17.265625, 50.8203125],
+          "positiveMarginRate": 0.5703125,
+          "positiveMarginRate95": [0.5234375, 0.6171875],
+          "positive": 146,
+          "tied": 2,
+          "negative": 108,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 0.625,
+          "marginChange95": [-13.359375, 14.375],
+          "positiveMarginRateChange": 0.01953125,
+          "positiveMarginRateChange95": [-0.015625, 0.0546875]
+        }
+      },
+      {
+        "index": 3,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 30.6640625,
+          "meanMargin95": [13.7109375, 48.59375],
+          "positiveMarginRate": 0.578125,
+          "positiveMarginRate95": [0.53125, 0.625],
+          "positive": 148,
+          "tied": 1,
+          "negative": 107,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -2.7734375,
+          "marginChange95": [-19.2578125, 13.75],
+          "positiveMarginRateChange": 0.02734375,
+          "positiveMarginRateChange95": [-0.015625, 0.0703125]
+        }
+      },
+      {
+        "index": 4,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 27.1484375,
+          "meanMargin95": [10.9765625, 43.3984375],
+          "positiveMarginRate": 0.5390625,
+          "positiveMarginRate95": [0.4921875, 0.5859375],
+          "positive": 138,
+          "tied": 3,
+          "negative": 115,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -6.2890625,
+          "marginChange95": [-17.6953125, 5.390625],
+          "positiveMarginRateChange": -0.01171875,
+          "positiveMarginRateChange95": [-0.04296875, 0.01953125]
+        }
+      },
+      {
+        "index": 5,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 26.09375,
+          "meanMargin95": [10.625, 42.0703125],
+          "positiveMarginRate": 0.5390625,
+          "positiveMarginRate95": [0.4921875, 0.5859375],
+          "positive": 138,
+          "tied": 3,
+          "negative": 115,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -7.34375,
+          "marginChange95": [-19.140625, 4.453125],
+          "positiveMarginRateChange": -0.01171875,
+          "positiveMarginRateChange95": [-0.04296875, 0.01953125]
+        }
+      },
+      {
+        "index": 6,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 25.078125,
+          "meanMargin95": [9.1015625, 41.09375],
+          "positiveMarginRate": 0.53515625,
+          "positiveMarginRate95": [0.48828125, 0.578125],
+          "positive": 137,
+          "tied": 3,
+          "negative": 116,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -8.359375,
+          "marginChange95": [-20.4296875, 3.6328125],
+          "positiveMarginRateChange": -0.015625,
+          "positiveMarginRateChange95": [-0.05078125, 0.01953125]
+        }
+      },
+      {
+        "index": 7,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 28.0078125,
+          "meanMargin95": [12.109375, 44.6875],
+          "positiveMarginRate": 0.54296875,
+          "positiveMarginRate95": [0.49609375, 0.58984375],
+          "positive": 139,
+          "tied": 3,
+          "negative": 114,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -5.4296875,
+          "marginChange95": [-16.5625, 6.0546875],
+          "positiveMarginRateChange": -0.0078125,
+          "positiveMarginRateChange95": [-0.0390625, 0.0234375]
+        }
+      },
+      {
+        "index": 8,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 31.328125,
+          "meanMargin95": [14.8828125, 48.0078125],
+          "positiveMarginRate": 0.578125,
+          "positiveMarginRate95": [0.53125, 0.625],
+          "positive": 148,
+          "tied": 1,
+          "negative": 107,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -2.109375,
+          "marginChange95": [-17.65625, 13.9453125],
+          "positiveMarginRateChange": 0.02734375,
+          "positiveMarginRateChange95": [-0.01953125, 0.07421875]
+        }
+      },
+      {
+        "index": 9,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 41.015625,
+          "meanMargin95": [24.21875, 57.7734375],
+          "positiveMarginRate": 0.5859375,
+          "positiveMarginRate95": [0.5390625, 0.6328125],
+          "positive": 150,
+          "tied": 2,
+          "negative": 104,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 7.578125,
+          "marginChange95": [-7.1484375, 22.4609375],
+          "positiveMarginRateChange": 0.03515625,
+          "positiveMarginRateChange95": [-0.01171875, 0.08203125]
+        }
+      },
+      {
+        "index": 10,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 32.6953125,
+          "meanMargin95": [17.6171875, 47.734375],
+          "positiveMarginRate": 0.5859375,
+          "positiveMarginRate95": [0.5390625, 0.6328125],
+          "positive": 150,
+          "tied": 2,
+          "negative": 104,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -0.7421875,
+          "marginChange95": [-16.4453125, 15.234375],
+          "positiveMarginRateChange": 0.03515625,
+          "positiveMarginRateChange95": [-0.01171875, 0.08203125]
+        }
+      },
+      {
+        "index": 11,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 41.484375,
+          "meanMargin95": [25.78125, 56.953125],
+          "positiveMarginRate": 0.578125,
+          "positiveMarginRate95": [0.53515625, 0.625],
+          "positive": 148,
+          "tied": 4,
+          "negative": 104,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 8.046875,
+          "marginChange95": [-6.6796875, 23.0859375],
+          "positiveMarginRateChange": 0.02734375,
+          "positiveMarginRateChange95": [-0.01953125, 0.078125]
+        }
+      },
+      {
+        "index": 12,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 30.4296875,
+          "meanMargin95": [14.4140625, 47.9296875],
+          "positiveMarginRate": 0.546875,
+          "positiveMarginRate95": [0.5, 0.59375],
+          "positive": 140,
+          "tied": 3,
+          "negative": 113,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -3.0078125,
+          "marginChange95": [-16.3671875, 11.2109375],
+          "positiveMarginRateChange": -0.00390625,
+          "positiveMarginRateChange95": [-0.04296875, 0.03515625]
+        }
+      },
+      {
+        "index": 13,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 34.609375,
+          "meanMargin95": [18.125, 51.40625],
+          "positiveMarginRate": 0.5546875,
+          "positiveMarginRate95": [0.50390625, 0.6015625],
+          "positive": 142,
+          "tied": 3,
+          "negative": 111,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 1.171875,
+          "marginChange95": [-11.796875, 14.9609375],
+          "positiveMarginRateChange": 0.00390625,
+          "positiveMarginRateChange95": [-0.03515625, 0.04296875]
+        }
+      },
+      {
+        "index": 14,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 28.3984375,
+          "meanMargin95": [12.265625, 44.84375],
+          "positiveMarginRate": 0.546875,
+          "positiveMarginRate95": [0.5, 0.58984375],
+          "positive": 140,
+          "tied": 4,
+          "negative": 112,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -5.0390625,
+          "marginChange95": [-17.734375, 7.96875],
+          "positiveMarginRateChange": -0.00390625,
+          "positiveMarginRateChange95": [-0.0390625, 0.03125]
+        }
+      },
+      {
+        "index": 15,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 40.625,
+          "meanMargin95": [24.84375, 56.6796875],
+          "positiveMarginRate": 0.57421875,
+          "positiveMarginRate95": [0.52734375, 0.62109375],
+          "positive": 147,
+          "tied": 4,
+          "negative": 105,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 7.1875,
+          "marginChange95": [-5.2734375, 20.4296875],
+          "positiveMarginRateChange": 0.0234375,
+          "positiveMarginRateChange95": [-0.01953125, 0.06640625]
+        }
+      },
+      {
+        "index": 16,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 33.4375,
+          "meanMargin95": [16.71875, 49.765625],
+          "positiveMarginRate": 0.55078125,
+          "positiveMarginRate95": [0.5, 0.6015625],
+          "positive": 141,
+          "tied": 4,
+          "negative": 111,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 0,
+          "marginChange95": [0, 0],
+          "positiveMarginRateChange": 0,
+          "positiveMarginRateChange95": [0, 0]
+        }
+      },
+      {
+        "index": 17,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 21.953125,
+          "meanMargin95": [6.171875, 38.3984375],
+          "positiveMarginRate": 0.5390625,
+          "positiveMarginRate95": [0.49609375, 0.5859375],
+          "positive": 138,
+          "tied": 2,
+          "negative": 116,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -11.484375,
+          "marginChange95": [-27.578125, 3.9453125],
+          "positiveMarginRateChange": -0.01171875,
+          "positiveMarginRateChange95": [-0.05859375, 0.03515625]
+        }
+      },
+      {
+        "index": 18,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 23.90625,
+          "meanMargin95": [8.3203125, 40.2734375],
+          "positiveMarginRate": 0.52734375,
+          "positiveMarginRate95": [0.48046875, 0.57421875],
+          "positive": 135,
+          "tied": 3,
+          "negative": 118,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -9.53125,
+          "marginChange95": [-20.546875, 1.171875],
+          "positiveMarginRateChange": -0.0234375,
+          "positiveMarginRateChange95": [-0.0546875, 0.0078125]
+        }
+      },
+      {
+        "index": 19,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 33.4375,
+          "meanMargin95": [16.71875, 49.765625],
+          "positiveMarginRate": 0.55078125,
+          "positiveMarginRate95": [0.5, 0.6015625],
+          "positive": 141,
+          "tied": 4,
+          "negative": 111,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 0,
+          "marginChange95": [0, 0],
+          "positiveMarginRateChange": 0,
+          "positiveMarginRateChange95": [0, 0]
+        }
+      }
+    ],
+    "large": [
+      {
+        "index": 0,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 25.0390625,
+          "meanMargin95": [4.4140625, 45.234375],
+          "positiveMarginRate": 0.515625,
+          "positiveMarginRate95": [0.4765625, 0.5546875],
+          "positive": 132,
+          "tied": 0,
+          "negative": 124,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -6.2109375,
+          "marginChange95": [-25.15625, 13.0078125],
+          "positiveMarginRateChange": 0,
+          "positiveMarginRateChange95": [-0.03515625, 0.0390625]
+        }
+      },
+      {
+        "index": 1,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 28.3984375,
+          "meanMargin95": [7.890625, 48.984375],
+          "positiveMarginRate": 0.51953125,
+          "positiveMarginRate95": [0.48046875, 0.55859375],
+          "positive": 133,
+          "tied": 0,
+          "negative": 123,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -2.8515625,
+          "marginChange95": [-20.7421875, 15.46875],
+          "positiveMarginRateChange": 0.00390625,
+          "positiveMarginRateChange95": [-0.03125, 0.04296875]
+        }
+      },
+      {
+        "index": 2,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 30.9375,
+          "meanMargin95": [10.5078125, 50.9375],
+          "positiveMarginRate": 0.5234375,
+          "positiveMarginRate95": [0.484375, 0.5625],
+          "positive": 134,
+          "tied": 0,
+          "negative": 122,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -0.3125,
+          "marginChange95": [-18.125, 18.1640625],
+          "positiveMarginRateChange": 0.0078125,
+          "positiveMarginRateChange95": [-0.02734375, 0.046875]
+        }
+      },
+      {
+        "index": 3,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 28.90625,
+          "meanMargin95": [6.6796875, 50.5859375],
+          "positiveMarginRate": 0.5078125,
+          "positiveMarginRate95": [0.46875, 0.546875],
+          "positive": 130,
+          "tied": 0,
+          "negative": 126,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -2.34375,
+          "marginChange95": [-20.6640625, 15.5078125],
+          "positiveMarginRateChange": -0.0078125,
+          "positiveMarginRateChange95": [-0.04296875, 0.02734375]
+        }
+      },
+      {
+        "index": 4,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 24.5703125,
+          "meanMargin95": [1.9140625, 47.6171875],
+          "positiveMarginRate": 0.5,
+          "positiveMarginRate95": [0.45703125, 0.54296875],
+          "positive": 128,
+          "tied": 0,
+          "negative": 128,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -6.6796875,
+          "marginChange95": [-18.9453125, 5.1171875],
+          "positiveMarginRateChange": -0.015625,
+          "positiveMarginRateChange95": [-0.0390625, 0.0078125]
+        }
+      },
+      {
+        "index": 5,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 22.5,
+          "meanMargin95": [-0.0390625, 45.3125],
+          "positiveMarginRate": 0.5,
+          "positiveMarginRate95": [0.45703125, 0.54296875],
+          "positive": 128,
+          "tied": 0,
+          "negative": 128,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -8.75,
+          "marginChange95": [-20.7421875, 2.7734375],
+          "positiveMarginRateChange": -0.015625,
+          "positiveMarginRateChange95": [-0.0390625, 0.0078125]
+        }
+      },
+      {
+        "index": 6,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 22.96875,
+          "meanMargin95": [0.1171875, 45.8984375],
+          "positiveMarginRate": 0.5,
+          "positiveMarginRate95": [0.45703125, 0.54296875],
+          "positive": 128,
+          "tied": 0,
+          "negative": 128,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -8.28125,
+          "marginChange95": [-20.6640625, 3.984375],
+          "positiveMarginRateChange": -0.015625,
+          "positiveMarginRateChange95": [-0.0390625, 0.0078125]
+        }
+      },
+      {
+        "index": 7,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 24.609375,
+          "meanMargin95": [2.1875, 47.03125],
+          "positiveMarginRate": 0.50390625,
+          "positiveMarginRate95": [0.4609375, 0.546875],
+          "positive": 129,
+          "tied": 0,
+          "negative": 127,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -6.640625,
+          "marginChange95": [-19.7265625, 5.4296875],
+          "positiveMarginRateChange": -0.01171875,
+          "positiveMarginRateChange95": [-0.03515625, 0.01171875]
+        }
+      },
+      {
+        "index": 8,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 21.015625,
+          "meanMargin95": [-1.09375, 42.9296875],
+          "positiveMarginRate": 0.5,
+          "positiveMarginRate95": [0.4609375, 0.5390625],
+          "positive": 128,
+          "tied": 0,
+          "negative": 128,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -10.234375,
+          "marginChange95": [-30.8203125, 10.5859375],
+          "positiveMarginRateChange": -0.015625,
+          "positiveMarginRateChange95": [-0.05859375, 0.02734375]
+        }
+      },
+      {
+        "index": 9,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 20.078125,
+          "meanMargin95": [-1.5625, 41.9140625],
+          "positiveMarginRate": 0.5078125,
+          "positiveMarginRate95": [0.46484375, 0.55078125],
+          "positive": 130,
+          "tied": 0,
+          "negative": 126,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -11.171875,
+          "marginChange95": [-31.875, 10.859375],
+          "positiveMarginRateChange": -0.0078125,
+          "positiveMarginRateChange95": [-0.05078125, 0.0390625]
+        }
+      },
+      {
+        "index": 10,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 21.6015625,
+          "meanMargin95": [-0.234375, 43.59375],
+          "positiveMarginRate": 0.50390625,
+          "positiveMarginRate95": [0.4609375, 0.546875],
+          "positive": 129,
+          "tied": 0,
+          "negative": 127,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -9.6484375,
+          "marginChange95": [-26.5625, 6.9140625],
+          "positiveMarginRateChange": -0.01171875,
+          "positiveMarginRateChange95": [-0.04296875, 0.01953125]
+        }
+      },
+      {
+        "index": 11,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 14.296875,
+          "meanMargin95": [-8.828125, 37.1484375],
+          "positiveMarginRate": 0.48828125,
+          "positiveMarginRate95": [0.4453125, 0.52734375],
+          "positive": 125,
+          "tied": 0,
+          "negative": 131,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -16.953125,
+          "marginChange95": [-36.8359375, 3.3984375],
+          "positiveMarginRateChange": -0.02734375,
+          "positiveMarginRateChange95": [-0.06640625, 0.01171875]
+        }
+      },
+      {
+        "index": 12,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 23.046875,
+          "meanMargin95": [1.09375, 44.8828125],
+          "positiveMarginRate": 0.5,
+          "positiveMarginRate95": [0.45703125, 0.5390625],
+          "positive": 128,
+          "tied": 0,
+          "negative": 128,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -8.203125,
+          "marginChange95": [-23.90625, 7.265625],
+          "positiveMarginRateChange": -0.015625,
+          "positiveMarginRateChange95": [-0.046875, 0.015625]
+        }
+      },
+      {
+        "index": 13,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 16.2890625,
+          "meanMargin95": [-5.7421875, 38.3984375],
+          "positiveMarginRate": 0.4921875,
+          "positiveMarginRate95": [0.44921875, 0.53515625],
+          "positive": 126,
+          "tied": 1,
+          "negative": 129,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -14.9609375,
+          "marginChange95": [-30.78125, 0.1171875],
+          "positiveMarginRateChange": -0.0234375,
+          "positiveMarginRateChange95": [-0.0546875, 0.00390625]
+        }
+      },
+      {
+        "index": 14,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 22.2265625,
+          "meanMargin95": [-0.4296875, 44.1796875],
+          "positiveMarginRate": 0.48828125,
+          "positiveMarginRate95": [0.4453125, 0.53125],
+          "positive": 125,
+          "tied": 1,
+          "negative": 130,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -9.0234375,
+          "marginChange95": [-23.3203125, 4.3359375],
+          "positiveMarginRateChange": -0.02734375,
+          "positiveMarginRateChange95": [-0.0546875, -0.00390625]
+        }
+      },
+      {
+        "index": 15,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 17.65625,
+          "meanMargin95": [-5.546875, 41.1328125],
+          "positiveMarginRate": 0.49609375,
+          "positiveMarginRate95": [0.453125, 0.5390625],
+          "positive": 127,
+          "tied": 0,
+          "negative": 129,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -13.59375,
+          "marginChange95": [-28.984375, 1.7578125],
+          "positiveMarginRateChange": -0.01953125,
+          "positiveMarginRateChange95": [-0.05078125, 0.01171875]
+        }
+      },
+      {
+        "index": 16,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 31.25,
+          "meanMargin95": [8.203125, 53.59375],
+          "positiveMarginRate": 0.515625,
+          "positiveMarginRate95": [0.47265625, 0.55859375],
+          "positive": 132,
+          "tied": 1,
+          "negative": 123,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 0,
+          "marginChange95": [0, 0],
+          "positiveMarginRateChange": 0,
+          "positiveMarginRateChange95": [0, 0]
+        }
+      },
+      {
+        "index": 17,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 25.1171875,
+          "meanMargin95": [3.0078125, 46.328125],
+          "positiveMarginRate": 0.515625,
+          "positiveMarginRate95": [0.47265625, 0.55859375],
+          "positive": 132,
+          "tied": 0,
+          "negative": 124,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -6.1328125,
+          "marginChange95": [-24.375, 12.03125],
+          "positiveMarginRateChange": 0,
+          "positiveMarginRateChange95": [-0.03515625, 0.0390625]
+        }
+      },
+      {
+        "index": 18,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 22.578125,
+          "meanMargin95": [0, 45.234375],
+          "positiveMarginRate": 0.5078125,
+          "positiveMarginRate95": [0.46484375, 0.55078125],
+          "positive": 130,
+          "tied": 0,
+          "negative": 126,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": -8.671875,
+          "marginChange95": [-19.6484375, 2.5],
+          "positiveMarginRateChange": -0.0078125,
+          "positiveMarginRateChange95": [-0.02734375, 0.015625]
+        }
+      },
+      {
+        "index": 19,
+        "statistics": {
+          "pairs": 128,
+          "outcomes": 256,
+          "meanMargin": 31.25,
+          "meanMargin95": [8.203125, 53.59375],
+          "positiveMarginRate": 0.515625,
+          "positiveMarginRate95": [0.47265625, 0.55859375],
+          "positive": 132,
+          "tied": 1,
+          "negative": 123,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToParent": {
+          "referenceIndex": 16,
+          "matchedOtherArm": false,
+          "matchedZeroAnchor": false,
+          "meanMarginChange": 0,
+          "marginChange95": [0, 0],
+          "positiveMarginRateChange": 0,
+          "positiveMarginRateChange95": [0, 0]
+        }
+      }
+    ]
+  },
+  "replicationIndices": [16, 17, 18, 19, 9],
+  "releaseAuthorized": false
+}
