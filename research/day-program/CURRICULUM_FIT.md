@@ -83,3 +83,16 @@ rounds. It rejects changed retained artifacts, wrong snapshot identity, failed
 fits and duplicate output directories. Actual generation must both complete its
 audits and exit before the pipeline can fit. All references are pinned when the
 job is queued, not chosen from later partial results.
+
+## Complete-result analysis
+
+After the pipeline exits successfully, run
+`curriculum-analysis.mjs <curriculum-output> <frozen-runtime> <new-summary.json>`.
+It requires all 135 comparisons, exact global pair IDs, matching bounded chunks,
+aggregate/status arithmetic, unchanged runtime/input hashes and the fixed catalog.
+It reports all five scenarios separately with whole-pair bootstrap intervals,
+matched opposite-arm changes and changes against references 24/25/26. Round ties
+remain ties; the reported positive-margin frequency is explicitly not called a
+full-match win rate for stress rounds. The output binds both manifest and analysis
+source hashes and removes private model-directory paths. Fixture tests cover exact
+paired differences, ties, matched-arm identity and incomplete/altered evidence.

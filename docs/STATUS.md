@@ -7,7 +7,21 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 18:50 KST):** implemented/tested and queued
+- **Latest continuation (Nov 29, about 18:55 KST):** both existing handles verified
+  live: data **43641** generating with 16 actors, curriculum **77375** waiting for
+  that actual process to exit successfully. Added `curriculum-analysis.mjs` for
+  all 135 comparisons: exact paired IDs, chunk/aggregate/status arithmetic,
+  source/input hashes, matched opposite-arm comparisons and retained references.
+  It distinguishes full matches from forced-declaration rounds and preserves ties.
+  Synthetic tests caught and fixed an index-label collision between matched arm
+  and retained reference 24; no real result was analyzed with that error. Full
+  **316 unit + 113 UI**, check/typecheck, format and build passed; no Python change
+  (previous 248-pass suite remains applicable). Actual curriculum results are
+  still unavailable; never summarize partial comparisons or infer promotion.
+  Use `<curriculum-output> <runtime-curriculum> <new-summary.json>` after completion.
+  Queued runtime is unchanged; the new analysis source hash is included in its
+  eventual report. Final confirmation and deployment remain due.
+- **Previous continuation (Nov 29, about 18:50 KST):** implemented/tested and queued
   the complete matched curriculum pipeline. **Session 77375**, supervisor
   **34505**, `curriculum/status.json`, root `curriculum.log`, immutable
   `runtime-curriculum/` (51 hashed files). Verified live in **waiting** state;
