@@ -2,6 +2,30 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Separate choice calibration started (Nov 30, 06:54:51 KST):** closed
+  replication still retains parent16. New `CHOICE_CALIBRATION.md` preregisters
+  student9 thresholds **0/5/20/40** against parent10 and unchanged-student10;
+  only previously untested full-match threshold policies may advance. The
+  hypothesis concerns how changed predictions translate into intervention, not
+  proof of uniform score rescaling or a causal explanation for prior results.
+  Screening **12,288 matches +3,072 stress rounds**, then at most one threshold
+  independently replicated **36,864 matches +3,072 stress rounds**. Strict99%
+  paired primary bounds must beat both controls; original mixed/final guards
+  remain. No old failed policy gets another promotion attempt. Supervisor
+  **19227 /PID45677**, actor **45685**, 16 workers/about1,550% CPU. Screening
+  deadline **07:39:51 KST**; if eligible, the same supervisor automatically closes
+  that pool and runs the registered90-minute replication. **Screen completion
+  alone is not overall exit**: wait for actual19227 and root `result.json`.
+  Frozen runtime **87 sources**, sources.json SHA
+  **1d3ac821f6a70cb5fdf31229b207aafbfca58bba8ec908333ac0f10b13198ae4**.
+  Exact previous input receipts/hashes checked; only reviewed inference-source
+  difference is a comment. Full checks **74163/32545/86435 exited0**:
+  **361 unit +113 UI**, check/format/build. Python **13898 exited0**:
+  Ruff/format/syntax, **320 tests +5 optional skips**. No new dependency or model
+  fit; CPU is the useful resource for actual JS match comparisons. **69e613f
+  Verify/Python CI passed**. Operational bot unchanged, final deals unopened,
+  final cutoff/release deadlines unchanged. While this immutable run proceeds,
+  assess the measured frontend model-loading cost without changing its runtime.
 - **Actual application candidate preflight (Nov 30, about 06:40 KST; NOT
   DEPLOYED):** current checkout now connects retained parent **4027ff…ff8c** via
   `src/bot-policy.ts`, policy **neural-choice-4027ff645df1fc5d-t10-v1**. This must
