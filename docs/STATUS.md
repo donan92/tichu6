@@ -7,6 +7,22 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Approximately eight-hour review (Nov 29, 23:42 KST snapshot):** see
+  `research/day-program/EIGHT_HOUR_REVIEW.md` and `eight-hour-progress.json`.
+  Warm-start studies show promising selected means, but no confirmed anchor
+  advantage; calibration retains mixed-team uncertainty. Preserve original parent
+  while complete expanded data/learning and independent replication proceed.
+  Actual data **32634** and waiting learner **36296** both re-polled live. Snapshot
+  **54,368 /327,680 TRAIN**, 40,960 validation still pending; **14.446 rounds/s**,
+  16 actors /1,541.9% CPU /1.75 GiB RSS /zero swap. A current-rate forecast with
+  30% extra time +20m audits gives about **07:53 KST**, 2h53m before the data
+  cutoff; estimate only. No candidate or final population opened early.
+  **1488114** pushed on main; Verify and Python research CI succeeded. Shared
+  application entry paths were inspected; selected shipping weights remain due,
+  and no extra application refactor is needed while data runs. No new model is
+  deployed. This review changes no code, populations, deadlines or adoption gates.
+  Next major review at ten hours: **Nov 30 01:46:55 KST**. Keep the active goal,
+  actual-exit receipt gates, final confirmation and verified release requirement.
 - **Latest continuation (Nov 29, about 23:36 KST):** registered and implemented
   `DEVELOPMENT_REPLICATION.md` before expanded fitting/results. Fixed original
   parent (expanded index 16), prior warm candidates 17/18 and calibration 19;
