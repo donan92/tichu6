@@ -7,6 +7,43 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 29, about 23:36 KST):** registered and implemented
+  `DEVELOPMENT_REPLICATION.md` before expanded fitting/results. Fixed original
+  parent (expanded index 16), prior warm candidates 17/18 and calibration 19;
+  at most one expanded 0–15 snapshot, selected by positive observed team margin
+  change and mixed/duo mean win rates ≥50%, greatest team mean with smaller-index
+  tie break. No new calibration/weight combinations. Every policy gets fresh
+  1,024 team /512 mixed /512 duo mirrored full-match pairs and 256 Small /256
+  Large diagnostic pairs: **16,384–20,480 full matches +4,096–5,120 rounds**.
+  Whole-pair 10,000 bootstrap /seed 20261131 /98.75% intervals; replacing the
+  original parent requires positive paired team margin lower bound plus both
+  mixed observed win rates ≥50% and paired win-rate-change bounds ≥−3/−5 pp.
+  Otherwise retain the original parent. Final confirmation gates are unchanged.
+  `replicate_day_development.py` requires the actual **36296** exit receipt and
+  complete hash-bound expanded evidence; its analyzer checks every chunk, total,
+  selected artifact and fixed population. Synthetic selection/failure tests use
+  no actual deal population. Research only; no application policy/version change.
+  **346 unit +113 UI /312 Python (5 optional skips)**, Ruff, check/typecheck,
+  format/build passed. First sandboxed full test failed solely on local Unix
+  socket EPERM; actual unrestricted retry **83069 exited 0**. Check/build
+  **80043 exited 0**. Focused updated analyzer **27133 exited 0**.
+  Frozen **runtime-development-replication/** contains **77 sources**, SHA256 of
+  sources.json **bdae0b4d88657d42670590262aad1238c4514f16e265c483250af881e61c0898**.
+  **Not started/queued**; do not open its first deals until expanded learner
+  **36296 actually exits 0**. Then write expanded-learning/exit-receipt.json
+  with verifiedSession 36296, exitCode 0, SHA256 of manifest.json/status.json;
+  run the frozen `research/torch/replicate_day_development.py` with --runtime,
+  --root day-program-20261129, --out development-replication, --actors 16.
+  It requires at least two hours before the training cutoff and caps the entire
+  run at 90 minutes, leaving 30 minutes for finalist preparation. If that window
+  is missed, no partial-data promotion. After actual successful exit, use the
+  frozen `replication-analysis.mjs <output> <runtime> <new-report.json>`.
+  Actual data **32634** and queued learner **36296** re-polled live; no extra
+  actor pool. Latest resource sample: **1,542.7% CPU /1.78 GiB generator RSS /
+  zero swap /88% system free /620 GiB disk free**. Last data sample **42,336 /
+  327,680 TRAIN**, validation still pending. Prior health checkpoint **b3179fa**
+  is pushed to main, clean before this research change, production skipped.
+  Next major review **23:46:55 KST**; goal and verified release remain pending.
 - **Latest continuation (Nov 29, about 23:23 KST):** added a read-only release
   identity check. `/health` preserves protocol `version: 6` and adds `appVersion`
   from the package plus `botPolicyVersion` from the actual shared application
