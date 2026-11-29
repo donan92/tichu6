@@ -2,6 +2,26 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Split-integrity follow-up (Nov 30, about 05:08 KST):** added the read-only
+  `research/day-program/choice-split-audit.mjs TRAIN VAL REPORT` sidecar. It
+  requires both complete audits bound to their manifests, rechecks shard hashes,
+  unique game IDs/deals and all record totals, requires distinct namespaces and
+  matching feature/teacher/sampling settings, and rejects any shared initial-deal
+  hash. The exclusive report binds both audits/manifests and the auditor source.
+  Scope is exact first-round physical-card permutations, not all later states,
+  strategic equivalents, hand-space coverage or model strength. Synthetic tests
+  reject overlap, same namespace, incomplete/repeated/modified/mismatched data
+  and escaped shard paths. **353 unit +113 UI**, check, focused ESLint, format and
+  build passed (**99751/36899/91132 exited 0**); the source-hash addition also
+  passed focused tests. No runtime/policy/dependency changes to frozen jobs.
+  Actual TRAIN audit/coverage already passed. Validation is running under child
+  **91224**, observed **13,504 /40,960**; observer **90347** watches overall
+  supervisor status plus real PID liveness until completion or 05:46 review.
+  After actual **32634 exits 0**, inspect all four phases and run this sidecar
+  against completed train/validation before writing the standard exit receipt.
+  If it fails, investigate without starting the fit or altering fixed populations.
+  Record both coverage reports after completion. Queued learner **36296** remains
+  waiting; no full-data fit, final population, policy activation or deployment yet.
 - **TRAIN completion (Nov 30, about 04:52–04:56 KST):** the original supervisor
   records **generate-train exit 0**, then **audit-train exit 0**. All **327,680
   TRAIN rounds /1,800,606 choices /6,374,283 rows** are sealed and audited, with
