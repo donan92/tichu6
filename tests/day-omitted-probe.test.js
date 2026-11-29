@@ -9,6 +9,55 @@ import {
 import { probeOmittedPair } from '../research/day-program/omitted-probe.mjs';
 import { FEATURE_COUNT } from '../research/day-program/neural-features.js';
 import { clusteredOpportunity } from '../research/day-program/omitted-analysis.mjs';
+import {
+  scenarioSizes,
+  warmupForPair,
+} from '../research/day-program/omitted-config.mjs';
+
+test('residual data contexts cross caller seats and preserve actual earlier-round scoring', () => {
+  assert.deepEqual(
+    scenarioSizes({
+      scenarioPairs: { natural: 8192, small: 1024, large: 1024 },
+    }),
+    { natural: 8192, small: 1024, large: 1024 },
+  );
+  assert.throws(() => scenarioSizes({ pairs: 1 }));
+  for (let context = 0; context < 8; context++)
+    for (let seat = 0; seat < 6; seat++)
+      assert.equal(
+        warmupForPair({ variedContext: true }, context * 6 + seat),
+        context,
+      );
+  for (const declaration of [null, 'small', 'large']) {
+    const args = {
+      namespace: 'unit-residual-context',
+      pair: 43,
+      policy: botAction,
+      predict: () => 0,
+      declaration,
+      warmupRounds: 7,
+      audit: true,
+    };
+    const fast = probeOmittedPair(args),
+      direct = probeOmittedPair({ ...args, fastHistory: false });
+    // Audit state history is deliberately pruned by the fast path, while all
+    // public feature rows, actions and team outcomes must match exactly.
+    const strip = (value) =>
+      JSON.parse(
+        JSON.stringify(value, (key, item) =>
+          key === 'state' ? undefined : item,
+        ),
+      );
+    assert.deepEqual(strip(fast), strip(direct));
+    assert.ok(
+      fast.prefixMoves > 0 && fast.samples.some((s) => s.state.round > 1),
+    );
+    assert.ok(fast.original.results.every((r) => r.rounds > 1));
+    assert.ok(
+      fast.samples.some((s) => s.state.scores.some((score) => score !== 0)),
+    );
+  }
+});
 
 test('opportunity statistics cluster whole pairs without treating missing strata as zero events', () => {
   const sample = (changes) => ({

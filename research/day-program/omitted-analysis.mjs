@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { neuralPolicy, predictor } from './neural-policy.js';
 import { probeOmittedPair } from './omitted-probe.mjs';
+import { scenarioSizes, warmupForPair, auditPair } from './omitted-config.mjs';
 
 const hash = (raw) => createHash('sha256').update(raw).digest('hex');
 const read = (path) => JSON.parse(readFileSync(path));
@@ -93,7 +94,11 @@ export function analyzeOmitted(root) {
     manifest = JSON.parse(raw),
     config = manifest.config;
   assert.equal(manifest.status, 'complete');
-  assert.equal(manifest.completedPairs, config.pairs * 3);
+  const sizes = scenarioSizes(config);
+  assert.equal(
+    manifest.completedPairs,
+    Object.values(sizes).reduce((a, b) => a + b, 0),
+  );
   for (const [name, expected] of Object.entries(manifest.sources))
     assert.equal(hash(readFileSync(resolve(config.runtime, name))), expected);
   assert.equal(hash(readFileSync(config.model)), config.modelSHA256);
@@ -106,7 +111,9 @@ export function analyzeOmitted(root) {
   let totalSamples = 0,
     branchMoves = 0,
     originalMoves = 0,
+    prefixMoves = 0,
     replays = 0;
+  const deals = new Set();
   for (const scenario of ['natural', 'small', 'large']) {
     const shards = manifest.shards
         .filter((s) => s.scenario === scenario)
@@ -125,10 +132,14 @@ export function analyzeOmitted(root) {
     }
     assert.deepEqual(
       pairs.map((p) => p.pair),
-      Array.from({ length: config.pairs }, (_, i) => i),
+      Array.from({ length: sizes[scenario] }, (_, i) => i),
     );
     for (const pair of pairs) {
       assert.equal(pair.declaration, scenario === 'natural' ? null : scenario);
+      assert.equal(pair.warmupRounds, warmupForPair(config, pair.pair));
+      assert.match(pair.dealSHA256, /^[a-f0-9]{64}$/);
+      assert.ok(!deals.has(pair.dealSHA256));
+      deals.add(pair.dealSHA256);
       assert.equal(pair.original.results.length, 2);
       const keys = new Set();
       let moves = 0;
@@ -141,7 +152,8 @@ export function analyzeOmitted(root) {
         assert.equal(sample.branches[0].label, 'reference');
         assert.equal(
           sample.branches[0].margin,
-          pair.original.results[sample.candidateTeam].margin,
+          pair.original.results[sample.candidateTeam].roundMargin ??
+            pair.original.results[sample.candidateTeam].margin,
         );
         for (const branch of sample.branches) {
           assert.ok(Number.isFinite(branch.margin));
@@ -151,7 +163,7 @@ export function analyzeOmitted(root) {
         }
       }
       assert.equal(moves, pair.branchMoves);
-      if (pair.pair < 2) {
+      if (auditPair(config, pair.pair)) {
         // JSON normalization reflects the exact persisted representation.
         assert.deepEqual(
           JSON.parse(
@@ -163,6 +175,7 @@ export function analyzeOmitted(root) {
                 policy,
                 predict,
                 audit: true,
+                warmupRounds: warmupForPair(config, pair.pair),
               }),
             ),
           ),
@@ -173,6 +186,7 @@ export function analyzeOmitted(root) {
       totalSamples += pair.samples.length;
       branchMoves += pair.branchMoves;
       originalMoves += pair.original.results.reduce((n, r) => n + r.moves, 0);
+      prefixMoves += pair.prefixMoves;
     }
     const categories = [
       ...new Set(pairs.flatMap((p) => p.samples.map((s) => s.category))),
@@ -188,9 +202,11 @@ export function analyzeOmitted(root) {
   assert.equal(totalSamples, manifest.samples);
   assert.equal(branchMoves, manifest.branchMoves);
   assert.equal(originalMoves, manifest.originalMoves);
+  assert.equal(prefixMoves, manifest.prefixMoves);
   return {
     purpose:
       'DEVELOPMENT opportunity probe; complete-state hindsight is not a deployable policy',
+    passed: true,
     manifestSHA256: hash(raw),
     analysisSHA256: hash(readFileSync(new URL(import.meta.url))),
     modelSHA256: config.modelSHA256,
@@ -200,6 +216,7 @@ export function analyzeOmitted(root) {
     totalSamples,
     branchMoves,
     originalMoves,
+    prefixMoves,
     elapsedSeconds: (manifest.finishedAt - manifest.startedAt) / 1000,
     peakRss: manifest.peakRss,
     limits: [

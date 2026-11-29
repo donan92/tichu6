@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { act, botAction, team } from '../../src/game.js';
+import {
+  act,
+  botAction,
+  team,
+  deck,
+  newGame,
+  startRound,
+} from '../../src/game.js';
+import { declarationDeal } from '../bots/verify-declarations.mjs';
 import { simulatePair } from './simulation.mjs';
 import { simulationAct } from './simulation-act.js';
 import { nextSeat } from './choice-data.mjs';
@@ -35,16 +43,52 @@ export function probeOmittedPair({
   declaration = null,
   fastHistory = true,
   audit = false,
+  warmupRounds = 0,
 }) {
+  assert.ok(
+    Number.isInteger(warmupRounds) && warmupRounds >= 0 && warmupRounds <= 7,
+  );
+  const step = fastHistory ? simulationAct : act;
   const rng = random(namespace, pair),
     counts = new Map(),
     reservoirs = new Map();
-  let decisions = 0;
+  let decisions = 0,
+    prefixMoves = 0;
+  const startStateForTeam = warmupRounds
+    ? (candidateTeam) => {
+        let state = newGame();
+        for (let round = 0; round < warmupRounds; round++) {
+          const previous = structuredClone(state);
+          state = startRound(
+            state,
+            declarationDeal(deck(), namespace, pair, state.round + 1),
+          );
+          let moves = 0;
+          while (!terminal(state)) {
+            assert.ok(++moves <= 2000);
+            const seat = nextSeat(state);
+            state = step(
+              state,
+              seat,
+              team(seat) === candidateTeam
+                ? policy(state, seat)
+                : botAction(state, seat),
+            );
+          }
+          prefixMoves += moves;
+          // Sample the actual last-round context if this match ends early; never
+          // manufacture a post-match state or arbitrary synthetic score totals.
+          if (state.phase === 'matchEnd') return previous;
+        }
+        return state;
+      }
+    : undefined;
   const original = simulatePair({
     namespace,
     pair,
     declaration,
     fastHistory,
+    startStateForTeam,
     actionForCandidate(state, seat, options) {
       const action = policy(state, seat, options),
         boundary = omittedChoices(state, seat, action, options);
@@ -67,7 +111,6 @@ export function probeOmittedPair({
       return action;
     },
   });
-  const step = fastHistory ? simulationAct : act;
   let branchMoves = 0;
   const samples = [...reservoirs.values()]
     .sort((a, b) => a.decision - b.decision)
@@ -135,7 +178,8 @@ export function probeOmittedPair({
       assert.deepEqual(branches[0].action, sample.action);
       assert.equal(
         branches[0].margin,
-        original.results[candidateTeam].margin,
+        original.results[candidateTeam].roundMargin ??
+          original.results[candidateTeam].margin,
         'Reference continuation differs from original round',
       );
       return {
@@ -150,6 +194,15 @@ export function probeOmittedPair({
     });
   return {
     pair,
+    dealSHA256: createHash('sha256')
+      .update(
+        declarationDeal(deck(), namespace, pair, 1)
+          .map((card) => card.id)
+          .join(','),
+      )
+      .digest('hex'),
+    warmupRounds,
+    prefixMoves,
     declaration,
     original,
     decisions,

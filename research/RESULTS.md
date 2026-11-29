@@ -32,6 +32,8 @@
 - [선언 대조 학습의 전체 대국 결과와 회고](day-program/CURRICULUM_RESULTS.md)
 - [현재 신경망이 바꿀 수 없는 행동 범위](day-program/ACTION_SPACE_AUDIT.md)
 - [제외된 행동의 실제 팀 점수 기회를 측정하는 계획](day-program/OMITTED_ACTION_PROBE.md)
+- [제외 행동의 실제 손해와 조건부 개선 기회](day-program/OMITTED_PROBE_RESULTS.md)
+- [좋은 기본 행동을 유지하는 추가 선택 모델 계획](day-program/RESIDUAL_CHOOSER.md)
 - [실제 로컬 Worker 추론 비용과 결과 일치](day-program/WORKER_PROBE.md)
 - [독립 최종 확인과 배포 기준](day-program/FINAL_CONFIRMATION.md)
 - [현재 실행 상태와 재개 지점](../docs/STATUS.md)

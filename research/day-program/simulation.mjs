@@ -22,6 +22,7 @@ export function simulatePair({
   actionForOpponent,
   fastHistory = false,
   declaration = null,
+  startStateForTeam,
 }) {
   assert.ok(typeof namespace === 'string' && namespace.length <= 200);
   assert.ok(Number.isSafeInteger(pair) && pair >= 0);
@@ -37,7 +38,9 @@ export function simulatePair({
     results = [];
   const step = fastHistory ? simulationAct : act;
   for (const candidateTeam of [0, 1]) {
-    let state = newGame(),
+    let state = startStateForTeam
+        ? startStateForTeam(candidateTeam)
+        : newGame(),
       moves = 0;
     const trace = createHash('sha256');
     do {
@@ -111,6 +114,12 @@ export function simulatePair({
       rounds: state.round,
       moves,
       traceSHA256: trace.digest('hex'),
+      ...(startStateForTeam
+        ? {
+            roundMargin:
+              state.delta[candidateTeam] - state.delta[1 - candidateTeam],
+          }
+        : {}),
       ...(declaration
         ? {
             declaration: {

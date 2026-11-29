@@ -18,6 +18,7 @@ import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { neuralPolicy, predictor } from './neural-policy.js';
 import { probeOmittedPair } from './omitted-probe.mjs';
+import { scenarioSizes, warmupForPair, auditPair } from './omitted-config.mjs';
 
 const read = (path) => JSON.parse(readFileSync(path));
 const hash = (raw) => createHash('sha256').update(raw).digest('hex');
@@ -39,7 +40,8 @@ if (!isMainThread) {
         declaration: task.scenario === 'natural' ? null : task.scenario,
         policy,
         predict,
-        audit: task.start + index < 2,
+        audit: auditPair(workerData, task.start + index),
+        warmupRounds: warmupForPair(workerData, task.start + index),
       }),
     );
     parentPort.postMessage({
@@ -61,9 +63,7 @@ if (!isMainThread) {
       config.actors >= 1 &&
       config.actors <= 16,
   );
-  assert.ok(
-    Number.isInteger(config.pairs) && config.pairs >= 2 && config.pairs <= 4096,
-  );
+  const sizes = scenarioSizes(config);
   assert.ok(config.namespace?.length && config.namespace.length <= 150);
   assert.ok(
     config.deadline > Date.now() / 1000 && config.deadline <= 1796010415,
@@ -106,16 +106,17 @@ if (!isMainThread) {
     samples: 0,
     branchMoves: 0,
     originalMoves: 0,
+    prefixMoves: 0,
     actorMs: 0,
     peakRss: 0,
   };
   atomic(resolve(out, 'manifest.json'), state);
   const tasks = ['natural', 'small', 'large'].flatMap((scenario) =>
-      Array.from({ length: Math.ceil(config.pairs / 4) }, (_, i) => ({
+      Array.from({ length: Math.ceil(sizes[scenario] / 4) }, (_, i) => ({
         id: `${scenario}-${String(i * 4).padStart(4, '0')}`,
         scenario,
         start: i * 4,
-        count: Math.min(4, config.pairs - i * 4),
+        count: Math.min(4, sizes[scenario] - i * 4),
       })),
     ),
     parameters = read(config.reference).parameters,
@@ -128,6 +129,7 @@ if (!isMainThread) {
       workers.push(
         new Worker(new URL(import.meta.url), {
           workerData: {
+            variedContext: config.variedContext,
             model: config.model,
             parameters,
             namespace: config.namespace,
@@ -190,6 +192,10 @@ if (!isMainThread) {
                 sum + p.original.results.reduce((n, r) => n + r.moves, 0),
               0,
             );
+            state.prefixMoves += result.pairs.reduce(
+              (sum, p) => sum + p.prefixMoves,
+              0,
+            );
             state.actorMs += result.elapsedMs;
             state.peakRss = Math.max(state.peakRss, result.rss);
             atomic(resolve(out, 'manifest.json'), state);
@@ -203,7 +209,10 @@ if (!isMainThread) {
         );
       }),
     ]);
-    assert.equal(state.completedPairs, config.pairs * 3);
+    assert.equal(
+      state.completedPairs,
+      Object.values(sizes).reduce((a, b) => a + b, 0),
+    );
     assert.equal(state.shards.length, tasks.length);
     state.status = 'complete';
     state.finishedAt = Date.now();

@@ -7,7 +7,28 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 19:44 KST):** curriculum **77375 exited 0**;
+- **Latest continuation (Nov 29, about 19:56 KST):** omitted-action probe
+  **68575 exited 0**, 768 pairs / 5,638 sampled decisions, six replay audits,
+  44.05 seconds / 1.64 GiB peak RSS. `OMITTED_PROBE_RESULTS.md` records all strata:
+  blanket teammate/bomb/finishing overrides generally harm team score, while
+  hindsight opportunities do not establish public-information learnability.
+  Prepared `RESIDUAL_CHOOSER.md`: fresh 80/10/10 natural/Small/Large pair mixture,
+  real earlier-round score contexts, parent retained, conservative 20/40 thresholds.
+  A new sealed loader reuses the tested MPS fitter; diagnostic data reuse is refused.
+  Context tests caught startRound mutating a saved predecessor; cloning fixed it
+  before any real new data generation. Direct/fast context parity now passes.
+  Varied-context real-model smoke: 24 paired rounds, 172 choices, 12 full pair
+  replays and Python own-hand/masking checks passed. **324 unit + 113 UI / 251
+  Python (5 optional skips)**, check/typecheck, format, build and Ruff passed.
+  **Residual data session 68337**, generator PID **64171**, 16 actors,
+  `runtime-residual-data/` (59 hashed files), `residual-data/train/manifest.json`,
+  root `residual-data.log`. Sequential TRAIN generation/audit then validation/audit;
+  10,240 + 1,280 mirrored pairs, six-hour bounded data window. Do not duplicate.
+  **Next implement/test the residual policy and fixed 17-policy development
+  catalog/orchestration before real fitting**, and run actual-MPS smoke/JS parity.
+  Data runs from immutable sources. No new bot deployed; final confirmation and
+  end-of-day release remain due. Four-hour review retained the natural reference.
+- **Previous continuation (Nov 29, about 19:44 KST):** curriculum **77375 exited 0**;
   all 135 comparisons and completeness/hash checks passed. See
   `CURRICULUM_RESULTS.md` and all-candidate JSON: 27,648 full matches + 13,824
   forced-call rounds. Matched replay did not establish an upgrade over retained

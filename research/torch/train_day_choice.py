@@ -45,7 +45,7 @@ def audit_observation(sample):
         np.testing.assert_array_equal(row[:56], faces(own))
         np.testing.assert_array_equal(
             row[122:178],
-            faces([card for card in own if card["id"] not in action["ids"]]),
+            faces([card for card in own if card["id"] not in action.get("ids", [])]),
         )
         np.testing.assert_allclose(
             row[257:263], [len(state["hands"][i]) / 18 for i in seats]
@@ -242,6 +242,7 @@ def run(
     seeds=SEEDS,
     epochs=64,
     snapshots=SNAPSHOTS,
+    loader=None,
 ):
     if (
         not seeds
@@ -259,7 +260,8 @@ def run(
     benches = [benchmark("cpu"), benchmark("mps")]
     atomic(out / "benchmark.json", benches)
     device = max(benches, key=lambda item: item["groupsPerSecond"])["device"]
-    train, validation = load_data(train_root), load_data(validation_root)
+    read_data = loader or load_data
+    train, validation = read_data(train_root), read_data(validation_root)
     if train["manifest"]["modelSHA256"] != validation["manifest"]["modelSHA256"]:
         raise ValueError("Data reference policies differ")
     if (
@@ -319,6 +321,8 @@ def run(
                 permutation = rng.permutation(len(train["x"]))
                 total_loss = 0
                 for start in range(0, len(permutation), 1024):
+                    if time.time() >= min(deadline, TRAINING_END):
+                        raise TimeoutError("Training deadline reached")
                     indices = torch.as_tensor(
                         permutation[start : start + 1024],
                         device=device if cached else "cpu",
