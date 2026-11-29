@@ -2,6 +2,18 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **16-hour review and bounded wider-teacher study (Nov 30, 07:51 KST):**
+  preferred student5 remains independently replicated80.11% team/61.87% mixed;
+  no final deals or deployment. Saved complete calibration and exact inference
+  evidence as1985502 on main. Registered WIDE_DISTILLATION.md before new fits:
+  widened teachers, matched outcome-only/distilled small students, fixed fresh
+  screen/replication and unchanged final reserve. Engineering61685 actually
+  exited0; five portable artifacts/640 vectors passed, function-preservation,
+  symmetry-breaking gradients, detached targets and whole-pair/gate tests passed.
+  MPS used168 MB on intentionally small engineering input, peak RSS785 MB,
+  memory free87%, swap0. Full fit uses sealed expanded data and useful12 GiB cache.
+  Full execution has not started; preserve verified student5 as fallback.
+
 - **Calibration and exact optimized replay complete (Nov 30, 07:41 KST):**
   original calibration **19227 actually exited0**, all30 screen and15 replication
   cells; receipt sealed afterwards. New threshold5 student is promoted to the
