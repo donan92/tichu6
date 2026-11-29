@@ -8,18 +8,27 @@ import { neuralChooser, neuralPolicy } from './neural-policy.js';
 import { denseChoiceFixtures } from './dense-choice-fixtures.mjs';
 import { packNetwork } from '../../scripts/pack-bot-network.mjs';
 import codec from '@msgpack/msgpack/package.json' with { type: 'json' };
+import { botPolicy, botPolicySpecification } from '../../src/bot-policy.ts';
 
 const flags = process.argv.slice(4);
 assert.ok(
-  flags.every((flag) => ['--dense', '--packed'].includes(flag)) &&
-    new Set(flags).size === flags.length,
+  flags.every((flag) =>
+    ['--dense', '--packed', '--application'].includes(flag),
+  ) && new Set(flags).size === flags.length,
 );
 const dense = flags.includes('--dense'),
-  packed = flags.includes('--packed');
+  packed = flags.includes('--packed'),
+  applicationPolicy = flags.includes('--application');
+assert.ok(
+  !applicationPolicy || packed,
+  'Application preflight requires packed model',
+);
 const sourceFiles = [
   'package.json',
   'package-lock.json',
   'src/bot-network.ts',
+  'src/create-neural-bot.ts',
+  'src/bot-model-network.json',
   'scripts/pack-bot-network.mjs',
   'src/game.js',
   'src/messages.js',
@@ -53,6 +62,12 @@ assert.equal(spec.kind, 'neural');
 assert.ok(isAbsolute(spec.path));
 const modelBytes = readFileSync(spec.path),
   model = JSON.parse(modelBytes);
+if (applicationPolicy) {
+  assert.deepEqual(botPolicySpecification.packed, packNetwork(model).artifact);
+  assert.deepEqual(botPolicySpecification.parameters, spec.parameters);
+  assert.equal(botPolicySpecification.threshold, spec.threshold);
+  assert.deepEqual(botPolicySpecification.declarations, spec.declarations);
+}
 neuralPolicy(model, spec.parameters, spec.threshold, spec.declarations);
 const chooserFactory = neuralChooser(model, spec.parameters, spec.threshold);
 mkdirSync(out, { recursive: false });
@@ -106,7 +121,10 @@ fixtures.push({
   category: 'lobby',
 });
 const specification = {
-  id: `neural-${hash(modelBytes).slice(0, 16)}-t${spec.threshold}${spec.declarations === undefined ? '' : `-c${hash(JSON.stringify(spec.declarations)).slice(0, 12)}`}`,
+  id: applicationPolicy
+    ? botPolicy.version
+    : `neural-${hash(modelBytes).slice(0, 16)}-t${spec.threshold}${spec.declarations === undefined ? '' : `-c${hash(JSON.stringify(spec.declarations)).slice(0, 12)}`}`,
+  ...(applicationPolicy ? { applicationPolicy: true } : {}),
   model,
   parameters: spec.parameters,
   threshold: spec.threshold,
@@ -128,6 +146,7 @@ write('manifest.json', {
   namespace,
   denseFixtures: dense ? 42 : 0,
   packed,
+  applicationPolicy,
   dependencies: { [codec.name]: codec.version },
   ...(packed
     ? {

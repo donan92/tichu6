@@ -1,0 +1,19 @@
+{
+  "format": "tichu6-network-msgpack-v1",
+  "codec": {
+    "name": "@msgpack/msgpack",
+    "version": "3.1.3"
+  },
+  "precision": "float32-exact",
+  "numericValues": 144931,
+  "inferenceSHA256": "769cc2b1a91c1e839500a2142032848d9565f35c9885ca60e4a45c734bf0eb2a",
+  "artifactSHA256": "c55f895d788e44ad775aa75c30bfe275601982c84479b159408687389839cf92",
+  "exactRoundTrip": true,
+  "plainBytes": 3054845,
+  "plainGzipBytes": 1326197,
+  "artifactBytes": 968232,
+  "artifactGzipBytes": 638966,
+  "messagePackBytes": 726136,
+  "productionActivated": false,
+  "sourceSHA256": "4027ff645df1fc5dab3ec530c8853697433560e4bf8ec445c7b9ae5fc496ff8c"
+}

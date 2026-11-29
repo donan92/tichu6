@@ -4,6 +4,7 @@ import { GameExecutor } from '../../server/game/executor.ts';
 import { botAction, BOT_POLICY_VERSION } from '../../src/game.js';
 import { neuralPolicy } from './neural-policy.js';
 import { decodePackedNetwork } from '../../src/bot-network.ts';
+import { botPolicy } from '../../src/bot-policy.ts';
 
 function instrument(policy) {
   return class extends RoomEngine {
@@ -58,17 +59,21 @@ export function createRoomEngineProbe(fixtures, specification) {
     Object.hasOwn(specification, 'packed')
   )
     throw new TypeError('Exactly one probe network representation is required');
-  const candidate = Object.freeze({
-    version: specification.id,
-    action: neuralPolicy(
-      Object.hasOwn(specification, 'packed')
-        ? decodePackedNetwork(specification.packed)
-        : specification.model,
-      specification.parameters,
-      specification.threshold,
-      specification.declarations,
-    ),
-  });
+  if (specification.applicationPolicy && specification.id !== botPolicy.version)
+    throw new TypeError('Application probe policy version differs');
+  const candidate = specification.applicationPolicy
+    ? botPolicy
+    : Object.freeze({
+        version: specification.id,
+        action: neuralPolicy(
+          Object.hasOwn(specification, 'packed')
+            ? decodePackedNetwork(specification.packed)
+            : specification.model,
+          specification.parameters,
+          specification.threshold,
+          specification.declarations,
+        ),
+      });
   const incumbent = Object.freeze({
     version: BOT_POLICY_VERSION,
     action: botAction,

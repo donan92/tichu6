@@ -1,0 +1,967 @@
+{
+  "sourceSHA256": "4027ff645df1fc5dab3ec530c8853697433560e4bf8ec445c7b9ae5fc496ff8c",
+  "parameters": [
+    1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+    279.46010403560786, 93.13313379322823, 131.40548736767374,
+    -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+  ],
+  "threshold": 10,
+  "rows": [
+    {
+      "id": "dense-paired-run-0",
+      "actions": [
+        {
+          "type": "play",
+          "ids": [
+            "0-0-2",
+            "0-1-2",
+            "0-0-3",
+            "0-1-3",
+            "0-0-4",
+            "0-1-4",
+            "0-0-5",
+            "0-1-5",
+            "0-0-6",
+            "0-1-6",
+            "0-0-7",
+            "0-1-7",
+            "0-0-8",
+            "0-1-8",
+            "0-0-9",
+            "0-1-9"
+          ],
+          "target": 2,
+          "wish": 2
+        },
+        {
+          "type": "play",
+          "ids": [
+            "0-0-2",
+            "0-1-2",
+            "0-0-3",
+            "0-1-3",
+            "0-0-4",
+            "0-1-4",
+            "0-0-5",
+            "0-1-5",
+            "0-0-6",
+            "0-1-6",
+            "0-0-7",
+            "0-1-7",
+            "0-0-8",
+            "0-1-8",
+            "0-0-9",
+            "0-1-9"
+          ],
+          "target": 2,
+          "wish": 2
+        }
+      ]
+    },
+    {
+      "id": "dense-paired-run-1",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 3,
+          "wish": 2
+        },
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 3,
+          "wish": 2
+        }
+      ]
+    },
+    {
+      "id": "dense-paired-run-2",
+      "actions": [
+        {
+          "type": "play",
+          "ids": [
+            "0-0-2",
+            "0-1-2",
+            "0-0-3",
+            "0-1-3",
+            "0-0-4",
+            "0-1-4",
+            "0-0-5",
+            "0-1-5",
+            "0-0-6",
+            "0-1-6",
+            "0-0-7",
+            "0-1-7",
+            "0-0-8",
+            "0-1-8",
+            "0-0-9",
+            "0-1-9"
+          ],
+          "target": 4,
+          "wish": 2
+        },
+        {
+          "type": "play",
+          "ids": [
+            "0-0-2",
+            "0-1-2",
+            "0-0-3",
+            "0-1-3",
+            "0-0-4",
+            "0-1-4",
+            "0-0-5",
+            "0-1-5",
+            "0-0-6",
+            "0-1-6",
+            "0-0-7",
+            "0-1-7",
+            "0-0-8",
+            "0-1-8",
+            "0-0-9",
+            "0-1-9"
+          ],
+          "target": 4,
+          "wish": 2
+        }
+      ]
+    },
+    {
+      "id": "dense-paired-run-3",
+      "actions": [
+        {
+          "type": "play",
+          "ids": [
+            "0-0-2",
+            "0-1-2",
+            "0-0-3",
+            "0-1-3",
+            "0-0-4",
+            "0-1-4",
+            "0-0-5",
+            "0-1-5",
+            "0-0-6",
+            "0-1-6",
+            "0-0-7",
+            "0-1-7",
+            "0-0-8",
+            "0-1-8",
+            "0-0-9",
+            "0-1-9"
+          ],
+          "target": 5,
+          "wish": 2
+        },
+        {
+          "type": "play",
+          "ids": [
+            "0-0-2",
+            "0-1-2",
+            "0-0-3",
+            "0-1-3",
+            "0-0-4",
+            "0-1-4",
+            "0-0-5",
+            "0-1-5",
+            "0-0-6",
+            "0-1-6",
+            "0-0-7",
+            "0-1-7",
+            "0-0-8",
+            "0-1-8",
+            "0-0-9",
+            "0-1-9"
+          ],
+          "target": 5,
+          "wish": 2
+        }
+      ]
+    },
+    {
+      "id": "dense-paired-run-4",
+      "actions": [
+        {
+          "type": "play",
+          "ids": [
+            "0-0-2",
+            "0-1-2",
+            "0-0-3",
+            "0-1-3",
+            "0-0-4",
+            "0-1-4",
+            "0-0-5",
+            "0-1-5",
+            "0-0-6",
+            "0-1-6",
+            "0-0-7",
+            "0-1-7",
+            "0-0-8",
+            "0-1-8",
+            "0-0-9",
+            "0-1-9"
+          ],
+          "target": 0,
+          "wish": 2
+        },
+        {
+          "type": "play",
+          "ids": [
+            "0-0-2",
+            "0-1-2",
+            "0-0-3",
+            "0-1-3",
+            "0-0-4",
+            "0-1-4",
+            "0-0-5",
+            "0-1-5",
+            "0-0-6",
+            "0-1-6",
+            "0-0-7",
+            "0-1-7",
+            "0-0-8",
+            "0-1-8",
+            "0-0-9",
+            "0-1-9"
+          ],
+          "target": 0,
+          "wish": 2
+        }
+      ]
+    },
+    {
+      "id": "dense-paired-run-5",
+      "actions": [
+        {
+          "type": "play",
+          "ids": [
+            "0-0-2",
+            "0-1-2",
+            "0-0-3",
+            "0-1-3",
+            "0-0-4",
+            "0-1-4",
+            "0-0-5",
+            "0-1-5",
+            "0-0-6",
+            "0-1-6",
+            "0-0-7",
+            "0-1-7",
+            "0-0-8",
+            "0-1-8",
+            "0-0-9",
+            "0-1-9"
+          ],
+          "target": 1,
+          "wish": 2
+        },
+        {
+          "type": "play",
+          "ids": [
+            "0-0-2",
+            "0-1-2",
+            "0-0-3",
+            "0-1-3",
+            "0-0-4",
+            "0-1-4",
+            "0-0-5",
+            "0-1-5",
+            "0-0-6",
+            "0-1-6",
+            "0-0-7",
+            "0-1-7",
+            "0-0-8",
+            "0-1-8",
+            "0-0-9",
+            "0-1-9"
+          ],
+          "target": 1,
+          "wish": 2
+        }
+      ]
+    },
+    {
+      "id": "dense-triple-run-0",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 2,
+          "wish": 2
+        },
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 2,
+          "wish": 2
+        }
+      ]
+    },
+    {
+      "id": "dense-triple-run-1",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 3,
+          "wish": 2
+        },
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 3,
+          "wish": 2
+        }
+      ]
+    },
+    {
+      "id": "dense-triple-run-2",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 4,
+          "wish": 2
+        },
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 4,
+          "wish": 2
+        }
+      ]
+    },
+    {
+      "id": "dense-triple-run-3",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 5,
+          "wish": 2
+        },
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 5,
+          "wish": 2
+        }
+      ]
+    },
+    {
+      "id": "dense-triple-run-4",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 0,
+          "wish": 2
+        },
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 0,
+          "wish": 2
+        }
+      ]
+    },
+    {
+      "id": "dense-triple-run-5",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 1,
+          "wish": 2
+        },
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 1,
+          "wish": 2
+        }
+      ]
+    },
+    {
+      "id": "dense-four-bombs-0",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 2,
+          "wish": 2
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-four-bombs-1",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 3,
+          "wish": 2
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-four-bombs-2",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 4,
+          "wish": 2
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-four-bombs-3",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 5,
+          "wish": 2
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-four-bombs-4",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 0,
+          "wish": 2
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-four-bombs-5",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["mahjong"],
+          "target": 1,
+          "wish": 2
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-double-eight-0",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["0-0-2", "1-0-2", "0-1-2", "1-1-2"],
+          "target": 2,
+          "wish": 3
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-double-eight-1",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["0-0-2", "1-0-2", "0-1-2", "1-1-2"],
+          "target": 3,
+          "wish": 3
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-double-eight-2",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["0-0-2", "1-0-2", "0-1-2", "1-1-2"],
+          "target": 4,
+          "wish": 3
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-double-eight-3",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["0-0-2", "1-0-2", "0-1-2", "1-1-2"],
+          "target": 5,
+          "wish": 3
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-double-eight-4",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["0-0-2", "1-0-2", "0-1-2", "1-1-2"],
+          "target": 0,
+          "wish": 3
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-double-eight-5",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["0-0-2", "1-0-2", "0-1-2", "1-1-2"],
+          "target": 1,
+          "wish": 3
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-same-suit-run-0",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["0-0-2", "1-0-2", "0-0-3", "1-0-3"],
+          "target": 2,
+          "wish": 3
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-same-suit-run-1",
+      "actions": [
+        {
+          "type": "play",
+          "ids": [
+            "0-0-2",
+            "1-0-2",
+            "0-0-3",
+            "1-0-3",
+            "0-0-4",
+            "1-0-4",
+            "0-0-5",
+            "phoenix"
+          ],
+          "target": 3,
+          "wish": 3
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-same-suit-run-2",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["0-0-2", "1-0-2", "0-0-3", "1-0-3"],
+          "target": 4,
+          "wish": 3
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-same-suit-run-3",
+      "actions": [
+        {
+          "type": "play",
+          "ids": [
+            "0-0-2",
+            "1-0-2",
+            "0-0-3",
+            "1-0-3",
+            "0-0-4",
+            "1-0-4",
+            "0-0-5",
+            "phoenix"
+          ],
+          "target": 5,
+          "wish": 3
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-same-suit-run-4",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["0-0-2", "1-0-2", "0-0-3", "1-0-3"],
+          "target": 0,
+          "wish": 3
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-same-suit-run-5",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["0-0-2", "1-0-2", "0-0-3", "1-0-3"],
+          "target": 1,
+          "wish": 3
+        },
+        {
+          "type": "tichu"
+        }
+      ]
+    },
+    {
+      "id": "dense-rainbow-run-0",
+      "actions": [
+        {
+          "type": "play",
+          "ids": [
+            "0-2-2",
+            "0-3-2",
+            "0-0-3",
+            "0-3-3",
+            "0-0-4",
+            "0-1-4",
+            "0-1-5",
+            "phoenix"
+          ],
+          "target": 2,
+          "wish": 3
+        },
+        {
+          "type": "play",
+          "ids": [
+            "0-2-2",
+            "0-3-2",
+            "0-0-3",
+            "0-3-3",
+            "0-0-4",
+            "0-1-4",
+            "0-1-5",
+            "phoenix"
+          ],
+          "target": 2,
+          "wish": 3
+        }
+      ]
+    },
+    {
+      "id": "dense-rainbow-run-1",
+      "actions": [
+        {
+          "type": "play",
+          "ids": [
+            "0-2-2",
+            "0-3-2",
+            "0-0-3",
+            "0-3-3",
+            "0-0-4",
+            "0-1-4",
+            "0-1-5",
+            "phoenix"
+          ],
+          "target": 3,
+          "wish": 3
+        },
+        {
+          "type": "play",
+          "ids": [
+            "0-2-2",
+            "0-3-2",
+            "0-0-3",
+            "0-3-3",
+            "0-0-4",
+            "0-1-4",
+            "0-1-5",
+            "phoenix"
+          ],
+          "target": 3,
+          "wish": 3
+        }
+      ]
+    },
+    {
+      "id": "dense-rainbow-run-2",
+      "actions": [
+        {
+          "type": "play",
+          "ids": [
+            "0-2-2",
+            "0-3-2",
+            "0-0-3",
+            "0-3-3",
+            "0-0-4",
+            "0-1-4",
+            "0-1-5",
+            "phoenix"
+          ],
+          "target": 4,
+          "wish": 3
+        },
+        {
+          "type": "play",
+          "ids": [
+            "0-2-2",
+            "0-3-2",
+            "0-0-3",
+            "0-3-3",
+            "0-0-4",
+            "0-1-4",
+            "0-1-5",
+            "phoenix"
+          ],
+          "target": 4,
+          "wish": 3
+        }
+      ]
+    },
+    {
+      "id": "dense-rainbow-run-3",
+      "actions": [
+        {
+          "type": "play",
+          "ids": [
+            "0-2-2",
+            "0-3-2",
+            "0-0-3",
+            "0-3-3",
+            "0-0-4",
+            "0-1-4",
+            "0-1-5",
+            "phoenix"
+          ],
+          "target": 5,
+          "wish": 3
+        },
+        {
+          "type": "play",
+          "ids": [
+            "0-2-2",
+            "0-3-2",
+            "0-0-3",
+            "0-3-3",
+            "0-0-4",
+            "0-1-4",
+            "0-1-5",
+            "phoenix"
+          ],
+          "target": 5,
+          "wish": 3
+        }
+      ]
+    },
+    {
+      "id": "dense-rainbow-run-4",
+      "actions": [
+        {
+          "type": "play",
+          "ids": [
+            "0-2-2",
+            "0-3-2",
+            "0-0-3",
+            "0-3-3",
+            "0-0-4",
+            "0-1-4",
+            "0-1-5",
+            "phoenix"
+          ],
+          "target": 0,
+          "wish": 3
+        },
+        {
+          "type": "play",
+          "ids": [
+            "0-2-2",
+            "0-3-2",
+            "0-0-3",
+            "0-3-3",
+            "0-0-4",
+            "0-1-4",
+            "0-1-5",
+            "phoenix"
+          ],
+          "target": 0,
+          "wish": 3
+        }
+      ]
+    },
+    {
+      "id": "dense-rainbow-run-5",
+      "actions": [
+        {
+          "type": "play",
+          "ids": [
+            "0-2-2",
+            "0-3-2",
+            "0-0-3",
+            "0-3-3",
+            "0-0-4",
+            "0-1-4",
+            "0-1-5",
+            "phoenix"
+          ],
+          "target": 1,
+          "wish": 3
+        },
+        {
+          "type": "play",
+          "ids": [
+            "0-2-2",
+            "0-3-2",
+            "0-0-3",
+            "0-3-3",
+            "0-0-4",
+            "0-1-4",
+            "0-1-5",
+            "phoenix"
+          ],
+          "target": 1,
+          "wish": 3
+        }
+      ]
+    },
+    {
+      "id": "dense-mixed-specials-0",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["dog"],
+          "target": 2,
+          "wish": 8
+        },
+        {
+          "type": "play",
+          "ids": ["dog"],
+          "target": 2,
+          "wish": 8
+        }
+      ]
+    },
+    {
+      "id": "dense-mixed-specials-1",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["0-0-8", "0-1-8", "0-0-9", "0-1-9", "phoenix"],
+          "target": 3,
+          "wish": 8
+        },
+        {
+          "type": "play",
+          "ids": ["0-0-8", "0-1-8", "0-0-9", "0-1-9", "phoenix"],
+          "target": 3,
+          "wish": 8
+        }
+      ]
+    },
+    {
+      "id": "dense-mixed-specials-2",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["dog"],
+          "target": 4,
+          "wish": 8
+        },
+        {
+          "type": "play",
+          "ids": ["dog"],
+          "target": 4,
+          "wish": 8
+        }
+      ]
+    },
+    {
+      "id": "dense-mixed-specials-3",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["dog"],
+          "target": 5,
+          "wish": 8
+        },
+        {
+          "type": "play",
+          "ids": ["dog"],
+          "target": 5,
+          "wish": 8
+        }
+      ]
+    },
+    {
+      "id": "dense-mixed-specials-4",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["dog"],
+          "target": 0,
+          "wish": 8
+        },
+        {
+          "type": "play",
+          "ids": ["dog"],
+          "target": 0,
+          "wish": 8
+        }
+      ]
+    },
+    {
+      "id": "dense-mixed-specials-5",
+      "actions": [
+        {
+          "type": "play",
+          "ids": ["dog"],
+          "target": 1,
+          "wish": 8
+        },
+        {
+          "type": "play",
+          "ids": ["dog"],
+          "target": 1,
+          "wish": 8
+        }
+      ]
+    }
+  ]
+}

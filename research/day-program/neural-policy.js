@@ -7,7 +7,7 @@ import {
   featureBuilder,
 } from './neural-features.js';
 
-/** Portable CPU inference for actual-engine evaluation; never imported by production yet. */
+/** Portable CPU inference shared by evaluation and bundled application policies. */
 export function predictor(model) {
   const sizes = [FEATURE_COUNT, 256, 128, 64, 1];
   if (

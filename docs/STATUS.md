@@ -2,6 +2,29 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Actual application candidate preflight (Nov 30, about 06:40 KST; NOT
+  DEPLOYED):** current checkout now connects retained parent **4027ff…ff8c** via
+  `src/bot-policy.ts`, policy **neural-choice-4027ff645df1fc5d-t10-v1**. This must
+  remain a **[CF-Pages-Skip]** checkpoint until final confirmation/release; live
+  production still uses the incumbent. See `research/day-program/SHIPPING_MODEL.md`.
+  Packed numeric equality, settings and 84 independent golden actions passed,
+  with hidden-hand read guards. Actual app replay **70395 exited 0**, **4,096
+  matches +1,024 stress rounds /5,870,859 exact actions**, 16 actors, 212.59 s.
+  No new strength data. Actual-policy 91-fixture SQLite DO warm **63679** and
+  restored **86298** passed; p95 ordinary6/6 ms, dense24/23 ms, max28/27 ms.
+  Workers actually stopped/restarted with same state and then cleaned up.
+  Real protocol **61088**, flow **5834**, idle **39629** passed. Full tests
+  **14914: 357 unit +113 UI**, check **92613**, format/build **6725** passed;
+  retention test retained zero of 300 states/sockets/engines. Old stability
+  baseline expectation was corrected to the configured app policy; independent
+  raw goldens/traces preserve correctness coverage. Actual built browser practice
+  and refresh recovery verified, including390×844; no physical phone benchmark.
+  Main JS gzip grows115.85→764.38 kB; record this cost honestly. Model currently
+  loads for online clients too. Preview and both owned local Workers stopped;
+  all simulation jobs finished. Final deals unopened, no version bump/deploy.
+  Next: review remaining delivery/performance tradeoffs, freeze final eligible
+  candidates/preflight evidence before **12:46:55 KST**, execute final population
+  only then, complete versioned backend/Pages release by **15:46:55 KST**.
 - **Independent replication complete (Nov 30, 06:24 KST):** actual **26361
   exited 0**, frozen analyzer **41544 exited 0**, all **25 cells /20,480 full
   matches /5,120 stress rounds**. Receipt sealed after actual exit. See

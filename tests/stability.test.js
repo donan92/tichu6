@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RoomEngine } from '../server/game/room-engine.ts';
-import { newGame, startRound, deck, botAction, act } from '../src/game.js';
+import { newGame, startRound, deck, act } from '../src/game.js';
+import { botPolicy } from '../src/bot-policy.ts';
 import {
   appendTrainingDecision,
   createTrainingArchive,
@@ -38,7 +39,7 @@ test('bot queries stay pure and deterministic across all phases and reconstruct 
             ? state.last
             : state.turn;
     const original = structuredClone(state);
-    const expected = botAction(state, seat);
+    const expected = botPolicy.action(state, seat);
     assert.deepEqual(state, original, 'policy query must not mutate state');
     const request = () =>
       new Request('https://internal/transition', {

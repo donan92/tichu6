@@ -112,7 +112,13 @@ Vite 개발·배포 JavaScript 대상은 **ES2026**입니다. 서버는 안정 �
 
 ### Bot strategy
 
-Practice and server bots share the same strategy in `src/game.js`. They exchange
+Practice, server bots and timeout takeover share the versioned application policy
+in `src/bot-policy.ts`. The current checkout prepares a bundled neural chooser
+for legal card alternatives; production activation remains subject to the final
+confirmation and release evidence in `docs/STATUS.md`. See
+`research/day-program/SHIPPING_MODEL.md` for its artifact and limitations.
+`src/game.js` retains the independent incumbent, rule guards and fallback
+heuristics described below. Bots exchange
 low singleton ranks, preserving rank and straight-flush bombs. A partner who has
 already declared Large or Small Tichu receives the best available non-bomb card:
 phoenix, ace, dragon, king, then queen. If both partners have declared, exchange

@@ -1,0 +1,120 @@
+{
+  "warm": {
+    "scope": "Actual local RoomEngine via GameExecutor/SQLite DO; elapsed timings under concurrent training, not production CPU or capacity",
+    "manifestSHA256": "cb5dae91110a67b636a78931c0905f5df824565ffa5b4ceddeb49220e884c5a3",
+    "phase": "warm",
+    "fixtures": 91,
+    "requests": 1086,
+    "inferenceElapsedMs": {
+      "candidate": {
+        "count": 180,
+        "mean": 7.227777777777778,
+        "p95": 24,
+        "max": 28
+      },
+      "incumbent": {
+        "count": 180,
+        "mean": 0.39444444444444443,
+        "p95": 1,
+        "max": 2
+      }
+    },
+    "ordinaryElapsedMs": {
+      "candidate": {
+        "count": 48,
+        "mean": 2.3541666666666665,
+        "p95": 6,
+        "max": 20
+      },
+      "incumbent": {
+        "count": 48,
+        "mean": 0.14583333333333334,
+        "p95": 1,
+        "max": 1
+      }
+    },
+    "denseElapsedMs": {
+      "candidate": {
+        "count": 42,
+        "mean": 14.5,
+        "p95": 24,
+        "max": 24
+      },
+      "incumbent": {
+        "count": 42,
+        "mean": 0.21428571428571427,
+        "p95": 1,
+        "max": 1
+      }
+    },
+    "latencyTargets": {
+      "ordinaryP95Ms": 100,
+      "denseP95Ms": 250,
+      "maxMs": 1000
+    },
+    "latencyPassed": true
+  },
+  "restored": {
+    "scope": "Actual local RoomEngine via GameExecutor/SQLite DO; elapsed timings under concurrent training, not production CPU or capacity",
+    "manifestSHA256": "cb5dae91110a67b636a78931c0905f5df824565ffa5b4ceddeb49220e884c5a3",
+    "phase": "restored",
+    "fixtures": 91,
+    "requests": 1086,
+    "inferenceElapsedMs": {
+      "candidate": {
+        "count": 180,
+        "mean": 7.2444444444444445,
+        "p95": 23,
+        "max": 27
+      },
+      "incumbent": {
+        "count": 180,
+        "mean": 0.4166666666666667,
+        "p95": 1,
+        "max": 2
+      }
+    },
+    "ordinaryElapsedMs": {
+      "candidate": {
+        "count": 48,
+        "mean": 2.4166666666666665,
+        "p95": 6,
+        "max": 23
+      },
+      "incumbent": {
+        "count": 48,
+        "mean": 0.20833333333333334,
+        "p95": 1,
+        "max": 1
+      }
+    },
+    "denseElapsedMs": {
+      "candidate": {
+        "count": 42,
+        "mean": 14.547619047619047,
+        "p95": 23,
+        "max": 27
+      },
+      "incumbent": {
+        "count": 42,
+        "mean": 0.23809523809523808,
+        "p95": 1,
+        "max": 1
+      }
+    },
+    "latencyTargets": {
+      "ordinaryP95Ms": 100,
+      "denseP95Ms": 250,
+      "maxMs": 1000
+    },
+    "latencyPassed": true
+  },
+  "verification": {
+    "warmSession": 63679,
+    "restoredSession": 86298,
+    "exitCodes": [0, 0],
+    "workerExitCodes": [143, 143],
+    "applicationPolicy": true,
+    "releaseAuthorized": false
+  }
+}
