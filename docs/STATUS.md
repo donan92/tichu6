@@ -7,7 +7,29 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 19:56 KST):** omitted-action probe
+- **Latest continuation (Nov 29, about 20:06 KST):** data **68337 verified live**,
+  TRAIN about 7,100/10,240 pairs, immutable 16-actor runtime unchanged. Implemented
+  residual policy: preserve parent, public-input top omitted proposals only,
+  20/40-point advantage thresholds; no random inference or declaration changes.
+  Tests force legal overrides and verify hidden-hand-content invariance. Actual
+  engineering MPS fit passed 128-row parity (7.82e-14 max error); direct/actor
+  paths match on 20 mirrored outcomes across all five scenarios. Not quality proof.
+  Implemented/tested the fixed 17-policy pipeline and shared complete analysis;
+  old curriculum numbers reproduced exactly with the new analyzer. **327 unit +
+  113 UI / 255 Python (5 optional skips)**, check/typecheck, format/build and Ruff
+  passed. Synthetic pipeline covers 9 phases, 85 comparisons and 102 actor requests.
+  **Queued residual session 78297**, PID **68901**, verified **waiting**;
+  `runtime-residual-pipeline/` (62 files), `residual/status.json`, root `.log`.
+  It pins the parent now and will not fit until the actual data session exits 0.
+  **Next:** finish/poll actual **68337**, verify both audits, then atomically create
+  `residual-data/exit-receipt.json` with `exitCode: 0` and
+  `outputs[train|validation][manifest.json|audit.json]` SHA256s. Never create it
+  merely from progress files. The queued job then performs MPS fit, eight parity
+  checks and all 17,408 full matches + 8,704 stress rounds. Do not duplicate either
+  job. After actual **78297** completes, run frozen `curriculum-analysis.mjs`
+  with `<residual-output> <runtime> <new-summary.json> residual`.
+  No production model changed. Final confirmation and end-of-day release remain due.
+- **Previous continuation (Nov 29, about 19:56 KST):** omitted-action probe
   **68575 exited 0**, 768 pairs / 5,638 sampled decisions, six replay audits,
   44.05 seconds / 1.64 GiB peak RSS. `OMITTED_PROBE_RESULTS.md` records all strata:
   blanket teammate/bomb/finishing overrides generally harm team score, while

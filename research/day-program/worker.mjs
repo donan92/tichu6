@@ -2,6 +2,7 @@ import { parentPort } from 'node:worker_threads';
 import { simulatePair } from './simulation.mjs';
 import { readFileSync } from 'node:fs';
 import { neuralPolicy } from './neural-policy.js';
+import { residualPolicy } from './residual-policy.mjs';
 import { createChooser } from './policy.js';
 import { botAction } from '../../src/game.js';
 import { botAction as legacyAction } from '../bots/baseline.js';
@@ -18,6 +19,13 @@ function policy(specification) {
         botAction(state, seat, { ...options, chooseOption: chooser });
     } else if (specification.kind === 'neural') {
       action = neuralPolicy(
+        JSON.parse(readFileSync(specification.path, 'utf8')),
+        specification.parameters,
+        specification.threshold,
+      );
+    } else if (specification.kind === 'residual') {
+      action = residualPolicy(
+        JSON.parse(readFileSync(specification.parentPath, 'utf8')),
         JSON.parse(readFileSync(specification.path, 'utf8')),
         specification.parameters,
         specification.threshold,

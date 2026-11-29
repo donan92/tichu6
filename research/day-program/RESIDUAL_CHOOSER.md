@@ -78,3 +78,27 @@ engineering dataset and its 12 available pair replays, then check the Python loa
 Before real fitting, run an actual-MPS synthetic/engineering fit and JS parity;
 this checks compute only. Normal/forced traces, legal proposals, score contexts,
 sealed-data refusals and grouped masking have tests. No new library is required.
+
+## Implemented execution gate
+
+`day_residual_pipeline.py` pins the parent before waiting. It requires a private
+process-exit receipt binding both data manifests/audits after the actual data
+session exits 0, rather than inferring success from progress files. It then runs
+one fitter, all eight parity checks, and all 85 comparisons / 102 bounded actor
+requests. Failures stop downstream stages. Do not create that receipt early.
+The agent must verify session 68337, then write `residual-data/exit-receipt.json`
+with `exitCode: 0` and `outputs[train|validation][manifest.json|audit.json]` SHA256s.
+
+Synthetic orchestration tests cover the complete catalog, exact pair totals,
+parent identity, receipt changes, failed fitting and exclusive output paths.
+Common development analysis validates either the original curriculum catalog or
+the residual catalog; reanalysis reproduced all previous curriculum results
+exactly apart from the expected analysis-source hash. Residual analysis CLI:
+`curriculum-analysis.mjs <output> <runtime> <new-summary.json> residual`.
+
+A distinct engineering-data actual-MPS fit passed 128-row JavaScript parity
+(maximum absolute error 7.82e-14), and its residual policy reproduced 20 mirrored
+round outcomes/actions across direct and actor execution in all five scenarios.
+This tiny engineering fit has no model-quality significance. Unit tests separately
+force both pass/card overrides, verify engine legality and invariance to hidden
+hand contents, and preserve declaration-disabled behavior.

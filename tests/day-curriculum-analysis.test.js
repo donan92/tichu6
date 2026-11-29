@@ -10,10 +10,13 @@ import {
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-import { analyzeCurriculum } from '../research/day-program/curriculum-analysis.mjs';
+import {
+  analyzeCurriculum,
+  analyzeResidual,
+} from '../research/day-program/curriculum-analysis.mjs';
 
 const sha = (raw) => createHash('sha256').update(raw).digest('hex');
-function fixture() {
+function fixture(kind = 'curriculum') {
   const root = mkdtempSync(resolve(tmpdir(), 'tichu-curriculum-analysis-'));
   const runtime = resolve(root, 'runtime');
   mkdirSync(runtime);
@@ -24,23 +27,45 @@ function fixture() {
     writeFileSync(resolve(root, name), JSON.stringify(value));
   const models = [],
     provenance = [];
-  for (const arm of ['control', 'replay'])
-    for (const seed of [202611297, 202611298])
-      for (const epoch of [1, 2, 4])
-        for (const threshold of [10, 20]) {
+  if (kind === 'residual') {
+    for (const seed of [202611299, 202611300])
+      for (const epoch of [1, 2, 4, 8])
+        for (const threshold of [20, 40]) {
           models.push({
-            kind: 'neural',
-            path: `/private/${arm}-${seed}-${epoch}.json`,
+            kind: 'residual',
+            path: `/private/${seed}-${epoch}.json`,
+            parentPath: '/private/natural.json',
+            parameters: [1, 2],
             threshold,
           });
-          provenance.push({ arm, seed, epoch, threshold });
+          provenance.push({ seed, epoch, threshold });
         }
-  models.push(
-    { kind: 'neural', path: '/private/natural.json' },
-    { kind: 'neural', path: '/private/early.json' },
-    [1, 2, 3],
-  );
-  provenance.push({ scaleIndex: 16 }, { scaleIndex: 22 }, { scaleIndex: 1 });
+    models.push({
+      kind: 'neural',
+      path: '/private/natural.json',
+      parameters: [1, 2],
+      threshold: 10,
+    });
+    provenance.push({ kind: 'retained-natural', scaleIndex: 16 });
+  } else {
+    for (const arm of ['control', 'replay'])
+      for (const seed of [202611297, 202611298])
+        for (const epoch of [1, 2, 4])
+          for (const threshold of [10, 20]) {
+            models.push({
+              kind: 'neural',
+              path: `/private/${arm}-${seed}-${epoch}.json`,
+              threshold,
+            });
+            provenance.push({ arm, seed, epoch, threshold });
+          }
+    models.push(
+      { kind: 'neural', path: '/private/natural.json' },
+      { kind: 'neural', path: '/private/early.json' },
+      [1, 2, 3],
+    );
+    provenance.push({ scaleIndex: 16 }, { scaleIndex: 22 }, { scaleIndex: 1 });
+  }
   const scenarios = {
     team: [256, 'match', 'team', null],
     mixed: [128, 'match', 'mixed', null],
@@ -50,8 +75,9 @@ function fixture() {
   };
   const status = { status: 'complete', completed: [] };
   for (const [name, [count, mode]] of Object.entries(scenarios))
-    for (let index = 0; index < 27; index++) {
-      const replay = index >= 12 && index < 24;
+    for (let index = 0; index < models.length; index++) {
+      const replay =
+        kind === 'residual' ? index < 16 : index >= 12 && index < 24;
       const margins =
         mode === 'match'
           ? replay
@@ -176,6 +202,33 @@ test('incomplete, reordered, inconsistent and modified curriculum evidence is re
     writeFileSync(resolve(f.runtime, 'source.js'), 'source');
     writeFileSync(resolve(f.root, 'input.json'), '{"changed":true}');
     assert.throws(analyze, /Input artifact changed/);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test('residual analysis uses all seventeen policies and parent reference without arm aliases', () => {
+  const f = fixture('residual');
+  try {
+    const report = analyzeResidual(f.root, f.runtime, { resamples: 100 });
+    for (const scenario of Object.values(report.scenarios)) {
+      assert.equal(scenario.candidates.length, 17);
+      for (const candidate of scenario.candidates) {
+        assert.equal(candidate.comparisons.length, 1);
+        assert.equal(candidate.comparisons[0].referenceIndex, 16);
+        assert.equal(candidate.comparisons[0].matchedOtherArm, false);
+      }
+    }
+    assert.equal(
+      report.scenarios.team.candidates[0].comparisons[0].meanMarginChange,
+      7.5,
+    );
+    assert.ok(!JSON.stringify(report).includes('/private/'));
+    const file = resolve(f.root, 'manifest.json'),
+      data = JSON.parse(readFileSync(file));
+    data.models[0].parentPath = '/private/different.json';
+    writeFileSync(file, JSON.stringify(data));
+    assert.throws(() => analyzeResidual(f.root, f.runtime, { resamples: 100 }));
   } finally {
     rmSync(f.root, { recursive: true, force: true });
   }

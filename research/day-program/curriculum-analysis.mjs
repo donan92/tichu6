@@ -15,18 +15,26 @@ const scenarios = {
   large: [128, 'round', 'team', 'large'],
 };
 
-export function analyzeCurriculum(root, runtime, bootstrap = {}) {
+export function analyzeDevelopment(
+  root,
+  runtime,
+  bootstrap = {},
+  kind = 'curriculum',
+) {
+  assert.ok(['curriculum', 'residual'].includes(kind));
+  const residual = kind === 'residual',
+    count = residual ? 17 : 27;
   const manifestBytes = readFileSync(resolve(root, 'manifest.json'));
   const manifest = JSON.parse(manifestBytes);
   const status = read(resolve(root, 'status.json'));
   assert.equal(status.status, 'complete', 'Incomplete comparison');
   assert.deepEqual(manifest.scenarios, scenarios);
-  assert.equal(manifest.models.length, 27);
-  assert.equal(manifest.provenance.length, 27);
-  assert.equal(status.completed.length, 135);
+  assert.equal(manifest.models.length, count);
+  assert.equal(manifest.provenance.length, count);
+  assert.equal(status.completed.length, count * 5);
   assert.equal(
     new Set(status.completed.map((x) => `${x.scenario}:${x.model}`)).size,
-    135,
+    count * 5,
   );
   for (const [name, expected] of Object.entries(manifest.sources))
     assert.equal(
@@ -37,22 +45,46 @@ export function analyzeCurriculum(root, runtime, bootstrap = {}) {
   for (const [path, expected] of Object.entries(manifest.artifacts))
     assert.equal(hash(readFileSync(path)), expected, 'Input artifact changed');
   let index = 0;
-  for (const arm of ['control', 'replay'])
-    for (const seed of [202611297, 202611298])
-      for (const epoch of [1, 2, 4])
-        for (const threshold of [10, 20]) {
-          const p = manifest.provenance[index];
+  if (residual) {
+    for (const seed of [202611299, 202611300])
+      for (const epoch of [1, 2, 4, 8])
+        for (const threshold of [20, 40]) {
+          const p = manifest.provenance[index],
+            model = manifest.models[index];
           assert.deepEqual(
-            [p.arm, p.seed, p.epoch, p.threshold],
-            [arm, seed, epoch, threshold],
+            [p.seed, p.epoch, p.threshold],
+            [seed, epoch, threshold],
           );
-          assert.equal(manifest.models[index].threshold, threshold);
+          assert.equal(model.kind, 'residual');
+          assert.equal(model.threshold, threshold);
+          assert.equal(model.parentPath, manifest.models[16].path);
+          assert.deepEqual(model.parameters, manifest.models[16].parameters);
           index++;
         }
-  assert.deepEqual(
-    manifest.provenance.slice(24).map((p) => p.scaleIndex),
-    [16, 22, 1],
-  );
+    assert.equal(manifest.models[16].kind, 'neural');
+    assert.equal(manifest.models[16].threshold, 10);
+    assert.deepEqual(manifest.provenance[16], {
+      kind: 'retained-natural',
+      scaleIndex: 16,
+    });
+  } else {
+    for (const arm of ['control', 'replay'])
+      for (const seed of [202611297, 202611298])
+        for (const epoch of [1, 2, 4])
+          for (const threshold of [10, 20]) {
+            const p = manifest.provenance[index];
+            assert.deepEqual(
+              [p.arm, p.seed, p.epoch, p.threshold],
+              [arm, seed, epoch, threshold],
+            );
+            assert.equal(manifest.models[index].threshold, threshold);
+            index++;
+          }
+    assert.deepEqual(
+      manifest.provenance.slice(24).map((p) => p.scaleIndex),
+      [16, 22, 1],
+    );
+  }
   const statistics = (values) => pairedStatistics(values, bootstrap);
   const output = {
     purpose:
@@ -63,7 +95,9 @@ export function analyzeCurriculum(root, runtime, bootstrap = {}) {
     limits: [
       'Normal scenarios are full matches against incumbent bots, not humans',
       'Small/Large diagnostics are forced-call rounds; positive margin is not a match win',
-      'Matched replay/control comparisons hold initial seed and natural minibatch order fixed',
+      residual
+        ? 'Residual policies retain the same parent and are compared on paired decks'
+        : 'Matched replay/control comparisons hold initial seed and natural minibatch order fixed',
       'No final confirmation population is used and no deployment decision is automatic',
     ],
   };
@@ -135,14 +169,16 @@ export function analyzeCurriculum(root, runtime, bootstrap = {}) {
         mode === 'match' ? 'full-1000-point-match' : 'forced-declaration-round',
       candidates: batches.map((values, modelIndex) => {
         const stats = statistics(values);
-        const references = [
-          24,
-          25,
-          26,
-          ...(modelIndex < 24
-            ? [modelIndex < 12 ? modelIndex + 12 : modelIndex - 12]
-            : []),
-        ];
+        const references = residual
+          ? [16]
+          : [
+              24,
+              25,
+              26,
+              ...(modelIndex < 24
+                ? [modelIndex < 12 ? modelIndex + 12 : modelIndex - 12]
+                : []),
+            ];
         const comparisons = [...new Set(references)].map((referenceIndex) => {
           const delta = (transform) =>
             statistics(
@@ -158,6 +194,7 @@ export function analyzeCurriculum(root, runtime, bootstrap = {}) {
           return {
             referenceIndex,
             matchedOtherArm:
+              !residual &&
               modelIndex < 24 &&
               referenceIndex < 24 &&
               Math.abs(modelIndex - referenceIndex) === 12,
@@ -173,7 +210,13 @@ export function analyzeCurriculum(root, runtime, bootstrap = {}) {
           provenance: manifest.provenance[modelIndex],
           candidate: Array.isArray(model)
             ? { kind: 'compact', parameters: model }
-            : { ...model, path: basename(model.path) },
+            : {
+                ...model,
+                path: basename(model.path),
+                ...(model.parentPath
+                  ? { parentPath: basename(model.parentPath) }
+                  : {}),
+              },
           statistics: {
             pairs: stats.pairs,
             outcomes: stats.games,
@@ -194,18 +237,30 @@ export function analyzeCurriculum(root, runtime, bootstrap = {}) {
   return output;
 }
 
+export const analyzeCurriculum = (root, runtime, bootstrap = {}) =>
+  analyzeDevelopment(root, runtime, bootstrap, 'curriculum');
+export const analyzeResidual = (root, runtime, bootstrap = {}) =>
+  analyzeDevelopment(root, runtime, bootstrap, 'residual');
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
-  const output = analyzeCurriculum(
+  const kind = process.argv[5] ?? 'curriculum';
+  const output = analyzeDevelopment(
     resolve(process.argv[2]),
     resolve(process.argv[3]),
+    {},
+    kind,
   );
   writeFileSync(process.argv[4], JSON.stringify(output, null, 2) + '\n', {
     flag: 'wx',
   });
   console.log(
-    JSON.stringify({ output: process.argv[4], policies: 27, scenarios: 5 }),
+    JSON.stringify({
+      output: process.argv[4],
+      policies: kind === 'residual' ? 17 : 27,
+      scenarios: 5,
+    }),
   );
 }
