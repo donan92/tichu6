@@ -22,6 +22,7 @@ function policy(specification) {
         JSON.parse(readFileSync(specification.path, 'utf8')),
         specification.parameters,
         specification.threshold,
+        specification.declarations,
       );
     } else if (specification.kind === 'residual') {
       action = residualPolicy(

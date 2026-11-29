@@ -1,0 +1,110 @@
+{
+  "purpose": "Separate engineering full-trace/actor parity; not strength evidence",
+  "modelSHA256": "4027ff645df1fc5dab3ec530c8853697433560e4bf8ec445c7b9ae5fc496ff8c",
+  "priorSourceHashes": {
+    "src/game.js": "1b3c8c67a91db4ee4dddc9c19f9753db147d878f73d10e6c1aca0087b31e0bb1",
+    "src/messages.js": "256519d2300f0d196c3c1424a6a32dc119ad860a3ca0359393c3d7a8eee1e998",
+    "src/bot-structure.js": "bcbf7f0031fbb4344b6bdd5b606ccf2114432a8878b710d9df25585cf222879b",
+    "src/bot-declaration.js": "7cb560f02d8e1641bc2a88e5d68b1b219d49b81b4322090b6ead73f8202e69a9",
+    "research/duplicate-plan/strategy.js": "0a4df41998b512e697ee0c87d5eb34f7d7f293de510d682004bcb26bae150882",
+    "research/bots/verify-declarations.mjs": "bace99f870a8697822f5db288a22c649bc229f0aa7680e7f130d3b62a9f2b522",
+    "research/bots/paired-statistics.mjs": "6bb09ebfea3ff22634f4565f0dfbe389de57208f123eaa1d0eb9c9b43979c5be",
+    "research/bots/baseline.js": "2038052fa444a5b5e1ee4544e88d522ad8cd20dc76db26320311bd09e231d187",
+    "research/day-program/policy.js": "96ec77f776cab0b6924b094c3347f77f3d5a9e1750e013c50304d6927e32876d",
+    "research/day-program/simulation.mjs": "c78697ed3f0d94dd3a7eb22fd7c09a538521a1927b01cbe0ad577c1fd55b96f1",
+    "research/day-program/simulation-act.js": "b21b81f509fd29248fdd6607981b7f27a0fbba67cbb560b510775b50d30b4b2a",
+    "research/day-program/pool.mjs": "1e1aa5ec8bfae24e74229e135445024e80e393d7064136a80857ee0d56ad4bb2",
+    "research/day-program/worker.mjs": "a8f99551dff39f692de904b857f08f4f085a86920502873df28fc40e9e9b754f",
+    "research/day-program/bridge.mjs": "3dfab7e930d4cd03ff369db870059731c31f34a653c2fa43ef23cf91f5785caf",
+    "research/day-program/PLAN.md": "c184792a4291312adfd0c5f621d84f5bce12740ef3971c1ef715a44b180abb6f",
+    "research/day-program/PILOT.md": "394c7017639d5d64f7ae970d32cf951f007fa1fef1f16d4954f49b72031e720f",
+    "research/day-program/NEURAL_PILOT.md": "f47c06db99f5ed8fd339ee4b9eed1d5477b3b7f9f0512c234f9bfe40e8dca57c",
+    "research/day-program/neural-features.js": "9d7f24d1b8287d3fd80b5866f755110633ff1d66680201231cbd648982794845",
+    "research/day-program/neural-policy.js": "466b79fc092c0ea633365ab831857d527c57241e272b7f45334cd32ac2415a06",
+    "research/day-program/neural-parity.mjs": "56d65fcd01d501cdbc867174da33ba30a327bc10d2178c6fe16ff5f7a0571982",
+    "research/day-program/neural-benchmark.mjs": "d0e1246b2f0877070a431de502d8594f6871c5e61dc1d13f0f03a7257df3b809",
+    "research/day-program/archive-benchmark.mjs": "ba728c0e8b0bcf3ba5875fc788488e7a4f7b6188fad0af0b9114bddfe29720f1",
+    "research/day-program/NEURAL_DEVELOPMENT.md": "7d505405bf8453073dc934a385eb3c7afd7677608909a6d4eabb161063bdccd4",
+    "research/day-program/NEURAL_SCALE.md": "6dc4dd74626200fd345303dde9b3e196576e3387e260f28436bd2ffeddcfcdf0",
+    "research/day-program/SCALE_DEVELOPMENT.md": "17c2857b0d7ae4d90c8ccb65eb364cbfd6da4b1f44bf6cc7751310c417f459b8",
+    "research/day-program/NEURAL_WIDE.md": "0a43b8425d6eaf53afef9aaa59ad1849187ae9dedd6c4f8cc10baab586fb5d8c",
+    "research/day-program/FINAL_CONFIRMATION.md": "e1fe8faa5f026932d41042071ecaaed7555db6390d566761e58b3d43eddcdd0e",
+    "research/day-program/confirmation-analysis.mjs": "685510c4359aa8cada16f1a17caa8dd3ece58cfcc4d77fb4158cebe7a863148d",
+    "research/day-program/COMPACT_VALIDATION.md": "a6e833ca06292e335d67fad3a198f5e98a2e88830144430f5f9cf4fe8d5d0b52",
+    "research/day-program/compact-pilot-results.json": "b7dfd23d2dbb15e0d2536d2d580ebe3086735f27b17b12b9cf4cb4beb988d48b",
+    "research/day-program/choice-data.mjs": "2eb606cf2833add0623a9d620d51518d154238d8af9867b8149584d469312e5c",
+    "research/day-program/choice-generator.mjs": "815d43c88917cb14196859dca88cceb25152c6803d59f333c9b81a2e8c5092b1",
+    "research/day-program/choice-audit.mjs": "54f9d010e561ba41528ea08720453a5745aee6154fd351ae1c07274587db5c6e",
+    "research/torch/day_program.py": "68138ecef70309b5e4bc5bff63f67c81c896868f3b665301d0ed07a47ab6b95f",
+    "research/torch/repair_day_pilot.py": "9ef7a4924e6deecd9bb57f73b30c90bdb7ebb226b2ca2128feb31c5e9e270837",
+    "research/torch/train_day_choice.py": "71d68c3ea1899ea75f497f71239de6c2e84a0391c850dc29245fe5b86b907949",
+    "research/torch/day_neural_pipeline.py": "ebf54c572adeffbcf267686eb5ab8f6849e9952a1353f75c8237e57d1e7bb081",
+    "research/torch/validate_day_compact.py": "66dd2f07b3af78ff42eaf8946d2db5667a38d899aba8597ddea63659566672a0",
+    "research/torch/validate_day_neural.py": "12b9ae3336891d526ba7c3ad8fa8946fe0d1475203cf1bc27806c810c9ceefc1",
+    "research/torch/day_scale_pipeline.py": "3ae0ed9d5f260b61999ce97627935f7c36af6ba316f94e48dd70cd354d129ca3",
+    "research/torch/validate_day_neural_wide.py": "43a589f1ba116833cc52ac69a9a86b5dda82f3cbfd0fca5fad9cc0fe67304ab7",
+    "research/torch/validate_day_scale.py": "c6787fd09b0c71e9f8da13e292be86e988459cf24b22e4b7be38d3510887b0a3",
+    "research/torch/confirm_day_final.py": "738a6c69f57c6363caffb35b55277315178016e919f4dfcd5f27eb442c82bcec",
+    "research/torch/pyproject.toml": "f3aa9ee0b59fc92bc894051dbff2c99d83ee49edd8363fb8a5b01c9664d5b7dd",
+    "research/torch/uv.lock": "a428b1fb888f7afcbcdb9f9ea8248e5ae7071ef286b794bc2b392c7295c87988",
+    "research/day-program/choice-coverage.mjs": "fe6a25a053e13d718b6e212ee47c68c0ee704a73760ad0efd724f844bdd7cc75",
+    "research/day-program/DECLARATION_CURRICULUM.md": "14e0897465236ce6c3f98c755d5c65c4148a4b54edaa9e3a58847cf0dcbc8eeb",
+    "research/torch/generate_day_declarations.py": "d40e088e8fb97613fa2c7305bb4f7beb92f7d90258237395983a0338b3ac1a92",
+    "research/day-program/CURRICULUM_FIT.md": "94fef4e3612610e54af9785baa2b47bb1d612b5dcf0851b36d0c2e1918c72fd1",
+    "research/torch/train_day_curriculum.py": "70d4b2b6d9f49c6af50177a2e97f054f2808134ad7b4f09f1583c40543235972",
+    "research/torch/day_curriculum_pipeline.py": "2051db4dea4a999322655e335d163d52582e059860b369f4a11ec5934e072576",
+    "research/day-program/omitted-actions.mjs": "df8de0626767d4b038c50a0e26798425761830f101c205545eae5bf6830dc78a",
+    "research/day-program/omitted-probe.mjs": "a34506b4ab3c150ab0f71900a5f84b256299e544ba57f29fbba8490741628033",
+    "research/day-program/run-omitted-probe.mjs": "904b8ebfa596d8c5eaf12c0bceeac60dc6b41115a7b31c93fd1026136620894d",
+    "research/day-program/omitted-analysis.mjs": "b799fcf8be8f4779a42226de06cde759889f80e2b21abce2aae808a944df6b2e",
+    "research/day-program/OMITTED_ACTION_PROBE.md": "53f42e21107a2229c17ab7cbc8279cd5d2f37f374c026be0e9b95c9000d8f364",
+    "research/day-program/omitted-config.mjs": "9e66f32ecf62662335145d1834d64e0f935b8f274b9a02567dad64f18325cbfc",
+    "research/day-program/RESIDUAL_CHOOSER.md": "e20a5be399272c30fb35c84acfb0e953f610daab4cead0d05d7f0cab60ce912d",
+    "research/torch/train_day_residual.py": "66ecb1fd5ddf596a978cb93ae3b7fa2cf90a896dcf6e94949e52bf0fe100dd9f",
+    "research/day-program/residual-policy.mjs": "3247482e417699a564ae18cf4721c9c9807b50ab507fcd3197f54cb5dcd7c5e5",
+    "research/day-program/curriculum-analysis.mjs": "f21a35186e1fe389cacd55ece8df778ce0c8c35b9f1ec806be8a4ea84cc091e9",
+    "research/torch/day_residual_pipeline.py": "a70d79e2f2afbfbf13bfd77c52919f545ef6127089b31c4338f309c0a85f3055",
+    "research/day-program/PARENT_CONTINUATION.md": "759f856a954a44fbb43ce939ab3182591f592b3c69e64704e2631cc8bcf89e9b",
+    "research/torch/generate_day_parent.py": "eb2d30272c66caf39cba8ee0ae5c781229f52238fd5551d863575f0e466a0ede"
+  },
+  "currentSources": {
+    "src/game.js": "13ea1d12a692b75634efb4dbd315cef8f7725be2ec82c6b33113be08e89d1ad5",
+    "src/bot-declaration.js": "7cb560f02d8e1641bc2a88e5d68b1b219d49b81b4322090b6ead73f8202e69a9",
+    "research/day-program/neural-policy.js": "325d21c15521f776234908ec1cf7491543a10ce3576216635cb0217831c132db",
+    "research/day-program/declaration-policy.js": "0ec4df5758cff64f50c66ec9432e7802f21ebea79d5904e38734b8119550bf21",
+    "research/day-program/simulation.mjs": "76fbf86ba8706d1094682ec33a4342361bc9defe35566ec0e94204122a015fb2",
+    "research/day-program/pool.mjs": "4eadfb348f564041c0cef47d4a5a379e7600fee20dc334f501c417e4ec8db329",
+    "research/day-program/worker.mjs": "e125a7f275750e510b1400831c06e5b46d8556361d0f639ca543e4c4f1eb3006",
+    "research/day-program/calibration-smoke.mjs": "743a0c81e988a1a97135989e1df1fb5f39d833d1e11724d5afc6c1693f7b9c76"
+  },
+  "matches": 6,
+  "actions": 8505,
+  "results": [
+    {
+      "scenario": "team",
+      "pair": 7,
+      "traces": [
+        "1f39a31d02ef4b0ee99f038025d20afd149781bacdd600078872a1505d00afd0",
+        "ae0f0a185b2e1b5ce2c3747164978ca405c833241bdd64fb6100fcdc0f69bf14"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "pair": 7,
+      "traces": [
+        "9097d6ba99a149b4244334214107ac05c46494897dac412e0b16a2ce07cce86d",
+        "5abc1c14d1b7c659fd7f539d7ae03bba0bd7d2ca7c39d7577f4703ec52aae8e6"
+      ]
+    },
+    {
+      "scenario": "duo",
+      "pair": 7,
+      "traces": [
+        "b241ff537edce661b47800dd9fa9faa2154298afd2bc3ae05d1d4060e25ec4f7",
+        "c0df00502bd25a2585552f48d544f90989025d374319638bf0bf0515eca27aaf"
+      ]
+    }
+  ],
+  "actorCases": 3,
+  "passed": true
+}

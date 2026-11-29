@@ -94,6 +94,33 @@ def test_residual_finalist_freezes_both_networks_without_opening_final_deals(tmp
         final.freeze_config(config)
 
 
+def test_calibrated_neural_config_is_frozen_and_invalid_settings_fail(tmp_path):
+    _, config_path = config_fixture(tmp_path)
+    config = json.loads(config_path.read_text())
+    path = tmp_path / "neural.json"
+    path.write_text('{"fixture": true}')
+    model = {
+        "kind": "neural",
+        "path": str(path),
+        "parameters": final.BASELINE,
+        "threshold": 10,
+        "declarations": {"large": 3.5, "small": 7},
+    }
+    config["finalists"][0]["model"] = model
+    assert final.freeze_config(config)[str(path)] == final.digest(path)
+    for invalid in (
+        None,
+        {},
+        {"large": 3.5},
+        {"large": True, "small": 7},
+        {"large": float("nan"), "small": 7},
+        {"large": 21, "small": 7},
+    ):
+        model["declarations"] = invalid
+        with pytest.raises(ValueError, match="declaration calibration"):
+            final.freeze_config(config)
+
+
 @pytest.mark.parametrize("now", [final.TRAINING_END - 1, final.DEADLINE])
 def test_cannot_open_final_before_cutoff_or_after_deadline(tmp_path, monkeypatch, now):
     monkeypatch.setattr(final.time, "time", lambda: now)

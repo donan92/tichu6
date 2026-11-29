@@ -33,7 +33,12 @@ const { neuralPolicy } = await import(
 const spec = read('policy.json'),
   fixtures = read('fixtures.json');
 const policies = {
-  candidate: neuralPolicy(spec.model, spec.parameters, spec.threshold),
+  candidate: neuralPolicy(
+    spec.model,
+    spec.parameters,
+    spec.threshold,
+    spec.declarations,
+  ),
   incumbent: botAction,
 };
 const warm = phase === 'restored' ? read('result-warm.json') : null;

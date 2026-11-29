@@ -58,6 +58,7 @@ export function createRoomEngineProbe(fixtures, specification) {
       specification.model,
       specification.parameters,
       specification.threshold,
+      specification.declarations,
     ),
   });
   const incumbent = Object.freeze({

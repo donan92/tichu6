@@ -7,7 +7,7 @@ import { pairedStatistics } from '../bots/paired-statistics.mjs';
 
 const hash = (raw) => createHash('sha256').update(raw).digest('hex');
 const read = (path) => JSON.parse(readFileSync(path));
-const scenarios = {
+const standardScenarios = {
   team: [256, 'match', 'team', null],
   mixed: [128, 'match', 'mixed', null],
   duo: [128, 'match', 'duo', null],
@@ -21,22 +21,32 @@ export function analyzeDevelopment(
   bootstrap = {},
   kind = 'curriculum',
 ) {
-  assert.ok(['curriculum', 'residual', 'parent'].includes(kind));
+  assert.ok(['curriculum', 'residual', 'parent', 'calibration'].includes(kind));
   const residual = kind === 'residual',
     parent = kind === 'parent',
-    singleReference = residual || parent,
-    count = residual ? 17 : parent ? 13 : 27;
+    calibration = kind === 'calibration',
+    singleReference = residual || parent || calibration,
+    count = residual ? 17 : parent ? 13 : calibration ? 9 : 27,
+    scenarios = calibration
+      ? {
+          team: [512, 'match', 'team', null],
+          mixed: [256, 'match', 'mixed', null],
+          duo: [256, 'match', 'duo', null],
+        }
+      : standardScenarios,
+    cells = count * Object.keys(scenarios).length;
   const manifestBytes = readFileSync(resolve(root, 'manifest.json'));
   const manifest = JSON.parse(manifestBytes);
   const status = read(resolve(root, 'status.json'));
   assert.equal(status.status, 'complete', 'Incomplete comparison');
   assert.deepEqual(manifest.scenarios, scenarios);
+  if (calibration) assert.equal(manifest.trackCalls, true);
   assert.equal(manifest.models.length, count);
   assert.equal(manifest.provenance.length, count);
-  assert.equal(status.completed.length, count * 5);
+  assert.equal(status.completed.length, cells);
   assert.equal(
     new Set(status.completed.map((x) => `${x.scenario}:${x.model}`)).size,
-    count * 5,
+    cells,
   );
   for (const [name, expected] of Object.entries(manifest.sources))
     assert.equal(
@@ -47,7 +57,24 @@ export function analyzeDevelopment(
   for (const [path, expected] of Object.entries(manifest.artifacts))
     assert.equal(hash(readFileSync(path)), expected, 'Input artifact changed');
   let index = 0;
-  if (singleReference) {
+  if (calibration) {
+    const reference = manifest.models[4];
+    assert.equal(reference.kind, 'neural');
+    assert.equal(reference.threshold, 10);
+    for (const large of [3.5, 5.5, 7.5])
+      for (const small of [5, 7, 9]) {
+        const declarations = { large, small };
+        assert.deepEqual(manifest.models[index], {
+          ...reference,
+          declarations,
+        });
+        assert.deepEqual(manifest.provenance[index], {
+          declarations,
+          scaleIndex: 16,
+        });
+        index++;
+      }
+  } else if (singleReference) {
     for (const seed of residual
       ? [202611299, 202611300]
       : [202611301, 202611302])
@@ -103,16 +130,21 @@ export function analyzeDevelopment(
     scenarios: {},
     limits: [
       'Normal scenarios are full matches against incumbent bots, not humans',
-      'Small/Large diagnostics are forced-call rounds; positive margin is not a match win',
-      residual
-        ? 'Residual policies retain the same parent and are compared on paired decks'
-        : parent
-          ? 'Stronger-parent students are compared with the retained parent on paired decks'
-          : 'Matched replay/control comparisons hold initial seed and natural minibatch order fixed',
+      calibration
+        ? 'Natural call totals are descriptive; success rate alone is not team strength'
+        : 'Small/Large diagnostics are forced-call rounds; positive margin is not a match win',
+      calibration
+        ? 'Natural declaration thresholds differ; weights and all other strategy stay fixed'
+        : residual
+          ? 'Residual policies retain the same parent and are compared on paired decks'
+          : parent
+            ? 'Stronger-parent students are compared with the retained parent on paired decks'
+            : 'Matched replay/control comparisons hold initial seed and natural minibatch order fixed',
       'No final confirmation population is used and no deployment decision is automatic',
     ],
   };
   for (const [name, [pairs, mode]] of Object.entries(scenarios)) {
+    const calls = [];
     const batches = manifest.models.map((model, modelIndex) => {
       const data = read(resolve(root, `${name}-${modelIndex}.json`));
       assert.deepEqual(data.model, model);
@@ -157,6 +189,7 @@ export function analyzeDevelopment(
         });
       });
       const flat = data.pairs.flatMap((p) => p.results);
+      if (calibration) calls.push(aggregateCalls(flat, name));
       const mean = (key) =>
         flat.reduce((sum, x) => sum + x[key], 0) / flat.length;
       const report = {
@@ -181,7 +214,7 @@ export function analyzeDevelopment(
       candidates: batches.map((values, modelIndex) => {
         const stats = statistics(values);
         const references = singleReference
-          ? [count - 1]
+          ? [calibration ? 4 : count - 1]
           : [
               24,
               25,
@@ -241,6 +274,7 @@ export function analyzeDevelopment(
             bootstrap: stats.bootstrap,
           },
           comparisons,
+          ...(calibration ? { calls: calls[modelIndex] } : {}),
         };
       }),
     };
@@ -254,6 +288,64 @@ export const analyzeResidual = (root, runtime, bootstrap = {}) =>
   analyzeDevelopment(root, runtime, bootstrap, 'residual');
 export const analyzeParent = (root, runtime, bootstrap = {}) =>
   analyzeDevelopment(root, runtime, bootstrap, 'parent');
+export const analyzeCalibration = (root, runtime, bootstrap = {}) =>
+  analyzeDevelopment(root, runtime, bootstrap, 'calibration');
+
+function aggregateCalls(results, scenario) {
+  const roles = ['candidate', 'teammate', 'opponent'];
+  const kinds = ['small', 'large'];
+  const total = Object.fromEntries(
+    roles.map((role) => [
+      role,
+      Object.fromEntries(
+        kinds.map((kind) => [kind, { count: 0, successful: 0, points: 0 }]),
+      ),
+    ]),
+  );
+  const candidates = scenario === 'team' ? 3 : scenario === 'mixed' ? 1 : 2;
+  for (const result of results) {
+    assert.deepEqual(Object.keys(result.calls).toSorted(), roles.toSorted());
+    let successes = 0;
+    for (const role of roles) {
+      assert.deepEqual(
+        Object.keys(result.calls[role]).toSorted(),
+        kinds.toSorted(),
+      );
+      let count = 0;
+      for (const kind of kinds) {
+        const entry = result.calls[role][kind];
+        assert.deepEqual(Object.keys(entry).toSorted(), [
+          'count',
+          'points',
+          'successful',
+        ]);
+        assert.ok(Number.isSafeInteger(entry.count) && entry.count >= 0);
+        assert.ok(
+          Number.isSafeInteger(entry.successful) &&
+            entry.successful >= 0 &&
+            entry.successful <= entry.count,
+        );
+        assert.equal(
+          entry.points,
+          (2 * entry.successful - entry.count) * (kind === 'small' ? 100 : 200),
+        );
+        count += entry.count;
+        successes += entry.successful;
+        for (const key of Object.keys(entry))
+          total[role][kind][key] += entry[key];
+      }
+      const seats =
+        role === 'opponent'
+          ? 3
+          : role === 'candidate'
+            ? candidates
+            : 3 - candidates;
+      assert.ok(count <= result.rounds * seats, 'Too many declarations');
+    }
+    assert.ok(successes <= result.rounds, 'Multiple first-outs in one round');
+  }
+  return total;
+}
 
 if (
   process.argv[1] &&
@@ -273,7 +365,7 @@ if (
     JSON.stringify({
       output: process.argv[4],
       policies: output.scenarios.team.candidates.length,
-      scenarios: 5,
+      scenarios: Object.keys(output.scenarios).length,
     }),
   );
 }

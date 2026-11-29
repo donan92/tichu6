@@ -1,0 +1,3263 @@
+{
+  "purpose": "DEVELOPMENT ONLY; descriptive paired intervals do not adjust for checkpoint selection",
+  "sourceManifestSHA256": "27291a840439b7091a379b6093256a8aa13ca10fb2498b8b7b91b1310cd2b9a1",
+  "analysisSourceSHA256": "f21a35186e1fe389cacd55ece8df778ce0c8c35b9f1ec806be8a4ea84cc091e9",
+  "scenarios": {
+    "team": {
+      "unit": "full-1000-point-match",
+      "candidates": [
+        {
+          "index": 0,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 190.29296875,
+            "meanMargin95": [164.70703125, 214.921875],
+            "positiveMarginRate": 0.697265625,
+            "positiveMarginRate95": [0.662109375, 0.73046875],
+            "positive": 357,
+            "tied": 0,
+            "negative": 155,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -73.671875,
+              "marginChange95": [-101.5625, -46.85546875],
+              "positiveMarginRateChange": -0.072265625,
+              "positiveMarginRateChange95": [-0.115234375, -0.03125]
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 159.98046875,
+            "meanMargin95": [135.625, 183.49609375],
+            "positiveMarginRate": 0.6875,
+            "positiveMarginRate95": [0.654296875, 0.720703125],
+            "positive": 352,
+            "tied": 0,
+            "negative": 160,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -103.984375,
+              "marginChange95": [-131.71875, -76.8359375],
+              "positiveMarginRateChange": -0.08203125,
+              "positiveMarginRateChange95": [-0.123046875, -0.04296875]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 230.80078125,
+            "meanMargin95": [205.33203125, 255.546875],
+            "positiveMarginRate": 0.732421875,
+            "positiveMarginRate95": [0.697265625, 0.767578125],
+            "positive": 375,
+            "tied": 0,
+            "negative": 137,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -33.1640625,
+              "marginChange95": [-60.5859375, -5.859375],
+              "positiveMarginRateChange": -0.037109375,
+              "positiveMarginRateChange95": [-0.078125, 0.00390625]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 158.9453125,
+            "meanMargin95": [133.22265625, 184.1796875],
+            "positiveMarginRate": 0.673828125,
+            "positiveMarginRate95": [0.638671875, 0.708984375],
+            "positive": 345,
+            "tied": 0,
+            "negative": 167,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -105.01953125,
+              "marginChange95": [-132.5390625, -77.2265625],
+              "positiveMarginRateChange": -0.095703125,
+              "positiveMarginRateChange95": [-0.138671875, -0.052734375]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 216.171875,
+            "meanMargin95": [189.53125, 242.6953125],
+            "positiveMarginRate": 0.720703125,
+            "positiveMarginRate95": [0.685546875, 0.755859375],
+            "positive": 369,
+            "tied": 0,
+            "negative": 143,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -47.79296875,
+              "marginChange95": [-79.94140625, -16.3671875],
+              "positiveMarginRateChange": -0.048828125,
+              "positiveMarginRateChange95": [-0.091796875, -0.005859375]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 158.359375,
+            "meanMargin95": [132.6953125, 184.55078125],
+            "positiveMarginRate": 0.658203125,
+            "positiveMarginRate95": [0.623046875, 0.693359375],
+            "positive": 337,
+            "tied": 0,
+            "negative": 175,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -105.60546875,
+              "marginChange95": [-135.21484375, -75.2734375],
+              "positiveMarginRateChange": -0.111328125,
+              "positiveMarginRateChange95": [-0.15234375, -0.0703125]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 181.19140625,
+            "meanMargin95": [153.10546875, 209.39453125],
+            "positiveMarginRate": 0.6796875,
+            "positiveMarginRate95": [0.642578125, 0.716796875],
+            "positive": 348,
+            "tied": 0,
+            "negative": 164,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -82.7734375,
+              "marginChange95": [-114.8046875, -50.37109375],
+              "positiveMarginRateChange": -0.08984375,
+              "positiveMarginRateChange95": [-0.1328125, -0.044921875]
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 152.91015625,
+            "meanMargin95": [128.22265625, 177.265625],
+            "positiveMarginRate": 0.658203125,
+            "positiveMarginRate95": [0.625, 0.69140625],
+            "positive": 337,
+            "tied": 0,
+            "negative": 175,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -111.0546875,
+              "marginChange95": [-139.2578125, -82.9296875],
+              "positiveMarginRateChange": -0.111328125,
+              "positiveMarginRateChange95": [-0.150390625, -0.0703125]
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 178.828125,
+            "meanMargin95": [151.6015625, 205.46875],
+            "positiveMarginRate": 0.68359375,
+            "positiveMarginRate95": [0.6484375, 0.716796875],
+            "positive": 350,
+            "tied": 0,
+            "negative": 162,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -85.13671875,
+              "marginChange95": [-115.72265625, -55.09765625],
+              "positiveMarginRateChange": -0.0859375,
+              "positiveMarginRateChange95": [-0.12890625, -0.04296875]
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 134.8828125,
+            "meanMargin95": [109.31640625, 159.8046875],
+            "positiveMarginRate": 0.638671875,
+            "positiveMarginRate95": [0.603515625, 0.673828125],
+            "positive": 327,
+            "tied": 0,
+            "negative": 185,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -129.08203125,
+              "marginChange95": [-157.63671875, -101.42578125],
+              "positiveMarginRateChange": -0.130859375,
+              "positiveMarginRateChange95": [-0.173828125, -0.087890625]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 217.2265625,
+            "meanMargin95": [192.08984375, 241.875],
+            "positiveMarginRate": 0.736328125,
+            "positiveMarginRate95": [0.701171875, 0.76953125],
+            "positive": 377,
+            "tied": 0,
+            "negative": 135,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -46.73828125,
+              "marginChange95": [-73.671875, -18.7890625],
+              "positiveMarginRateChange": -0.033203125,
+              "positiveMarginRateChange95": [-0.0703125, 0.00390625]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 144.35546875,
+            "meanMargin95": [119.43359375, 168.7890625],
+            "positiveMarginRate": 0.673828125,
+            "positiveMarginRate95": [0.640625, 0.70703125],
+            "positive": 345,
+            "tied": 0,
+            "negative": 167,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -119.609375,
+              "marginChange95": [-147.94921875, -89.84375],
+              "positiveMarginRateChange": -0.095703125,
+              "positiveMarginRateChange95": [-0.13671875, -0.0546875]
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "provenance": {
+            "kind": "retained-natural",
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 263.96484375,
+            "meanMargin95": [241.25, 285.83984375],
+            "positiveMarginRate": 0.76953125,
+            "positiveMarginRate95": [0.73828125, 0.80078125],
+            "positive": 394,
+            "tied": 0,
+            "negative": 118,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": 0,
+              "marginChange95": [0, 0],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [0, 0]
+            }
+          ]
+        }
+      ]
+    },
+    "mixed": {
+      "unit": "full-1000-point-match",
+      "candidates": [
+        {
+          "index": 0,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 91.5234375,
+            "meanMargin95": [62.4609375, 119.9609375],
+            "positiveMarginRate": 0.6171875,
+            "positiveMarginRate95": [0.5703125, 0.6640625],
+            "positive": 158,
+            "tied": 0,
+            "negative": 98,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": 4.53125,
+              "marginChange95": [-29.5703125, 38.9453125],
+              "positiveMarginRateChange": 0.04296875,
+              "positiveMarginRateChange95": [-0.015625, 0.10546875]
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 72.7734375,
+            "meanMargin95": [42.0703125, 102.890625],
+            "positiveMarginRate": 0.5546875,
+            "positiveMarginRate95": [0.51171875, 0.59765625],
+            "positive": 142,
+            "tied": 0,
+            "negative": 114,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -14.21875,
+              "marginChange95": [-46.09375, 17.5390625],
+              "positiveMarginRateChange": -0.01953125,
+              "positiveMarginRateChange95": [-0.078125, 0.0390625]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 92.109375,
+            "meanMargin95": [63.203125, 120.5859375],
+            "positiveMarginRate": 0.59375,
+            "positiveMarginRate95": [0.55078125, 0.63671875],
+            "positive": 152,
+            "tied": 0,
+            "negative": 104,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": 5.1171875,
+              "marginChange95": [-25.1171875, 36.6796875],
+              "positiveMarginRateChange": 0.01953125,
+              "positiveMarginRateChange95": [-0.03515625, 0.07421875]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 63.1640625,
+            "meanMargin95": [34.9609375, 90.1171875],
+            "positiveMarginRate": 0.546875,
+            "positiveMarginRate95": [0.50390625, 0.58984375],
+            "positive": 140,
+            "tied": 0,
+            "negative": 116,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -23.828125,
+              "marginChange95": [-55.4296875, 7.578125],
+              "positiveMarginRateChange": -0.02734375,
+              "positiveMarginRateChange95": [-0.0859375, 0.03125]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 73.59375,
+            "meanMargin95": [42.8515625, 103.8671875],
+            "positiveMarginRate": 0.57421875,
+            "positiveMarginRate95": [0.53125, 0.6171875],
+            "positive": 147,
+            "tied": 0,
+            "negative": 109,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -13.3984375,
+              "marginChange95": [-45.8203125, 19.0625],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [-0.05078125, 0.05078125]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 50.859375,
+            "meanMargin95": [20.3515625, 81.0546875],
+            "positiveMarginRate": 0.53515625,
+            "positiveMarginRate95": [0.4921875, 0.578125],
+            "positive": 137,
+            "tied": 0,
+            "negative": 119,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -36.1328125,
+              "marginChange95": [-69.609375, -2.6953125],
+              "positiveMarginRateChange": -0.0390625,
+              "positiveMarginRateChange95": [-0.09375, 0.015625]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 56.5625,
+            "meanMargin95": [19.8046875, 92.0703125],
+            "positiveMarginRate": 0.5703125,
+            "positiveMarginRate95": [0.51953125, 0.6171875],
+            "positive": 146,
+            "tied": 0,
+            "negative": 110,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -30.4296875,
+              "marginChange95": [-67.265625, 5.859375],
+              "positiveMarginRateChange": -0.00390625,
+              "positiveMarginRateChange95": [-0.06640625, 0.0546875]
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 56.0546875,
+            "meanMargin95": [24.7265625, 86.9921875],
+            "positiveMarginRate": 0.546875,
+            "positiveMarginRate95": [0.5, 0.58984375],
+            "positive": 140,
+            "tied": 0,
+            "negative": 116,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -30.9375,
+              "marginChange95": [-63.59375, 1.6015625],
+              "positiveMarginRateChange": -0.02734375,
+              "positiveMarginRateChange95": [-0.08984375, 0.03125]
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 91.40625,
+            "meanMargin95": [61.71875, 121.6796875],
+            "positiveMarginRate": 0.5703125,
+            "positiveMarginRate95": [0.52734375, 0.61328125],
+            "positive": 146,
+            "tied": 0,
+            "negative": 110,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": 4.4140625,
+              "marginChange95": [-28.0078125, 36.640625],
+              "positiveMarginRateChange": -0.00390625,
+              "positiveMarginRateChange95": [-0.05078125, 0.0390625]
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 44.765625,
+            "meanMargin95": [16.1328125, 71.25],
+            "positiveMarginRate": 0.5234375,
+            "positiveMarginRate95": [0.48046875, 0.5625],
+            "positive": 134,
+            "tied": 0,
+            "negative": 122,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -42.2265625,
+              "marginChange95": [-74.53125, -9.9609375],
+              "positiveMarginRateChange": -0.05078125,
+              "positiveMarginRateChange95": [-0.109375, 0.00390625]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 59.2578125,
+            "meanMargin95": [28.359375, 88.828125],
+            "positiveMarginRate": 0.54296875,
+            "positiveMarginRate95": [0.5, 0.5859375],
+            "positive": 139,
+            "tied": 0,
+            "negative": 117,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -27.734375,
+              "marginChange95": [-59.0234375, 3.203125],
+              "positiveMarginRateChange": -0.03125,
+              "positiveMarginRateChange95": [-0.08203125, 0.01953125]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 44.4140625,
+            "meanMargin95": [11.953125, 75.234375],
+            "positiveMarginRate": 0.51953125,
+            "positiveMarginRate95": [0.47265625, 0.5625],
+            "positive": 133,
+            "tied": 0,
+            "negative": 123,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -42.578125,
+              "marginChange95": [-77.2265625, -9.4140625],
+              "positiveMarginRateChange": -0.0546875,
+              "positiveMarginRateChange95": [-0.1171875, 0.00390625]
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "provenance": {
+            "kind": "retained-natural",
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 86.9921875,
+            "meanMargin95": [57.8125, 117.265625],
+            "positiveMarginRate": 0.57421875,
+            "positiveMarginRate95": [0.52734375, 0.6171875],
+            "positive": 147,
+            "tied": 0,
+            "negative": 109,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": 0,
+              "marginChange95": [0, 0],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [0, 0]
+            }
+          ]
+        }
+      ]
+    },
+    "duo": {
+      "unit": "full-1000-point-match",
+      "candidates": [
+        {
+          "index": 0,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 116.0546875,
+            "meanMargin95": [83.671875, 148.0859375],
+            "positiveMarginRate": 0.640625,
+            "positiveMarginRate95": [0.59375, 0.6875],
+            "positive": 164,
+            "tied": 0,
+            "negative": 92,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -53.4375,
+              "marginChange95": [-93.3203125, -12.9296875],
+              "positiveMarginRateChange": -0.0390625,
+              "positiveMarginRateChange95": [-0.1015625, 0.02734375]
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 77.890625,
+            "meanMargin95": [45.1171875, 110.2734375],
+            "positiveMarginRate": 0.625,
+            "positiveMarginRate95": [0.57421875, 0.67578125],
+            "positive": 160,
+            "tied": 0,
+            "negative": 96,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -91.6015625,
+              "marginChange95": [-128.59375, -54.4140625],
+              "positiveMarginRateChange": -0.0546875,
+              "positiveMarginRateChange95": [-0.1171875, 0.00390625]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 104.8046875,
+            "meanMargin95": [71.71875, 138.046875],
+            "positiveMarginRate": 0.609375,
+            "positiveMarginRate95": [0.5625, 0.65625],
+            "positive": 156,
+            "tied": 0,
+            "negative": 100,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -64.6875,
+              "marginChange95": [-101.9921875, -26.7578125],
+              "positiveMarginRateChange": -0.0703125,
+              "positiveMarginRateChange95": [-0.125, -0.015625]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 100.5078125,
+            "meanMargin95": [68.828125, 132.2265625],
+            "positiveMarginRate": 0.63671875,
+            "positiveMarginRate95": [0.5859375, 0.6875],
+            "positive": 163,
+            "tied": 0,
+            "negative": 93,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -68.984375,
+              "marginChange95": [-107.6171875, -31.6015625],
+              "positiveMarginRateChange": -0.04296875,
+              "positiveMarginRateChange95": [-0.1015625, 0.015625]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 156.09375,
+            "meanMargin95": [125.5859375, 187.3828125],
+            "positiveMarginRate": 0.66796875,
+            "positiveMarginRate95": [0.62109375, 0.71484375],
+            "positive": 171,
+            "tied": 0,
+            "negative": 85,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -13.3984375,
+              "marginChange95": [-52.3046875, 25.8984375],
+              "positiveMarginRateChange": -0.01171875,
+              "positiveMarginRateChange95": [-0.0703125, 0.046875]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 100.6640625,
+            "meanMargin95": [66.171875, 135.5859375],
+            "positiveMarginRate": 0.66015625,
+            "positiveMarginRate95": [0.61328125, 0.70703125],
+            "positive": 169,
+            "tied": 0,
+            "negative": 87,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -68.828125,
+              "marginChange95": [-107.734375, -28.90625],
+              "positiveMarginRateChange": -0.01953125,
+              "positiveMarginRateChange95": [-0.078125, 0.0390625]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 130.2734375,
+            "meanMargin95": [94.8046875, 163.671875],
+            "positiveMarginRate": 0.63671875,
+            "positiveMarginRate95": [0.58984375, 0.6796875],
+            "positive": 163,
+            "tied": 0,
+            "negative": 93,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -39.21875,
+              "marginChange95": [-80.8984375, 2.3828125],
+              "positiveMarginRateChange": -0.04296875,
+              "positiveMarginRateChange95": [-0.10546875, 0.015625]
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 75.8203125,
+            "meanMargin95": [40.1171875, 110.3515625],
+            "positiveMarginRate": 0.57421875,
+            "positiveMarginRate95": [0.51953125, 0.625],
+            "positive": 147,
+            "tied": 0,
+            "negative": 109,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -93.671875,
+              "marginChange95": [-128.4765625, -59.0625],
+              "positiveMarginRateChange": -0.10546875,
+              "positiveMarginRateChange95": [-0.16796875, -0.04296875]
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 82.65625,
+            "meanMargin95": [49.1796875, 115.5078125],
+            "positiveMarginRate": 0.5703125,
+            "positiveMarginRate95": [0.51953125, 0.62109375],
+            "positive": 146,
+            "tied": 0,
+            "negative": 110,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -86.8359375,
+              "marginChange95": [-124.2578125, -48.515625],
+              "positiveMarginRateChange": -0.109375,
+              "positiveMarginRateChange95": [-0.171875, -0.046875]
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 68.8671875,
+            "meanMargin95": [34.375, 102.3828125],
+            "positiveMarginRate": 0.59375,
+            "positiveMarginRate95": [0.54296875, 0.64453125],
+            "positive": 152,
+            "tied": 0,
+            "negative": 104,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -100.625,
+              "marginChange95": [-139.84375, -61.171875],
+              "positiveMarginRateChange": -0.0859375,
+              "positiveMarginRateChange95": [-0.15234375, -0.0234375]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 149.921875,
+            "meanMargin95": [116.40625, 182.5],
+            "positiveMarginRate": 0.671875,
+            "positiveMarginRate95": [0.62109375, 0.72265625],
+            "positive": 172,
+            "tied": 0,
+            "negative": 84,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -19.5703125,
+              "marginChange95": [-56.484375, 17.03125],
+              "positiveMarginRateChange": -0.0078125,
+              "positiveMarginRateChange95": [-0.05859375, 0.04296875]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 82.8515625,
+            "meanMargin95": [51.484375, 115.1953125],
+            "positiveMarginRate": 0.59375,
+            "positiveMarginRate95": [0.546875, 0.640625],
+            "positive": 152,
+            "tied": 0,
+            "negative": 104,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -86.640625,
+              "marginChange95": [-123.3984375, -48.515625],
+              "positiveMarginRateChange": -0.0859375,
+              "positiveMarginRateChange95": [-0.140625, -0.03125]
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "provenance": {
+            "kind": "retained-natural",
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 169.4921875,
+            "meanMargin95": [130.625, 207.3046875],
+            "positiveMarginRate": 0.6796875,
+            "positiveMarginRate95": [0.62890625, 0.73046875],
+            "positive": 174,
+            "tied": 0,
+            "negative": 82,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": 0,
+              "marginChange95": [0, 0],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [0, 0]
+            }
+          ]
+        }
+      ]
+    },
+    "small": {
+      "unit": "forced-declaration-round",
+      "candidates": [
+        {
+          "index": 0,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 7.734375,
+            "meanMargin95": [-9.140625, 24.0234375],
+            "positiveMarginRate": 0.4609375,
+            "positiveMarginRate95": [0.41015625, 0.51171875],
+            "positive": 118,
+            "tied": 2,
+            "negative": 136,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -37.8515625,
+              "marginChange95": [-56.9921875, -18.359375],
+              "positiveMarginRateChange": -0.125,
+              "positiveMarginRateChange95": [-0.18359375, -0.0703125]
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 4.609375,
+            "meanMargin95": [-10.625, 19.609375],
+            "positiveMarginRate": 0.4609375,
+            "positiveMarginRate95": [0.41796875, 0.50390625],
+            "positive": 118,
+            "tied": 6,
+            "negative": 132,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -40.9765625,
+              "marginChange95": [-62.34375, -20.3515625],
+              "positiveMarginRateChange": -0.125,
+              "positiveMarginRateChange95": [-0.18359375, -0.06640625]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 22.5390625,
+            "meanMargin95": [4.609375, 40.390625],
+            "positiveMarginRate": 0.5234375,
+            "positiveMarginRate95": [0.47265625, 0.57421875],
+            "positive": 134,
+            "tied": 3,
+            "negative": 119,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -23.046875,
+              "marginChange95": [-40.390625, -5],
+              "positiveMarginRateChange": -0.0625,
+              "positiveMarginRateChange95": [-0.11328125, -0.0078125]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 11.9140625,
+            "meanMargin95": [-1.9921875, 26.6796875],
+            "positiveMarginRate": 0.48046875,
+            "positiveMarginRate95": [0.4375, 0.5234375],
+            "positive": 123,
+            "tied": 2,
+            "negative": 131,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -33.671875,
+              "marginChange95": [-53.828125, -13.7890625],
+              "positiveMarginRateChange": -0.10546875,
+              "positiveMarginRateChange95": [-0.16015625, -0.05078125]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 16.2890625,
+            "meanMargin95": [0.6640625, 31.4453125],
+            "positiveMarginRate": 0.51953125,
+            "positiveMarginRate95": [0.4765625, 0.5625],
+            "positive": 133,
+            "tied": 7,
+            "negative": 116,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -29.296875,
+              "marginChange95": [-47.265625, -11.2890625],
+              "positiveMarginRateChange": -0.06640625,
+              "positiveMarginRateChange95": [-0.1171875, -0.015625]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 11.7578125,
+            "meanMargin95": [-2.7734375, 26.640625],
+            "positiveMarginRate": 0.484375,
+            "positiveMarginRate95": [0.43359375, 0.53515625],
+            "positive": 124,
+            "tied": 7,
+            "negative": 125,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -33.828125,
+              "marginChange95": [-55.5078125, -12.03125],
+              "positiveMarginRateChange": -0.1015625,
+              "positiveMarginRateChange95": [-0.16015625, -0.04296875]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 27.0703125,
+            "meanMargin95": [10.78125, 43.7109375],
+            "positiveMarginRate": 0.53515625,
+            "positiveMarginRate95": [0.484375, 0.58203125],
+            "positive": 137,
+            "tied": 4,
+            "negative": 115,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -18.515625,
+              "marginChange95": [-37.890625, 1.2890625],
+              "positiveMarginRateChange": -0.05078125,
+              "positiveMarginRateChange95": [-0.1015625, 0.00390625]
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 12.0703125,
+            "meanMargin95": [-2.03125, 26.5234375],
+            "positiveMarginRate": 0.49609375,
+            "positiveMarginRate95": [0.44921875, 0.54296875],
+            "positive": 127,
+            "tied": 6,
+            "negative": 123,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -33.515625,
+              "marginChange95": [-53.515625, -13.515625],
+              "positiveMarginRateChange": -0.08984375,
+              "positiveMarginRateChange95": [-0.15234375, -0.02734375]
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 23.671875,
+            "meanMargin95": [7.65625, 39.921875],
+            "positiveMarginRate": 0.51171875,
+            "positiveMarginRate95": [0.4609375, 0.5625],
+            "positive": 131,
+            "tied": 4,
+            "negative": 121,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -21.9140625,
+              "marginChange95": [-41.640625, -2.265625],
+              "positiveMarginRateChange": -0.07421875,
+              "positiveMarginRateChange95": [-0.1328125, -0.015625]
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 3.59375,
+            "meanMargin95": [-11.875, 19.4140625],
+            "positiveMarginRate": 0.44921875,
+            "positiveMarginRate95": [0.40234375, 0.49609375],
+            "positive": 115,
+            "tied": 7,
+            "negative": 134,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -41.9921875,
+              "marginChange95": [-63.046875, -21.4453125],
+              "positiveMarginRateChange": -0.13671875,
+              "positiveMarginRateChange95": [-0.19140625, -0.08203125]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 12.734375,
+            "meanMargin95": [-3.7109375, 29.21875],
+            "positiveMarginRate": 0.46875,
+            "positiveMarginRate95": [0.421875, 0.515625],
+            "positive": 120,
+            "tied": 3,
+            "negative": 133,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -32.8515625,
+              "marginChange95": [-52.0703125, -13.3203125],
+              "positiveMarginRateChange": -0.1171875,
+              "positiveMarginRateChange95": [-0.16796875, -0.06640625]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 10.8984375,
+            "meanMargin95": [-3.046875, 24.8046875],
+            "positiveMarginRate": 0.484375,
+            "positiveMarginRate95": [0.44140625, 0.52734375],
+            "positive": 124,
+            "tied": 4,
+            "negative": 128,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -34.6875,
+              "marginChange95": [-55.5078125, -13.75],
+              "positiveMarginRateChange": -0.1015625,
+              "positiveMarginRateChange95": [-0.16015625, -0.04296875]
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "provenance": {
+            "kind": "retained-natural",
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 45.5859375,
+            "meanMargin95": [28.28125, 63.6328125],
+            "positiveMarginRate": 0.5859375,
+            "positiveMarginRate95": [0.53515625, 0.63671875],
+            "positive": 150,
+            "tied": 0,
+            "negative": 106,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": 0,
+              "marginChange95": [0, 0],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [0, 0]
+            }
+          ]
+        }
+      ]
+    },
+    "large": {
+      "unit": "forced-declaration-round",
+      "candidates": [
+        {
+          "index": 0,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 11.09375,
+            "meanMargin95": [-14.375, 36.640625],
+            "positiveMarginRate": 0.48046875,
+            "positiveMarginRate95": [0.4296875, 0.53125],
+            "positive": 123,
+            "tied": 0,
+            "negative": 133,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -32.8125,
+              "marginChange95": [-62.8515625, -2.96875],
+              "positiveMarginRateChange": -0.0546875,
+              "positiveMarginRateChange95": [-0.1171875, 0.00390625]
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": -5.078125,
+            "meanMargin95": [-31.4453125, 20.3125],
+            "positiveMarginRate": 0.47265625,
+            "positiveMarginRate95": [0.421875, 0.5234375],
+            "positive": 121,
+            "tied": 0,
+            "negative": 135,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -48.984375,
+              "marginChange95": [-80.78125, -18.90625],
+              "positiveMarginRateChange": -0.0625,
+              "positiveMarginRateChange95": [-0.125, -0.00390625]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 37.109375,
+            "meanMargin95": [13.5546875, 61.5625],
+            "positiveMarginRate": 0.51171875,
+            "positiveMarginRate95": [0.46484375, 0.55859375],
+            "positive": 131,
+            "tied": 1,
+            "negative": 124,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -6.796875,
+              "marginChange95": [-35.7421875, 23.1640625],
+              "positiveMarginRateChange": -0.0234375,
+              "positiveMarginRateChange95": [-0.0859375, 0.0390625]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 8.75,
+            "meanMargin95": [-16.2890625, 33.359375],
+            "positiveMarginRate": 0.49609375,
+            "positiveMarginRate95": [0.4453125, 0.54296875],
+            "positive": 127,
+            "tied": 1,
+            "negative": 128,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -35.15625,
+              "marginChange95": [-66.1328125, -5.703125],
+              "positiveMarginRateChange": -0.0390625,
+              "positiveMarginRateChange95": [-0.09765625, 0.01953125]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 6.484375,
+            "meanMargin95": [-20.625, 34.0234375],
+            "positiveMarginRate": 0.46875,
+            "positiveMarginRate95": [0.41796875, 0.51953125],
+            "positive": 120,
+            "tied": 1,
+            "negative": 135,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -37.421875,
+              "marginChange95": [-66.9140625, -8.6328125],
+              "positiveMarginRateChange": -0.06640625,
+              "positiveMarginRateChange95": [-0.125, -0.0078125]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "provenance": {
+            "seed": 202611301,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611301-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 8.359375,
+            "meanMargin95": [-15.3515625, 31.71875],
+            "positiveMarginRate": 0.5,
+            "positiveMarginRate95": [0.45703125, 0.54296875],
+            "positive": 128,
+            "tied": 1,
+            "negative": 127,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -35.546875,
+              "marginChange95": [-66.328125, -6.0546875],
+              "positiveMarginRateChange": -0.03515625,
+              "positiveMarginRateChange95": [-0.09375, 0.0234375]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 41.25,
+            "meanMargin95": [14.453125, 67.4609375],
+            "positiveMarginRate": 0.546875,
+            "positiveMarginRate95": [0.49609375, 0.59765625],
+            "positive": 140,
+            "tied": 1,
+            "negative": 115,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -2.65625,
+              "marginChange95": [-33.5546875, 29.375],
+              "positiveMarginRateChange": 0.01171875,
+              "positiveMarginRateChange95": [-0.05078125, 0.0703125]
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 1,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-01.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 13.671875,
+            "meanMargin95": [-11.015625, 37.4609375],
+            "positiveMarginRate": 0.50390625,
+            "positiveMarginRate95": [0.45703125, 0.55078125],
+            "positive": 129,
+            "tied": 1,
+            "negative": 126,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -30.234375,
+              "marginChange95": [-62.5390625, 1.875],
+              "positiveMarginRateChange": -0.03125,
+              "positiveMarginRateChange95": [-0.09375, 0.02734375]
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 37.265625,
+            "meanMargin95": [13.8671875, 59.765625],
+            "positiveMarginRate": 0.5546875,
+            "positiveMarginRate95": [0.5078125, 0.59765625],
+            "positive": 142,
+            "tied": 1,
+            "negative": 113,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -6.640625,
+              "marginChange95": [-37.8125, 23.4765625],
+              "positiveMarginRateChange": 0.01953125,
+              "positiveMarginRateChange95": [-0.0390625, 0.078125]
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 2,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-02.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 6.2890625,
+            "meanMargin95": [-18.0078125, 29.8046875],
+            "positiveMarginRate": 0.50390625,
+            "positiveMarginRate95": [0.45703125, 0.55078125],
+            "positive": 129,
+            "tied": 2,
+            "negative": 125,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -37.6171875,
+              "marginChange95": [-70.8203125, -6.171875],
+              "positiveMarginRateChange": -0.03125,
+              "positiveMarginRateChange95": [-0.09375, 0.03125]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 10
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 31.328125,
+            "meanMargin95": [5.5078125, 56.0546875],
+            "positiveMarginRate": 0.51171875,
+            "positiveMarginRate95": [0.4609375, 0.5625],
+            "positive": 131,
+            "tied": 0,
+            "negative": 125,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -12.578125,
+              "marginChange95": [-44.1796875, 17.8125],
+              "positiveMarginRateChange": -0.0234375,
+              "positiveMarginRateChange95": [-0.08984375, 0.0390625]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "provenance": {
+            "seed": 202611302,
+            "epoch": 4,
+            "data": [
+              "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+              "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221"
+            ],
+            "threshold": 20
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611302-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 20
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 6.953125,
+            "meanMargin95": [-19.1796875, 31.25],
+            "positiveMarginRate": 0.515625,
+            "positiveMarginRate95": [0.46484375, 0.5625],
+            "positive": 132,
+            "tied": 1,
+            "negative": 123,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": -36.953125,
+              "marginChange95": [-71.25, -4.6484375],
+              "positiveMarginRateChange": -0.01953125,
+              "positiveMarginRateChange95": [-0.0859375, 0.04296875]
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "provenance": {
+            "kind": "retained-natural",
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10
+          },
+          "statistics": {
+            "pairs": 128,
+            "outcomes": 256,
+            "meanMargin": 43.90625,
+            "meanMargin95": [18.8671875, 68.671875],
+            "positiveMarginRate": 0.53515625,
+            "positiveMarginRate95": [0.484375, 0.5859375],
+            "positive": 137,
+            "tied": 0,
+            "negative": 119,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 12,
+              "matchedOtherArm": false,
+              "meanMarginChange": 0,
+              "marginChange95": [0, 0],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [0, 0]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Normal scenarios are full matches against incumbent bots, not humans",
+    "Small/Large diagnostics are forced-call rounds; positive margin is not a match win",
+    "Stronger-parent students are compared with the retained parent on paired decks",
+    "No final confirmation population is used and no deployment decision is automatic"
+  ]
+}

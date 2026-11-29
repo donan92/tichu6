@@ -1,5 +1,6 @@
 import { botAction } from '../../src/game.js';
 import { createChooser } from './policy.js';
+import { calibratedPolicy } from './declaration-policy.js';
 import {
   FEATURE_COUNT,
   FEATURE_VERSION,
@@ -60,13 +61,16 @@ export function predictor(model) {
   };
 }
 
-export function neuralPolicy(model, parameters, threshold = 0) {
+export function neuralPolicy(model, parameters, threshold = 0, declarations) {
   const chooser = neuralChooser(model, parameters, threshold);
-  return (state, seat, { allowDeclarations = true } = {}) =>
+  const action = (state, seat, { allowDeclarations = true } = {}) =>
     botAction(state, seat, {
       allowDeclarations,
       chooseOption: chooser(state, seat),
     });
+  return declarations === undefined
+    ? action
+    : calibratedPolicy(action, declarations);
 }
 
 /** The same chooser is used by policy execution and counterfactual collection. */

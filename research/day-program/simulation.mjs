@@ -23,11 +23,13 @@ export function simulatePair({
   fastHistory = false,
   declaration = null,
   startStateForTeam,
+  trackCalls = false,
 }) {
   assert.ok(typeof namespace === 'string' && namespace.length <= 200);
   assert.ok(Number.isSafeInteger(pair) && pair >= 0);
   assert.ok(['round', 'match'].includes(mode));
   assert.ok(['team', 'mixed', 'duo'].includes(scenario));
+  assert.equal(typeof trackCalls, 'boolean');
   assert.ok(declaration === null || ['small', 'large'].includes(declaration));
   assert.ok(
     !declaration || mode === 'round',
@@ -38,6 +40,23 @@ export function simulatePair({
     results = [];
   const step = fastHistory ? simulationAct : act;
   for (const candidateTeam of [0, 1]) {
+    const callStats = Object.fromEntries(
+      ['candidate', 'teammate', 'opponent'].map((role) => [
+        role,
+        Object.fromEntries(
+          ['small', 'large'].map((kind) => [
+            kind,
+            { count: 0, successful: 0, points: 0 },
+          ]),
+        ),
+      ]),
+    );
+    const isCandidate = (seat) =>
+      team(seat) === candidateTeam &&
+      (scenario === 'team' ||
+        (scenario === 'mixed'
+          ? seat === candidateTeam + 2 * (pair % 3)
+          : seat !== candidateTeam + 2 * (pair % 3)));
     let state = startStateForTeam
         ? startStateForTeam(candidateTeam)
         : newGame(),
@@ -65,12 +84,7 @@ export function simulatePair({
               : state.phase === 'trick'
                 ? state.last
                 : state.turn;
-        const candidate =
-          team(seat) === candidateTeam &&
-          (scenario === 'team' ||
-            (scenario === 'mixed'
-              ? seat === candidateTeam + 2 * (pair % 3)
-              : seat !== candidateTeam + 2 * (pair % 3)));
+        const candidate = isCandidate(seat);
         const policyOptions = { allowDeclarations: !declaration };
         const action =
           declaration && state.phase === 'grand'
@@ -100,6 +114,21 @@ export function simulatePair({
         state = step(state, seat, action);
       }
       moves += roundMoves;
+      if (trackCalls)
+        for (const [seat, value] of state.calls.entries()) {
+          if (!value) continue;
+          assert.ok([100, 200].includes(value));
+          const role = isCandidate(seat)
+            ? 'candidate'
+            : team(seat) === candidateTeam
+              ? 'teammate'
+              : 'opponent';
+          const stats = callStats[role][value === 100 ? 'small' : 'large'];
+          const success = state.finish[0] === seat;
+          stats.count++;
+          stats.successful += Number(success);
+          stats.points += success ? value : -value;
+        }
     } while (mode === 'match' && state.phase !== 'matchEnd');
     if (declaration) {
       assert.equal(state.calls.filter(Boolean).length, 1);
@@ -114,6 +143,7 @@ export function simulatePair({
       rounds: state.round,
       moves,
       traceSHA256: trace.digest('hex'),
+      ...(trackCalls ? { calls: callStats } : {}),
       ...(startStateForTeam
         ? {
             roundMargin:

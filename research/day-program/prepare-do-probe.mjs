@@ -4,7 +4,7 @@ import { resolve, dirname, isAbsolute } from 'node:path';
 import { createHash } from 'node:crypto';
 import { deck, newGame, startRound, botAction } from '../../src/game.js';
 import { generateChoices } from './choice-data.mjs';
-import { neuralChooser, predictor } from './neural-policy.js';
+import { neuralChooser, neuralPolicy } from './neural-policy.js';
 
 const sourceFiles = [
   'src/game.js',
@@ -20,6 +20,7 @@ const sourceFiles = [
   'research/duplicate-plan/strategy.js',
   'research/day-program/policy.js',
   'research/day-program/neural-policy.js',
+  'research/day-program/declaration-policy.js',
   'research/day-program/neural-features.js',
   'research/day-program/do-probe-runtime.mjs',
   'research/day-program/choice-data.mjs',
@@ -37,7 +38,7 @@ assert.equal(spec.kind, 'neural');
 assert.ok(isAbsolute(spec.path));
 const modelBytes = readFileSync(spec.path),
   model = JSON.parse(modelBytes);
-predictor(model);
+neuralPolicy(model, spec.parameters, spec.threshold, spec.declarations);
 const chooserFactory = neuralChooser(model, spec.parameters, spec.threshold);
 mkdirSync(out, { recursive: false });
 const write = (name, object) =>
@@ -89,10 +90,13 @@ fixtures.push({
   category: 'lobby',
 });
 const specification = {
-  id: `neural-${hash(modelBytes).slice(0, 16)}-t${spec.threshold}`,
+  id: `neural-${hash(modelBytes).slice(0, 16)}-t${spec.threshold}${spec.declarations === undefined ? '' : `-c${hash(JSON.stringify(spec.declarations)).slice(0, 12)}`}`,
   model,
   parameters: spec.parameters,
   threshold: spec.threshold,
+  ...(spec.declarations === undefined
+    ? {}
+    : { declarations: spec.declarations }),
 };
 write('fixtures.json', fixtures);
 write('policy.json', specification);

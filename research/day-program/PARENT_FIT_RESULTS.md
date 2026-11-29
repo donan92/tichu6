@@ -1,5 +1,8 @@
 # Stronger-parent data and GPU fit; full comparison pending
 
+**Follow-up:** the full comparison subsequently completed and rejected every
+student; see `PARENT_RESULTS.md`. The fit-stage findings below are preserved.
+
 The actual data supervisor (session 1594) exited 0 after both datasets and audits
 completed. Only then was its hash-bound exit receipt written for the waiting
 learner. The learner has completed MPS fitting and all six numerical parity

@@ -14,6 +14,7 @@ import {
   analyzeCurriculum,
   analyzeResidual,
   analyzeParent,
+  analyzeCalibration,
 } from '../research/day-program/curriculum-analysis.mjs';
 
 const sha = (raw) => createHash('sha256').update(raw).digest('hex');
@@ -28,7 +29,20 @@ function fixture(kind = 'curriculum') {
     writeFileSync(resolve(root, name), JSON.stringify(value));
   const models = [],
     provenance = [];
-  if (kind !== 'curriculum') {
+  if (kind === 'calibration') {
+    for (const large of [3.5, 5.5, 7.5])
+      for (const small of [5, 7, 9]) {
+        const declarations = { large, small };
+        models.push({
+          kind: 'neural',
+          path: '/private/natural.json',
+          parameters: [1, 2],
+          threshold: 10,
+          declarations,
+        });
+        provenance.push({ declarations, scaleIndex: 16 });
+      }
+  } else if (kind !== 'curriculum') {
     const residual = kind === 'residual';
     for (const seed of residual
       ? [202611299, 202611300]
@@ -70,13 +84,20 @@ function fixture(kind = 'curriculum') {
     );
     provenance.push({ scaleIndex: 16 }, { scaleIndex: 22 }, { scaleIndex: 1 });
   }
-  const scenarios = {
-    team: [256, 'match', 'team', null],
-    mixed: [128, 'match', 'mixed', null],
-    duo: [128, 'match', 'duo', null],
-    small: [128, 'round', 'team', 'small'],
-    large: [128, 'round', 'team', 'large'],
-  };
+  const scenarios =
+    kind === 'calibration'
+      ? {
+          team: [512, 'match', 'team', null],
+          mixed: [256, 'match', 'mixed', null],
+          duo: [256, 'match', 'duo', null],
+        }
+      : {
+          team: [256, 'match', 'team', null],
+          mixed: [128, 'match', 'mixed', null],
+          duo: [128, 'match', 'duo', null],
+          small: [128, 'round', 'team', 'small'],
+          large: [128, 'round', 'team', 'large'],
+        };
   const status = { status: 'complete', completed: [] };
   for (const [name, [count, mode]] of Object.entries(scenarios))
     for (let index = 0; index < models.length; index++) {
@@ -99,6 +120,23 @@ function fixture(kind = 'curriculum') {
           win: margin > 0 ? 1 : margin < 0 ? 0 : 0.5,
           rounds: mode === 'match' ? 4 : 1,
           moves: 10,
+          ...(kind === 'calibration'
+            ? {
+                calls: Object.fromEntries(
+                  ['candidate', 'teammate', 'opponent'].map((role) => [
+                    role,
+                    {
+                      small: {
+                        count: role === 'candidate' ? 1 : 0,
+                        successful: role === 'candidate' ? 1 : 0,
+                        points: role === 'candidate' ? 100 : 0,
+                      },
+                      large: { count: 0, successful: 0, points: 0 },
+                    },
+                  ]),
+                ),
+              }
+            : {}),
           ...(mode === 'round'
             ? {
                 declaration: {
@@ -131,6 +169,7 @@ function fixture(kind = 'curriculum') {
       status.completed.push({ scenario: name, model: index, mode, ...report });
     }
   write('manifest.json', {
+    ...(kind === 'calibration' ? { trackCalls: true } : {}),
     models,
     provenance,
     scenarios,
@@ -140,6 +179,41 @@ function fixture(kind = 'curriculum') {
   write('status.json', status);
   return { root, runtime, write };
 }
+
+test('natural-call analysis validates all nine fixed policies and declaration accounting', () => {
+  const f = fixture('calibration');
+  try {
+    const analyze = () =>
+      analyzeCalibration(f.root, f.runtime, { resamples: 100 });
+    const report = analyze();
+    assert.equal(Object.keys(report.scenarios).length, 3);
+    for (const [name, scenario] of Object.entries(report.scenarios)) {
+      assert.equal(scenario.candidates.length, 9);
+      assert.equal(scenario.candidates[0].comparisons[0].referenceIndex, 4);
+      assert.equal(
+        scenario.candidates[0].calls.candidate.small.count,
+        name === 'team' ? 1024 : 512,
+      );
+    }
+    assert.ok(!JSON.stringify(report).includes('/private/'));
+    const path = resolve(f.root, 'manifest.json'),
+      raw = readFileSync(path),
+      data = JSON.parse(raw);
+    data.models[0].declarations.large = 5.5;
+    writeFileSync(path, JSON.stringify(data));
+    assert.throws(analyze);
+    writeFileSync(path, raw);
+    for (const name of ['team-0.json', 'team-0-0000.json']) {
+      const p = resolve(f.root, name),
+        value = JSON.parse(readFileSync(p));
+      value.pairs[0].results[0].calls.candidate.small.points = -100;
+      writeFileSync(p, JSON.stringify(value));
+    }
+    assert.throws(analyze);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
 
 test('curriculum analysis preserves matched controls, round ties and all five units', () => {
   const f = fixture();

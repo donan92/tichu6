@@ -7,6 +7,38 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 29, about 21:48 KST):** parent comparison **3902
+  exited 0**, frozen analyzer validated all 65 cells: 13,312 full matches + 6,656
+  stress rounds. **All twelve students rejected**: every paired full-team margin
+  difference 95% interval is below zero. Retained parent team/mixed/duo wins
+  76.95% / 57.42% / 67.97%; these are new deals, not new parent weights. See
+  `PARENT_RESULTS.md`, all-cell JSON and `SIX_HOUR_REVIEW.md`. Final deals unopened.
+  Registered/implemented natural declaration calibration fixes that parent and
+  tests Large 3.5/5.5/7.5 × Small 5/7/9; original cell index 4. All 18,432 full
+  matches / 27 cells required. Research-only wrapper preserves production defaults;
+  actor specs and preflight/final config carry explicit validated calibration.
+  Optional per-role call accounting is observational. Baseline full traces and
+  hidden-eight/other-hand/permission guards pass. Actual retained-model engineering
+  **85608 exited 0**: six matches / 8,505 actions exactly match the frozen runtime;
+  three direct-versus-actor cases also match. New analyzer reproduces all 65 parent
+  statistics exactly. Local DO fixture preparation passed (49 fixtures, 21 files);
+  this is not a new actual DO execution test. **337 unit + 113 UI / 270 Python
+  (5 optional skips)**, Ruff, check/typecheck, format/build passed. One test getter
+  lint complaint was repaired; final check passed with a writable private Wrangler
+  log path. No application/protocol implementation changed.
+  Additional targeted Small tests preserve legal immediate finishes, no-response
+  rejection and teammate-call caution (all five calibration tests passed).
+  Prior checkpoint **7b7e017** Verify/Python CI succeeded.
+  **Active calibration session 53036**, supervisor **14632**, bridge **14635**,
+  16 actors; immutable **runtime-declaration-calibration/** (68 hashed files),
+  `declaration-calibration/status.json`, root `declaration-calibration.log`.
+  Its input receipt was written only after actual 3902 exit 0. Do not duplicate.
+  After actual 53036 succeeds, run its frozen `curriculum-analysis.mjs` with
+  `<declaration-calibration-output> <runtime-declaration-calibration>
+<new-summary.json> calibration`, preserving every cell and natural call total.
+  Next consider a separately registered teacher-preserving update from the failed
+  student retrospective; no warm-start implementation exists yet. Final selection,
+  exact application/DO preflight and end-of-day release remain due.
 - **Latest continuation (Nov 29, about 21:34 KST):** parent data **1594 exited 0**;
   all four generate/audit phases succeeded. TRAIN 32,768 rounds / 179,755 choice
   groups / 636,472 branches; validation 4,096 / 22,534 / 79,806. Both four-round

@@ -71,9 +71,11 @@ export class ActorPool {
     fastHistory = false,
     pairStart = 0,
     declaration = null,
+    trackCalls = false,
   }) {
     if (this.broken) throw this.broken;
     assert.equal(this.pending, null, 'One batch per pool at a time');
+    assert.equal(typeof trackCalls, 'boolean');
     assert.ok(declaration === null || ['small', 'large'].includes(declaration));
     assert.ok(!declaration || mode === 'round');
     assert.ok(
@@ -97,6 +99,7 @@ export class ActorPool {
         opponent,
         fastHistory,
         declaration,
+        trackCalls,
         id: `${model}:${chunk}`,
       })),
     );

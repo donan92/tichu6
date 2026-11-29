@@ -109,6 +109,18 @@ def freeze_config(config):
                 math.isfinite(model["threshold"]) and model["threshold"] >= 0
             ):
                 raise ValueError("Invalid learned finalist")
+            if "declarations" in model:
+                calls = model["declarations"]
+                if (
+                    model["kind"] != "neural"
+                    or not isinstance(calls, dict)
+                    or set(calls) != {"small", "large"}
+                    or not all(
+                        type(x) in (int, float) and math.isfinite(x) and 0 <= x <= 20
+                        for x in calls.values()
+                    )
+                ):
+                    raise ValueError("Invalid declaration calibration")
             paths = [model["path"]]
             if model["kind"] == "residual":
                 paths.append(model["parentPath"])
