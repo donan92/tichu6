@@ -15,6 +15,10 @@ npm run dev:server
 npm run dev
 ```
 
+`format:check` checks tracked and unignored new source files through Git's file
+inventory. It avoids traversing private self-play datasets and still respects
+Prettier's ignore rules. Deleted files and local environments are excluded.
+
 The static preview runs on port 5173; Wrangler uses 8787. See README for selecting the local API. Never test capacity limits against the public service while people may be playing.
 
 ## Changes and pull requests

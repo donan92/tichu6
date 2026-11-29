@@ -1,0 +1,113 @@
+{
+  "namespace": "six-t-duplicate-combination-repair-2026-11-29-final-v1",
+  "passed": false,
+  "engineeringOnly": false,
+  "integrityPassed": true,
+  "summary": {
+    "team": {
+      "paired": {
+        "pairs": 512,
+        "games": 1024,
+        "meanMargin": -17.59765625,
+        "meanMargin95": [-35.146484375, 0.625],
+        "gameWinRate": 0.48046875,
+        "gameWinRate95": [0.4541015625, 0.5068359375],
+        "gameWins": 492,
+        "gameTies": 0,
+        "gameLosses": 532,
+        "pairWins": 231,
+        "pairTies": 13,
+        "pairLosses": 268,
+        "bootstrap": {
+          "unit": "mirrored-deck-pair",
+          "resamples": 5000,
+          "seed": 731,
+          "method": "percentile"
+        }
+      },
+      "rounds": 8745,
+      "moves": 1466832,
+      "declarations": {
+        "learned": {
+          "count": 128,
+          "successes": 84,
+          "adjustment": 4000,
+          "large": 0
+        },
+        "candidateHeuristic": {
+          "count": 6,
+          "successes": 3,
+          "adjustment": 0,
+          "large": 6
+        },
+        "incumbent": {
+          "count": 135,
+          "successes": 81,
+          "adjustment": 2800,
+          "large": 5
+        }
+      }
+    },
+    "mixed": {
+      "paired": {
+        "pairs": 512,
+        "games": 1024,
+        "meanMargin": 2.685546875,
+        "meanMargin95": [-9.98046875, 15.29296875],
+        "gameWinRate": 0.5009765625,
+        "gameWinRate95": [0.48046875, 0.521484375],
+        "gameWins": 513,
+        "gameTies": 0,
+        "gameLosses": 511,
+        "pairWins": 258,
+        "pairTies": 15,
+        "pairLosses": 239,
+        "bootstrap": {
+          "unit": "mirrored-deck-pair",
+          "resamples": 5000,
+          "seed": 731,
+          "method": "percentile"
+        }
+      },
+      "rounds": 8766,
+      "moves": 1470990,
+      "declarations": {
+        "learned": {
+          "count": 46,
+          "successes": 26,
+          "adjustment": 600,
+          "large": 0
+        },
+        "candidateHeuristic": {
+          "count": 109,
+          "successes": 74,
+          "adjustment": 4500,
+          "large": 6
+        },
+        "incumbent": {
+          "count": 152,
+          "successes": 90,
+          "adjustment": 3200,
+          "large": 6
+        }
+      }
+    }
+  },
+  "source": {
+    "src/game.js": "1b3c8c67a91db4ee4dddc9c19f9753db147d878f73d10e6c1aca0087b31e0bb1",
+    "src/messages.js": "256519d2300f0d196c3c1424a6a32dc119ad860a3ca0359393c3d7a8eee1e998",
+    "src/bot-structure.js": "bcbf7f0031fbb4344b6bdd5b606ccf2114432a8878b710d9df25585cf222879b",
+    "src/bot-declaration.js": "7cb560f02d8e1641bc2a88e5d68b1b219d49b81b4322090b6ead73f8202e69a9",
+    "research/bots/verify-declarations.mjs": "bace99f870a8697822f5db288a22c649bc229f0aa7680e7f130d3b62a9f2b522",
+    "research/bots/paired-statistics.mjs": "fc18f82ab6589cc5013c156baff277d8bee60c40e2fcc0ef887ac34788fd2789",
+    "research/declaration-integration/model.js": "fc210e04b7d46fd3fb2938fc44a169f7b10d2b4f4e222215af129175997f1624",
+    "research/declaration-integration/model.json": "254b85fb474085330478cff385d0a8108fb0cc9aab963364ff6e585f78b83e8f",
+    "research/declaration-integration/evaluate.mjs": "1bc302e5bbce7907458e9e91f6eed020561b004041d03866f91c9680611f11d4",
+    "research/declaration-integration/PLAN.md": "91eb700f6f663dbcb3352c302df4711a1e00867a5a4c706eeb3efc92d5bfe1ac",
+    "research/duplicate-plan/PLAN.md": "0dd7e6f20d0ad24ff66d96b88fd636ffe70e0829707fce6402a7c5ed6bba247b",
+    "research/duplicate-plan/strategy.js": "0a4df41998b512e697ee0c87d5eb34f7d7f293de510d682004bcb26bae150882",
+    "research/duplicate-plan/candidate.js": "fe758d8045e482a2cb88b9ed7bfd784a54d6ac0e324685d141f25a4dca82ffe0",
+    "research/duplicate-plan/evaluate.mjs": "3a8f63fba770257970426b971fa28dc0a2229574eb6eb4eff399088541f37cd7"
+  },
+  "journalSHA256": "c0e5b7246d32e7209f4cf914cffce54abfcba4c2fd12c5daad8b1b4b41f8d4ca"
+}

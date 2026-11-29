@@ -15,7 +15,7 @@
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix --max-warnings=0",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format:check": "node scripts/check-format.mjs",
     "typecheck": "vue-tsc --noEmit && npm run typecheck:server",
     "test:unit": "node --test tests/*.test.js",
     "test:ui": "vitest run",

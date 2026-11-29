@@ -1,6 +1,42 @@
 # Project status / resume point
 
-## Bot completion work — November 29 (duplicate-card repair evaluating)
+## Bot application evaluation closed — November 29
+
+- Completed the user's requested continuation through numerical portability,
+  fresh actual-engine data generation, MPS training, full-match evaluation and
+  regression checks. **A reliable bot-strength improvement was not achieved.**
+  Do not describe research completion as a successful model release.
+- Old neural candidate: 2,048 matches, team/mixed win rates 45.12%/46.39%, gates
+  failed. Corrective actual-engine learner: 90,112 paired branch rounds, 4,864
+  disjoint own-hand contexts, 32-context/768-branch replay audit, two MPS models;
+  no eligible validation candidate and no final TEST generated. Duplicate-plan
+  repair: 2,048 more matches, 48.05%/50.10%, superiority gate not met. These
+  studies are closed; do not reuse their final deals, loosen gates or auto-resume.
+- Results, source checkpoints and retrospectives are linked from
+  `research/RESULTS.md`. Private trajectories, raw checkpoints, environments and
+  credentials remain ignored. Only synthetic inference fixtures/weights and
+  aggregate result manifests are tracked. No human records were used.
+- Default policy remains `structure-gentle-declarations-v3`. No neural model or
+  experimental remainder planner is imported into the default gameplay path.
+  Internal strategy injection supports deterministic evaluation; the server
+  never reads it from client messages. No version bump or Worker deployment;
+  package remains 0.8.51. Use `[CF-Pages-Skip]` for these main checkpoints.
+- Fixed the standard `format:check` command to enumerate tracked/unignored Git
+  files instead of traversing millions of private research artifacts. It still
+  checks new source files and respects Prettier ignore rules.
+- Final local checks passed: `npm run check`, 292 unit + 113 UI tests,
+  `npm run format:check`, build, Ruff/format and 219 Python tests (five existing
+  opt-in GPU tests skipped). The new MPS→CPU transfer regression also passed on
+  the actual GPU in the elevated training environment.
+- Fresh real local Worker capacity/auth/reconnect/bot-flow, idle and full game
+  flow suites all passed; Worker was stopped. No production load or physical
+  device test. All study/training sessions finished; no new automation was made.
+- Remaining research objective: demonstrate improvement against the actual
+  incumbent in full matches. A future separately registered study should test
+  better regularization/data design and joint plan/lead-control evaluation;
+  the observed defects and failed candidates do not establish a winning policy.
+
+## Bot completion work — November 29 (earlier running snapshot)
 
 - Closed the old learned-model application check: 2,048 matches; candidate win
   rates 45.12% (three bots) and 46.39% (one with incumbent teammates). Both gates
