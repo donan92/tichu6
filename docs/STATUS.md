@@ -2,6 +2,21 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Ten-hour review (Nov 30, 01:47 KST):** see
+  `research/day-program/TEN_HOUR_REVIEW.md` and `ten-hour-progress.json`.
+  Actual handles **32634/36296** remain live. Observer **16824 exited 0** after
+  28 minutes of actual PID checks and increasing counts; original jobs unchanged.
+  **164,672 /327,680 TRAIN (50.3%)**, 904,911 choices /3,202,359 continuation rows
+  /445,155,931 moves; separate 40,960 validation still pending. **14.589 rounds/s**,
+  **1,571.4% CPU /1.79 GiB RSS /zero swap /90% free RAM /620 GiB disk**. Current
+  rate +30% time +20m audits forecasts **07:10 KST**, 3h36m before the data cutoff;
+  estimate only. Full GPU fit not started; no new strength outcome. Preserve
+  parent initialization, fixed experiment and final gates. All **70/74/77** frozen
+  source hashes reverified. Packaging checkpoint **e649727** Verify/Python CI
+  succeeded; no policy activation or deployment. Await actual data exit receipt,
+  complete expanded learning/comparisons and independent replication. Next major
+  review **03:46:55 KST**; training cutoff **12:46:55**, release **15:46:55**.
+  Final artifact/application parity and verified production release remain due.
 - **Latest continuation (Nov 30, about 01:00 KST):** prepared lossless model
   packaging while the 16-actor collector runs. See
   `research/day-program/NETWORK_PACKAGING.md`. Stable MessagePack 3.1.3,
