@@ -7,7 +7,26 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 18:44 KST):** declaration data session
+- **Latest continuation (Nov 29, about 18:50 KST):** implemented/tested and queued
+  the complete matched curriculum pipeline. **Session 77375**, supervisor
+  **34505**, `curriculum/status.json`, root `curriculum.log`, immutable
+  `runtime-curriculum/` (51 hashed files). Verified live in **waiting** state;
+  no second actor pool or real curriculum fit has started. It requires successful
+  completion AND actual exit of data supervisor **27493** (session **43641**).
+  Data generation remains live with 16 actors, TRAIN 16,128/32,768 at last check.
+  References are pinned at queue time. Then fit matched arms/seeds, run all 24
+  natural/stress portability checks and compare every fixed snapshot/threshold
+  plus three retained references: **27,648 normal full matches + 13,824 stress
+  rounds**, 135 comparisons. The two stress scenarios are explicitly round-only;
+  do not combine them into match win rates. Runtime and input hashes are checked
+  before phases/chunks; failures stop downstream work. A synthetic orchestration
+  test covered all 25 phases / 162 requests, completeness, changed inputs and
+  failures without opening final deals. **314 unit + 113 UI / 248 Python
+  (5 optional skips)**, check/typecheck, format, build and Ruff passed.
+  Next: let the queued job run without duplication; inspect sealed role coverage,
+  then complete matched-control/retained-reference analysis over all five scenarios.
+  Final selection, real DO preflight and end-of-day production release remain due.
+- **Previous continuation (Nov 29, about 18:44 KST):** declaration data session
   **43641 verified live**, still generating TRAIN with 16 actors from its unchanged
   frozen runtime. Prepared `CURRICULUM_FIT.md` and `train_day_curriculum.py`:
   matched control (natural only) / replay (.75 natural + .25 stress), seeds

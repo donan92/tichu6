@@ -51,9 +51,9 @@ policies**. Use fresh identical paired streams within each scenario:
   Use all results with whole-pair bootstrap, and paired arm-to-arm changes at
   matched seed/epoch/threshold as well as changes against retained references.
 
-The legal stress simulator is implemented and tested; the comparison runner is
-not yet implemented at this checkpoint. Finish and test it, freeze the exact runtime/model catalog, and
-only then launch fitting/evaluation. No candidate ranking or promotion is encoded
+The legal stress simulator and `day_curriculum_pipeline.py` are implemented and
+tested. Freeze the exact runtime and retained reference artifacts before queuing
+fitting/evaluation. No candidate ranking or promotion is encoded
 from incomplete results. A later independent final and exact-artifact DO preflight
 remain mandatory; this study consumes no final-deck namespaces.
 
@@ -77,4 +77,9 @@ the retained real model matched the frozen previous runtime across team, mixed
 and duo scenarios (six mirrored matches per runtime). The legal stress simulator
 also reproduced direct/parallel/fast-history results for all six caller seats and
 both declaration kinds, and refuses stress evaluation labeled as a full match.
-No real curriculum fit or new development comparison has started yet.
+The pipeline's synthetic orchestration test covers all 25 fit/parity phases and
+162 bounded comparison requests: 27,648 normal full matches plus 13,824 stress
+rounds. It rejects changed retained artifacts, wrong snapshot identity, failed
+fits and duplicate output directories. Actual generation must both complete its
+audits and exit before the pipeline can fit. All references are pinned when the
+job is queued, not chosen from later partial results.
