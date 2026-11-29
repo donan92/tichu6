@@ -7,7 +7,27 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 19:36 KST):** added a common immutable
+- **Latest continuation (Nov 29, about 19:44 KST):** curriculum **77375 exited 0**;
+  all 135 comparisons and completeness/hash checks passed. See
+  `CURRICULUM_RESULTS.md` and all-candidate JSON: 27,648 full matches + 13,824
+  forced-call rounds. Matched replay did not establish an upgrade over retained
+  natural seed 296/epoch 4/threshold 10 (team 75.59%, mixed 60.55%, duo 64.45%).
+  Lower stress loss was insufficient; preserve references and all failed cells.
+  Common application policy checkpoint **640d7b1** pushed to main; unchanged
+  incumbent default, local Worker suites passed, owned Worker stopped.
+  Prepared/froze the bounded omitted-action probe with exact reference replay,
+  public-feature proposals and whole-pair statistics. All five action strata,
+  engine legality, unchanged traces and fast/direct parity passed; real-model
+  six-pair smoke and all six independent replay audits passed. **323 unit + 113
+  UI**, check/typecheck, format and build passed. No Python implementation change.
+  **Probe session 68575**, PID **58477**, 16 actors, immutable
+  `runtime-omitted-probe/` (56 files), `omitted-probe/manifest.json`, root `.log`.
+  Three scenarios × 256 mirrored round pairs; no final data. Do not duplicate.
+  After successful exit run the frozen `omitted-analysis.mjs` with the output
+  directory and a new summary JSON. Hindsight opportunity is not public-policy
+  gain; freeze a separate learning/validation plan only if the evidence warrants.
+  Final confirmation and end-of-day production release remain due.
+- **Previous continuation (Nov 29, about 19:36 KST):** added a common immutable
   application policy entry point across isolated RoomEngine, fallback executor,
   practice, legacy rooms and deadline takeover. Policy identity now labels cached
   decisions and recordings consistently. Default remains the unchanged incumbent;
