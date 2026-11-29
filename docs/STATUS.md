@@ -7,7 +7,22 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 17:38 KST):** real local `workerd`
+- **Latest continuation (Nov 29, about 17:52 KST):** registered and queued
+  `SCALE_DEVELOPMENT.md` before expanded-data fit results. It compares all ten
+  saved networks at thresholds 10/20, two compact references, and at most one
+  retained early neural reference selected by the prespecified completed-wide
+  rule. Each policy gets 256 team / 128 mixed mirrored full-match pairs on fresh
+  development decks. No MSE-only pruning or final-data access.
+  Queued session **69572**, supervisor **8495**, `scale-development/status.json`
+  and `.log`, immutable `runtime-scale-development/` (45 hashed files). It waits
+  for actual termination AND complete status of **85128** and **89690**, then
+  acquires 16 CPU actors with a three-hour stage cap/global-cutoff cap. Currently
+  **waiting, no actor bridge created**; never launch a duplicate because it has
+  no result shards yet. Tests cover the two dependency conditions, PID failures,
+  all registered snapshots/thresholds, early-reference retention and artifact
+  tampering. **309 unit + 113 UI / 236 Python (5 optional skips)**, check/typecheck,
+  format, build and Ruff passed. Existing generation/evaluation continue unchanged.
+- **Previous continuation (Nov 29, about 17:38 KST):** real local `workerd`
   compatibility/cost probe completed on 44 synthetic decisions from eight fresh
   engineering trajectories. All seven policies produced exact Node/workerd action
   parity and legal moves across 2,772 calls. Selected compact inference mean/p95
@@ -81,8 +96,9 @@
   final execution, runtime tie-break if needed, production integration and release
   remain to be completed after development. Do not treat synthetic tests as final
   model-strength or actual Worker evidence.
-- **Next:** poll sessions 85444 and 12161; review complete broader neural evidence
-  and expanded-data fit before selecting the next development experiment. Keep
+- **Next:** poll sessions 85444 and 12161 plus queued 69572; review complete broader
+  neural evidence, expanded-data fit and registered full-match comparisons before
+  choosing any further change to training conditions. Keep
   frozen early candidates and independent final data. Final confirmation and actual
   production release remain due at the end of the day. Do not mark goal complete.
 - Window: Nov 29 15:46:55 → Nov 30 15:46:55 KST (UTC 06:46:55). Reserve final
