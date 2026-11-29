@@ -21,12 +21,17 @@ export function analyzeDevelopment(
   bootstrap = {},
   kind = 'curriculum',
 ) {
-  assert.ok(['curriculum', 'residual', 'parent', 'calibration'].includes(kind));
+  assert.ok(
+    ['curriculum', 'residual', 'parent', 'calibration', 'teacher'].includes(
+      kind,
+    ),
+  );
   const residual = kind === 'residual',
     parent = kind === 'parent',
     calibration = kind === 'calibration',
-    singleReference = residual || parent || calibration,
-    count = residual ? 17 : parent ? 13 : calibration ? 9 : 27,
+    teacher = kind === 'teacher',
+    singleReference = residual || parent || calibration || teacher,
+    count = residual ? 17 : parent ? 13 : calibration ? 9 : teacher ? 19 : 27,
     scenarios = calibration
       ? {
           team: [512, 'match', 'team', null],
@@ -57,7 +62,30 @@ export function analyzeDevelopment(
   for (const [path, expected] of Object.entries(manifest.artifacts))
     assert.equal(hash(readFileSync(path)), expected, 'Input artifact changed');
   let index = 0;
-  if (calibration) {
+  if (teacher) {
+    const reference = manifest.models[18];
+    assert.equal(reference.kind, 'neural');
+    assert.equal(reference.threshold, 10);
+    assert.deepEqual(manifest.provenance[18], {
+      kind: 'retained-natural',
+      scaleIndex: 16,
+    });
+    for (const anchor of [0, 1, 4])
+      for (const seed of [202611303, 202611304])
+        for (const epoch of [1, 2, 4]) {
+          const p = manifest.provenance[index],
+            model = manifest.models[index];
+          assert.deepEqual(
+            [p.anchor, p.seed, p.epoch, p.threshold],
+            [anchor, seed, epoch, 10],
+          );
+          assert.equal(model.kind, 'neural');
+          assert.equal(model.threshold, 10);
+          assert.equal(model.declarations, undefined);
+          assert.deepEqual(model.parameters, reference.parameters);
+          index++;
+        }
+  } else if (calibration) {
     const reference = manifest.models[4];
     assert.equal(reference.kind, 'neural');
     assert.equal(reference.threshold, 10);
@@ -130,9 +158,11 @@ export function analyzeDevelopment(
     scenarios: {},
     limits: [
       'Normal scenarios are full matches against incumbent bots, not humans',
-      calibration
-        ? 'Natural call totals are descriptive; success rate alone is not team strength'
-        : 'Small/Large diagnostics are forced-call rounds; positive margin is not a match win',
+      teacher
+        ? 'Warm-start arms share initial weights and matched minibatch seeds; compare with zero-anchor controls'
+        : calibration
+          ? 'Natural call totals are descriptive; success rate alone is not team strength'
+          : 'Small/Large diagnostics are forced-call rounds; positive margin is not a match win',
       calibration
         ? 'Natural declaration thresholds differ; weights and all other strategy stay fixed'
         : residual
@@ -213,16 +243,18 @@ export function analyzeDevelopment(
         mode === 'match' ? 'full-1000-point-match' : 'forced-declaration-round',
       candidates: batches.map((values, modelIndex) => {
         const stats = statistics(values);
-        const references = singleReference
-          ? [calibration ? 4 : count - 1]
-          : [
-              24,
-              25,
-              26,
-              ...(modelIndex < 24
-                ? [modelIndex < 12 ? modelIndex + 12 : modelIndex - 12]
-                : []),
-            ];
+        const references = teacher
+          ? [18, ...(modelIndex < 18 ? [modelIndex % 6] : [])]
+          : singleReference
+            ? [calibration ? 4 : count - 1]
+            : [
+                24,
+                25,
+                26,
+                ...(modelIndex < 24
+                  ? [modelIndex < 12 ? modelIndex + 12 : modelIndex - 12]
+                  : []),
+              ];
         const comparisons = [...new Set(references)].map((referenceIndex) => {
           const delta = (transform) =>
             statistics(
@@ -242,6 +274,12 @@ export function analyzeDevelopment(
               modelIndex < 24 &&
               referenceIndex < 24 &&
               Math.abs(modelIndex - referenceIndex) === 12,
+            ...(teacher
+              ? {
+                  matchedZeroAnchor:
+                    modelIndex < 18 && referenceIndex === modelIndex % 6,
+                }
+              : {}),
             meanMarginChange: margin.meanMargin,
             marginChange95: margin.meanMargin95,
             positiveMarginRateChange: positive.meanMargin,
@@ -290,6 +328,8 @@ export const analyzeParent = (root, runtime, bootstrap = {}) =>
   analyzeDevelopment(root, runtime, bootstrap, 'parent');
 export const analyzeCalibration = (root, runtime, bootstrap = {}) =>
   analyzeDevelopment(root, runtime, bootstrap, 'calibration');
+export const analyzeTeacher = (root, runtime, bootstrap = {}) =>
+  analyzeDevelopment(root, runtime, bootstrap, 'teacher');
 
 function aggregateCalls(results, scenario) {
   const roles = ['candidate', 'teammate', 'opponent'];

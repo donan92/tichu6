@@ -1,0 +1,96 @@
+{
+  "scope": "Separate engineering data/seed; GPU execution and numerical preservation, not playing strength",
+  "fitExitCode": 0,
+  "verifiedSession": 6587,
+  "fit": {
+    "status": "complete",
+    "device": "mps",
+    "cachedOnMPS": true,
+    "tensorBytes": 18130120,
+    "parentSHA256": "4027ff645df1fc5dab3ec530c8853697433560e4bf8ec445c7b9ae5fc496ff8c",
+    "initialParameterEquality": true,
+    "data": [
+      "9b178f800718339e7e4692cf36d82b42e668047da3c2b7f7d18e5b3693f62021",
+      "667542ad3e55161b3022d47f266523a5cf136011572ed5c8a213dd1ab7f30662"
+    ],
+    "rows": [2790, 20],
+    "seeds": [202611705],
+    "anchors": [1],
+    "epochs": 1,
+    "snapshots": [1],
+    "learningRate": 3e-5,
+    "weightDecay": 0.0001,
+    "startedAt": 1795957107.7431722,
+    "history": [
+      {
+        "anchor": 1,
+        "seed": 202611705,
+        "epoch": 1,
+        "trainLoss": 0.09383697387458603,
+        "seconds": 0.025339000043459237,
+        "rssBytes": 608813056,
+        "mpsBytes": 27265280,
+        "validation": {
+          "loss": 0.14145061373710632,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 25.5,
+              "changeRate": 0.35
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": -3.5,
+              "changeRate": 0.05
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": -3.5,
+              "changeRate": 0.05
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": -3.5,
+              "changeRate": 0.05
+            }
+          ]
+        },
+        "teacherDrift": {
+          "rootMeanSquarePoints": 2.6591663360595703,
+          "sampledRankingAgreement": 0.949999988079071
+        }
+      }
+    ]
+  },
+  "benchmark": [
+    {
+      "device": "cpu",
+      "groupsPerSecond": 107137.78944599416,
+      "loss": 1.6729984283447266
+    },
+    {
+      "device": "mps",
+      "groupsPerSecond": 627994.5121462196,
+      "loss": 1.7498453855514526
+    }
+  ],
+  "initialModelNumbersEqualParent": true,
+  "parity": [
+    {
+      "file": "initial-model.json",
+      "exitCode": 0,
+      "passed": true,
+      "rows": 80,
+      "maxError": 1.1368683772161603e-13,
+      "modelSHA256": "809c959e9269e1771d1902f73ba55d0395b3512cfc23901f03de320339f015d4"
+    },
+    {
+      "file": "model-a1-202611705-01.json",
+      "exitCode": 0,
+      "passed": true,
+      "rows": 80,
+      "maxError": 5.684341886080802e-14,
+      "modelSHA256": "4cbfb066921111f310f814cf3d221e568179517ef120758d3d03ba491a6d9fc4"
+    }
+  ]
+}

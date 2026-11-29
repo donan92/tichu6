@@ -15,6 +15,7 @@ import {
   analyzeResidual,
   analyzeParent,
   analyzeCalibration,
+  analyzeTeacher,
 } from '../research/day-program/curriculum-analysis.mjs';
 
 const sha = (raw) => createHash('sha256').update(raw).digest('hex');
@@ -29,7 +30,26 @@ function fixture(kind = 'curriculum') {
     writeFileSync(resolve(root, name), JSON.stringify(value));
   const models = [],
     provenance = [];
-  if (kind === 'calibration') {
+  if (kind === 'teacher') {
+    for (const anchor of [0, 1, 4])
+      for (const seed of [202611303, 202611304])
+        for (const epoch of [1, 2, 4]) {
+          models.push({
+            kind: 'neural',
+            path: `/private/a${anchor}-${seed}-${epoch}.json`,
+            parameters: [1, 2],
+            threshold: 10,
+          });
+          provenance.push({ anchor, seed, epoch, threshold: 10 });
+        }
+    models.push({
+      kind: 'neural',
+      path: '/private/natural.json',
+      parameters: [1, 2],
+      threshold: 10,
+    });
+    provenance.push({ kind: 'retained-natural', scaleIndex: 16 });
+  } else if (kind === 'calibration') {
     for (const large of [3.5, 5.5, 7.5])
       for (const small of [5, 7, 9]) {
         const declarations = { large, small };
@@ -210,6 +230,32 @@ test('natural-call analysis validates all nine fixed policies and declaration ac
       writeFileSync(p, JSON.stringify(value));
     }
     assert.throws(analyze);
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test('teacher analysis retains matched zero-anchor controls and the original parent', () => {
+  const f = fixture('teacher');
+  try {
+    const report = analyzeTeacher(f.root, f.runtime, { resamples: 100 });
+    for (const scenario of Object.values(report.scenarios)) {
+      assert.equal(scenario.candidates.length, 19);
+      for (let index = 0; index < 18; index++) {
+        const comparisons = scenario.candidates[index].comparisons;
+        assert.deepEqual(
+          comparisons.map((x) => x.referenceIndex),
+          [18, index % 6],
+        );
+        assert.equal(comparisons[1].matchedZeroAnchor, true);
+      }
+      assert.equal(scenario.candidates[18].comparisons.length, 1);
+    }
+    const path = resolve(f.root, 'manifest.json'),
+      data = JSON.parse(readFileSync(path));
+    data.provenance[6].anchor = 4;
+    writeFileSync(path, JSON.stringify(data));
+    assert.throws(() => analyzeTeacher(f.root, f.runtime, { resamples: 100 }));
   } finally {
     rmSync(f.root, { recursive: true, force: true });
   }

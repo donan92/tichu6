@@ -7,6 +7,42 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 29, about 22:10 KST):** calibration **53036 exited
+  0**, frozen analysis validated all 27 cells / 18,432 full matches. Large 3.5 /
+  Small 7 has the best observed team margin change **+6.49 [+0.59, +12.60]**, but
+  mixed **−5.29 [−13.81, +1.80]** and duo **+2.42 [−4.08, +8.52]** remain
+  uncertain. Keep as an independent replication candidate, **not adopted**; see
+  `DECLARATION_CALIBRATION_RESULTS.md` and all-cell JSON. Full reference parity
+  **43202 exited 0**: all **2,048 matches / 2,852,404 actions**, call totals,
+  scores and traces exactly match the original unwrapped policy on the same
+  existing reference deals (no additional strength sample). Actual success
+  receipt `declaration-calibration/exit-receipt.json` written after 53036 exit 0.
+  Registered/implemented `TEACHER_PRESERVATION.md`: original weights and exact
+  normalization, matched seeds 303/304, anchors 0/1/4, epochs 1/2/4, fixed t10.
+  Actual MPS engineering **6587 exited 0**, separate 512/4-game data / seed 705;
+  initial and fitted 80-row parities passed, exact initial numbers preserved.
+  `TEACHER_FIT_RESULTS.md` and aggregate JSON preserve the full subsequent fit:
+  all **19 parities** pass, 24 epochs 9.19s, 1.22 GiB cached tensors, peak
+  1.24 GiB MPS / 4.33 GiB process RSS. Anchoring mechanically reduces drift;
+  it is not yet actual-game improvement. **339 unit + 113 UI / 283 Python
+  (5 optional skips)**, Ruff, check/typecheck, format/build passed. No production
+  app implementation changed; final populations remain unopened.
+  **Active teacher session 77413**, supervisor **24461**, bridge **24691**,
+  16 actors, **runtime-teacher-preservation/** (67 hashed files), output
+  `teacher-preservation/`, root `teacher-preservation.log`. This snapshot retains
+  the exact original parent-collection core, adding the new learner/orchestrator/
+  analyzer before hashing. Do not replace its engine with the optimization mid-run.
+  After actual 77413 exits 0, analyze every **95 cells** with that frozen
+  `curriculum-analysis.mjs <teacher-preservation> <runtime-teacher-preservation>
+<new-summary.json> teacher`; retain original-parent and matched zero-anchor
+  comparisons. No partial ranking. Next evaluate an expanded fresh data budget
+  against measured throughput/memory and the remaining training window; no such
+  larger collection or declaration replication is registered/launched yet.
+  Independent final confirmation, exact application/DO checks and release due.
+  Prior **80a9913** Verify/Python CI succeeded. Owned idle-sleep prevention
+  **session 30905 / PID 28343** is confirmed by `pmset` and bounded to the goal
+  deadline (Nov 30 15:46:55 KST); no permanent power settings changed. Stop only
+  this owned process if the full goal finishes earlier, otherwise it expires.
 - **Latest continuation (Nov 29, about 21:48 KST):** parent comparison **3902
   exited 0**, frozen analyzer validated all 65 cells: 13,312 full matches + 6,656
   stress rounds. **All twelve students rejected**: every paired full-team margin

@@ -1,0 +1,32 @@
+{
+  "purpose": "Complete reference-cell trace/call parity, not a new strength comparison",
+  "manifestSHA256": "1067df997aaa3e28b65def39aec2bcc5cccbd3d18b5c4a798e4a69287aa4bea3",
+  "checkerSHA256": "1f7838eade01e58c2f7d51df6be4493486b878692c2d01ca905031cc1419c4ac",
+  "modelSHA256": "4027ff645df1fc5dab3ec530c8853697433560e4bf8ec445c7b9ae5fc496ff8c",
+  "scenarios": [
+    {
+      "scenario": "team",
+      "pairs": 512,
+      "actions": 1400786,
+      "elapsedMs": 48723.516,
+      "peakRss": 1657110528
+    },
+    {
+      "scenario": "mixed",
+      "pairs": 256,
+      "actions": 728496,
+      "elapsedMs": 18567.381416999997,
+      "peakRss": 1619279872
+    },
+    {
+      "scenario": "duo",
+      "pairs": 256,
+      "actions": 723122,
+      "elapsedMs": 22528.321334000007,
+      "peakRss": 1699905536
+    }
+  ],
+  "matches": 2048,
+  "actions": 2852404,
+  "passed": true
+}

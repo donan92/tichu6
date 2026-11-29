@@ -1,0 +1,2458 @@
+{
+  "purpose": "DEVELOPMENT ONLY; descriptive paired intervals do not adjust for checkpoint selection",
+  "sourceManifestSHA256": "1067df997aaa3e28b65def39aec2bcc5cccbd3d18b5c4a798e4a69287aa4bea3",
+  "analysisSourceSHA256": "77e9a678b66f352fd70eb51971b4d2b74ddea82fd7bc0710d587b483e56c997b",
+  "scenarios": {
+    "team": {
+      "unit": "full-1000-point-match",
+      "candidates": [
+        {
+          "index": 0,
+          "provenance": {
+            "declarations": {
+              "large": 3.5,
+              "small": 5
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 3.5,
+              "small": 5
+            }
+          },
+          "statistics": {
+            "pairs": 512,
+            "outcomes": 1024,
+            "meanMargin": 257.2265625,
+            "meanMargin95": [238.96484375, 274.62890625],
+            "positiveMarginRate": 0.7275390625,
+            "positiveMarginRate95": [0.703125, 0.7509765625],
+            "positive": 745,
+            "tied": 0,
+            "negative": 279,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": 5.927734375,
+              "marginChange95": [-2.841796875, 14.384765625],
+              "positiveMarginRateChange": 0.0029296875,
+              "positiveMarginRateChange95": [-0.0126953125, 0.0185546875]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 539,
+                "successful": 319,
+                "points": 9900
+              },
+              "large": {
+                "count": 147,
+                "successful": 97,
+                "points": 9400
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 151,
+                "successful": 91,
+                "points": 3100
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 1,
+          "provenance": {
+            "declarations": {
+              "large": 3.5,
+              "small": 7
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 3.5,
+              "small": 7
+            }
+          },
+          "statistics": {
+            "pairs": 512,
+            "outcomes": 1024,
+            "meanMargin": 257.79296875,
+            "meanMargin95": [239.39453125, 275.4296875],
+            "positiveMarginRate": 0.732421875,
+            "positiveMarginRate95": [0.708984375, 0.7548828125],
+            "positive": 750,
+            "tied": 0,
+            "negative": 274,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": 6.494140625,
+              "marginChange95": [0.5859375, 12.59765625],
+              "positiveMarginRateChange": 0.0078125,
+              "positiveMarginRateChange95": [-0.001953125, 0.017578125]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 151,
+                "successful": 110,
+                "points": 6900
+              },
+              "large": {
+                "count": 148,
+                "successful": 96,
+                "points": 8800
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 148,
+                "successful": 90,
+                "points": 3200
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "provenance": {
+            "declarations": {
+              "large": 3.5,
+              "small": 9
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 3.5,
+              "small": 9
+            }
+          },
+          "statistics": {
+            "pairs": 512,
+            "outcomes": 1024,
+            "meanMargin": 250.44921875,
+            "meanMargin95": [232.28515625, 268.37890625],
+            "positiveMarginRate": 0.72265625,
+            "positiveMarginRate95": [0.69921875, 0.74609375],
+            "positive": 740,
+            "tied": 0,
+            "negative": 284,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -0.849609375,
+              "marginChange95": [-8.0859375, 6.23046875],
+              "positiveMarginRateChange": -0.001953125,
+              "positiveMarginRateChange95": [-0.013671875, 0.009765625]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 23,
+                "successful": 10,
+                "points": -300
+              },
+              "large": {
+                "count": 148,
+                "successful": 96,
+                "points": 8800
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 150,
+                "successful": 91,
+                "points": 3200
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 3,
+          "provenance": {
+            "declarations": {
+              "large": 5.5,
+              "small": 5
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 5.5,
+              "small": 5
+            }
+          },
+          "statistics": {
+            "pairs": 512,
+            "outcomes": 1024,
+            "meanMargin": 250.556640625,
+            "meanMargin95": [233.0078125, 267.158203125],
+            "positiveMarginRate": 0.7177734375,
+            "positiveMarginRate95": [0.6943359375, 0.7412109375],
+            "positive": 735,
+            "tied": 0,
+            "negative": 289,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -0.7421875,
+              "marginChange95": [-7.94921875, 6.044921875],
+              "positiveMarginRateChange": -0.0068359375,
+              "positiveMarginRateChange95": [-0.01953125, 0.005859375]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 570,
+                "successful": 337,
+                "points": 10400
+              },
+              "large": {
+                "count": 1,
+                "successful": 1,
+                "points": 200
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 152,
+                "successful": 91,
+                "points": 3000
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 4,
+          "provenance": {
+            "declarations": {
+              "large": 5.5,
+              "small": 7
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 5.5,
+              "small": 7
+            }
+          },
+          "statistics": {
+            "pairs": 512,
+            "outcomes": 1024,
+            "meanMargin": 251.298828125,
+            "meanMargin95": [233.57421875, 267.578125],
+            "positiveMarginRate": 0.724609375,
+            "positiveMarginRate95": [0.701171875, 0.748046875],
+            "positive": 742,
+            "tied": 0,
+            "negative": 282,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": 0,
+              "marginChange95": [0, 0],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [0, 0]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 159,
+                "successful": 113,
+                "points": 6700
+              },
+              "large": {
+                "count": 1,
+                "successful": 1,
+                "points": 200
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 150,
+                "successful": 91,
+                "points": 3200
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 5,
+          "provenance": {
+            "declarations": {
+              "large": 5.5,
+              "small": 9
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 5.5,
+              "small": 9
+            }
+          },
+          "statistics": {
+            "pairs": 512,
+            "outcomes": 1024,
+            "meanMargin": 243.701171875,
+            "meanMargin95": [225.966796875, 260.546875],
+            "positiveMarginRate": 0.7158203125,
+            "positiveMarginRate95": [0.6923828125, 0.7392578125],
+            "positive": 733,
+            "tied": 0,
+            "negative": 291,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -7.59765625,
+              "marginChange95": [-11.9140625, -3.6328125],
+              "positiveMarginRateChange": -0.0087890625,
+              "positiveMarginRateChange95": [-0.0166015625, -0.001953125]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 25,
+                "successful": 10,
+                "points": -500
+              },
+              "large": {
+                "count": 1,
+                "successful": 1,
+                "points": 200
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 153,
+                "successful": 92,
+                "points": 3100
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 6,
+          "provenance": {
+            "declarations": {
+              "large": 7.5,
+              "small": 5
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 7.5,
+              "small": 5
+            }
+          },
+          "statistics": {
+            "pairs": 512,
+            "outcomes": 1024,
+            "meanMargin": 250.29296875,
+            "meanMargin95": [232.8515625, 267.001953125],
+            "positiveMarginRate": 0.7177734375,
+            "positiveMarginRate95": [0.6943359375, 0.7412109375],
+            "positive": 735,
+            "tied": 0,
+            "negative": 289,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -1.005859375,
+              "marginChange95": [-8.26171875, 5.771484375],
+              "positiveMarginRateChange": -0.0068359375,
+              "positiveMarginRateChange95": [-0.01953125, 0.005859375]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 571,
+                "successful": 337,
+                "points": 10300
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 152,
+                "successful": 91,
+                "points": 3000
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 7,
+          "provenance": {
+            "declarations": {
+              "large": 7.5,
+              "small": 7
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 7.5,
+              "small": 7
+            }
+          },
+          "statistics": {
+            "pairs": 512,
+            "outcomes": 1024,
+            "meanMargin": 251.26953125,
+            "meanMargin95": [233.564453125, 267.568359375],
+            "positiveMarginRate": 0.724609375,
+            "positiveMarginRate95": [0.701171875, 0.748046875],
+            "positive": 742,
+            "tied": 0,
+            "negative": 282,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -0.029296875,
+              "marginChange95": [-0.087890625, 0],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [0, 0]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 159,
+                "successful": 113,
+                "points": 6700
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 150,
+                "successful": 91,
+                "points": 3200
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 8,
+          "provenance": {
+            "declarations": {
+              "large": 7.5,
+              "small": 9
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 7.5,
+              "small": 9
+            }
+          },
+          "statistics": {
+            "pairs": 512,
+            "outcomes": 1024,
+            "meanMargin": 243.671875,
+            "meanMargin95": [225.927734375, 260.498046875],
+            "positiveMarginRate": 0.7158203125,
+            "positiveMarginRate95": [0.6923828125, 0.7392578125],
+            "positive": 733,
+            "tied": 0,
+            "negative": 291,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -7.626953125,
+              "marginChange95": [-11.962890625, -3.671875],
+              "positiveMarginRateChange": -0.0087890625,
+              "positiveMarginRateChange95": [-0.0166015625, -0.001953125]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 25,
+                "successful": 10,
+                "points": -500
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 153,
+                "successful": 92,
+                "points": 3100
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mixed": {
+      "unit": "full-1000-point-match",
+      "candidates": [
+        {
+          "index": 0,
+          "provenance": {
+            "declarations": {
+              "large": 3.5,
+              "small": 5
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 3.5,
+              "small": 5
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 86.73828125,
+            "meanMargin95": [63.45703125, 110.37109375],
+            "positiveMarginRate": 0.560546875,
+            "positiveMarginRate95": [0.529296875, 0.59375],
+            "positive": 287,
+            "tied": 0,
+            "negative": 225,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -4.00390625,
+              "marginChange95": [-14.375, 5.37109375],
+              "positiveMarginRateChange": -0.015625,
+              "positiveMarginRateChange95": [-0.03125, -0.001953125]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 84,
+                "successful": 54,
+                "points": 2400
+              },
+              "large": {
+                "count": 24,
+                "successful": 13,
+                "points": 400
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 51,
+                "successful": 33,
+                "points": 1500
+              },
+              "large": {
+                "count": 2,
+                "successful": 1,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 77,
+                "successful": 56,
+                "points": 3500
+              },
+              "large": {
+                "count": 4,
+                "successful": 4,
+                "points": 800
+              }
+            }
+          }
+        },
+        {
+          "index": 1,
+          "provenance": {
+            "declarations": {
+              "large": 3.5,
+              "small": 7
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 3.5,
+              "small": 7
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 85.44921875,
+            "meanMargin95": [61.50390625, 109.5703125],
+            "positiveMarginRate": 0.568359375,
+            "positiveMarginRate95": [0.537109375, 0.599609375],
+            "positive": 291,
+            "tied": 0,
+            "negative": 221,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -5.29296875,
+              "marginChange95": [-13.80859375, 1.796875],
+              "positiveMarginRateChange": -0.0078125,
+              "positiveMarginRateChange95": [-0.01953125, 0.001953125]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 22,
+                "successful": 17,
+                "points": 1200
+              },
+              "large": {
+                "count": 24,
+                "successful": 13,
+                "points": 400
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 50,
+                "successful": 33,
+                "points": 1600
+              },
+              "large": {
+                "count": 2,
+                "successful": 1,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 76,
+                "successful": 55,
+                "points": 3400
+              },
+              "large": {
+                "count": 4,
+                "successful": 4,
+                "points": 800
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "provenance": {
+            "declarations": {
+              "large": 3.5,
+              "small": 9
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 3.5,
+              "small": 9
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 84.51171875,
+            "meanMargin95": [60.703125, 108.7890625],
+            "positiveMarginRate": 0.5703125,
+            "positiveMarginRate95": [0.5390625, 0.603515625],
+            "positive": 292,
+            "tied": 0,
+            "negative": 220,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -6.23046875,
+              "marginChange95": [-15.17578125, 1.46484375],
+              "positiveMarginRateChange": -0.005859375,
+              "positiveMarginRateChange95": [-0.017578125, 0.00390625]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 1,
+                "successful": 0,
+                "points": -100
+              },
+              "large": {
+                "count": 24,
+                "successful": 13,
+                "points": 400
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 50,
+                "successful": 33,
+                "points": 1600
+              },
+              "large": {
+                "count": 2,
+                "successful": 1,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 76,
+                "successful": 55,
+                "points": 3400
+              },
+              "large": {
+                "count": 4,
+                "successful": 4,
+                "points": 800
+              }
+            }
+          }
+        },
+        {
+          "index": 3,
+          "provenance": {
+            "declarations": {
+              "large": 5.5,
+              "small": 5
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 5.5,
+              "small": 5
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 92.55859375,
+            "meanMargin95": [69.82421875, 116.85546875],
+            "positiveMarginRate": 0.568359375,
+            "positiveMarginRate95": [0.53515625, 0.6015625],
+            "positive": 291,
+            "tied": 0,
+            "negative": 221,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": 1.81640625,
+              "marginChange95": [-4.4921875, 8.26171875],
+              "positiveMarginRateChange": -0.0078125,
+              "positiveMarginRateChange95": [-0.017578125, 0]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 90,
+                "successful": 59,
+                "points": 2800
+              },
+              "large": {
+                "count": 2,
+                "successful": 2,
+                "points": 400
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 50,
+                "successful": 33,
+                "points": 1600
+              },
+              "large": {
+                "count": 2,
+                "successful": 1,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 78,
+                "successful": 57,
+                "points": 3600
+              },
+              "large": {
+                "count": 4,
+                "successful": 4,
+                "points": 800
+              }
+            }
+          }
+        },
+        {
+          "index": 4,
+          "provenance": {
+            "declarations": {
+              "large": 5.5,
+              "small": 7
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 5.5,
+              "small": 7
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 90.7421875,
+            "meanMargin95": [67.40234375, 114.98046875],
+            "positiveMarginRate": 0.576171875,
+            "positiveMarginRate95": [0.544921875, 0.609375],
+            "positive": 295,
+            "tied": 0,
+            "negative": 217,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": 0,
+              "marginChange95": [0, 0],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [0, 0]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 25,
+                "successful": 19,
+                "points": 1300
+              },
+              "large": {
+                "count": 2,
+                "successful": 2,
+                "points": 400
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 49,
+                "successful": 33,
+                "points": 1700
+              },
+              "large": {
+                "count": 2,
+                "successful": 1,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 77,
+                "successful": 56,
+                "points": 3500
+              },
+              "large": {
+                "count": 4,
+                "successful": 4,
+                "points": 800
+              }
+            }
+          }
+        },
+        {
+          "index": 5,
+          "provenance": {
+            "declarations": {
+              "large": 5.5,
+              "small": 9
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 5.5,
+              "small": 9
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 89.8828125,
+            "meanMargin95": [66.5625, 114.2578125],
+            "positiveMarginRate": 0.576171875,
+            "positiveMarginRate95": [0.544921875, 0.609375],
+            "positive": 295,
+            "tied": 0,
+            "negative": 217,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -0.859375,
+              "marginChange95": [-4.35546875, 3.37890625],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [-0.005859375, 0.005859375]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 1,
+                "successful": 0,
+                "points": -100
+              },
+              "large": {
+                "count": 2,
+                "successful": 2,
+                "points": 400
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 49,
+                "successful": 33,
+                "points": 1700
+              },
+              "large": {
+                "count": 2,
+                "successful": 1,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 77,
+                "successful": 56,
+                "points": 3500
+              },
+              "large": {
+                "count": 4,
+                "successful": 4,
+                "points": 800
+              }
+            }
+          }
+        },
+        {
+          "index": 6,
+          "provenance": {
+            "declarations": {
+              "large": 7.5,
+              "small": 5
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 7.5,
+              "small": 5
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 92.34375,
+            "meanMargin95": [69.609375, 116.484375],
+            "positiveMarginRate": 0.568359375,
+            "positiveMarginRate95": [0.53515625, 0.6015625],
+            "positive": 291,
+            "tied": 0,
+            "negative": 221,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": 1.6015625,
+              "marginChange95": [-4.78515625, 8.046875],
+              "positiveMarginRateChange": -0.0078125,
+              "positiveMarginRateChange95": [-0.017578125, 0]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 91,
+                "successful": 60,
+                "points": 2900
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 50,
+                "successful": 33,
+                "points": 1600
+              },
+              "large": {
+                "count": 2,
+                "successful": 1,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 78,
+                "successful": 57,
+                "points": 3600
+              },
+              "large": {
+                "count": 4,
+                "successful": 4,
+                "points": 800
+              }
+            }
+          }
+        },
+        {
+          "index": 7,
+          "provenance": {
+            "declarations": {
+              "large": 7.5,
+              "small": 7
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 7.5,
+              "small": 7
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 90.52734375,
+            "meanMargin95": [67.05078125, 114.8046875],
+            "positiveMarginRate": 0.576171875,
+            "positiveMarginRate95": [0.544921875, 0.609375],
+            "positive": 295,
+            "tied": 0,
+            "negative": 217,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -0.21484375,
+              "marginChange95": [-0.87890625, 0.234375],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [0, 0]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 26,
+                "successful": 20,
+                "points": 1400
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 49,
+                "successful": 33,
+                "points": 1700
+              },
+              "large": {
+                "count": 2,
+                "successful": 1,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 77,
+                "successful": 56,
+                "points": 3500
+              },
+              "large": {
+                "count": 4,
+                "successful": 4,
+                "points": 800
+              }
+            }
+          }
+        },
+        {
+          "index": 8,
+          "provenance": {
+            "declarations": {
+              "large": 7.5,
+              "small": 9
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 7.5,
+              "small": 9
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 89.58984375,
+            "meanMargin95": [66.2890625, 113.8671875],
+            "positiveMarginRate": 0.576171875,
+            "positiveMarginRate95": [0.544921875, 0.609375],
+            "positive": 295,
+            "tied": 0,
+            "negative": 217,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -1.15234375,
+              "marginChange95": [-4.70703125, 3.1640625],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [-0.005859375, 0.005859375]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 1,
+                "successful": 0,
+                "points": -100
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 49,
+                "successful": 33,
+                "points": 1700
+              },
+              "large": {
+                "count": 2,
+                "successful": 1,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 77,
+                "successful": 56,
+                "points": 3500
+              },
+              "large": {
+                "count": 4,
+                "successful": 4,
+                "points": 800
+              }
+            }
+          }
+        }
+      ]
+    },
+    "duo": {
+      "unit": "full-1000-point-match",
+      "candidates": [
+        {
+          "index": 0,
+          "provenance": {
+            "declarations": {
+              "large": 3.5,
+              "small": 5
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 3.5,
+              "small": 5
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 179.55078125,
+            "meanMargin95": [155.25390625, 203.96484375],
+            "positiveMarginRate": 0.697265625,
+            "positiveMarginRate95": [0.6640625, 0.73046875],
+            "positive": 357,
+            "tied": 0,
+            "negative": 155,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": 7.32421875,
+              "marginChange95": [-3.671875, 18.359375],
+              "positiveMarginRateChange": -0.001953125,
+              "positiveMarginRateChange95": [-0.017578125, 0.013671875]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 190,
+                "successful": 122,
+                "points": 5400
+              },
+              "large": {
+                "count": 52,
+                "successful": 34,
+                "points": 3200
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 21,
+                "successful": 11,
+                "points": 100
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 64,
+                "successful": 41,
+                "points": 1800
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 1,
+          "provenance": {
+            "declarations": {
+              "large": 3.5,
+              "small": 7
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 3.5,
+              "small": 7
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 174.6484375,
+            "meanMargin95": [150.37109375, 198.80859375],
+            "positiveMarginRate": 0.697265625,
+            "positiveMarginRate95": [0.6640625, 0.73046875],
+            "positive": 357,
+            "tied": 0,
+            "negative": 155,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": 2.421875,
+              "marginChange95": [-4.08203125, 8.515625],
+              "positiveMarginRateChange": -0.001953125,
+              "positiveMarginRateChange95": [-0.01171875, 0.005859375]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 49,
+                "successful": 35,
+                "points": 2100
+              },
+              "large": {
+                "count": 51,
+                "successful": 34,
+                "points": 3400
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 22,
+                "successful": 12,
+                "points": 200
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 64,
+                "successful": 41,
+                "points": 1800
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "provenance": {
+            "declarations": {
+              "large": 3.5,
+              "small": 9
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 3.5,
+              "small": 9
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 171.5625,
+            "meanMargin95": [147.48046875, 196.0546875],
+            "positiveMarginRate": 0.69140625,
+            "positiveMarginRate95": [0.658203125, 0.724609375],
+            "positive": 354,
+            "tied": 0,
+            "negative": 158,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -0.6640625,
+              "marginChange95": [-8.7109375, 6.9140625],
+              "positiveMarginRateChange": -0.0078125,
+              "positiveMarginRateChange95": [-0.021484375, 0.00390625]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 6,
+                "successful": 3,
+                "points": 0
+              },
+              "large": {
+                "count": 51,
+                "successful": 34,
+                "points": 3400
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 22,
+                "successful": 12,
+                "points": 200
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 64,
+                "successful": 41,
+                "points": 1800
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 3,
+          "provenance": {
+            "declarations": {
+              "large": 5.5,
+              "small": 5
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 5.5,
+              "small": 5
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 175.37109375,
+            "meanMargin95": [151.19140625, 199.35546875],
+            "positiveMarginRate": 0.69921875,
+            "positiveMarginRate95": [0.66796875, 0.732421875],
+            "positive": 358,
+            "tied": 0,
+            "negative": 154,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": 3.14453125,
+              "marginChange95": [-6.30859375, 13.28125],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [-0.015625, 0.017578125]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 204,
+                "successful": 127,
+                "points": 5000
+              },
+              "large": {
+                "count": 1,
+                "successful": 1,
+                "points": 200
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 21,
+                "successful": 11,
+                "points": 100
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 65,
+                "successful": 42,
+                "points": 1900
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 4,
+          "provenance": {
+            "declarations": {
+              "large": 5.5,
+              "small": 7
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 5.5,
+              "small": 7
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 172.2265625,
+            "meanMargin95": [148.02734375, 195.56640625],
+            "positiveMarginRate": 0.69921875,
+            "positiveMarginRate95": [0.666015625, 0.732421875],
+            "positive": 358,
+            "tied": 0,
+            "negative": 154,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": 0,
+              "marginChange95": [0, 0],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [0, 0]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 52,
+                "successful": 37,
+                "points": 2200
+              },
+              "large": {
+                "count": 1,
+                "successful": 1,
+                "points": 200
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 22,
+                "successful": 12,
+                "points": 200
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 65,
+                "successful": 42,
+                "points": 1900
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 5,
+          "provenance": {
+            "declarations": {
+              "large": 5.5,
+              "small": 9
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 5.5,
+              "small": 9
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 168.828125,
+            "meanMargin95": [144.5703125, 192.67578125],
+            "positiveMarginRate": 0.693359375,
+            "positiveMarginRate95": [0.66015625, 0.7265625],
+            "positive": 355,
+            "tied": 0,
+            "negative": 157,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -3.3984375,
+              "marginChange95": [-7.578125, 0.4296875],
+              "positiveMarginRateChange": -0.005859375,
+              "positiveMarginRateChange95": [-0.015625, 0.001953125]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 6,
+                "successful": 3,
+                "points": 0
+              },
+              "large": {
+                "count": 1,
+                "successful": 1,
+                "points": 200
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 22,
+                "successful": 12,
+                "points": 200
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 65,
+                "successful": 42,
+                "points": 1900
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 6,
+          "provenance": {
+            "declarations": {
+              "large": 7.5,
+              "small": 5
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 7.5,
+              "small": 5
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 175.3125,
+            "meanMargin95": [151.09375, 199.35546875],
+            "positiveMarginRate": 0.69921875,
+            "positiveMarginRate95": [0.66796875, 0.732421875],
+            "positive": 358,
+            "tied": 0,
+            "negative": 154,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": 3.0859375,
+              "marginChange95": [-6.3671875, 13.203125],
+              "positiveMarginRateChange": 0,
+              "positiveMarginRateChange95": [-0.015625, 0.017578125]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 205,
+                "successful": 128,
+                "points": 5100
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 21,
+                "successful": 11,
+                "points": 100
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 65,
+                "successful": 42,
+                "points": 1900
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 7,
+          "provenance": {
+            "declarations": {
+              "large": 7.5,
+              "small": 7
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 7.5,
+              "small": 7
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 172.3828125,
+            "meanMargin95": [148.0859375, 195.625],
+            "positiveMarginRate": 0.701171875,
+            "positiveMarginRate95": [0.66796875, 0.734375],
+            "positive": 359,
+            "tied": 0,
+            "negative": 153,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": 0.15625,
+              "marginChange95": [0, 0.46875],
+              "positiveMarginRateChange": 0.001953125,
+              "positiveMarginRateChange95": [0, 0.005859375]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 53,
+                "successful": 38,
+                "points": 2300
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 22,
+                "successful": 12,
+                "points": 200
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 65,
+                "successful": 42,
+                "points": 1900
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        },
+        {
+          "index": 8,
+          "provenance": {
+            "declarations": {
+              "large": 7.5,
+              "small": 9
+            },
+            "scaleIndex": 16
+          },
+          "candidate": {
+            "kind": "neural",
+            "path": "model-202611296-04.json",
+            "parameters": [
+              1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+              279.46010403560786, 93.13313379322823, 131.40548736767374,
+              -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+            ],
+            "threshold": 10,
+            "declarations": {
+              "large": 7.5,
+              "small": 9
+            }
+          },
+          "statistics": {
+            "pairs": 256,
+            "outcomes": 512,
+            "meanMargin": 169.23828125,
+            "meanMargin95": [145.1953125, 193.125],
+            "positiveMarginRate": 0.6953125,
+            "positiveMarginRate95": [0.662109375, 0.728515625],
+            "positive": 356,
+            "tied": 0,
+            "negative": 156,
+            "bootstrap": {
+              "unit": "mirrored-deck-pair",
+              "resamples": 5000,
+              "seed": 731,
+              "method": "percentile",
+              "confidence": 0.95
+            }
+          },
+          "comparisons": [
+            {
+              "referenceIndex": 4,
+              "matchedOtherArm": false,
+              "meanMarginChange": -2.98828125,
+              "marginChange95": [-7.20703125, 0.95703125],
+              "positiveMarginRateChange": -0.00390625,
+              "positiveMarginRateChange95": [-0.013671875, 0.005859375]
+            }
+          ],
+          "calls": {
+            "candidate": {
+              "small": {
+                "count": 6,
+                "successful": 3,
+                "points": 0
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "teammate": {
+              "small": {
+                "count": 22,
+                "successful": 12,
+                "points": 200
+              },
+              "large": {
+                "count": 0,
+                "successful": 0,
+                "points": 0
+              }
+            },
+            "opponent": {
+              "small": {
+                "count": 65,
+                "successful": 42,
+                "points": 1900
+              },
+              "large": {
+                "count": 1,
+                "successful": 0,
+                "points": -200
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Normal scenarios are full matches against incumbent bots, not humans",
+    "Natural call totals are descriptive; success rate alone is not team strength",
+    "Natural declaration thresholds differ; weights and all other strategy stay fixed",
+    "No final confirmation population is used and no deployment decision is automatic"
+  ]
+}
