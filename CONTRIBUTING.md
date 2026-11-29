@@ -102,6 +102,14 @@ bot remains the incumbent research reference; do not change that baseline merely
 to switch an application model. A model release must verify all execution paths,
 permission-sensitive decision caches and actual local Worker behavior.
 
+`src/create-neural-bot.ts` prepares an immutable policy from a reviewed bundled
+network. It shares the exact portable JavaScript inference implementation used
+by evaluation, through `research/day-program/neural-policy.d.ts`; the declaration
+file does not TypeScript-check that JavaScript implementation. The factory is
+not an activation switch or a transport API. Keep model configuration bundled,
+preserve declaration permissions, and rerun exact selected-artifact/application
+preflight before changing `src/bot-policy.ts` to use it.
+
 - `server/worker.ts` uses Hono for HTTP routing, origin checks and connection limits. Durable Object WebSocket upgrades bypass response wrapping; Hono does not own gameplay sockets.
 - `server/lounge.ts` wires services and owns the concurrency gate, persist-before-ack ordering, hibernation and alarm callbacks. Never move an acknowledgement ahead of a successful repository save.
 - `session/` handles token authentication and identity reconnects; `room/` handles membership and public snapshots; `game/` invokes the shared engine; `lifecycle/` handles idle takeover and expiry; `persistence/` owns the unchanged `lounge` storage key. Dependencies are explicit constructor arguments.

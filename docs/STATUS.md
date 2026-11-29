@@ -2,6 +2,21 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Shipping adapter preparation (Nov 30, about 06:14 KST):** added inactive
+  `src/create-neural-bot.ts`, an immutable bundled-policy factory using the exact
+  evaluated portable inference implementation and strict packed-network decoder.
+  Its TypeScript boundary is explicit; underlying inference remains tested JS.
+  No HTTP/socket configuration or model fetching, no application policy change.
+  Regression checks compare packed/raw actions through all 42 dense fixtures
+  with both declaration permissions and both declaration configurations, apply
+  actions through the real engine, check input immutability, captured config and
+  permission-sensitive executor caching. Focused **27355 exited 0**; full
+  **56353 exited 0: 355 unit +113 UI**. Initial sandbox run **57496** failed on
+  local Unix-socket listen EPERM; unrestricted run passed. **55864 check**,
+  **85350 format**, **45306 build** exited 0; documentation formatting passed.
+  Final selected weights, actual Worker/practice integration and live release
+  still require fresh exact-artifact preflight. Active replication **26361** is
+  unchanged and running; no final population or new production policy opened.
 - **Expanded comparison complete (Nov 30, about 06:10 KST):** actual learner
   **36296 exited 0**, all **100 cells /20,480 full matches /10,240 stress rounds**
   analyzed. See `research/day-program/EXPANDED_LEARNING_RESULTS.md` and the
