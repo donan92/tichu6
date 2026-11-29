@@ -8,6 +8,7 @@
     "noEmit": true,
     "verbatimModuleSyntax": true,
     "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
     "skipLibCheck": true,
     "types": ["./worker-configuration.d.ts"]
   },

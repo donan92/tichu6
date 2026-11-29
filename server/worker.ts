@@ -1,4 +1,6 @@
 import { Hono } from 'hono';
+import packageInfo from '../package.json' with { type: 'json' };
+import { botPolicy } from '../src/bot-policy.ts';
 import { ORIGINS } from './policy.ts';
 export { RoomEngine } from './game/room-engine.ts';
 export { Lounge } from './lounge.ts';
@@ -47,7 +49,14 @@ app.get('/training/export', async (c) => {
     new Request('https://internal/training-export'),
   );
 });
-app.all('/health', (c) => c.json({ ok: true, version: 6 }));
+app.all('/health', (c) =>
+  c.json({
+    ok: true,
+    version: 6,
+    appVersion: packageInfo.version,
+    botPolicyVersion: botPolicy.version,
+  }),
+);
 app.all('/lounge', async (c) => {
   const origin = c.req.header('Origin');
   if (!origin || !ORIGINS.has(origin)) return c.text('Forbidden', 403);

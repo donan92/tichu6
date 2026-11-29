@@ -7,6 +7,26 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 29, about 23:23 KST):** added a read-only release
+  identity check. `/health` preserves protocol `version: 6` and adds `appVersion`
+  from the package plus `botPolicyVersion` from the actual shared application
+  entry point. It reads no storage, creates no DO and reads no secret. Strict
+  server checking now resolves the JSON version import. New
+  `scripts/check-deployed-version.mjs <server-origin>` rejects credentials/query/
+  paths, cached responses and wrong app/policy/protocol identities. It is a
+  necessary build check, not proof that live games or Pages finished deploying.
+  CONTRIBUTING records that distinction; final owned-room bot/reconnect smoke
+  remains mandatory. These fields are **not deployed yet**; do not expect them
+  from current production health until the final backend release.
+  Actual local Worker flow **35940 exited 0**, including the new exact identity
+  assertion and existing preparation timeout, reconnect/clock, Dog/Mahjong,
+  Dragon, private admission and internal-engine isolation checks. **343 unit +
+  113 UI**, check/typecheck, format/build passed. Python remains unchanged from
+  **307 passed / 5 optional skips**. Current policy/version is still incumbent /
+  **0.8.51**; no model promotion or version bump. Active frozen data **32634** and
+  queued learner **36296** remain untouched. Continue the receipt-gated pipeline,
+  independent replication, final confirmation and full verified release. Next
+  major review remains **23:46:55 KST**. No final population has been opened.
 - **Latest continuation (Nov 29, about 23:13 KST):** registered `DENSE_PREFLIGHT.md`
   and added 42 dense-hand fixtures (seven constructions × six seats), reached
   only through legal dealing/declines/exchanges, **27–121 legal options**.

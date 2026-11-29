@@ -7,6 +7,7 @@ import { createServer } from 'node:net';
 import { randomBytes } from 'node:crypto';
 import assert from 'node:assert/strict';
 import WebSocket from 'ws';
+import { verifyServerVersion } from './check-deployed-version.mjs';
 const dir = await mkdtemp(join(tmpdir(), 'tichu-flow-'));
 const listener = createServer();
 await new Promise((resolve) => listener.listen(0, '127.0.0.1', resolve));
@@ -119,6 +120,10 @@ try {
       return false;
     }
   });
+  await verifyServerVersion(base);
+  console.log(
+    'PASS real Worker: uncached application and bot policy versions match this checkout',
+  );
   const owner = await connect('Clock');
   owner.ws.send(JSON.stringify({ type: 'create', name: 'Clock' }));
   await until(() => owner.state?.phase === 'lobby');

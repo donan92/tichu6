@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import app from '../server/worker.ts';
+import packageInfo from '../package.json' with { type: 'json' };
+import { botPolicy } from '../src/bot-policy.ts';
 
 const origin = 'https://tichu6.pages.dev';
 test('Hono keeps health, preflight, origin rejection and retired routes compatible', async () => {
@@ -8,13 +10,24 @@ test('Hono keeps health, preflight, origin rejection and retired routes compatib
     get LOUNGE() {
       throw new Error('must not touch storage');
     },
+    get ROOM_ENGINES() {
+      throw new Error('must not start a room');
+    },
+    get TRAINING_EXPORT_TOKEN() {
+      throw new Error('must not read a secret');
+    },
   };
   const health = await app.fetch(
     new Request('https://worker/health', { headers: { origin } }),
     env,
   );
   assert.equal(health.status, 200);
-  assert.deepEqual(await health.json(), { ok: true, version: 6 });
+  assert.deepEqual(await health.json(), {
+    ok: true,
+    version: 6,
+    appVersion: packageInfo.version,
+    botPolicyVersion: botPolicy.version,
+  });
   assert.equal(health.headers.get('Access-Control-Allow-Origin'), origin);
   assert.equal(health.headers.get('Cache-Control'), 'no-store');
   assert.equal(health.headers.get('Vary'), 'Origin');

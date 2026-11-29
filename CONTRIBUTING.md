@@ -35,6 +35,14 @@ The static preview runs on port 5173; Wrangler uses 8787. See README for selecti
 
 A maintainer deploys the backend with `npm run deploy:server` using their own Cloudflare login. Pushing approved changes to `main` triggers Pages. Check both deployment results and run a small production smoke test. Do not infer a live release from local tests. Paid upgrades and access expansion need explicit owner approval.
 
+After backend deployment, run `node scripts/check-deployed-version.mjs https://<worker-host>`.
+This read-only check requires an uncached `/health` response whose `appVersion`
+matches `package.json` and whose `botPolicyVersion` matches the shared application
+policy. The existing numeric `version: 6` is the transport protocol, not a release
+number. Health reads no room storage or operator secret. It identifies the Worker
+build's configured policy; it does not prove live game execution, frontend rollout,
+strength or capacity. Still confirm Pages and the owned-room bot/reconnect smoke.
+
 ## Reporting issues
 
 Include the visible version, browser, the action that failed, expected/actual behavior, and reproduction steps. Redact room/session credentials and private cards. Send security reports privately to the repository owner; do not publish exploitable details or secrets in a public issue.
