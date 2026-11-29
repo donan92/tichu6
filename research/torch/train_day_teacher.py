@@ -111,13 +111,15 @@ def drift_report(network, data, device):
     }
 
 
-def validate_teacher_data(train, validation):
+def validate_teacher_data(
+    train, validation, expected_sha=PARENT_SHA256, expected_threshold=10
+):
     for data in (train, validation):
         manifest = data["manifest"]
         if (
             manifest.get("continuation") != "neural-parent-v1"
-            or manifest.get("parentSHA256") != PARENT_SHA256
-            or manifest.get("parentThreshold") != 10
+            or manifest.get("parentSHA256") != expected_sha
+            or manifest.get("parentThreshold") != expected_threshold
         ):
             raise ValueError("Wrong teacher continuation data")
     if (

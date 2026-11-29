@@ -160,7 +160,15 @@ def analyze(directory):
     stage, models = manifest["stage"], manifest["models"]
     if status["status"] != "complete" or len(status["completed"]) != len(models) * 5:
         raise ValueError("Incomplete comparison cannot select")
-    confidence, seed = (0.95, 20261203) if stage == "screen" else (0.99, 20261204)
+    study = manifest.get("study", "wide-distillation")
+    if study not in ("wide-distillation", "policy-iteration"):
+        raise ValueError("Unregistered development study")
+    seed_offset = 2 if study == "policy-iteration" else 0
+    confidence, seed = (
+        (0.95, 20261203 + seed_offset)
+        if stage == "screen"
+        else (0.99, 20261204 + seed_offset)
+    )
     scenarios = {}
     for scenario, (count, mode, _, _) in SCENARIOS[stage].items():
         batches = []
@@ -239,17 +247,22 @@ def analyze(directory):
     else:
         promoted = passes(scenarios)
         matched = scenarios["team"][1]["changes"][2]
-        attribution = manifest["provenance"][1]["arm"] == "distilled" and all(
-            matched[k]["interval"][0] > 0 for k in ("margin", "rate")
-        )
+        attribution = manifest["provenance"][1]["arm"] == (
+            "preserved" if study == "policy-iteration" else "distilled"
+        ) and all(matched[k]["interval"][0] > 0 for k in ("margin", "rate"))
         decision = {
             "selectedIndex": 1 if promoted else None,
             "promoted": promoted,
-            "distillationBenefitEstablished": bool(attribution),
+            (
+                "preservationBenefitEstablished"
+                if study == "policy-iteration"
+                else "distillationBenefitEstablished"
+            ): bool(attribution),
         }
     decision["releaseAuthorized"] = False
     result = {
         "purpose": "Separate development study, not final confirmation",
+        "study": study,
         "stage": stage,
         "manifestSHA256": digest(directory / "manifest.json"),
         "bootstrap": {"confidence": confidence, "seed": seed, "resamples": 10000},
@@ -261,14 +274,26 @@ def analyze(directory):
     return result
 
 
-def stage(runtime, out, name, models, provenance, artifacts, sources):
+def stage(
+    runtime,
+    out,
+    name,
+    models,
+    provenance,
+    artifacts,
+    sources,
+    study="wide-distillation",
+):
+    if study not in ("wide-distillation", "policy-iteration"):
+        raise ValueError("Unregistered development study")
     out.mkdir(exist_ok=False)
     deadline = min(
         time.time() + (2700 if name == "screen" else 5400), TRAINING_END - 1800
     )
     manifest = {
         "stage": name,
-        "namespace": f"day-wide-distillation-{name}-20261130-v1",
+        "namespace": f"day-{study}-{name}-20261130-v1",
+        "study": study,
         "models": models,
         "provenance": provenance,
         "artifacts": artifacts,

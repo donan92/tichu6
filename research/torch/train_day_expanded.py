@@ -59,8 +59,16 @@ def stem(rate_index, anchor, seed, epoch):
     return f"r{rate_index}-a{anchor}-{seed}-{epoch:02}"
 
 
-def validate_inputs(roots, engineering=False):
-    spec = schedule(engineering)
+def validate_inputs(
+    roots,
+    engineering=False,
+    *,
+    specification=None,
+    parent_sha=None,
+    parent_threshold=10,
+):
+    parent_sha = PARENT_SHA256 if parent_sha is None else parent_sha
+    spec = schedule(engineering) if specification is None else specification
     for root, count, namespace in zip(
         roots, spec["counts"], spec["namespaces"], strict=True
     ):
@@ -70,20 +78,40 @@ def validate_inputs(roots, engineering=False):
             or manifest.get("games") != count
             or manifest.get("completedGames") != count
             or manifest.get("namespace") != namespace
-            or manifest.get("parentSHA256") != PARENT_SHA256
-            or manifest.get("parentThreshold") != 10
+            or manifest.get("parentSHA256") != parent_sha
+            or manifest.get("parentThreshold") != parent_threshold
         ):
             raise ValueError("Wrong expanded data population")
     return spec
 
 
-def run(train_root, validation_root, parent_path, out, deadline, engineering=False):
+def run(
+    train_root,
+    validation_root,
+    parent_path,
+    out,
+    deadline,
+    engineering=False,
+    *,
+    specification=None,
+    parent_sha=None,
+    parent_threshold=10,
+):
+    parent_sha = PARENT_SHA256 if parent_sha is None else parent_sha
     cutoff = min(deadline, TRAINING_END)
     if time.time() >= cutoff:
         raise TimeoutError("Expanded learner training window closed")
     roots = (train_root, validation_root)
-    spec = validate_inputs(roots, engineering)
-    initial, mean, scale, parent = load_parent(parent_path)
+    spec = validate_inputs(
+        roots,
+        engineering,
+        specification=specification,
+        parent_sha=parent_sha,
+        parent_threshold=parent_threshold,
+    )
+    if spec["snapshots"] != (1,) and spec["snapshots"] != (1, 2):
+        raise ValueError("Warm learner requires consecutive registered epochs")
+    initial, mean, scale, parent = load_parent(parent_path, parent_sha)
     allocation = tensor_budget(roots, system_memory())
     torch.set_num_threads(2)
     torch.set_num_interop_threads(2)
@@ -96,7 +124,7 @@ def run(train_root, validation_root, parent_path, out, deadline, engineering=Fal
         "schedule": spec,
         "rates": RATES,
         "anchors": ANCHORS,
-        "parentSHA256": PARENT_SHA256,
+        "parentSHA256": parent_sha,
         "allocation": allocation,
         "startedAt": time.time(),
         "timings": {},
@@ -125,7 +153,7 @@ def run(train_root, validation_root, parent_path, out, deadline, engineering=Fal
     try:
         train = phase("load-train", lambda: load_data(train_root))
         validation = phase("load-validation", lambda: load_data(validation_root))
-        validate_teacher_data(train, validation)
+        validate_teacher_data(train, validation, parent_sha, parent_threshold)
         state["data"] = [train["sha256"], validation["sha256"]]
         benches = phase("benchmark", lambda: [benchmark("cpu"), benchmark("mps")])
         atomic(out / "benchmark.json", benches)
@@ -167,7 +195,7 @@ def run(train_root, validation_root, parent_path, out, deadline, engineering=Fal
             mean,
             scale,
             out / "initial-model.json",
-            {"parentSHA256": PARENT_SHA256},
+            {"parentSHA256": parent_sha},
         )
         saved = json.loads((out / "initial-model.json").read_text())
         if any(
@@ -253,7 +281,7 @@ def run(train_root, validation_root, parent_path, out, deadline, engineering=Fal
                         }
                         metadata.update(
                             data=state["data"],
-                            parentSHA256=PARENT_SHA256,
+                            parentSHA256=parent_sha,
                             engineering=engineering,
                         )
                         name = stem(rate_index, anchor, seed, epoch)

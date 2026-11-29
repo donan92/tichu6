@@ -1,0 +1,850 @@
+{
+  "purpose": "Completed wider teacher fit and portability only; not game strength",
+  "status": "complete",
+  "engineering": false,
+  "controlSHA256": "c0d2b139ff363bf53b49eb536824a7910a3a13ced21e3d8f5a8778e21284d9d5",
+  "data": [
+    "5dd1308fc4571678d1f97a21a728c3bff79e7c7deaf88bff3311b2ab19b66bb0",
+    "55b93396c47ce9232230cb1c8c94d71323d82603d2272e54a521447114876c4b"
+  ],
+  "schedule": {
+    "teacherSeeds": [202612031, 202612032],
+    "studentSeeds": [202612041, 202612042],
+    "teacherEpochs": 8,
+    "studentEpochs": 2,
+    "teacherSnapshots": [1, 2, 4, 8],
+    "rates": [3e-6, 3e-5],
+    "arms": ["outcome", "distilled"]
+  },
+  "benchmark": [
+    {
+      "device": "cpu",
+      "groupsPerSecond": 235667.4245947034,
+      "loss": 1.6729984283447266
+    },
+    {
+      "device": "mps",
+      "groupsPerSecond": 757600.753931216,
+      "loss": 1.7498453855514526
+    }
+  ],
+  "device": "mps",
+  "tensorBytes": 13068790532,
+  "rssBytes": 16949985280,
+  "mpsBytes": 13363441408,
+  "latestMemory": {
+    "totalBytes": 68719476736,
+    "availableBytes": 46042049413,
+    "freePercent": 67,
+    "swapBytes": 0
+  },
+  "selectedTeacher": {
+    "file": "teacher-202612031-08.json",
+    "validationLoss": 0.09365987032651901
+  },
+  "teacherParameters": 370177,
+  "studentParameters": 144129,
+  "timings": {
+    "load-train": 138.47432554198895,
+    "load-validation": 17.094250167021528,
+    "benchmark": 0.5465992499375716,
+    "teacher-202612031-1": 4.576466375030577,
+    "teacher-202612031-2": 4.601232125074603,
+    "teacher-202612031-3": 4.51514658308588,
+    "teacher-202612031-4": 4.482861874974333,
+    "teacher-202612031-5": 4.602606582920998,
+    "teacher-202612031-6": 4.513245041016489,
+    "teacher-202612031-7": 4.491589125012979,
+    "teacher-202612031-8": 4.4844582920195535,
+    "teacher-202612032-1": 5.98436058301013,
+    "teacher-202612032-2": 4.885954417055473,
+    "teacher-202612032-3": 4.631049458053894,
+    "teacher-202612032-4": 4.637601958005689,
+    "teacher-202612032-5": 4.4962702500633895,
+    "teacher-202612032-6": 4.497919667046517,
+    "teacher-202612032-7": 5.29401637497358,
+    "teacher-202612032-8": 5.778165125055239,
+    "cache-teacher-train": 0.1696770420530811,
+    "cache-teacher-validation": 0.020158791914582253,
+    "student-r0-202612041-outcome-1": 3.511402333038859,
+    "student-r0-202612041-outcome-2": 3.512444082996808,
+    "student-r0-202612041-distilled-1": 3.8471915420377627,
+    "student-r0-202612041-distilled-2": 3.8562022909754887,
+    "student-r0-202612042-outcome-1": 3.538053041906096,
+    "student-r0-202612042-outcome-2": 3.5919104169588536,
+    "student-r0-202612042-distilled-1": 3.837173292064108,
+    "student-r0-202612042-distilled-2": 3.8298801250057295,
+    "student-r1-202612041-outcome-1": 3.5538795409956947,
+    "student-r1-202612041-outcome-2": 3.53721450001467,
+    "student-r1-202612041-distilled-1": 3.8804658750304952,
+    "student-r1-202612041-distilled-2": 3.8460419160546735,
+    "student-r1-202612042-outcome-1": 8.48045649996493,
+    "student-r1-202612042-outcome-2": 4.808025874895975,
+    "student-r1-202612042-distilled-1": 5.013902958016843,
+    "student-r1-202612042-distilled-2": 5.560889209038578
+  },
+  "history": [
+    {
+      "kind": "teacher",
+      "seed": 202612031,
+      "epoch": 1,
+      "trainLoss": 0.09393234866006403,
+      "initialDrift": 2.086162567138672e-7,
+      "validation": {
+        "loss": 0.09400354325771332,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2283992767333984,
+            "changeRate": 0.2739724809389379
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.2224864959716797,
+            "changeRate": 0.10928490452797475
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.9720585942268372,
+            "changeRate": 0.05591837641985462
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5831018090248108,
+            "changeRate": 0.021366172449818838
+          }
+        ]
+      }
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612031,
+      "epoch": 2,
+      "trainLoss": 0.09379747033815117,
+      "initialDrift": 2.086162567138672e-7,
+      "validation": {
+        "loss": 0.09391561895608902,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2760130167007446,
+            "changeRate": 0.2863671727387912
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.2421365976333618,
+            "changeRate": 0.11858981483539689
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 1.0010892152786255,
+            "changeRate": 0.05944828506012848
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5680307745933533,
+            "changeRate": 0.021152777469046615
+          }
+        ]
+      }
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612031,
+      "epoch": 3,
+      "trainLoss": 0.0936769990258626,
+      "initialDrift": 2.086162567138672e-7
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612031,
+      "epoch": 4,
+      "trainLoss": 0.09356702957187404,
+      "initialDrift": 2.086162567138672e-7,
+      "validation": {
+        "loss": 0.09382731467485428,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.4123190641403198,
+            "changeRate": 0.2788939026829973
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.3379865884780884,
+            "changeRate": 0.1205103696623469
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 1.141840934753418,
+            "changeRate": 0.06360059572765465
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.6503211855888367,
+            "changeRate": 0.024295907706670818
+          }
+        ]
+      }
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612031,
+      "epoch": 5,
+      "trainLoss": 0.09346653102412204,
+      "initialDrift": 2.086162567138672e-7
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612031,
+      "epoch": 6,
+      "trainLoss": 0.09337414709024507,
+      "initialDrift": 2.086162567138672e-7
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612031,
+      "epoch": 7,
+      "trainLoss": 0.09329061289416225,
+      "initialDrift": 2.086162567138672e-7
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612031,
+      "epoch": 8,
+      "trainLoss": 0.09321209313685716,
+      "initialDrift": 2.086162567138672e-7,
+      "validation": {
+        "loss": 0.09365987032651901,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.5866806507110596,
+            "changeRate": 0.31392179963100453
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.409029245376587,
+            "changeRate": 0.13906684153199814
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 1.1933225393295288,
+            "changeRate": 0.07023362304665792
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.7296774387359619,
+            "changeRate": 0.02527841376397626
+          }
+        ]
+      }
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612032,
+      "epoch": 1,
+      "trainLoss": 0.09393116002669916,
+      "initialDrift": 1.6391277313232422e-7,
+      "validation": {
+        "loss": 0.09398309141397476,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2657434940338135,
+            "changeRate": 0.26653477671327275
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.224131464958191,
+            "changeRate": 0.10843577033365194
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.9805054664611816,
+            "changeRate": 0.055931713606152886
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5964834094047546,
+            "changeRate": 0.02146842421143886
+          }
+        ]
+      }
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612032,
+      "epoch": 2,
+      "trainLoss": 0.09379619288105291,
+      "initialDrift": 1.6391277313232422e-7,
+      "validation": {
+        "loss": 0.09395412355661392,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.3836442232131958,
+            "changeRate": 0.2752839709249339
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.3039766550064087,
+            "changeRate": 0.11308155689421388
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.9864183068275452,
+            "changeRate": 0.058528019205548266
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.6015071272850037,
+            "changeRate": 0.02283770867139396
+          }
+        ]
+      }
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612032,
+      "epoch": 3,
+      "trainLoss": 0.09367805302780884,
+      "initialDrift": 1.6391277313232422e-7
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612032,
+      "epoch": 4,
+      "trainLoss": 0.09356790863845346,
+      "initialDrift": 1.6391277313232422e-7,
+      "validation": {
+        "loss": 0.09378563612699509,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.3936470746994019,
+            "changeRate": 0.2858914797608198
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.3320292234420776,
+            "changeRate": 0.12034587769800165
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 1.1682486534118652,
+            "changeRate": 0.062062373574588214
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.6602351665496826,
+            "changeRate": 0.02386911774512637
+          }
+        ]
+      }
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612032,
+      "epoch": 5,
+      "trainLoss": 0.09346407232501905,
+      "initialDrift": 1.6391277313232422e-7
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612032,
+      "epoch": 6,
+      "trainLoss": 0.09337542690337573,
+      "initialDrift": 1.6391277313232422e-7
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612032,
+      "epoch": 7,
+      "trainLoss": 0.09329065159352241,
+      "initialDrift": 1.6391277313232422e-7
+    },
+    {
+      "kind": "teacher",
+      "seed": 202612032,
+      "epoch": 8,
+      "trainLoss": 0.09321475157691919,
+      "initialDrift": 1.6391277313232422e-7,
+      "validation": {
+        "loss": 0.09366969764232635,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.5623624324798584,
+            "changeRate": 0.32945962166848203
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.4958099126815796,
+            "changeRate": 0.149772156400738
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 1.201058030128479,
+            "changeRate": 0.07514170760441906
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.7516393661499023,
+            "changeRate": 0.02666548113899571
+          }
+        ]
+      }
+    }
+  ],
+  "students": [
+    {
+      "name": "r0-202612041-outcome",
+      "kind": "student",
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "seed": 202612041,
+      "arm": "outcome",
+      "epochs": 2,
+      "trainLoss": 0.09390192774706169,
+      "validation": {
+        "loss": 0.09402584284543991,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2283103466033936,
+            "changeRate": 0.2671216129103963
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.175272822380066,
+            "changeRate": 0.10431457976748838
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.9132860898971558,
+            "changeRate": 0.05351323715740103
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5365105271339417,
+            "changeRate": 0.020134705581612466
+          }
+        ]
+      },
+      "controlSHA256": "c0d2b139ff363bf53b49eb536824a7910a3a13ced21e3d8f5a8778e21284d9d5",
+      "data": [
+        "5dd1308fc4571678d1f97a21a728c3bff79e7c7deaf88bff3311b2ab19b66bb0",
+        "55b93396c47ce9232230cb1c8c94d71323d82603d2272e54a521447114876c4b"
+      ],
+      "teacher": {
+        "file": "teacher-202612031-08.json",
+        "validationLoss": 0.09365987032651901
+      },
+      "engineering": false
+    },
+    {
+      "name": "r0-202612041-distilled",
+      "kind": "student",
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "seed": 202612041,
+      "arm": "distilled",
+      "epochs": 2,
+      "trainLoss": 0.04716742657524304,
+      "validation": {
+        "loss": 0.09402608126401901,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2227532863616943,
+            "changeRate": 0.26961566674817167
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1243247985839844,
+            "changeRate": 0.10570609287127393
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.9231556057929993,
+            "changeRate": 0.053935581390179385
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5449574589729309,
+            "changeRate": 0.020339209104852513
+          }
+        ]
+      },
+      "controlSHA256": "c0d2b139ff363bf53b49eb536824a7910a3a13ced21e3d8f5a8778e21284d9d5",
+      "data": [
+        "5dd1308fc4571678d1f97a21a728c3bff79e7c7deaf88bff3311b2ab19b66bb0",
+        "55b93396c47ce9232230cb1c8c94d71323d82603d2272e54a521447114876c4b"
+      ],
+      "teacher": {
+        "file": "teacher-202612031-08.json",
+        "validationLoss": 0.09365987032651901
+      },
+      "engineering": false
+    },
+    {
+      "name": "r0-202612042-outcome",
+      "kind": "student",
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "seed": 202612042,
+      "arm": "outcome",
+      "epochs": 2,
+      "trainLoss": 0.09390177772657514,
+      "validation": {
+        "loss": 0.09402768313884735,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2393357753753662,
+            "changeRate": 0.263920688198813
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.2013248205184937,
+            "changeRate": 0.10370106919776824
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.9209771752357483,
+            "changeRate": 0.053437659768377534
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5449574589729309,
+            "changeRate": 0.020223620156934224
+          }
+        ]
+      },
+      "controlSHA256": "c0d2b139ff363bf53b49eb536824a7910a3a13ced21e3d8f5a8778e21284d9d5",
+      "data": [
+        "5dd1308fc4571678d1f97a21a728c3bff79e7c7deaf88bff3311b2ab19b66bb0",
+        "55b93396c47ce9232230cb1c8c94d71323d82603d2272e54a521447114876c4b"
+      ],
+      "teacher": {
+        "file": "teacher-202612031-08.json",
+        "validationLoss": 0.09365987032651901
+      },
+      "engineering": false
+    },
+    {
+      "name": "r0-202612042-distilled",
+      "kind": "student",
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "seed": 202612042,
+      "arm": "distilled",
+      "epochs": 2,
+      "trainLoss": 0.0471673656155124,
+      "validation": {
+        "loss": 0.09402583539485931,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.227599024772644,
+            "changeRate": 0.2670993842665659
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1219241619110107,
+            "changeRate": 0.10543934914530864
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.9133749604225159,
+            "changeRate": 0.05369995776557672
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5513148307800293,
+            "changeRate": 0.020423677951408186
+          }
+        ]
+      },
+      "controlSHA256": "c0d2b139ff363bf53b49eb536824a7910a3a13ced21e3d8f5a8778e21284d9d5",
+      "data": [
+        "5dd1308fc4571678d1f97a21a728c3bff79e7c7deaf88bff3311b2ab19b66bb0",
+        "55b93396c47ce9232230cb1c8c94d71323d82603d2272e54a521447114876c4b"
+      ],
+      "teacher": {
+        "file": "teacher-202612031-08.json",
+        "validationLoss": 0.09365987032651901
+      },
+      "engineering": false
+    },
+    {
+      "name": "r1-202612041-outcome",
+      "kind": "student",
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "seed": 202612041,
+      "arm": "outcome",
+      "epochs": 2,
+      "trainLoss": 0.09381222117817976,
+      "validation": {
+        "loss": 0.09392612427473068,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2990864515304565,
+            "changeRate": 0.27950741325271744
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.2203080654144287,
+            "changeRate": 0.11077422366461422
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.9923311471939087,
+            "changeRate": 0.05610065129926423
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.549403190612793,
+            "changeRate": 0.020423677951408186
+          }
+        ]
+      },
+      "controlSHA256": "c0d2b139ff363bf53b49eb536824a7910a3a13ced21e3d8f5a8778e21284d9d5",
+      "data": [
+        "5dd1308fc4571678d1f97a21a728c3bff79e7c7deaf88bff3311b2ab19b66bb0",
+        "55b93396c47ce9232230cb1c8c94d71323d82603d2272e54a521447114876c4b"
+      ],
+      "teacher": {
+        "file": "teacher-202612031-08.json",
+        "validationLoss": 0.09365987032651901
+      },
+      "engineering": false
+    },
+    {
+      "name": "r1-202612041-distilled",
+      "kind": "student",
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "seed": 202612041,
+      "arm": "distilled",
+      "epochs": 2,
+      "trainLoss": 0.04697731157978029,
+      "validation": {
+        "loss": 0.09385838359594345,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.3232266902923584,
+            "changeRate": 0.2968768755418232
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.2892168760299683,
+            "changeRate": 0.12229755262631427
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 1.0715984106063843,
+            "changeRate": 0.06090203836663925
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.59190434217453,
+            "changeRate": 0.02225531820303643
+          }
+        ]
+      },
+      "controlSHA256": "c0d2b139ff363bf53b49eb536824a7910a3a13ced21e3d8f5a8778e21284d9d5",
+      "data": [
+        "5dd1308fc4571678d1f97a21a728c3bff79e7c7deaf88bff3311b2ab19b66bb0",
+        "55b93396c47ce9232230cb1c8c94d71323d82603d2272e54a521447114876c4b"
+      ],
+      "teacher": {
+        "file": "teacher-202612031-08.json",
+        "validationLoss": 0.09365987032651901
+      },
+      "engineering": false
+    },
+    {
+      "name": "r1-202612042-outcome",
+      "kind": "student",
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "seed": 202612042,
+      "arm": "outcome",
+      "epochs": 2,
+      "trainLoss": 0.09381176259407219,
+      "validation": {
+        "loss": 0.09393462538719177,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.3275835514068604,
+            "changeRate": 0.26719274457065373
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.2537399530410767,
+            "changeRate": 0.10733767532842821
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.9905083775520325,
+            "changeRate": 0.05537599751039189
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.5950607657432556,
+            "changeRate": 0.021126103096450084
+          }
+        ]
+      },
+      "controlSHA256": "c0d2b139ff363bf53b49eb536824a7910a3a13ced21e3d8f5a8778e21284d9d5",
+      "data": [
+        "5dd1308fc4571678d1f97a21a728c3bff79e7c7deaf88bff3311b2ab19b66bb0",
+        "55b93396c47ce9232230cb1c8c94d71323d82603d2272e54a521447114876c4b"
+      ],
+      "teacher": {
+        "file": "teacher-202612031-08.json",
+        "validationLoss": 0.09365987032651901
+      },
+      "engineering": false
+    },
+    {
+      "name": "r1-202612042-distilled",
+      "kind": "student",
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "seed": 202612042,
+      "arm": "distilled",
+      "epochs": 2,
+      "trainLoss": 0.04697802767999667,
+      "validation": {
+        "loss": 0.09384772181510925,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.4060951471328735,
+            "changeRate": 0.28516238024318136
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.292595624923706,
+            "changeRate": 0.11765176606575233
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 1.1146330833435059,
+            "changeRate": 0.05990619512303554
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.6065307855606079,
+            "changeRate": 0.022428701624913863
+          }
+        ]
+      },
+      "controlSHA256": "c0d2b139ff363bf53b49eb536824a7910a3a13ced21e3d8f5a8778e21284d9d5",
+      "data": [
+        "5dd1308fc4571678d1f97a21a728c3bff79e7c7deaf88bff3311b2ab19b66bb0",
+        "55b93396c47ce9232230cb1c8c94d71323d82603d2272e54a521447114876c4b"
+      ],
+      "teacher": {
+        "file": "teacher-202612031-08.json",
+        "validationLoss": 0.09365987032651901
+      },
+      "engineering": false
+    }
+  ],
+  "portability": {
+    "runtimeSourcesSHA256": "3c6b79728b5c61bc404738780224a0a7630e27273180621e3c3c0dc380eb6392",
+    "parities": [
+      {
+        "name": "initial",
+        "result": {
+          "passed": true,
+          "rows": 128,
+          "maxError": 9.947598300641403e-14,
+          "modelSHA256": "3d0bdcc0196d2f0bbaf64bd7102cd84abee18d1b9e1256816143d33aa2004f10"
+        }
+      },
+      {
+        "name": "r0-202612041-outcome",
+        "result": {
+          "passed": true,
+          "rows": 128,
+          "maxError": 9.947598300641403e-14,
+          "modelSHA256": "4329089f76545b48fbc2431afcf6f7c73da6f710960124a3115d223e4423ead4"
+        }
+      },
+      {
+        "name": "r0-202612041-distilled",
+        "result": {
+          "passed": true,
+          "rows": 128,
+          "maxError": 9.947598300641403e-14,
+          "modelSHA256": "3e7d16fbc428ae82bb32d5f2133121d890c9be4976ecdedf031a121bd555a6ba"
+        }
+      },
+      {
+        "name": "r0-202612042-outcome",
+        "result": {
+          "passed": true,
+          "rows": 128,
+          "maxError": 9.947598300641403e-14,
+          "modelSHA256": "8fb093178375fe7c0f71296e37ba8898f68ac956acdd5cebcf67c2747aea21a0"
+        }
+      },
+      {
+        "name": "r0-202612042-distilled",
+        "result": {
+          "passed": true,
+          "rows": 128,
+          "maxError": 1.5631940186722204e-13,
+          "modelSHA256": "3243257741d1df209e682e8b6f2df3f3cea9aa27866ec0962567a5fd30c3700c"
+        }
+      },
+      {
+        "name": "r1-202612041-outcome",
+        "result": {
+          "passed": true,
+          "rows": 128,
+          "maxError": 8.526512829121202e-14,
+          "modelSHA256": "125a80cc141f4cbf840298d1d33e37bf67bfce421165c598c027eb26f4a38f6a"
+        }
+      },
+      {
+        "name": "r1-202612041-distilled",
+        "result": {
+          "passed": true,
+          "rows": 128,
+          "maxError": 8.526512829121202e-14,
+          "modelSHA256": "c2da7f8e2326b8cad8848a4bdf0a34b2d8ff367a21120f650d83fc072e2b267c"
+        }
+      },
+      {
+        "name": "r1-202612042-outcome",
+        "result": {
+          "passed": true,
+          "rows": 128,
+          "maxError": 9.947598300641403e-14,
+          "modelSHA256": "78fd6bbf2d3805e6ff362397490361e1b9ecb94230515e599dbcf3b9c87f68dc"
+        }
+      },
+      {
+        "name": "r1-202612042-distilled",
+        "result": {
+          "passed": true,
+          "rows": 128,
+          "maxError": 1.2079226507921703e-13,
+          "modelSHA256": "f6cd707a72ffb6881b6779883df27d7f6f59f52fb0075506722648a299332928"
+        }
+      }
+    ]
+  },
+  "fitStatusSHA256": "5c4945f95adb15948481fbcc918e3f08ab31d7d9c1f37c3f2b5cbdf6b3c7b2d8",
+  "releaseAuthorized": false
+}

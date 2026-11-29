@@ -2,6 +2,25 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Fresh-policy iteration preregistered, not started (Nov 30, about 08:21 KST):**
+  POLICY_ITERATION.md fixes one65,536/8,192-round continuation-data study using
+  the strongest independently qualified reference after the wider study exits.
+  A2,048/256 engineering forecast must leave90 minutes for fit/evaluation and
+  the original final reserve. It also waits for queued replay11741 to actually
+  exit; no overlapping16-actor pools. Matched preservation weights0/1, two rates,
+  two seeds, only epoch2 enters fixed fresh screen/replication. No extra final
+  deals or automatic deployment. Reused warm learner accepts explicit reference
+  hash/threshold/schedule while its original defaults remain tested; closed
+  study runtimes are untouched. Added evidence completeness/tamper, initial-deal
+  overlap, schedule and budget guards. Python327 passed/5 environment skips after strengthening receipt checks.
+  Tests caught a captured-default hash breaking old mocked populations; restored
+  dynamic original-default resolution and reran all Python checks. Full31569 check/test/format/build
+  passed366 unit+122 UI; no app-source change sinceb8ef106. Completed wider MPS fit
+  aggregate is wide-distillation-fit-results.json (370,177 teacher parameters,
+  144,129 student parameters; normalization brings portable values to144,931).
+  Supervisor12390 still runs the independent replication; screen selected model8
+  but that alone is not promotion. Mainb8ef106 is pushed, no production release.
+
 - **Student5 application and practice recovery checkpoint (Nov 30, 08:06 KST):**
   source policy nowc0d2b139…threshold5, packed240118dc…134c;84 independent raw
   calibration goldens pass. Real warm57107/restored47898 exited0,2,148 requests;
