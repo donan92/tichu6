@@ -7,6 +7,25 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 29, about 21:05 KST):** actual local SQLite DO
+  preflight passed for the retained natural model. `REAL_DO_PREFLIGHT.md` and
+  aggregate JSON preserve 49 synthetic fixtures, 1,164 HTTP requests / 388 grouped
+  checks / 384 uncached decisions. The real `GameExecutor`/`RoomEngine` matched
+  Node actions and transitions, separated declaration-permission caches, rejected
+  invalid actions without overwriting durable retries, and preserved randomized
+  deals after an actual Worker stop/restart on the same storage. Both checkers
+  exited 0; owned Worker sessions **83887/17883** were stopped (expected 143).
+  Candidate elapsed inference mean about 5.1ms versus incumbent 0.8ms under load;
+  not production CPU, capacity, full lounge/reconnect or physical-phone proof.
+  Application default remains incumbent. Exact final artifact/application tests
+  and independent final confirmation remain required. **331 unit + 113 UI**,
+  check/typecheck, format/build passed; Python unchanged (266 + 5 optional skips).
+  **1594 and queued 3902 both re-polled live**. TRAIN about 16,832/32,768 at last
+  inspection; immutable data/pipeline runtimes unchanged. Main **a7f8592** Verify
+  and Python CI succeeded. Next finish data/audits, verify actual 1594 exit 0,
+  then write its hash-bound receipt; do not activate the waiting learner early.
+  Until then inspect measured inference/data bottlenecks without altering live
+  actors or weakening the fixed comparison. End-of-day production release due.
 - **Latest continuation (Nov 29, about 20:53 KST):** parent data **1594 verified
   live**, generator **84854**, 16 actors, immutable runtime unchanged; continue
   without duplicating. Implemented the registered parent mode in the existing

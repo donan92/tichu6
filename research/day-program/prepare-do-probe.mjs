@@ -1,0 +1,144 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { resolve, dirname, isAbsolute } from 'node:path';
+import { createHash } from 'node:crypto';
+import { deck, newGame, startRound, botAction } from '../../src/game.js';
+import { generateChoices } from './choice-data.mjs';
+import { neuralChooser, predictor } from './neural-policy.js';
+
+const sourceFiles = [
+  'src/game.js',
+  'src/messages.js',
+  'src/bot-structure.js',
+  'src/bot-declaration.js',
+  'src/bot-policy.ts',
+  'src/types.ts',
+  'server/types.ts',
+  'server/game/executor.ts',
+  'server/game/room-engine.ts',
+  'server/persistence/alarm.ts',
+  'research/duplicate-plan/strategy.js',
+  'research/day-program/policy.js',
+  'research/day-program/neural-policy.js',
+  'research/day-program/neural-features.js',
+  'research/day-program/do-probe-runtime.mjs',
+  'research/day-program/choice-data.mjs',
+  'research/day-program/simulation-act.js',
+  'research/bots/verify-declarations.mjs',
+  'research/day-program/prepare-do-probe.mjs',
+  'research/day-program/check-do-probe.mjs',
+];
+const hash = (raw) => createHash('sha256').update(raw).digest('hex');
+const specPath = resolve(process.argv[2]),
+  out = resolve(process.argv[3]);
+const specBytes = readFileSync(specPath),
+  spec = JSON.parse(specBytes);
+assert.equal(spec.kind, 'neural');
+assert.ok(isAbsolute(spec.path));
+const modelBytes = readFileSync(spec.path),
+  model = JSON.parse(modelBytes);
+predictor(model);
+const chooserFactory = neuralChooser(model, spec.parameters, spec.threshold);
+mkdirSync(out, { recursive: false });
+const write = (name, object) =>
+  writeFileSync(resolve(out, name), JSON.stringify(object), { flag: 'wx' });
+const sources = {};
+for (const name of sourceFiles) {
+  const raw = readFileSync(resolve(name)),
+    target = resolve(out, 'runtime', name);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, raw, { flag: 'wx' });
+  sources[name] = hash(raw);
+}
+const namespace = 'day-real-do-engineering-20261129-v1',
+  fixtures = [];
+for (const game of [0, 17, 34, 51, 68, 85, 102, 119]) {
+  const result = generateChoices({
+    namespace,
+    game,
+    parameters: spec.parameters,
+    chooserFactory,
+    audit: true,
+    fastHistory: true,
+  });
+  for (const [index, sample] of result.samples.entries())
+    fixtures.push({
+      id: `${game}:${index}`,
+      state: sample.state,
+      seat: sample.seat,
+      category: sample.category,
+    });
+}
+const strength = (card) =>
+  card.special === 'dragon' ? 100 : card.special === 'phoenix' ? 99 : card.rank;
+const grand = startRound(
+  newGame(),
+  deck().toSorted((a, b) => strength(b) - strength(a)),
+);
+assert.equal(botAction(grand, 0).call, true);
+fixtures.push({
+  id: 'large-call-permission',
+  state: grand,
+  seat: 0,
+  category: 'grand',
+});
+fixtures.push({
+  id: 'randomized-deal-retry',
+  state: newGame(),
+  seat: 0,
+  category: 'lobby',
+});
+const specification = {
+  id: `neural-${hash(modelBytes).slice(0, 16)}-t${spec.threshold}`,
+  model,
+  parameters: spec.parameters,
+  threshold: spec.threshold,
+};
+write('fixtures.json', fixtures);
+write('policy.json', specification);
+write('manifest.json', {
+  purpose:
+    'LOCAL real RoomEngine/SQLite DO compatibility; not strength or production CPU accounting',
+  namespace,
+  fixtures: fixtures.length,
+  sources,
+  specificationSHA256: hash(specBytes),
+  modelSHA256: hash(modelBytes),
+  fixturesSHA256: hash(readFileSync(resolve(out, 'fixtures.json'))),
+  policySHA256: hash(readFileSync(resolve(out, 'policy.json'))),
+});
+writeFileSync(
+  resolve(out, 'worker.mjs'),
+  `import fixtures from './fixtures.json';
+import specification from './policy.json';
+import { createRoomEngineProbe } from './runtime/research/day-program/do-probe-runtime.mjs';
+const probe = createRoomEngineProbe(fixtures, specification);
+export const ProbeCandidate = probe.CandidateEngine;
+export const ProbeIncumbent = probe.IncumbentEngine;
+export default probe.worker;
+`,
+  { flag: 'wx' },
+);
+write('wrangler.jsonc', {
+  name: 'tichu6-local-do-probe',
+  main: 'worker.mjs',
+  compatibility_date: '2026-11-01',
+  workers_dev: false,
+  durable_objects: {
+    bindings: [
+      { name: 'CANDIDATE', class_name: 'ProbeCandidate' },
+      { name: 'INCUMBENT', class_name: 'ProbeIncumbent' },
+    ],
+  },
+  migrations: [
+    { tag: 'v1', new_sqlite_classes: ['ProbeCandidate', 'ProbeIncumbent'] },
+  ],
+});
+console.log(
+  JSON.stringify({
+    out,
+    fixtures: fixtures.length,
+    policies: 2,
+    sources: sourceFiles.length,
+  }),
+);

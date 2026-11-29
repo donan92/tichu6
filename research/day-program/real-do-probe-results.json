@@ -1,0 +1,82 @@
+{
+  "scope": "Local actual GameExecutor and RoomEngine SQLite DO, synthetic fixtures only; not production CPU, capacity or strength",
+  "modelSHA256": "4027ff645df1fc5dab3ec530c8853697433560e4bf8ec445c7b9ae5fc496ff8c",
+  "manifestSHA256": "47dd981618a8521b4ccbd34cf754c6e069cf0b295c9929f4422ab09a172db042",
+  "fixtures": 49,
+  "sources": {
+    "src/game.js": "1b3c8c67a91db4ee4dddc9c19f9753db147d878f73d10e6c1aca0087b31e0bb1",
+    "src/messages.js": "256519d2300f0d196c3c1424a6a32dc119ad860a3ca0359393c3d7a8eee1e998",
+    "src/bot-structure.js": "bcbf7f0031fbb4344b6bdd5b606ccf2114432a8878b710d9df25585cf222879b",
+    "src/bot-declaration.js": "7cb560f02d8e1641bc2a88e5d68b1b219d49b81b4322090b6ead73f8202e69a9",
+    "src/bot-policy.ts": "35471d1aa2ac0252bb412eb3adf24ee7a947ac27852aeec8a2c830b1ac888cfa",
+    "src/types.ts": "ba127b8c2492dbc1f949652f32abd588b1a5123512cec3805dc435198b693521",
+    "server/types.ts": "13edef566c21f750fa8c785156b26968363c2c48608149aef03408291e65d250",
+    "server/game/executor.ts": "10ed13ef32214e28febaafb99f820e5aa5f46adf27ebda0b700e65b43d83c5a8",
+    "server/game/room-engine.ts": "1f482d840eb054f571c707a46e3d82e3aa33715d5915b775bd1f97cc96e67623",
+    "server/persistence/alarm.ts": "cfc1437235a9c310eb62200be42b5ea79b04bc14aa343af450ab0a531b9efffe",
+    "research/duplicate-plan/strategy.js": "0a4df41998b512e697ee0c87d5eb34f7d7f293de510d682004bcb26bae150882",
+    "research/day-program/policy.js": "96ec77f776cab0b6924b094c3347f77f3d5a9e1750e013c50304d6927e32876d",
+    "research/day-program/neural-policy.js": "466b79fc092c0ea633365ab831857d527c57241e272b7f45334cd32ac2415a06",
+    "research/day-program/neural-features.js": "9d7f24d1b8287d3fd80b5866f755110633ff1d66680201231cbd648982794845",
+    "research/day-program/do-probe-runtime.mjs": "4a893da9128798380786b8fe47539f1682ed052b0e118dc522afff10d00822a6",
+    "research/day-program/choice-data.mjs": "2eb606cf2833add0623a9d620d51518d154238d8af9867b8149584d469312e5c",
+    "research/day-program/simulation-act.js": "b21b81f509fd29248fdd6607981b7f27a0fbba67cbb560b510775b50d30b4b2a",
+    "research/bots/verify-declarations.mjs": "bace99f870a8697822f5db288a22c649bc229f0aa7680e7f130d3b62a9f2b522",
+    "research/day-program/prepare-do-probe.mjs": "9f7cee3d16fb656a3f53714dca729bbb92a99fbc9fffc60530bcd29b9895ca0e",
+    "research/day-program/check-do-probe.mjs": "173c5e8eddbd3984cb2f3529c004cb34ffede6156cd4c2b6e8adc41aa53de555"
+  },
+  "totalRequests": 1164,
+  "totalChecks": 388,
+  "uncachedDecisions": 384,
+  "phases": {
+    "warm": {
+      "requests": 582,
+      "checks": 194,
+      "inferenceElapsedMs": {
+        "candidate": {
+          "count": 96,
+          "mean": 5.135416666666667,
+          "p95": 16,
+          "max": 42
+        },
+        "incumbent": {
+          "count": 96,
+          "mean": 0.7604166666666666,
+          "p95": 2,
+          "max": 6
+        }
+      }
+    },
+    "restored": {
+      "requests": 582,
+      "checks": 194,
+      "inferenceElapsedMs": {
+        "candidate": {
+          "count": 96,
+          "mean": 5.114583333333333,
+          "p95": 24,
+          "max": 53
+        },
+        "incumbent": {
+          "count": 96,
+          "mean": 0.78125,
+          "p95": 3,
+          "max": 5
+        }
+      }
+    }
+  },
+  "evidence": {
+    "exactNodeActionsAndTransitions": true,
+    "permissionSensitiveDecisionCache": true,
+    "invalidActionPreservesDurableRetry": true,
+    "coldRestartPreservesTransition": true,
+    "coldRestartPreservesRandomizedDeals": true
+  },
+  "limits": [
+    "49 engineering fixtures do not establish rare-case maximum cost",
+    "Training and test load ran concurrently; local elapsed timing is not production CPU accounting",
+    "Lounge authentication/reconnect and full service capacity are separate gates",
+    "Application default remains incumbent; this is not deployment"
+  ]
+}
