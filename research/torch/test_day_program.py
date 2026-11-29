@@ -5,13 +5,15 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from day_program import CENTER, Bridge, cma, parameters, summary
+from day_program import CENTER, Bridge, cma, favorite_parameters, parameters, summary
 
 
 def test_coordinates_keep_initializer_and_bounded_blend():
     assert parameters(np.zeros(9)) == CENTER.tolist()
-    assert parameters([0] * 8 + [3])[8] == 1
-    assert parameters([0] * 8 + [-1])[8] == 0
+    assert parameters([0] * 8 + [2])[8] == 1
+    for invalid in ([0] * 8 + [3], [0] * 8 + [-1], [4] + [0] * 8):
+        with pytest.raises(ValueError):
+            parameters(invalid)
     with pytest.raises(ValueError):
         parameters([float("nan")] * 9)
 
@@ -36,6 +38,10 @@ def test_optimizer_can_checkpoint_without_losing_distribution():
     assert restored.countiter == 1
     assert restored.sigma == optimizer.sigma
     assert all(len(parameters(row)) == 9 for row in restored.ask())
+    restored.mean[0] = 30
+    favorite = favorite_parameters(restored)
+    assert -2.5 <= favorite[0] <= 3.5
+    assert restored.mean[0] == 30, "Export must not mutate the live optimizer"
 
 
 def test_actual_node_bridge_returns_complete_mirrored_baseline(tmp_path):

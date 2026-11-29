@@ -17,12 +17,14 @@ export function simulatePair({
   parameters,
   mode = 'round',
   scenario = 'team',
+  actionForCandidate,
+  actionForOpponent,
 }) {
   assert.ok(typeof namespace === 'string' && namespace.length <= 200);
   assert.ok(Number.isSafeInteger(pair) && pair >= 0);
   assert.ok(['round', 'match'].includes(mode));
   assert.ok(['team', 'mixed'].includes(scenario));
-  const chooser = createChooser(parameters),
+  const chooser = actionForCandidate ? null : createChooser(parameters),
     results = [];
   for (const candidateTeam of [0, 1]) {
     let state = newGame(),
@@ -48,11 +50,16 @@ export function simulatePair({
         const candidate =
           team(seat) === candidateTeam &&
           (scenario === 'team' || seat === candidateTeam + 2 * (pair % 3));
-        const action = botAction(
-          state,
-          seat,
-          candidate ? { chooseOption: chooser } : {},
-        );
+        const action =
+          candidate && actionForCandidate
+            ? actionForCandidate(state, seat)
+            : team(seat) !== candidateTeam && actionForOpponent
+              ? actionForOpponent(state, seat)
+              : botAction(
+                  state,
+                  seat,
+                  candidate ? { chooseOption: chooser } : {},
+                );
         trace.update(
           JSON.stringify({ round: state.round, seat, action }) + '\n',
         );

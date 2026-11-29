@@ -1,0 +1,189 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import {
+  act,
+  botAction,
+  deck,
+  newGame,
+  startRound,
+  team,
+} from '../../src/game.js';
+import { declarationDeal } from '../bots/verify-declarations.mjs';
+import { BASELINE, createChooser } from './policy.js';
+import { featureBuilder } from './neural-features.js';
+
+export function nextSeat(state) {
+  return state.phase === 'grand'
+    ? state.ready.findIndex((ready) => !ready)
+    : state.phase === 'exchange'
+      ? state.exchanges.findIndex((exchange) => !exchange)
+      : state.phase === 'trick'
+        ? state.last
+        : state.turn;
+}
+const terminal = (state) => ['roundEnd', 'matchEnd'].includes(state.phase);
+function random(namespace, game) {
+  let seed = createHash('sha256')
+    .update(`${namespace}:sampling:${game}`)
+    .digest()
+    .readUInt32LE(0);
+  return () => {
+    seed += 0x6d2b79f5;
+    let t = seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** One deterministic round, up to two reservoir choices per tactical stratum. */
+export function generateChoices({
+  namespace,
+  game,
+  parameters,
+  audit = false,
+}) {
+  assert.ok(typeof namespace === 'string' && namespace.length <= 200);
+  assert.ok(Number.isSafeInteger(game) && game >= 0);
+  const rng = random(namespace, game),
+    compact = createChooser(parameters);
+  const mixture = game % 4,
+    side = Math.floor(game / 4) % 2;
+  const chooserFor = (seat) =>
+    mixture === 0
+      ? undefined
+      : mixture === 1 ||
+          (team(seat) === side &&
+            (mixture === 2 || seat === side + 2 * (Math.floor(game / 8) % 3)))
+        ? compact
+        : undefined;
+  const policy = (state, seat, chooseOption = chooserFor(seat)) =>
+    botAction(state, seat, chooseOption ? { chooseOption } : {});
+  let state = newGame(),
+    prefixMoves = 0;
+  const targetRound = 1 + (Math.floor(game / 16) % 8);
+  for (let round = 1; round <= targetRound; round++) {
+    state = startRound(state, declarationDeal(deck(), namespace, game, round));
+    if (round === targetRound) break;
+    const beginning = structuredClone(state);
+    let steps = 0;
+    while (!terminal(state)) {
+      assert.ok(++steps <= 2000);
+      const seat = nextSeat(state);
+      state = act(state, seat, policy(state, seat));
+    }
+    prefixMoves += steps;
+    if (state.phase === 'matchEnd') {
+      state = beginning;
+      break;
+    }
+  }
+  let moves = 0;
+  const reservoirs = new Map(),
+    counts = {},
+    samples = [];
+  while (!terminal(state)) {
+    assert.ok(++moves <= 2000);
+    const seat = nextSeat(state);
+    const base = chooserFor(seat) ?? createChooser(BASELINE);
+    let captured;
+    const action = policy(state, seat, (hand, shapes, options, context) => {
+      const chosen = base(hand, shapes, options, context);
+      if (options.length > 1) captured = { shapes, options, chosen };
+      return chosen;
+    });
+    if (captured) {
+      const category = state.calls.some(Boolean)
+        ? 'caller'
+        : captured.options.some((option) => option.play.bomb)
+          ? 'bomb'
+          : state.top
+            ? 'response'
+            : 'lead';
+      counts[category] = (counts[category] || 0) + 1;
+      const items = reservoirs.get(category) ?? [];
+      const index =
+        items.length < 2 ? items.length : Math.floor(rng() * counts[category]);
+      if (index < 2)
+        items[index] = {
+          state,
+          seat,
+          move: moves,
+          action,
+          ...captured,
+          category,
+        };
+      reservoirs.set(category, items);
+    }
+    state = act(state, seat, action);
+  }
+  let branches = 0,
+    branchMoves = 0;
+  for (const sample of [...reservoirs.values()]
+    .flat()
+    .toSorted((a, b) => a.move - b.move)) {
+    const others = sample.options.filter((option) => option !== sample.chosen);
+    // Uniform sampling without replacement; no outcome-based alternative selection.
+    for (let i = others.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [others[i], others[j]] = [others[j], others[i]];
+    }
+    const options = [sample.chosen, ...others.slice(0, 3)],
+      encode = featureBuilder(sample.state, sample.seat, sample.shapes);
+    const actions = options.map((option) =>
+      policy(sample.state, sample.seat, () => option),
+    );
+    assert.deepEqual(actions[0], sample.action);
+    const outcomes = actions.map((action) => {
+      let branch = act(sample.state, sample.seat, action),
+        steps = 1;
+      while (!terminal(branch)) {
+        assert.ok(++steps <= 2000);
+        const seat = nextSeat(branch);
+        branch = act(branch, seat, policy(branch, seat));
+      }
+      branches++;
+      branchMoves += steps;
+      return {
+        margin:
+          branch.delta[team(sample.seat)] - branch.delta[1 - team(sample.seat)],
+        moves: steps,
+        delta: branch.delta,
+      };
+    });
+    assert.equal(
+      outcomes[0].margin,
+      state.delta[team(sample.seat)] - state.delta[1 - team(sample.seat)],
+    );
+    samples.push({
+      game,
+      round: sample.state.round,
+      move: sample.move,
+      seat: sample.seat,
+      mixture,
+      category: sample.category,
+      rows: options.map(encode),
+      outcomes,
+      ...(audit
+        ? { state: sample.state, actions }
+        : { actions: actions.map((action) => action.ids) }),
+    });
+  }
+  const dealSHA256 = createHash('sha256')
+    .update(
+      declarationDeal(deck(), namespace, game, 1)
+        .map((card) => card.id)
+        .join(','),
+    )
+    .digest('hex');
+  return {
+    game,
+    dealSHA256,
+    samples,
+    moves,
+    prefixMoves,
+    branches,
+    branchMoves,
+    counts,
+  };
+}

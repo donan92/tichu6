@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
+import { generateChoices } from './choice-data.mjs';
+
+const root = resolve(process.argv[2]);
+const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const manifestBytes = readFileSync(resolve(root, 'manifest.json'));
+const manifest = JSON.parse(manifestBytes);
+assert.equal(manifest.status, 'complete');
+const ids = new Set(),
+  deals = new Set();
+let samples = 0,
+  rows = 0,
+  replayed = 0;
+for (const shard of manifest.shards) {
+  const bytes = readFileSync(resolve(root, shard.filename));
+  assert.equal(digest(bytes), shard.sha256);
+  const games = JSON.parse(gunzipSync(bytes));
+  assert.equal(games.length, shard.count);
+  for (const game of games) {
+    assert.ok(!ids.has(game.game) && !deals.has(game.dealSHA256));
+    ids.add(game.game);
+    deals.add(game.dealSHA256);
+    samples += game.samples.length;
+    for (const sample of game.samples) {
+      rows += sample.rows.length;
+      assert.ok(sample.rows.length >= 2 && sample.rows.length <= 4);
+      assert.equal(sample.rows.length, sample.outcomes.length);
+      for (const row of sample.rows) {
+        assert.equal(row.length, manifest.featureCount);
+        assert.ok(row.every(Number.isFinite));
+      }
+      for (const outcome of sample.outcomes)
+        assert.ok(Number.isFinite(outcome.margin));
+    }
+    if (game.game < 4) {
+      assert.deepEqual(
+        game,
+        generateChoices({
+          namespace: manifest.namespace,
+          game: game.game,
+          parameters: manifest.parameters,
+          audit: true,
+        }),
+      );
+      replayed++;
+    }
+  }
+}
+assert.equal(ids.size, manifest.games);
+assert.deepEqual(
+  [...ids].sort((a, b) => a - b),
+  Array.from({ length: manifest.games }, (_, i) => i),
+);
+assert.equal(samples, manifest.samples);
+assert.equal(rows, manifest.rows);
+assert.equal(replayed, Math.min(4, manifest.games));
+const report = {
+  passed: true,
+  manifestSHA256: digest(manifestBytes),
+  games: ids.size,
+  samples,
+  rows,
+  replayed,
+};
+writeFileSync(
+  resolve(root, 'audit.json'),
+  JSON.stringify(report, null, 2) + '\n',
+  { flag: 'wx' },
+);
+console.log(JSON.stringify(report));

@@ -30,9 +30,19 @@ def parameters(coordinates):
     coordinates = np.asarray(coordinates, dtype=np.float64)
     if coordinates.shape != (9,) or not np.isfinite(coordinates).all():
         raise ValueError("Invalid optimizer coordinates")
+    lower = np.array([-3] * 8 + [0])
+    upper = np.array([3] * 8 + [2])
+    if np.any(coordinates < lower - 1e-10) or np.any(coordinates > upper + 1e-10):
+        raise ValueError("Optimizer phenotype outside registered bounds")
+    coordinates = np.clip(coordinates, lower, upper)
     result = CENTER + SCALE * coordinates
     result[8] = np.clip(result[8], 0, 1)
     return result.tolist()
+
+
+def favorite_parameters(optimizer):
+    # es.mean is an internal genotype, not necessarily bounded coefficients.
+    return parameters(optimizer.result.xfavorite)
 
 
 def atomic(path, value):
@@ -200,7 +210,7 @@ def run(root, out, actors):
                     "elapsedMs": batch["elapsedMs"],
                     "actorMs": batch["actorMs"],
                     "peakRss": batch["peakRss"],
-                    "meanParameters": parameters(optimizer.mean),
+                    "meanParameters": favorite_parameters(optimizer),
                 }
                 atomic(out / f"generation-{seed}-{generation:02}.json", record)
                 with gzip.open(
@@ -247,7 +257,7 @@ def run(root, out, actors):
                         range(len(scores)),
                         key=lambda index: scores[index]["meanMargin"],
                     )
-                    probes = [parameters(optimizer.mean), models[best]]
+                    probes = [favorite_parameters(optimizer), models[best]]
                     for scenario in ("team", "mixed"):
                         evaluation = bridge.request(
                             namespace=f"day-cma-development-20261129:{scenario}",

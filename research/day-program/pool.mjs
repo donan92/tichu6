@@ -64,6 +64,7 @@ export class ActorPool {
     pairs,
     mode = 'round',
     scenario = 'team',
+    opponent,
   }) {
     if (this.broken) throw this.broken;
     assert.equal(this.pending, null, 'One batch per pool at a time');
@@ -80,6 +81,7 @@ export class ActorPool {
         count: Math.min(8, pairs - chunk * 8),
         mode,
         scenario,
+        opponent,
         id: `${model}:${chunk}`,
       })),
     );

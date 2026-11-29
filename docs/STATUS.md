@@ -16,10 +16,12 @@
   138.84/180.48/175.05/209.19 rounds/sec. Selected **16 actors** for the CPU-only
   first pilot; all concurrency levels exactly reproduced the same trajectories.
   Aggregate: `research/day-program/resource-benchmark.json`.
-- First compact-policy pilot is **running** in exec session **52573**, supervisor
-  PID **60855**, actor bridge PID **60857**. A live `ps` reading found ~1553% CPU
-  and ~1.5 GiB actor RSS, with no memory pressure. Do not restart from a stale
-  status file: re-poll the session or those actual processes first.
+- First compact-policy pilot **completed**, session 52573 exited 0: two seeds /
+  32 generations / 231,661 rounds. All 768 sampled models passed bounds audit.
+  `COMPACT_PILOT_RESULTS.md` and its JSON record development results, not final
+  evidence. Detected raw genotype-mean export outside phenotype bounds; excluded
+  every original raw-mean probe and reevaluated corrected means. Repair session
+  34079 exited 0; `PILOT_MEAN_REPAIR.md` documents the unchanged original run.
 - Private runtime (17 hash-bound files) and results:
   `.research-private/day-program-20261129/runtime-pilot/`, `cma-pilot/`, and
   `cma-pilot.log`. Program bounds and next step are in `program.json` alongside
@@ -30,21 +32,50 @@
   16 generations/seed, 128 fresh mirrored round pairs per model, full-match
   development checks every eight generations. Nine policy coefficients learn
   the joint tradeoff between planning, high cards and bombs. This is development,
-  not final performance evidence or a deployment gate. At latest observation,
-  two generations / 12,288 rounds had completed; actual progress is in the live run.
+  not final performance evidence or a deployment gate. Best sampled checkpoint
+  showed 58.20% team / 52.73% mixed development win rates on 256 matches each;
+  these selected estimates do not establish improvement. Preserve early models.
+- Neural choice stage: `NEURAL_PILOT.md`, pure 401-feature private/public boundary,
+  paired actual-engine action continuations, 4 policy mixtures and later-round
+  score contexts. 64-game engineering smoke / 1,213 branch rows passed replay,
+  finite-data, poisoned-private-access and independent face/context checks.
+- TRAIN generation **completed**, session 77087 exited 0: 4,096 game groups,
+  22,512 choices / 80,100 action branches / 11,202,851 accepted moves in 574.2s.
+  Immutable data runtime `runtime-neural-pilot/` has 24 source hashes.
+- **Active pipeline**: exec session **83265**, supervisor PID **75549**, status
+  `neural-pipeline.json`, logs `neural-pipeline.log` and phase-specific logs.
+  Current phase generates 1,024 separate validation games with 16 actors, then
+  audits/replays both splits, fits both registered models and checks all eight
+  JS export snapshots. Do not start another CPU actor pool until validation
+  generation/audits finish. Re-poll this real session before restarting anything.
+- Pipeline runtime `runtime-neural-fit/` has 31 source hashes; it verifies the
+  data-generating source files match the original TRAIN runtime. Learner updates
+  add ≤4 GiB MPS tensor caching and export fixtures, not changed labels/features.
+  Real cached-MPS update/evaluation smoke passed using generated data. Actual
+  update benchmark: MPS ~668k vs CPU-two-thread ~225k groups/sec; this is kernel
+  throughput, not total training throughput. Larger replay uses bounded batches.
+- Prepared `COMPACT_VALIDATION.md`: eight audited compact candidates, fresh
+  512 team / 256 mixed mirrored full-match pairs each. Run its Python driver with
+  14 actors alongside the GPU learner **after validation generation ends**.
 - New pool/optimizer bridge tests cover initializer parity, mirrored baseline,
   serial/parallel equivalence, real Python→Node interaction and checkpointability.
   Fixed a graceful-close pipe leak before launch; the repaired bridge exits 0.
   Checks passed: npm check, 295 unit + 113 UI tests, format check, build, locked uv
   metadata, Ruff and 222 Python tests (five existing opt-in GPU tests skipped).
   CMA manifest and uv.lock changed together. No gameplay default/version change.
-- **Next:** verify pilot liveness/progress; build and register the separate neural
-  action-value data/learner track while this CPU search runs. Use current-engine
-  paired action continuations, visible information only, game-group splits and
-  MPS batches; do not repeat the narrow declaration-only study. Review pilot
-  development outcomes to allocate the remaining day, keep an independent final
-  population unopened, then finish actual release and live verification. Record
-  evidence-based changes; optimize useful throughput rather than filling RAM.
+- Current additional checkpoint checks passed: check/typecheck, **300 unit +
+  113 UI tests**, format, build, Ruff/format and **225 Python tests** (five existing
+  optional GPU tests skipped; new GPU paths separately ran on actual MPS).
+  Initial unit-suite attempt hit sandbox Unix-socket EPERM; unchanged suite
+  passed with local socket permission. Build succeeded; sandbox blocked only
+  Wrangler's user-directory diagnostic log, not generated types/artifacts.
+- **Next:** finish/audit neural pilot data, train two registered MPS networks,
+  verify JS inference parity and full-match development performance. Reassess data
+  size and bottlenecks before expanding. Evaluate valid compact checkpoints on a
+  larger development population. Keep independent final population unopened,
+  then complete final confirmation and actual release/live verification. A pilot
+  checkpoint is not completion of the one-day goal. Main checkpoint 9a679d3's
+  Verify and Python CI both passed; production default is unchanged.
 
 ## Bot application evaluation closed — November 29
 
