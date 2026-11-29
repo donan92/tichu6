@@ -7,6 +7,29 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 29, about 21:34 KST):** parent data **1594 exited 0**;
+  all four generate/audit phases succeeded. TRAIN 32,768 rounds / 179,755 choice
+  groups / 636,472 branches; validation 4,096 / 22,534 / 79,806. Both four-round
+  replay audits and complete hashed coverage scans passed. Only after actual
+  successful exit, wrote the hash-bound `parent-data/exit-receipt.json`.
+  **3902 consumed the receipt**, completed MPS fit and all six 128-row parities,
+  and is now running the complete fixed comparison. `PARENT_FIT_RESULTS.md` plus
+  aggregate data/fit JSON preserve every result. GPU cached tensors 1.21 GiB,
+  peak MPS 1.24 GiB / process RSS 6.09 GiB; eight update epochs 2.84s, kernel
+  benchmark 2.90× CPU throughput. Generation remains the dominant cost; CPU was
+  measured at 1,569% with zero swap. Natural Large-call coverage remains scarce
+  and proxy gains small; neither validates actual playing strength. No model
+  selected from fit loss or partial comparison results. Active immutable runtime
+  remains `runtime-parent-pipeline/`, status `parent/status.json`, log
+  `parent-pipeline.log`, supervisor 88877. Next verify actual 3902 exit 0, analyze
+  all 65 cells with its frozen analyzer in `parent` mode, then make the six-hour
+  review (21:46:55 KST). Do not duplicate the actor pool or open final populations.
+  Main **8b67597**, dc77d24 and fc29f12 Verify/Python CI succeeded. No source
+  changed this checkpoint; prior 332 unit + 113 UI / 266 Python (5 optional skips),
+  app checks/build and actual Worker flow checks remain applicable. The prior
+  synthetic real-DO probe also compiled in a clean local dry run at 1,336.85 KiB
+  gzip including fixtures; this is not a final application bundle or deployment.
+  Final independent confirmation and verified production release remain due.
 - **Latest continuation (Nov 29, about 21:18 KST):** measured legal-shape scan
   bottleneck optimized with per-call first-physical-card suit/rank indexes.
   No global cache or card/rule/option-order change. Frozen benchmark **69419

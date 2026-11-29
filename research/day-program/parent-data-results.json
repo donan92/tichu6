@@ -1,0 +1,226 @@
+{
+  "purpose": "DEVELOPMENT data completeness and sampled coverage; not policy strength or coverage of every legal game",
+  "verifiedDataSession": 1594,
+  "verifiedExitCode": 0,
+  "continuationModelSHA256": "4027ff645df1fc5dab3ec530c8853697433560e4bf8ec445c7b9ae5fc496ff8c",
+  "continuationThreshold": 10,
+  "actors": 16,
+  "splits": {
+    "train": {
+      "generation": {
+        "namespace": "day-parent-TRAIN-20261129-v1",
+        "games": 32768,
+        "samples": 179755,
+        "rows": 636472,
+        "moves": 88522092,
+        "elapsedMs": 2552091,
+        "peakRss": 2004680704
+      },
+      "audit": {
+        "passed": true,
+        "manifestSHA256": "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+        "games": 32768,
+        "samples": 179755,
+        "rows": 636472,
+        "replayed": 4
+      },
+      "coverage": {
+        "scope": "Descriptive sampled-choice coverage, not coverage of all legal hands/actions or human play",
+        "manifestSHA256": "878941964818f71a174300b7fea1c560b7071c2d37649481c644948aa0bbc063",
+        "games": 32768,
+        "choices": 179755,
+        "rows": 636472,
+        "categories": {
+          "bomb": 49477,
+          "response": 64082,
+          "lead": 63768,
+          "caller": 2428
+        },
+        "rounds": {
+          "1": 22439,
+          "2": 22462,
+          "3": 22484,
+          "4": 22630,
+          "5": 23388,
+          "6": 24460,
+          "7": 24229,
+          "8": 17663
+        },
+        "mixtures": {
+          "0": 45027,
+          "1": 44917,
+          "2": 44851,
+          "3": 44960
+        },
+        "handSizes": {
+          "2": 6937,
+          "3": 8052,
+          "4": 7807,
+          "5": 7421,
+          "6": 8753,
+          "7": 9319,
+          "8": 9524,
+          "9": 8969,
+          "10": 8486,
+          "11": 8969,
+          "12": 10650,
+          "13": 12800,
+          "14": 8765,
+          "15": 5781,
+          "16": 7505,
+          "17": 13903,
+          "18": 36114
+        },
+        "calls": {
+          "none": 177327,
+          "own.small": 370,
+          "opponent.small": 1162,
+          "teammate.small": 868,
+          "teammate.large": 15,
+          "opponent.large": 21,
+          "own.large": 6
+        },
+        "actionRows": {
+          "bomb": 35402,
+          "single": 397468,
+          "triple": 19436,
+          "pair": 70970,
+          "fullhouse": 73528,
+          "pairs": 20469,
+          "dog": 5805,
+          "straight": 13394
+        },
+        "choiceHasAction": {
+          "bomb": 26770,
+          "single": 147243,
+          "triple": 17038,
+          "pair": 50604,
+          "fullhouse": 39781,
+          "pairs": 16624,
+          "dog": 5805,
+          "straight": 9872
+        },
+        "outcomes": {
+          "allTied": 38149,
+          "alternativeBetter": 77338,
+          "alternativeWorse": 97635
+        },
+        "sampledOracleRoundMargin": 44.52276709966343,
+        "limitations": [
+          "Choices within a game are correlated; counts are not independent sample sizes",
+          "Call-role counts overlap; a choice can contain calls from several roles",
+          "Only 2\u20134 sampled alternatives per choice, with deterministic reference continuation",
+          "Oracle round-margin advantage uses hidden simulator outcomes and is not achievable policy performance"
+        ]
+      }
+    },
+    "validation": {
+      "generation": {
+        "namespace": "day-parent-validation-20261129-v1",
+        "games": 4096,
+        "samples": 22534,
+        "rows": 79806,
+        "moves": 11070473,
+        "elapsedMs": 331209,
+        "peakRss": 1993867264
+      },
+      "audit": {
+        "passed": true,
+        "manifestSHA256": "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221",
+        "games": 4096,
+        "samples": 22534,
+        "rows": 79806,
+        "replayed": 4
+      },
+      "coverage": {
+        "scope": "Descriptive sampled-choice coverage, not coverage of all legal hands/actions or human play",
+        "manifestSHA256": "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221",
+        "games": 4096,
+        "choices": 22534,
+        "rows": 79806,
+        "categories": {
+          "bomb": 6238,
+          "lead": 7979,
+          "response": 8021,
+          "caller": 296
+        },
+        "rounds": {
+          "1": 2843,
+          "2": 2810,
+          "3": 2815,
+          "4": 2794,
+          "5": 2919,
+          "6": 3142,
+          "7": 2939,
+          "8": 2272
+        },
+        "mixtures": {
+          "0": 5622,
+          "1": 5629,
+          "2": 5652,
+          "3": 5631
+        },
+        "handSizes": {
+          "2": 870,
+          "3": 980,
+          "4": 967,
+          "5": 934,
+          "6": 1111,
+          "7": 1139,
+          "8": 1183,
+          "9": 1113,
+          "10": 1038,
+          "11": 1097,
+          "12": 1361,
+          "13": 1691,
+          "14": 1134,
+          "15": 742,
+          "16": 873,
+          "17": 1801,
+          "18": 4500
+        },
+        "calls": {
+          "none": 22238,
+          "teammate.small": 111,
+          "opponent.small": 139,
+          "own.small": 34,
+          "opponent.large": 5,
+          "teammate.large": 4,
+          "own.large": 3
+        },
+        "actionRows": {
+          "fullhouse": 9167,
+          "pairs": 2463,
+          "dog": 748,
+          "single": 49923,
+          "pair": 8943,
+          "bomb": 4410,
+          "triple": 2421,
+          "straight": 1731
+        },
+        "choiceHasAction": {
+          "fullhouse": 5037,
+          "pairs": 2007,
+          "dog": 748,
+          "single": 18491,
+          "pair": 6374,
+          "bomb": 3304,
+          "triple": 2117,
+          "straight": 1262
+        },
+        "outcomes": {
+          "allTied": 4745,
+          "alternativeBetter": 9657,
+          "alternativeWorse": 12331
+        },
+        "sampledOracleRoundMargin": 44.54690689624567,
+        "limitations": [
+          "Choices within a game are correlated; counts are not independent sample sizes",
+          "Call-role counts overlap; a choice can contain calls from several roles",
+          "Only 2\u20134 sampled alternatives per choice, with deterministic reference continuation",
+          "Oracle round-margin advantage uses hidden simulator outcomes and is not achievable policy performance"
+        ]
+      }
+    }
+  }
+}
