@@ -1,0 +1,394 @@
+{
+  "scope": "Completed residual MPS fit and portability; not gameplay improvement",
+  "fitStatusSHA256": "40249038d0d4bd626f7498fcf504f565642443dec27e3ccb7d26e975de7dc026",
+  "benchmark": [
+    {
+      "device": "cpu",
+      "groupsPerSecond": 246842.15609129064,
+      "loss": 1.6729984283447266
+    },
+    {
+      "device": "mps",
+      "groupsPerSecond": 693530.0533239417,
+      "loss": 1.7498453855514526
+    }
+  ],
+  "device": "mps",
+  "cachedOnMPS": true,
+  "tensorBytes": 535977208,
+  "data": [
+    "6784ba04b8e4f57f574608fcd5d54f20313d1386f5c4ecaf9bf5631d3099cfec",
+    "fb9cc3493b415dd1eb70dc103bfead83ea632790d663c7b0d08cd5d28b278d2d"
+  ],
+  "categories": {
+    "train": {
+      "natural:teammate-yield": 15872,
+      "natural:pass-instead": 16384,
+      "natural:filtered-bomb": 10215,
+      "natural:pass-finishing": 9663,
+      "natural:bomb-preserved": 6392,
+      "small:bomb-preserved": 1062,
+      "small:filtered-bomb": 1420,
+      "small:teammate-yield": 2014,
+      "small:pass-instead": 2048,
+      "small:pass-finishing": 1247,
+      "large:filtered-bomb": 1385,
+      "large:pass-instead": 2048,
+      "large:teammate-yield": 2003,
+      "large:bomb-preserved": 1030,
+      "large:pass-finishing": 1248
+    },
+    "validation": {
+      "natural:bomb-preserved": 825,
+      "natural:teammate-yield": 1980,
+      "natural:pass-instead": 2048,
+      "natural:filtered-bomb": 1292,
+      "natural:pass-finishing": 1181,
+      "small:bomb-preserved": 127,
+      "small:teammate-yield": 251,
+      "small:pass-finishing": 160,
+      "small:pass-instead": 256,
+      "small:filtered-bomb": 170,
+      "large:filtered-bomb": 174,
+      "large:bomb-preserved": 126,
+      "large:teammate-yield": 251,
+      "large:pass-instead": 256,
+      "large:pass-finishing": 150
+    }
+  },
+  "seeds": [202611299, 202611300],
+  "epochs": 8,
+  "snapshots": [1, 2, 4, 8],
+  "rows": [74031, 9247],
+  "history": [
+    {
+      "seed": 202611299,
+      "epoch": 1,
+      "trainLoss": 0.14089428765965942,
+      "seconds": 0.2143467089626938,
+      "rssBytes": 2556280832,
+      "mpsBytes": 544911104,
+      "validation": {
+        "loss": 0.1406649947166443,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -0.919217050075531,
+            "changeRate": 0.2503514653401103
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 0.18708769977092743,
+            "changeRate": 0.1615659132691684
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.4498756229877472,
+            "changeRate": 0.09711257705201687
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.2844165563583374,
+            "changeRate": 0.033308099924299776
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611299,
+      "epoch": 2,
+      "trainLoss": 0.13657731258946143,
+      "seconds": 0.1549572501098737,
+      "rssBytes": 2562523136,
+      "mpsBytes": 544911104,
+      "validation": {
+        "loss": 0.1401401311159134,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -0.4001297652721405,
+            "changeRate": 0.23629285173569806
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 0.4022926390171051,
+            "changeRate": 0.15788904509570673
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.3979669213294983,
+            "changeRate": 0.10381745430950579
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.25846219062805176,
+            "changeRate": 0.045203849897263976
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611299,
+      "epoch": 3,
+      "trainLoss": 0.13527851806725924,
+      "seconds": 0.15111616696231067,
+      "rssBytes": 2563375104,
+      "mpsBytes": 544911104
+    },
+    {
+      "seed": 202611299,
+      "epoch": 4,
+      "trainLoss": 0.133837139032337,
+      "seconds": 0.14632079098373652,
+      "rssBytes": 2563506176,
+      "mpsBytes": 544911104,
+      "validation": {
+        "loss": 0.14058788120746613,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -0.09516599774360657,
+            "changeRate": 0.2493781767059587
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 0.31145235896110535,
+            "changeRate": 0.17475938142100142
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.19790202379226685,
+            "changeRate": 0.11355034065102196
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.2281821072101593,
+            "changeRate": 0.04823185898129123
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611299,
+      "epoch": 5,
+      "trainLoss": 0.13189853521784542,
+      "seconds": 0.15110033296514302,
+      "rssBytes": 2565668864,
+      "mpsBytes": 544911104
+    },
+    {
+      "seed": 202611299,
+      "epoch": 6,
+      "trainLoss": 0.12878661247179654,
+      "seconds": 0.14505449996795505,
+      "rssBytes": 2565799936,
+      "mpsBytes": 544911104
+    },
+    {
+      "seed": 202611299,
+      "epoch": 7,
+      "trainLoss": 0.12455501474261056,
+      "seconds": 0.14446162502281368,
+      "rssBytes": 2565963776,
+      "mpsBytes": 544911104
+    },
+    {
+      "seed": 202611299,
+      "epoch": 8,
+      "trainLoss": 0.1193228405098754,
+      "seconds": 0.14131466601975262,
+      "rssBytes": 2566127616,
+      "mpsBytes": 544911104,
+      "validation": {
+        "loss": 0.1513800323009491,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -2.9771816730499268,
+            "changeRate": 0.32194225154104034
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": -2.6841137409210205,
+            "changeRate": 0.27273710392559747
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": -2.5294690132141113,
+            "changeRate": 0.23012869038607117
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": -2.1953065395355225,
+            "changeRate": 0.15377960419595543
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611300,
+      "epoch": 1,
+      "trainLoss": 0.1414108150499063,
+      "seconds": 0.152245125034824,
+      "rssBytes": 2566291456,
+      "mpsBytes": 544911104,
+      "validation": {
+        "loss": 0.14065642654895782,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -1.093327522277832,
+            "changeRate": 0.2785768357305072
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": -0.19357629120349884,
+            "changeRate": 0.19011571320428247
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": -0.01622147671878338,
+            "changeRate": 0.10944089975127068
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.3568724989891052,
+            "changeRate": 0.0348221044663134
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611300,
+      "epoch": 2,
+      "trainLoss": 0.13667572471795691,
+      "seconds": 0.1499712080694735,
+      "rssBytes": 2566422528,
+      "mpsBytes": 544911104,
+      "validation": {
+        "loss": 0.13990463316440582,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -0.9332756400108337,
+            "changeRate": 0.2674380880285498
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 0.15572617948055267,
+            "changeRate": 0.1803828268627663
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.24981075525283813,
+            "changeRate": 0.11701092246133882
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": -0.20330917835235596,
+            "changeRate": 0.048988861252298045
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611300,
+      "epoch": 3,
+      "trainLoss": 0.13526329601521211,
+      "seconds": 0.15325391700025648,
+      "rssBytes": 2566569984,
+      "mpsBytes": 544911104
+    },
+    {
+      "seed": 202611300,
+      "epoch": 4,
+      "trainLoss": 0.13368900671159079,
+      "seconds": 0.1452433749800548,
+      "rssBytes": 2566717440,
+      "mpsBytes": 544911104,
+      "validation": {
+        "loss": 0.14020125567913055,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -1.1473991870880127,
+            "changeRate": 0.27619768573591436
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 0.06813020259141922,
+            "changeRate": 0.19346815183302693
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.07245593518018723,
+            "changeRate": 0.1273926678922894
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.13409754633903503,
+            "changeRate": 0.04996214988644966
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611300,
+      "epoch": 5,
+      "trainLoss": 0.13143642171443437,
+      "seconds": 0.15179000003263354,
+      "rssBytes": 2566881280,
+      "mpsBytes": 544911104
+    },
+    {
+      "seed": 202611300,
+      "epoch": 6,
+      "trainLoss": 0.1285354570187363,
+      "seconds": 0.14554583304561675,
+      "rssBytes": 2566979584,
+      "mpsBytes": 544911104
+    },
+    {
+      "seed": 202611300,
+      "epoch": 7,
+      "trainLoss": 0.12413295349935352,
+      "seconds": 0.14534199994523078,
+      "rssBytes": 2567127040,
+      "mpsBytes": 544911104
+    },
+    {
+      "seed": 202611300,
+      "epoch": 8,
+      "trainLoss": 0.11964854443591053,
+      "seconds": 0.14526687492616475,
+      "rssBytes": 2567258112,
+      "mpsBytes": 544911104,
+      "validation": {
+        "loss": 0.15011925995349884,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -2.2277495861053467,
+            "changeRate": 0.31772466745971667
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": -2.0395803451538086,
+            "changeRate": 0.2704660971125771
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": -2.019033193588257,
+            "changeRate": 0.2219098085865686
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": -1.3961284160614014,
+            "changeRate": 0.1467502973937493
+          }
+        ]
+      }
+    }
+  ],
+  "parityChecks": 8
+}

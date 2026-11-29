@@ -7,7 +7,25 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 20:12 KST):** data **68337** has completed
+- **Latest continuation (Nov 29, about 20:21 KST):** data **68337 exited 0**;
+  TRAIN 10,240 pairs / 74,031 choices, validation 1,280 pairs / 9,247 choices;
+  both 18-pair replay audits passed. Coverage verifies actual rounds 1–8 and all
+  own/teammate/opponent Small/Large roles; diagnostic data was not reused. Created
+  the hash-bound successful-exit receipt only after actual session completion.
+  **78297** consumed it, completed MPS fitting and all eight parity phases;
+  fit child exited successfully. All 16 update epochs took 2.44s excluding other
+  work, cached tensors 0.50 GiB, peak MPS 0.51 GiB / RSS 2.39 GiB. Benchmark MPS
+  693,530 groups/s vs CPU 246,842 (2.81× kernel speed). `RESIDUAL_FIT_RESULTS.md`
+  and two aggregate JSONs preserve coverage and every fit. Epoch 8 overfits again;
+  early choice proxy gains are small, not actual-match evidence.
+  **Residual 78297 remains live**, supervisor **68901**, actor bridge **73515**,
+  16 actors, `residual/status.json`, root `.log`, immutable 62-file runtime.
+  At last inspection 5/85 comparisons complete; no partial ranking/selection.
+  Main **6068fc7** Verify/Python CI succeeded. Previous bare Worker probe still
+  supports compact/neural only; residual production portability remains a gate.
+  Next analyze all 85 comparisons after actual successful exit with the frozen
+  analyzer and `residual` catalog flag. Final confirmation and release remain due.
+- **Previous continuation (Nov 29, about 20:12 KST):** data **68337** has completed
   TRAIN generation (10,240 pairs / 74,031 choices) and is auditing before separate
   validation generation; this is **not** successful data-process exit yet. Keep
   **78297 waiting** and do not write the exit receipt early. Final config validation

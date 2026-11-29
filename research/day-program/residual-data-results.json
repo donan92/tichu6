@@ -1,0 +1,101 @@
+{
+  "purpose": "Sealed fresh residual choice data coverage; counts are correlated and not human frequencies",
+  "splits": {
+    "train": {
+      "manifestSHA256": "6784ba04b8e4f57f574608fcd5d54f20313d1386f5c4ecaf9bf5631d3099cfec",
+      "pairs": 10240,
+      "choices": 74031,
+      "rows": 159582,
+      "replays": 18,
+      "callRoles": {
+        "none": 56218,
+        "opponent.small": 4761,
+        "own.small": 1438,
+        "teammate.small": 3875,
+        "own.large": 1040,
+        "teammate.large": 2976,
+        "opponent.large": 3755
+      },
+      "rounds": {
+        "1": 9383,
+        "2": 9334,
+        "3": 9288,
+        "4": 9257,
+        "5": 9608,
+        "6": 10346,
+        "7": 10033,
+        "8": 6782
+      },
+      "categories": {
+        "natural:teammate-yield": 15872,
+        "natural:pass-instead": 16384,
+        "natural:filtered-bomb": 10215,
+        "natural:pass-finishing": 9663,
+        "natural:bomb-preserved": 6392,
+        "small:bomb-preserved": 1062,
+        "small:filtered-bomb": 1420,
+        "small:teammate-yield": 2014,
+        "small:pass-instead": 2048,
+        "small:pass-finishing": 1247,
+        "large:filtered-bomb": 1385,
+        "large:pass-instead": 2048,
+        "large:teammate-yield": 2003,
+        "large:bomb-preserved": 1030,
+        "large:pass-finishing": 1248
+      },
+      "generationSeconds": 980.2,
+      "peakRss": 1803862016,
+      "prefixMoves": 11816104,
+      "originalMoves": 3401881,
+      "branchMoves": 14890121
+    },
+    "validation": {
+      "manifestSHA256": "fb9cc3493b415dd1eb70dc103bfead83ea632790d663c7b0d08cd5d28b278d2d",
+      "pairs": 1280,
+      "choices": 9247,
+      "rows": 19901,
+      "replays": 18,
+      "callRoles": {
+        "none": 6917,
+        "teammate.small": 553,
+        "own.small": 175,
+        "opponent.small": 645,
+        "opponent.large": 472,
+        "teammate.large": 361,
+        "own.large": 132
+      },
+      "rounds": {
+        "1": 1231,
+        "2": 1203,
+        "3": 1191,
+        "4": 1190,
+        "5": 1230,
+        "6": 1264,
+        "7": 1180,
+        "8": 758
+      },
+      "categories": {
+        "natural:bomb-preserved": 825,
+        "natural:teammate-yield": 1980,
+        "natural:pass-instead": 2048,
+        "natural:filtered-bomb": 1292,
+        "natural:pass-finishing": 1181,
+        "small:bomb-preserved": 127,
+        "small:teammate-yield": 251,
+        "small:pass-finishing": 160,
+        "small:pass-instead": 256,
+        "small:filtered-bomb": 170,
+        "large:filtered-bomb": 174,
+        "large:bomb-preserved": 126,
+        "large:teammate-yield": 251,
+        "large:pass-instead": 256,
+        "large:pass-finishing": 150
+      },
+      "generationSeconds": 122.037,
+      "peakRss": 1790083072,
+      "prefixMoves": 1439187,
+      "originalMoves": 425913,
+      "branchMoves": 1853510
+    }
+  }
+}
