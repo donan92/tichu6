@@ -7,7 +7,18 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 17:25 KST):** both compact-wide retry and
+- **Latest continuation (Nov 29, about 17:32 KST):** implemented the registered
+  final execution and statistical audit, without opening final evaluation deals.
+  `confirm_day_final.py` enforces the time window, fixed comparison counts and
+  immutable inputs; it journals 128-pair chunks and refuses changed/missing
+  completed evidence on resume. `confirmation-analysis.mjs` verifies all chunks
+  and aggregates, applies 97.5% paired intervals and every statistical gate, and
+  keeps release authorization separate. Synthetic bridge fixtures verified full
+  runner → JS analysis, interruption/resume, tampering rejection and clock guards.
+  **308 unit + 113 UI / 233 Python (5 optional skips)**, check/typecheck, format,
+  build and Ruff passed. Main bbfe2a0 Verify/Python CI both passed. Current live
+  training/evaluation handles below remain running; no production policy changed.
+- **Previous continuation (Nov 29, about 17:25 KST):** both compact-wide retry and
   initial neural full-match development finished successfully. Public aggregate
   results and retrospective are in `research/day-program/DEVELOPMENT_RESULTS.md`.
   Best eligible compact development candidate is repaired seed 202611292/gen16:
@@ -44,15 +55,18 @@
   current dedup entries and all gameplay/public observation state. Transition,
   full-match trace and counterfactual-row/outcome parity passed; alternating-order
   benchmark measured **2.31× speedup**. Production engine/history unchanged.
-- Current checks: **305 unit + 113 UI**, plus the newly added candidate-seat
+- Earlier checks: **305 unit + 113 UI**, plus the newly added candidate-seat
   rotation test passed in the targeted five-test suite; **226 Python (5 optional
   skips)**, check/typecheck, repository format, build and Ruff/format passed.
   Actual MPS cached learning and all exports were separately
   verified. Main 9ade970 Verify and Python CI both passed.
 - `FINAL_CONFIRMATION.md` preregisters unopened final comparisons, both mixed
   teammate configurations, legacy regression, direct finalists and 97.5% intervals.
-  Added tested absolute pair offsets and configurable interval confidence; final
-  execution/adoption driver and production integration remain to be completed.
+  Added tested absolute pair offsets and configurable interval confidence. The
+  final runner/statistical audit is now implemented; actual candidate preflight,
+  final execution, runtime tie-break if needed, production integration and release
+  remain to be completed after development. Do not treat synthetic tests as final
+  model-strength or actual Worker evidence.
 - **Next:** poll sessions 85444 and 12161; review complete broader neural evidence
   and expanded-data fit before selecting the next development experiment. Keep
   frozen early candidates and independent final data. Final confirmation and actual

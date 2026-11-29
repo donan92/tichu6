@@ -82,3 +82,32 @@ independent observations. Completed matches cannot tie; reject incomplete pairs.
 - Update STATUS/results with actual checks, deployment evidence and limitations.
   Only then audit the full one-day goal and mark it complete. A checkpoint, research
   score, successful export, or queued deployment is insufficient.
+
+## Execution and audit
+
+`research/torch/confirm_day_final.py` refuses execution before the cutoff and
+after the deadline. Before launching, save a private configuration with one or
+two `finalists`, each containing an `id`, the exact evaluation `model` (nine
+compact parameters or the existing neural specification), and absolute paths to
+`selectionEvidence` and `preflightEvidence`. These reports must contain actual
+development selection, inference parity, privacy/legality and local Worker
+measurements; merely supplying a file is not proof those requirements passed.
+
+Freeze a new runtime after the preflight checks, then run from that immutable
+runtime with `--runtime`, `--config`, `--out` and `--actors 16`. The runner freezes
+the configuration, sources, artifacts and fixed comparisons before opening data.
+It journals every 128-pair chunk with a checksum. An explicit `--resume` accepts
+only identical inputs and intact chunks. A stale `running.lock` must first be
+resolved by checking the actual process; never delete it based on elapsed time.
+Unjournaled, missing or modified chunks fail closed for manual investigation.
+
+Once status is complete, run that runtime's
+`research/day-program/confirmation-analysis.mjs <output-directory> <report.json>`.
+It checks chunk/aggregate correspondence and hashes, uses whole-pair intervals,
+and reports all gates, including paired legacy regression and direct orientation.
+An unresolved direct comparison reports `resource-tiebreak-required` for the
+registered Worker-cost comparison. **Statistical eligibility never authorizes
+release by itself.** Complete the release evidence above before deployment.
+
+Runner and analysis unit tests use fabricated outcomes and a fake actor bridge;
+they do not generate, inspect or consume any actual final deck stream.
