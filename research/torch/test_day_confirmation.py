@@ -70,6 +70,30 @@ def test_registered_counts_shared_legacy_and_direct_orientation():
         final.comparisons([final.BASELINE] * 3)
 
 
+def test_residual_finalist_freezes_both_networks_without_opening_final_deals(tmp_path):
+    _, config_path = config_fixture(tmp_path)
+    config = json.loads(config_path.read_text())
+    parent, residual = tmp_path / "parent.json", tmp_path / "residual.json"
+    parent.write_text('{"fixture": "parent"}')
+    residual.write_text('{"fixture": "residual"}')
+    model = {
+        "kind": "residual",
+        "path": str(residual),
+        "parentPath": str(parent),
+        "parameters": final.BASELINE,
+        "threshold": 20,
+    }
+    config["finalists"][0]["model"] = model
+    frozen = final.freeze_config(config)
+    assert frozen[str(parent)] == final.digest(parent)
+    assert frozen[str(residual)] == final.digest(residual)
+    parent.write_text('{"changed": true}')
+    assert frozen[str(parent)] != final.digest(parent)
+    model["parentPath"] = "relative.json"
+    with pytest.raises(ValueError, match="absolute"):
+        final.freeze_config(config)
+
+
 @pytest.mark.parametrize("now", [final.TRAINING_END - 1, final.DEADLINE])
 def test_cannot_open_final_before_cutoff_or_after_deadline(tmp_path, monkeypatch, now):
     monkeypatch.setattr(final.time, "time", lambda: now)

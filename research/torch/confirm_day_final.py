@@ -105,14 +105,18 @@ def freeze_config(config):
         ):
             raise ValueError("Invalid compact parameters")
         if not isinstance(model, list):
-            if model["kind"] != "neural" or not (
+            if model["kind"] not in ("neural", "residual") or not (
                 math.isfinite(model["threshold"]) and model["threshold"] >= 0
             ):
-                raise ValueError("Invalid neural finalist")
-            path = Path(model["path"])
-            if not path.is_absolute():
-                raise ValueError("Use an absolute frozen model path")
-            artifacts[str(path)] = digest(path)
+                raise ValueError("Invalid learned finalist")
+            paths = [model["path"]]
+            if model["kind"] == "residual":
+                paths.append(model["parentPath"])
+            for value in paths:
+                path = Path(value)
+                if not path.is_absolute():
+                    raise ValueError("Use an absolute frozen model path")
+                artifacts[str(path)] = digest(path)
         # Actual evidence remains inspectable; a boolean is not a preflight report.
         for key in ("selectionEvidence", "preflightEvidence"):
             path = Path(finalist[key])

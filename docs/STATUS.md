@@ -7,7 +7,22 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 20:06 KST):** data **68337 verified live**,
+- **Latest continuation (Nov 29, about 20:12 KST):** data **68337** has completed
+  TRAIN generation (10,240 pairs / 74,031 choices) and is auditing before separate
+  validation generation; this is **not** successful data-process exit yet. Keep
+  **78297 waiting** and do not write the exit receipt early. Final config validation
+  now supports a residual finalist by hashing **both** parent and residual weights;
+  synthetic tests verify parent tampering and nonabsolute paths. Final time window,
+  sample counts and statistical gates are unchanged; no final deals generated.
+  **256 Python passed / 5 optional skips**, Ruff passed. Prior 327 unit + 113 UI,
+  app checks/build remain applicable; no application behavior changed.
+  **Portability reminder:** residual inference currently imports research
+  `omitted-actions.mjs`, which uses Node assertions. Node actor parity is not a
+  browser/actual-DO preflight. If a residual candidate qualifies, adapt/test the
+  exact application runtime before production; the existing bare Worker probe
+  supports compact/neural policies only. Common application policy entry remains
+  on the incumbent. Final model selection, real DO validation and release due.
+- **Previous continuation (Nov 29, about 20:06 KST):** data **68337 verified live**,
   TRAIN about 7,100/10,240 pairs, immutable 16-actor runtime unchanged. Implemented
   residual policy: preserve parent, public-input top omitted proposals only,
   20/40-point advantage thresholds; no random inference or declaration changes.
