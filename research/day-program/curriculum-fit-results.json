@@ -1,0 +1,956 @@
+{
+  "purpose": "Matched curriculum fit complete; full-match and stress-round comparison pending",
+  "fit": {
+    "status": "complete",
+    "history": [
+      {
+        "arm": "control",
+        "seed": 202611297,
+        "epoch": 1,
+        "trainLoss": 0.09380912222072961,
+        "seconds": 1.0309465000173077,
+        "cachedOnMPS": true,
+        "tensorBytes": 2771431704,
+        "rssBytes": 11077844992,
+        "mpsBytes": 2819279616,
+        "naturalValidation": {
+          "loss": 0.09405126422643661,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.6435840725898743,
+              "changeRate": 0.27643805309734515
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.7044247984886169,
+              "changeRate": 0.11991150442477876
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.5816371440887451,
+              "changeRate": 0.062212389380530975
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.40420353412628174,
+              "changeRate": 0.02103982300884956
+            }
+          ]
+        },
+        "stressValidation": {
+          "loss": 0.2573753893375397,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.14039799571037292,
+              "changeRate": 0.30195743295486915
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.5501973628997803,
+              "changeRate": 0.1054002360314166
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.5208969116210938,
+              "changeRate": 0.046555162169861226
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.29300451278686523,
+              "changeRate": 0.01192365604525292
+            }
+          ]
+        }
+      },
+      {
+        "arm": "control",
+        "seed": 202611297,
+        "epoch": 2,
+        "trainLoss": 0.09283111194621015,
+        "seconds": 0.873816333943978,
+        "cachedOnMPS": true,
+        "tensorBytes": 2771431704,
+        "rssBytes": 11086348288,
+        "mpsBytes": 2818493184,
+        "naturalValidation": {
+          "loss": 0.09378746151924133,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.9980088472366333,
+              "changeRate": 0.2998008849557522
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.8028761148452759,
+              "changeRate": 0.12597345132743362
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.6506637334823608,
+              "changeRate": 0.06469026548672567
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.3993362784385681,
+              "changeRate": 0.02161504424778761
+            }
+          ]
+        },
+        "stressValidation": {
+          "loss": 0.2555156946182251,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.06877467036247253,
+              "changeRate": 0.3191714483376063
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.4187522828578949,
+              "changeRate": 0.11138241158995646
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.5310707092285156,
+              "changeRate": 0.05200830179465267
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.24254262447357178,
+              "changeRate": 0.014813006144955846
+            }
+          ]
+        }
+      },
+      {
+        "arm": "control",
+        "seed": 202611297,
+        "epoch": 3,
+        "trainLoss": 0.09239455199105015,
+        "seconds": 0.8709130419883877,
+        "cachedOnMPS": true,
+        "tensorBytes": 2771431704,
+        "rssBytes": 11088199680,
+        "mpsBytes": 2818493184
+      },
+      {
+        "arm": "control",
+        "seed": 202611297,
+        "epoch": 4,
+        "trainLoss": 0.09190313147100958,
+        "seconds": 0.8797855420270935,
+        "cachedOnMPS": true,
+        "tensorBytes": 2771431704,
+        "rssBytes": 11088986112,
+        "mpsBytes": 2818493184,
+        "naturalValidation": {
+          "loss": 0.09352456778287888,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 1.0672566890716553,
+              "changeRate": 0.3321017699115044
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 1.2741150856018066,
+              "changeRate": 0.16449115044247786
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.9696902632713318,
+              "changeRate": 0.09358407079646018
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.6084070801734924,
+              "changeRate": 0.03763274336283186
+            }
+          ]
+        },
+        "stressValidation": {
+          "loss": 0.254385381937027,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": -0.1607455313205719,
+              "changeRate": 0.3281243641395027
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.536361038684845,
+              "changeRate": 0.1445488951287999
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.9294754266738892,
+              "changeRate": 0.07402433565295242
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.542465329170227,
+              "changeRate": 0.028771415781548855
+            }
+          ]
+        }
+      },
+      {
+        "arm": "control",
+        "seed": 202611298,
+        "epoch": 1,
+        "trainLoss": 0.09376039018362156,
+        "seconds": 0.8815644580172375,
+        "cachedOnMPS": true,
+        "tensorBytes": 2771431704,
+        "rssBytes": 11090329600,
+        "mpsBytes": 2818493184,
+        "naturalValidation": {
+          "loss": 0.0940294861793518,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.9648230075836182,
+              "changeRate": 0.30785398230088495
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 1.1254425048828125,
+              "changeRate": 0.138141592920354
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.7840707898139954,
+              "changeRate": 0.0718141592920354
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.4690265357494354,
+              "changeRate": 0.02493362831858407
+            }
+          ]
+        },
+        "stressValidation": {
+          "loss": 0.2584473490715027,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.5420583486557007,
+              "changeRate": 0.3281650592113295
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.742685079574585,
+              "changeRate": 0.12249216619867334
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.582346498966217,
+              "changeRate": 0.055548773043584423
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.37235990166664124,
+              "changeRate": 0.01562690758149188
+            }
+          ]
+        }
+      },
+      {
+        "arm": "control",
+        "seed": 202611298,
+        "epoch": 2,
+        "trainLoss": 0.0928396260568053,
+        "seconds": 0.8758323750225827,
+        "cachedOnMPS": true,
+        "tensorBytes": 2771431704,
+        "rssBytes": 11092738048,
+        "mpsBytes": 2818493184,
+        "naturalValidation": {
+          "loss": 0.09387046843767166,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.9840707778930664,
+              "changeRate": 0.26081858407079644
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.9681416153907776,
+              "changeRate": 0.11670353982300885
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.7495574951171875,
+              "changeRate": 0.06539823008849557
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.33893805742263794,
+              "changeRate": 0.023938053097345133
+            }
+          ]
+        },
+        "stressValidation": {
+          "loss": 0.25315427780151367,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.17743051052093506,
+              "changeRate": 0.2774183046433077
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.5335124135017395,
+              "changeRate": 0.10861514670573394
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.30032962560653687,
+              "changeRate": 0.05546738289993082
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.5314776301383972,
+              "changeRate": 0.017336100598217555
+            }
+          ]
+        }
+      },
+      {
+        "arm": "control",
+        "seed": 202611298,
+        "epoch": 3,
+        "trainLoss": 0.09238406933777005,
+        "seconds": 0.8838609169470146,
+        "cachedOnMPS": true,
+        "tensorBytes": 2771431704,
+        "rssBytes": 11093639168,
+        "mpsBytes": 2818493184
+      },
+      {
+        "arm": "control",
+        "seed": 202611298,
+        "epoch": 4,
+        "trainLoss": 0.09191194276504042,
+        "seconds": 0.8740120000438765,
+        "cachedOnMPS": true,
+        "tensorBytes": 2771431704,
+        "rssBytes": 11094458368,
+        "mpsBytes": 2818493184,
+        "naturalValidation": {
+          "loss": 0.09344683587551117,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.8090708255767822,
+              "changeRate": 0.35429203539823007
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 1.1137168407440186,
+              "changeRate": 0.1718141592920354
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.8876106142997742,
+              "changeRate": 0.08984513274336284
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.6247787475585938,
+              "changeRate": 0.031371681415929206
+            }
+          ]
+        },
+        "stressValidation": {
+          "loss": 0.2511628568172455,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.0655190646648407,
+              "changeRate": 0.34110609205225245
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.9083139896392822,
+              "changeRate": 0.1563911610303992
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 1.2371301651000977,
+              "changeRate": 0.08175639930004476
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.3686973452568054,
+              "changeRate": 0.029015586212509666
+            }
+          ]
+        }
+      },
+      {
+        "arm": "replay",
+        "seed": 202611297,
+        "epoch": 1,
+        "trainLoss": 0.12775691636036673,
+        "seconds": 1.3329797919141129,
+        "cachedOnMPS": true,
+        "tensorBytes": 4036652764,
+        "rssBytes": 12365103104,
+        "mpsBytes": 4093811712,
+        "naturalValidation": {
+          "loss": 0.09493386745452881,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.5446902513504028,
+              "changeRate": 0.2689823008849557
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.5608407258987427,
+              "changeRate": 0.13168141592920354
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.5612831711769104,
+              "changeRate": 0.07393805309734514
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.3840707838535309,
+              "changeRate": 0.029557522123893804
+            }
+          ]
+        },
+        "stressValidation": {
+          "loss": 0.21918031573295593,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.47328367829322815,
+              "changeRate": 0.2777845602897489
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.523745596408844,
+              "changeRate": 0.12237008098319294
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.9416839480400085,
+              "changeRate": 0.06694339315508892
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.4244495928287506,
+              "changeRate": 0.024783298742522282
+            }
+          ]
+        }
+      },
+      {
+        "arm": "replay",
+        "seed": 202611297,
+        "epoch": 2,
+        "trainLoss": 0.12608613371943214,
+        "seconds": 1.262981167063117,
+        "cachedOnMPS": true,
+        "tensorBytes": 4036652764,
+        "rssBytes": 12367314944,
+        "mpsBytes": 4093811712,
+        "naturalValidation": {
+          "loss": 0.09410793334245682,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.6878318786621094,
+              "changeRate": 0.3221902654867257
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 1.0876106023788452,
+              "changeRate": 0.1579203539823009
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.9670354127883911,
+              "changeRate": 0.08853982300884956
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.5997787714004517,
+              "changeRate": 0.034336283185840706
+            }
+          ]
+        },
+        "stressValidation": {
+          "loss": 0.21373659372329712,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.8236682415008545,
+              "changeRate": 0.31152077483416757
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 1.0588858127593994,
+              "changeRate": 0.15553656452203637
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 1.0698734521865845,
+              "changeRate": 0.08940707280348349
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.6649574637413025,
+              "changeRate": 0.03719529564969682
+            }
+          ]
+        }
+      },
+      {
+        "arm": "replay",
+        "seed": 202611297,
+        "epoch": 3,
+        "trainLoss": 0.1241732934254807,
+        "seconds": 1.274927500053309,
+        "cachedOnMPS": true,
+        "tensorBytes": 4036652764,
+        "rssBytes": 12369231872,
+        "mpsBytes": 4093811712
+      },
+      {
+        "arm": "replay",
+        "seed": 202611297,
+        "epoch": 4,
+        "trainLoss": 0.12308831279335074,
+        "seconds": 1.2601820830022916,
+        "cachedOnMPS": true,
+        "tensorBytes": 4036652764,
+        "rssBytes": 12371132416,
+        "mpsBytes": 4093811712,
+        "naturalValidation": {
+          "loss": 0.0937284603714943,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.9991150498390198,
+              "changeRate": 0.35415929203539825
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 1.2827433347702026,
+              "changeRate": 0.18480088495575223
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.9679203629493713,
+              "changeRate": 0.10161504424778761
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.5926991105079651,
+              "changeRate": 0.036238938053097344
+            }
+          ]
+        },
+        "stressValidation": {
+          "loss": 0.2097742259502411,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.9506368637084961,
+              "changeRate": 0.34037358075937
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.9848207235336304,
+              "changeRate": 0.1839824197289708
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 1.1887030601501465,
+              "changeRate": 0.1076384649818907
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.7182680368423462,
+              "changeRate": 0.04635168681072722
+            }
+          ]
+        }
+      },
+      {
+        "arm": "replay",
+        "seed": 202611298,
+        "epoch": 1,
+        "trainLoss": 0.127910603947322,
+        "seconds": 1.2642747079953551,
+        "cachedOnMPS": true,
+        "tensorBytes": 4036652764,
+        "rssBytes": 12372967424,
+        "mpsBytes": 4093811712,
+        "naturalValidation": {
+          "loss": 0.09499135613441467,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.7880530953407288,
+              "changeRate": 0.29805309734513274
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.652212381362915,
+              "changeRate": 0.15276548672566373
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.5741150379180908,
+              "changeRate": 0.09033185840707965
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.4398230016231537,
+              "changeRate": 0.03869469026548673
+            }
+          ]
+        },
+        "stressValidation": {
+          "loss": 0.21848317980766296,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.5518251657485962,
+              "changeRate": 0.2944288446669108
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.7638465166091919,
+              "changeRate": 0.13624710047613234
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.6706547737121582,
+              "changeRate": 0.07756480690188418
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.40206730365753174,
+              "changeRate": 0.030399218654620926
+            }
+          ]
+        }
+      },
+      {
+        "arm": "replay",
+        "seed": 202611298,
+        "epoch": 2,
+        "trainLoss": 0.12599511751548056,
+        "seconds": 1.2551730830455199,
+        "cachedOnMPS": true,
+        "tensorBytes": 4036652764,
+        "rssBytes": 12374917120,
+        "mpsBytes": 4093811712,
+        "naturalValidation": {
+          "loss": 0.09449545294046402,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.661725640296936,
+              "changeRate": 0.27238938053097345
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.6601769924163818,
+              "changeRate": 0.1375221238938053
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.6873893737792969,
+              "changeRate": 0.07993362831858407
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.3825221359729767,
+              "changeRate": 0.03247787610619469
+            }
+          ]
+        },
+        "stressValidation": {
+          "loss": 0.2140742838382721,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.7850079536437988,
+              "changeRate": 0.2685874740568917
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 0.8432018756866455,
+              "changeRate": 0.13474138281854067
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.9713913798332214,
+              "changeRate": 0.07789036747649859
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.900581955909729,
+              "changeRate": 0.034061775119033084
+            }
+          ]
+        }
+      },
+      {
+        "arm": "replay",
+        "seed": 202611298,
+        "epoch": 3,
+        "trainLoss": 0.12452361872789956,
+        "seconds": 1.2569125830195844,
+        "cachedOnMPS": true,
+        "tensorBytes": 4036652764,
+        "rssBytes": 12376817664,
+        "mpsBytes": 4093811712
+      },
+      {
+        "arm": "replay",
+        "seed": 202611298,
+        "epoch": 4,
+        "trainLoss": 0.12292404542357385,
+        "seconds": 1.2512432909570634,
+        "cachedOnMPS": true,
+        "tensorBytes": 4036652764,
+        "rssBytes": 12378718208,
+        "mpsBytes": 4093811712,
+        "naturalValidation": {
+          "loss": 0.09356136620044708,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 0.9342920184135437,
+              "changeRate": 0.3616150442477876
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 1.1900442838668823,
+              "changeRate": 0.18298672566371682
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 0.9292035102844238,
+              "changeRate": 0.09734513274336283
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.5820796489715576,
+              "changeRate": 0.031084070796460177
+            }
+          ]
+        },
+        "stressValidation": {
+          "loss": 0.20998552441596985,
+          "restrictedChoices": [
+            {
+              "threshold": 0,
+              "meanAdvantage": 1.2648028135299683,
+              "changeRate": 0.3417572132014813
+            },
+            {
+              "threshold": 5,
+              "meanAdvantage": 1.3404957056045532,
+              "changeRate": 0.18084889919830707
+            },
+            {
+              "threshold": 10,
+              "meanAdvantage": 1.0291783809661865,
+              "changeRate": 0.10010987669393237
+            },
+            {
+              "threshold": 20,
+              "meanAdvantage": 0.9359866380691528,
+              "changeRate": 0.040043950677572944
+            }
+          ]
+        }
+      }
+    ],
+    "seeds": [202611297, 202611298],
+    "snapshots": [1, 2, 4],
+    "arms": {
+      "control": 0.0,
+      "replay": 0.25
+    },
+    "startedAt": 1795946921.865799,
+    "device": "mps",
+    "data": {
+      "natural": "ca1faf1bb75ca8ff8689f16b6cacdae8952d22f58414b74aa692a54349dd50a3",
+      "naturalValidation": "9508749db09651b5d1a3e53e24b9430994dc4b001cbc0ccfbaec6b35bbad99bb",
+      "stress": "be9ad5d7f232872fd2829c9df07be667703a48cc73ee093f7dcdb7f46e96b996",
+      "stressValidation": "2ee697f5861791e79cdcb6ec11577eed9ad9e2add76dfb6d959ee77d3558146a"
+    }
+  },
+  "benchmark": [
+    {
+      "device": "cpu",
+      "groupsPerSecond": 244126.42629399203,
+      "loss": 1.6729984283447266
+    },
+    {
+      "device": "mps",
+      "groupsPerSecond": 640515.4127148472,
+      "loss": 1.7498453855514526
+    }
+  ],
+  "parity": {
+    "parity-control-202611297-01": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 5.684341886080802e-14,
+      "modelSHA256": "c54b8cfa8de7b29803e9aedbe1613203e905b9ff3d9e74240b36a784a14b59ca"
+    },
+    "stress-parity-control-202611297-01": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 1.1368683772161603e-13,
+      "modelSHA256": "c54b8cfa8de7b29803e9aedbe1613203e905b9ff3d9e74240b36a784a14b59ca"
+    },
+    "parity-control-202611297-02": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 1.1368683772161603e-13,
+      "modelSHA256": "d91ab9ac91b2fbd08b6fce304bf8d0353d5ced7b87f88a87bb0ec6fcb0620ea4"
+    },
+    "stress-parity-control-202611297-02": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 8.526512829121202e-14,
+      "modelSHA256": "d91ab9ac91b2fbd08b6fce304bf8d0353d5ced7b87f88a87bb0ec6fcb0620ea4"
+    },
+    "parity-control-202611297-04": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 7.105427357601002e-14,
+      "modelSHA256": "666bdc23fdf2b3de0b4fdef3ef7d715d12076aabdeebe1b3c4be9194c659585b"
+    },
+    "stress-parity-control-202611297-04": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 8.526512829121202e-14,
+      "modelSHA256": "666bdc23fdf2b3de0b4fdef3ef7d715d12076aabdeebe1b3c4be9194c659585b"
+    },
+    "parity-control-202611298-01": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 7.105427357601002e-14,
+      "modelSHA256": "d953bc55e9476b407ef8c8b143439f441f852616bce78c654ebc0afc503b18ca"
+    },
+    "stress-parity-control-202611298-01": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 1.1368683772161603e-13,
+      "modelSHA256": "d953bc55e9476b407ef8c8b143439f441f852616bce78c654ebc0afc503b18ca"
+    },
+    "parity-control-202611298-02": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 5.684341886080802e-14,
+      "modelSHA256": "16376471c4461519bb73af98968665ad009d350d1807fbd966b66a8f021237bb"
+    },
+    "stress-parity-control-202611298-02": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 8.526512829121202e-14,
+      "modelSHA256": "16376471c4461519bb73af98968665ad009d350d1807fbd966b66a8f021237bb"
+    },
+    "parity-control-202611298-04": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 1.1368683772161603e-13,
+      "modelSHA256": "ea2779d4918de05a74cd1f3204549d5f3ca05833b798307e8c4a592ee7f53947"
+    },
+    "stress-parity-control-202611298-04": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 8.526512829121202e-14,
+      "modelSHA256": "ea2779d4918de05a74cd1f3204549d5f3ca05833b798307e8c4a592ee7f53947"
+    },
+    "parity-replay-202611297-01": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 8.526512829121202e-14,
+      "modelSHA256": "484aae279b594ac8361ca28d50febc806b2fc8d11f81e9432870ebd921282c51"
+    },
+    "stress-parity-replay-202611297-01": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 8.526512829121202e-14,
+      "modelSHA256": "484aae279b594ac8361ca28d50febc806b2fc8d11f81e9432870ebd921282c51"
+    },
+    "parity-replay-202611297-02": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 8.526512829121202e-14,
+      "modelSHA256": "65041d50a52a923dd7a1352ecc4a25ad89b283380f23291a6ea9f2452379a5ac"
+    },
+    "stress-parity-replay-202611297-02": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 1.1368683772161603e-13,
+      "modelSHA256": "65041d50a52a923dd7a1352ecc4a25ad89b283380f23291a6ea9f2452379a5ac"
+    },
+    "parity-replay-202611297-04": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 1.1368683772161603e-13,
+      "modelSHA256": "98e59aaa54bd699caa8ecba272a80f2d04535e980de04defa53b1d76e8705b96"
+    },
+    "stress-parity-replay-202611297-04": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 1.7053025658242404e-13,
+      "modelSHA256": "98e59aaa54bd699caa8ecba272a80f2d04535e980de04defa53b1d76e8705b96"
+    },
+    "parity-replay-202611298-01": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 1.1368683772161603e-13,
+      "modelSHA256": "04ed2cb1589ad81ec860e9374d3514d9ffbacf0417cdc7d0e036929f4cf61865"
+    },
+    "stress-parity-replay-202611298-01": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 1.1368683772161603e-13,
+      "modelSHA256": "04ed2cb1589ad81ec860e9374d3514d9ffbacf0417cdc7d0e036929f4cf61865"
+    },
+    "parity-replay-202611298-02": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 1.1368683772161603e-13,
+      "modelSHA256": "6f7e92304f3c03f0932cc665f6bd276fa398da948670bab87b7c6046324184d0"
+    },
+    "stress-parity-replay-202611298-02": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 1.4210854715202004e-13,
+      "modelSHA256": "6f7e92304f3c03f0932cc665f6bd276fa398da948670bab87b7c6046324184d0"
+    },
+    "parity-replay-202611298-04": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 9.947598300641403e-14,
+      "modelSHA256": "2db0f35e9e8f87b55cc7cdbd87cf756fa2e6128c009d8704fc4677190fb9a148"
+    },
+    "stress-parity-replay-202611298-04": {
+      "passed": true,
+      "rows": 128,
+      "maxError": 9.947598300641403e-14,
+      "modelSHA256": "2db0f35e9e8f87b55cc7cdbd87cf756fa2e6128c009d8704fc4677190fb9a148"
+    }
+  }
+}

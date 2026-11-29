@@ -7,7 +7,23 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 18:55 KST):** both existing handles verified
+- **Latest continuation (Nov 29, about 19:11 KST):** declaration data **43641
+  exited 0**. TRAIN 32,768 games / 196,585 choices / 691,744 branches;
+  stress validation 4,096 games / 24,573 choices / 86,412 branches. Both audits
+  and 12 replays per split passed. Own-Large coverage is now 32,755 TRAIN and
+  4,091 validation choices, deliberately shifted stress data, not human frequency.
+  See `DECLARATION_DATA_RESULTS.md` and checksum-bound aggregates.
+  Queued **77375** then started actual MPS fitting and completed both arms/seeds,
+  all 16 update epochs and **24 parity checks**. Peak MPS allocation 3.81 GiB,
+  process RSS 11.53 GiB, updates 17.33 seconds. Separate stress prediction loss
+  improved but restricted choice advantage is not uniformly better than control;
+  do not select from those proxies. `CURRICULUM_FIT_RESULTS.md` retains all fits.
+  **77375 remains live**, supervisor **34505**, actor bridge **43220**, now
+  **16 CPU actors** comparing every registered policy. `curriculum/status.json`
+  and root `.log` remain authoritative; do not restart or duplicate. Next analyze
+  all 135 comparisons only after completion with `curriculum-analysis.mjs` and
+  `runtime-curriculum/`. Final confirmation, real DO checks and deployment remain due.
+- **Previous continuation (Nov 29, about 18:55 KST):** both existing handles verified
   live: data **43641** generating with 16 actors, curriculum **77375** waiting for
   that actual process to exit successfully. Added `curriculum-analysis.mjs` for
   all 135 comparisons: exact paired IDs, chunk/aggregate/status arithmetic,
