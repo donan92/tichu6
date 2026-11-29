@@ -1,0 +1,183 @@
+{
+  "scope": "Eight engineering rounds; sampling attribution under concurrent 16-actor training, not absolute CPU cost or throughput",
+  "samples": 7264,
+  "files": [
+    {
+      "file": "game.js",
+      "samples": 3885,
+      "percent": 53.482929515418505
+    },
+    {
+      "file": "neural-policy.js",
+      "samples": 1645,
+      "percent": 22.645925110132158
+    },
+    {
+      "file": "js_transferable",
+      "samples": 1045,
+      "percent": 14.38601321585903
+    },
+    {
+      "file": "(runtime)",
+      "samples": 275,
+      "percent": 3.78579295154185
+    },
+    {
+      "file": "neural-features.js",
+      "samples": 165,
+      "percent": 2.27147577092511
+    },
+    {
+      "file": "strategy.js",
+      "samples": 114,
+      "percent": 1.5693832599118942
+    },
+    {
+      "file": "policy.js",
+      "samples": 29,
+      "percent": 0.39922907488986786
+    },
+    {
+      "file": "bot-structure.js",
+      "samples": 22,
+      "percent": 0.30286343612334804
+    },
+    {
+      "file": "bot-declaration.js",
+      "samples": 21,
+      "percent": 0.28909691629955947
+    },
+    {
+      "file": "choice-data.mjs",
+      "samples": 19,
+      "percent": 0.2615638766519824
+    },
+    {
+      "file": "simulation-act.js",
+      "samples": 14,
+      "percent": 0.19273127753303965
+    },
+    {
+      "file": "run.mjs",
+      "samples": 6,
+      "percent": 0.08259911894273128
+    }
+  ],
+  "leaves": [
+    {
+      "function": "legalPlays",
+      "file": "game.js",
+      "line": 160,
+      "samples": 1142,
+      "percent": 15.72136563876652
+    },
+    {
+      "function": "(anonymous)",
+      "file": "neural-policy.js",
+      "line": 38,
+      "samples": 1102,
+      "percent": 15.170704845814978
+    },
+    {
+      "function": "structuredClone",
+      "file": "js_transferable",
+      "line": 101,
+      "samples": 764,
+      "percent": 10.517621145374449
+    },
+    {
+      "function": "legalPlays",
+      "file": "game.js",
+      "line": 160,
+      "samples": 444,
+      "percent": 6.112334801762114
+    },
+    {
+      "function": "(anonymous)",
+      "file": "neural-policy.js",
+      "line": 38,
+      "samples": 385,
+      "percent": 5.30011013215859
+    },
+    {
+      "function": "(anonymous)",
+      "file": "game.js",
+      "line": 219,
+      "samples": 328,
+      "percent": 4.515418502202643
+    },
+    {
+      "function": "(anonymous)",
+      "file": "game.js",
+      "line": 220,
+      "samples": 321,
+      "percent": 4.419052863436123
+    },
+    {
+      "function": "shape",
+      "file": "game.js",
+      "line": 183,
+      "samples": 305,
+      "percent": 4.198788546255507
+    },
+    {
+      "function": "structuredClone",
+      "file": "js_transferable",
+      "line": 101,
+      "samples": 265,
+      "percent": 3.6481277533039647
+    },
+    {
+      "function": "(garbage collector)",
+      "file": "(runtime)",
+      "line": 0,
+      "samples": 202,
+      "percent": 2.7808370044052864
+    },
+    {
+      "function": "(anonymous)",
+      "file": "game.js",
+      "line": 220,
+      "samples": 142,
+      "percent": 1.9548458149779735
+    },
+    {
+      "function": "shape",
+      "file": "game.js",
+      "line": 183,
+      "samples": 142,
+      "percent": 1.9548458149779735
+    },
+    {
+      "function": "(anonymous)",
+      "file": "game.js",
+      "line": 219,
+      "samples": 138,
+      "percent": 1.8997797356828194
+    },
+    {
+      "function": "(anonymous)",
+      "file": "neural-policy.js",
+      "line": 38,
+      "samples": 129,
+      "percent": 1.7758810572687225
+    },
+    {
+      "function": "legalPlays",
+      "file": "game.js",
+      "line": 160,
+      "samples": 109,
+      "percent": 1.5005506607929515
+    }
+  ],
+  "run": {
+    "scope": "single CPU profile under concurrent training; not throughput benchmark",
+    "games": 8,
+    "moves": 22857,
+    "choices": 44,
+    "branches": 160,
+    "elapsedMs": 10981.86425
+  },
+  "profileSHA256": "d137493fbb587c1fe136f4914c057747c761dd2d762b5711306fb1fd845b7d2e",
+  "decision": "The guarded legal-shape generator and structured cloning dominate sampled execution. GPU-only inference optimization cannot remove the main bottleneck. Test a semantics-preserving suit/rank first-card index before any adoption; current actors remain frozen."
+}

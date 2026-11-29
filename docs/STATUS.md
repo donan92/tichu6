@@ -24,8 +24,13 @@
   inspection; immutable data/pipeline runtimes unchanged. Main **a7f8592** Verify
   and Python CI succeeded. Next finish data/audits, verify actual 1594 exit 0,
   then write its hash-bound receipt; do not activate the waiting learner early.
-  Until then inspect measured inference/data bottlenecks without altering live
-  actors or weakening the fixed comparison. End-of-day production release due.
+  CPU profile **40018 exited 0**: eight separate engineering rounds / 22,857
+  transitions, 7,264 samples. `parent-profile-results.json`: game engine 53.48%,
+  neural inference 22.65%, structured-clone runtime 14.39% of sampled locations;
+  not absolute CPU/throughput under concurrent load. Repeated suit/rank hand scans
+  in legal-shape generation are a concrete next optimization hypothesis. Test a
+  first-card index against the frozen engine and complete traces before adoption;
+  do not alter active actors or weaken the fixed comparison. Release still due.
 - **Latest continuation (Nov 29, about 20:53 KST):** parent data **1594 verified
   live**, generator **84854**, 16 actors, immutable runtime unchanged; continue
   without duplicating. Implemented the registered parent mode in the existing
