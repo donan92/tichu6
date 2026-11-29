@@ -44,27 +44,46 @@ export function generateChoices({
   parameters,
   audit = false,
   fastHistory = false,
+  curriculum = null,
 }) {
   assert.ok(typeof namespace === 'string' && namespace.length <= 200);
   assert.ok(Number.isSafeInteger(game) && game >= 0);
+  assert.ok(curriculum === null || curriculum === 'declaration-v1');
+  // Synthetic stress distribution: a single legal caller, not a declaration policy.
+  // Cross caller seat/kind with policy mixture and score context independently.
+  const declaration = curriculum
+    ? { seat: game % 6, kind: Math.floor(game / 6) % 2 ? 'large' : 'small' }
+    : null;
+  const contextGame = declaration ? Math.floor(game / 12) : game;
   const step = fastHistory ? simulationAct : act;
   const rng = random(namespace, game),
     compact = createChooser(parameters);
-  const mixture = game % 4,
-    side = Math.floor(game / 4) % 2;
+  const mixture = contextGame % 4,
+    side = Math.floor(contextGame / 4) % 2;
   const chooserFor = (seat) =>
     mixture === 0
       ? undefined
       : mixture === 1 ||
           (team(seat) === side &&
-            (mixture === 2 || seat === side + 2 * (Math.floor(game / 8) % 3)))
+            (mixture === 2 ||
+              seat === side + 2 * (Math.floor(contextGame / 8) % 3)))
         ? compact
         : undefined;
-  const policy = (state, seat, chooseOption = chooserFor(seat)) =>
-    botAction(state, seat, chooseOption ? { chooseOption } : {});
+  let stressRound = false;
+  const policy = (state, seat, chooseOption = chooserFor(seat)) => {
+    if (stressRound && state.phase === 'grand')
+      return {
+        type: 'grand',
+        call: declaration.kind === 'large' && seat === declaration.seat,
+      };
+    return botAction(state, seat, {
+      ...(chooseOption ? { chooseOption } : {}),
+      allowDeclarations: !stressRound,
+    });
+  };
   let state = newGame(),
     prefixMoves = 0;
-  const targetRound = 1 + (Math.floor(game / 16) % 8);
+  const targetRound = 1 + (Math.floor(contextGame / 16) % 8);
   for (let round = 1; round <= targetRound; round++) {
     state = startRound(state, declarationDeal(deck(), namespace, game, round));
     if (round === targetRound) break;
@@ -82,11 +101,28 @@ export function generateChoices({
     }
   }
   let moves = 0;
+  stressRound = Boolean(declaration);
+  let callEvidence;
   const reservoirs = new Map(),
     counts = {},
     samples = [];
   while (!terminal(state)) {
     assert.ok(++moves <= 2000);
+    // A Small declaration before the first exchange lets teammates react to it.
+    // The engine, rather than a state.calls mutation, validates and records it.
+    if (
+      declaration?.kind === 'small' &&
+      state.phase === 'exchange' &&
+      !state.calls[declaration.seat]
+    ) {
+      callEvidence = {
+        phase: state.phase,
+        visibleIds: state.hands[declaration.seat].map((card) => card.id),
+        played: state.played[declaration.seat],
+      };
+      state = step(state, declaration.seat, { type: 'tichu' });
+      continue;
+    }
     const seat = nextSeat(state);
     const base = chooserFor(seat) ?? createChooser(BASELINE);
     let captured;
@@ -95,14 +131,29 @@ export function generateChoices({
       if (options.length > 1) captured = { shapes, options, chosen };
       return chosen;
     });
+    if (declaration?.kind === 'large' && action.type === 'grand' && action.call)
+      callEvidence = {
+        phase: state.phase,
+        // Only the initial ten are visible when a Large call is made.
+        visibleIds: [...state.first[seat]],
+        played: state.played[seat],
+      };
     if (captured) {
-      const category = state.calls.some(Boolean)
-        ? 'caller'
-        : captured.options.some((option) => option.play.bomb)
-          ? 'bomb'
-          : state.top
-            ? 'response'
-            : 'lead';
+      const category = declaration
+        ? `${declaration.kind}-${
+            seat === declaration.seat
+              ? 'own'
+              : team(seat) === team(declaration.seat)
+                ? 'teammate'
+                : 'opponent'
+          }`
+        : state.calls.some(Boolean)
+          ? 'caller'
+          : captured.options.some((option) => option.play.bomb)
+            ? 'bomb'
+            : state.top
+              ? 'response'
+              : 'lead';
       counts[category] = (counts[category] || 0) + 1;
       const items = reservoirs.get(category) ?? [];
       const index =
@@ -182,6 +233,9 @@ export function generateChoices({
   return {
     game,
     dealSHA256,
+    ...(declaration
+      ? { declaration: { ...declaration, ...callEvidence } }
+      : {}),
     samples,
     moves,
     prefixMoves,

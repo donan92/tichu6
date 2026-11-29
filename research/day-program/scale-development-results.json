@@ -1,0 +1,2946 @@
+{
+  "purpose": "DEVELOPMENT ONLY; intervals do not adjust for checkpoint selection",
+  "sourceManifestSHA256": "a9029fab0cff0db57d46f706972e90115438e1d3a6c3187b6d4e44c34c73962c",
+  "scenarios": {
+    "team": [
+      {
+        "candidate": {
+          "kind": "compact",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ]
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 47.421875,
+          "meanMargin95": [25.1171875, 69.66796875],
+          "gameWinRate": 0.54296875,
+          "gameWinRate95": [0.509765625, 0.576171875],
+          "meanMarginInterval": [25.1171875, 69.66796875],
+          "gameWinRateInterval": [0.509765625, 0.576171875],
+          "gameWins": 278,
+          "gameTies": 0,
+          "gameLosses": 234,
+          "pairWins": 160,
+          "pairTies": 1,
+          "pairLosses": 95,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 0,
+          "marginChange95": [0, 0],
+          "winRateChange": 0,
+          "winRateChange95": [0, 0]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 0,
+            "marginChange95": [0, 0],
+            "winRateChange": 0,
+            "winRateChange95": [0, 0]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": -11.9921875,
+            "marginChange95": [-39.27734375, 15.25390625],
+            "winRateChange": -0.0078125,
+            "winRateChange95": [-0.048828125, 0.037109375]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -75.859375,
+            "marginChange95": [-104.08203125, -46.34765625],
+            "winRateChange": -0.1015625,
+            "winRateChange95": [-0.14453125, -0.056640625]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "compact",
+          "parameters": [
+            1.099666262269496, 0.9137794926313889, 0.3324255031604586,
+            80.33451678453012, 53.904878902573685, 109.06372008846334,
+            1.1329045970547256, -25.400500748593046, 0.5238281261994573
+          ]
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 59.4140625,
+          "meanMargin95": [35.9375, 82.05078125],
+          "gameWinRate": 0.55078125,
+          "gameWinRate95": [0.515625, 0.583984375],
+          "meanMarginInterval": [35.9375, 82.05078125],
+          "gameWinRateInterval": [0.515625, 0.583984375],
+          "gameWins": 282,
+          "gameTies": 0,
+          "gameLosses": 230,
+          "pairWins": 159,
+          "pairTies": 2,
+          "pairLosses": 95,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 11.9921875,
+          "marginChange95": [-15.25390625, 39.27734375],
+          "winRateChange": 0.0078125,
+          "winRateChange95": [-0.037109375, 0.048828125]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 11.9921875,
+            "marginChange95": [-15.25390625, 39.27734375],
+            "winRateChange": 0.0078125,
+            "winRateChange95": [-0.037109375, 0.048828125]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 0,
+            "marginChange95": [0, 0],
+            "winRateChange": 0,
+            "winRateChange95": [0, 0]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -63.8671875,
+            "marginChange95": [-94.12109375, -32.08984375],
+            "winRateChange": -0.09375,
+            "winRateChange95": [-0.138671875, -0.046875]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-01.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 198.26171875,
+          "meanMargin95": [172.28515625, 224.21875],
+          "gameWinRate": 0.689453125,
+          "gameWinRate95": [0.65625, 0.72265625],
+          "meanMarginInterval": [172.28515625, 224.21875],
+          "gameWinRateInterval": [0.65625, 0.72265625],
+          "gameWins": 353,
+          "gameTies": 0,
+          "gameLosses": 159,
+          "pairWins": 215,
+          "pairTies": 2,
+          "pairLosses": 39,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 150.83984375,
+          "marginChange95": [120.390625, 181.5625],
+          "winRateChange": 0.146484375,
+          "winRateChange95": [0.099609375, 0.19140625]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 150.83984375,
+            "marginChange95": [120.390625, 181.5625],
+            "winRateChange": 0.146484375,
+            "winRateChange95": [0.099609375, 0.19140625]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 138.84765625,
+            "marginChange95": [106.34765625, 171.58203125],
+            "winRateChange": 0.138671875,
+            "winRateChange95": [0.095703125, 0.18359375]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 74.98046875,
+            "marginChange95": [42.421875, 108.33984375],
+            "winRateChange": 0.044921875,
+            "winRateChange95": [0.001953125, 0.08984375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-01.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 159.98046875,
+          "meanMargin95": [133.41796875, 185.8203125],
+          "gameWinRate": 0.66796875,
+          "gameWinRate95": [0.6328125, 0.703125],
+          "meanMarginInterval": [133.41796875, 185.8203125],
+          "gameWinRateInterval": [0.6328125, 0.703125],
+          "gameWins": 342,
+          "gameTies": 0,
+          "gameLosses": 170,
+          "pairWins": 210,
+          "pairTies": 1,
+          "pairLosses": 45,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 112.55859375,
+          "marginChange95": [88.53515625, 136.71875],
+          "winRateChange": 0.125,
+          "winRateChange95": [0.083984375, 0.1640625]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 112.55859375,
+            "marginChange95": [88.53515625, 136.71875],
+            "winRateChange": 0.125,
+            "winRateChange95": [0.083984375, 0.1640625]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 100.56640625,
+            "marginChange95": [69.1796875, 131.2890625],
+            "winRateChange": 0.1171875,
+            "winRateChange95": [0.068359375, 0.166015625]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 36.69921875,
+            "marginChange95": [6.69921875, 68.125],
+            "winRateChange": 0.0234375,
+            "winRateChange95": [-0.017578125, 0.06640625]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-02.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 196.23046875,
+          "meanMargin95": [170.9375, 221.15234375],
+          "gameWinRate": 0.689453125,
+          "gameWinRate95": [0.65625, 0.72265625],
+          "meanMarginInterval": [170.9375, 221.15234375],
+          "gameWinRateInterval": [0.65625, 0.72265625],
+          "gameWins": 353,
+          "gameTies": 0,
+          "gameLosses": 159,
+          "pairWins": 219,
+          "pairTies": 0,
+          "pairLosses": 37,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 148.80859375,
+          "marginChange95": [118.57421875, 179.0625],
+          "winRateChange": 0.146484375,
+          "winRateChange95": [0.1015625, 0.189453125]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 148.80859375,
+            "marginChange95": [118.57421875, 179.0625],
+            "winRateChange": 0.146484375,
+            "winRateChange95": [0.1015625, 0.189453125]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 136.81640625,
+            "marginChange95": [105.13671875, 168.73046875],
+            "winRateChange": 0.138671875,
+            "winRateChange95": [0.091796875, 0.185546875]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 72.94921875,
+            "marginChange95": [44.12109375, 103.4765625],
+            "winRateChange": 0.044921875,
+            "winRateChange95": [0.005859375, 0.0859375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-02.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 128.3203125,
+          "meanMargin95": [104.00390625, 153.65234375],
+          "gameWinRate": 0.64453125,
+          "gameWinRate95": [0.611328125, 0.6796875],
+          "meanMarginInterval": [104.00390625, 153.65234375],
+          "gameWinRateInterval": [0.611328125, 0.6796875],
+          "gameWins": 330,
+          "gameTies": 0,
+          "gameLosses": 182,
+          "pairWins": 192,
+          "pairTies": 2,
+          "pairLosses": 62,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 80.8984375,
+          "marginChange95": [58.88671875, 103.14453125],
+          "winRateChange": 0.1015625,
+          "winRateChange95": [0.068359375, 0.134765625]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 80.8984375,
+            "marginChange95": [58.88671875, 103.14453125],
+            "winRateChange": 0.1015625,
+            "winRateChange95": [0.068359375, 0.134765625]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 68.90625,
+            "marginChange95": [40.15625, 97.8515625],
+            "winRateChange": 0.09375,
+            "winRateChange95": [0.048828125, 0.138671875]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 5.0390625,
+            "marginChange95": [-22.6953125, 34.23828125],
+            "winRateChange": 0,
+            "winRateChange95": [-0.0390625, 0.041015625]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-04.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 228.53515625,
+          "meanMargin95": [203.14453125, 254.31640625],
+          "gameWinRate": 0.740234375,
+          "gameWinRate95": [0.70703125, 0.7734375],
+          "meanMarginInterval": [203.14453125, 254.31640625],
+          "gameWinRateInterval": [0.70703125, 0.7734375],
+          "gameWins": 379,
+          "gameTies": 0,
+          "gameLosses": 133,
+          "pairWins": 216,
+          "pairTies": 0,
+          "pairLosses": 40,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 181.11328125,
+          "marginChange95": [149.6875, 212.55859375],
+          "winRateChange": 0.197265625,
+          "winRateChange95": [0.15234375, 0.2421875]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 181.11328125,
+            "marginChange95": [149.6875, 212.55859375],
+            "winRateChange": 0.197265625,
+            "winRateChange95": [0.15234375, 0.2421875]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 169.12109375,
+            "marginChange95": [137.44140625, 200.8984375],
+            "winRateChange": 0.189453125,
+            "winRateChange95": [0.142578125, 0.236328125]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 105.25390625,
+            "marginChange95": [74.8046875, 136.640625],
+            "winRateChange": 0.095703125,
+            "winRateChange95": [0.0546875, 0.138671875]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-04.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 158.8671875,
+          "meanMargin95": [133.33984375, 184.04296875],
+          "gameWinRate": 0.662109375,
+          "gameWinRate95": [0.626953125, 0.697265625],
+          "meanMarginInterval": [133.33984375, 184.04296875],
+          "gameWinRateInterval": [0.626953125, 0.697265625],
+          "gameWins": 339,
+          "gameTies": 0,
+          "gameLosses": 173,
+          "pairWins": 200,
+          "pairTies": 0,
+          "pairLosses": 56,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 111.4453125,
+          "marginChange95": [87.51953125, 135.48828125],
+          "winRateChange": 0.119140625,
+          "winRateChange95": [0.08203125, 0.15625]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 111.4453125,
+            "marginChange95": [87.51953125, 135.48828125],
+            "winRateChange": 0.119140625,
+            "winRateChange95": [0.08203125, 0.15625]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 99.453125,
+            "marginChange95": [68.76953125, 129.43359375],
+            "winRateChange": 0.111328125,
+            "winRateChange95": [0.0625, 0.16015625]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 35.5859375,
+            "marginChange95": [5.60546875, 66.2890625],
+            "winRateChange": 0.017578125,
+            "winRateChange95": [-0.0234375, 0.060546875]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-08.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 205.859375,
+          "meanMargin95": [179.140625, 234.70703125],
+          "gameWinRate": 0.71484375,
+          "gameWinRate95": [0.681640625, 0.748046875],
+          "meanMarginInterval": [179.140625, 234.70703125],
+          "gameWinRateInterval": [0.681640625, 0.748046875],
+          "gameWins": 366,
+          "gameTies": 0,
+          "gameLosses": 146,
+          "pairWins": 209,
+          "pairTies": 3,
+          "pairLosses": 44,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 158.4375,
+          "marginChange95": [124.765625, 192.6953125],
+          "winRateChange": 0.171875,
+          "winRateChange95": [0.126953125, 0.216796875]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 158.4375,
+            "marginChange95": [124.765625, 192.6953125],
+            "winRateChange": 0.171875,
+            "winRateChange95": [0.126953125, 0.216796875]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 146.4453125,
+            "marginChange95": [114.2578125, 180.078125],
+            "winRateChange": 0.1640625,
+            "winRateChange95": [0.119140625, 0.208984375]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 82.578125,
+            "marginChange95": [48.02734375, 118.61328125],
+            "winRateChange": 0.0703125,
+            "winRateChange95": [0.02734375, 0.115234375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-08.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 179.4921875,
+          "meanMargin95": [150.91796875, 206.50390625],
+          "gameWinRate": 0.685546875,
+          "gameWinRate95": [0.650390625, 0.720703125],
+          "meanMarginInterval": [150.91796875, 206.50390625],
+          "gameWinRateInterval": [0.650390625, 0.720703125],
+          "gameWins": 351,
+          "gameTies": 0,
+          "gameLosses": 161,
+          "pairWins": 192,
+          "pairTies": 4,
+          "pairLosses": 60,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 132.0703125,
+          "marginChange95": [99.140625, 162.734375],
+          "winRateChange": 0.142578125,
+          "winRateChange95": [0.09765625, 0.1875]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 132.0703125,
+            "marginChange95": [99.140625, 162.734375],
+            "winRateChange": 0.142578125,
+            "winRateChange95": [0.09765625, 0.1875]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 120.078125,
+            "marginChange95": [86.3671875, 153.046875],
+            "winRateChange": 0.134765625,
+            "winRateChange95": [0.087890625, 0.181640625]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 56.2109375,
+            "marginChange95": [24.1796875, 89.70703125],
+            "winRateChange": 0.041015625,
+            "winRateChange95": [0, 0.083984375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-16.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": -86.11328125,
+          "meanMargin95": [-117.24609375, -55.2734375],
+          "gameWinRate": 0.416015625,
+          "gameWinRate95": [0.376953125, 0.455078125],
+          "meanMarginInterval": [-117.24609375, -55.2734375],
+          "gameWinRateInterval": [0.376953125, 0.455078125],
+          "gameWins": 213,
+          "gameTies": 0,
+          "gameLosses": 299,
+          "pairWins": 98,
+          "pairTies": 2,
+          "pairLosses": 156,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": -133.53515625,
+          "marginChange95": [-168.9453125, -99.4921875],
+          "winRateChange": -0.126953125,
+          "winRateChange95": [-0.17578125, -0.080078125]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": -133.53515625,
+            "marginChange95": [-168.9453125, -99.4921875],
+            "winRateChange": -0.126953125,
+            "winRateChange95": [-0.17578125, -0.080078125]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": -145.52734375,
+            "marginChange95": [-182.12890625, -109.00390625],
+            "winRateChange": -0.134765625,
+            "winRateChange95": [-0.1875, -0.08203125]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -209.39453125,
+            "marginChange95": [-245.21484375, -172.28515625],
+            "winRateChange": -0.228515625,
+            "winRateChange95": [-0.27734375, -0.177734375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-16.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 12.12890625,
+          "meanMargin95": [-16.62109375, 39.7265625],
+          "gameWinRate": 0.515625,
+          "gameWinRate95": [0.478515625, 0.552734375],
+          "meanMarginInterval": [-16.62109375, 39.7265625],
+          "gameWinRateInterval": [0.478515625, 0.552734375],
+          "gameWins": 264,
+          "gameTies": 0,
+          "gameLosses": 248,
+          "pairWins": 134,
+          "pairTies": 1,
+          "pairLosses": 121,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": -35.29296875,
+          "marginChange95": [-69.43359375, -1.875],
+          "winRateChange": -0.02734375,
+          "winRateChange95": [-0.078125, 0.01953125]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": -35.29296875,
+            "marginChange95": [-69.43359375, -1.875],
+            "winRateChange": -0.02734375,
+            "winRateChange95": [-0.078125, 0.01953125]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": -47.28515625,
+            "marginChange95": [-81.25, -13.8671875],
+            "winRateChange": -0.03515625,
+            "winRateChange95": [-0.08203125, 0.01171875]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -111.15234375,
+            "marginChange95": [-147.87109375, -74.35546875],
+            "winRateChange": -0.12890625,
+            "winRateChange95": [-0.177734375, -0.080078125]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-01.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 190.3125,
+          "meanMargin95": [165.13671875, 216.26953125],
+          "gameWinRate": 0.701171875,
+          "gameWinRate95": [0.666015625, 0.736328125],
+          "meanMarginInterval": [165.13671875, 216.26953125],
+          "gameWinRateInterval": [0.666015625, 0.736328125],
+          "gameWins": 359,
+          "gameTies": 0,
+          "gameLosses": 153,
+          "pairWins": 213,
+          "pairTies": 2,
+          "pairLosses": 41,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 142.890625,
+          "marginChange95": [115.234375, 169.47265625],
+          "winRateChange": 0.158203125,
+          "winRateChange95": [0.1171875, 0.19921875]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 142.890625,
+            "marginChange95": [115.234375, 169.47265625],
+            "winRateChange": 0.158203125,
+            "winRateChange95": [0.1171875, 0.19921875]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 130.8984375,
+            "marginChange95": [99.19921875, 161.5625],
+            "winRateChange": 0.150390625,
+            "winRateChange95": [0.10546875, 0.1953125]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 67.03125,
+            "marginChange95": [36.484375, 97.34375],
+            "winRateChange": 0.056640625,
+            "winRateChange95": [0.015625, 0.099609375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-01.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 111.5625,
+          "meanMargin95": [86.25, 136.7578125],
+          "gameWinRate": 0.599609375,
+          "gameWinRate95": [0.564453125, 0.634765625],
+          "meanMarginInterval": [86.25, 136.7578125],
+          "gameWinRateInterval": [0.564453125, 0.634765625],
+          "gameWins": 307,
+          "gameTies": 0,
+          "gameLosses": 205,
+          "pairWins": 175,
+          "pairTies": 2,
+          "pairLosses": 79,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 64.140625,
+          "marginChange95": [42.734375, 85.60546875],
+          "winRateChange": 0.056640625,
+          "winRateChange95": [0.01953125, 0.09375]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 64.140625,
+            "marginChange95": [42.734375, 85.60546875],
+            "winRateChange": 0.056640625,
+            "winRateChange95": [0.01953125, 0.09375]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 52.1484375,
+            "marginChange95": [21.9921875, 81.81640625],
+            "winRateChange": 0.048828125,
+            "winRateChange95": [0.00390625, 0.09375]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -11.71875,
+            "marginChange95": [-39.94140625, 17.16796875],
+            "winRateChange": -0.044921875,
+            "winRateChange95": [-0.0859375, -0.001953125]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-02.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 234.140625,
+          "meanMargin95": [210.859375, 257.6171875],
+          "gameWinRate": 0.736328125,
+          "gameWinRate95": [0.705078125, 0.767578125],
+          "meanMarginInterval": [210.859375, 257.6171875],
+          "gameWinRateInterval": [0.705078125, 0.767578125],
+          "gameWins": 377,
+          "gameTies": 0,
+          "gameLosses": 135,
+          "pairWins": 228,
+          "pairTies": 1,
+          "pairLosses": 27,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 186.71875,
+          "marginChange95": [156.73828125, 216.0546875],
+          "winRateChange": 0.193359375,
+          "winRateChange95": [0.1484375, 0.23828125]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 186.71875,
+            "marginChange95": [156.73828125, 216.0546875],
+            "winRateChange": 0.193359375,
+            "winRateChange95": [0.1484375, 0.23828125]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 174.7265625,
+            "marginChange95": [146.7578125, 203.22265625],
+            "winRateChange": 0.185546875,
+            "winRateChange95": [0.14453125, 0.2265625]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 110.859375,
+            "marginChange95": [82.55859375, 139.8828125],
+            "winRateChange": 0.091796875,
+            "winRateChange95": [0.0546875, 0.130859375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-02.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 151.953125,
+          "meanMargin95": [128.359375, 175.05859375],
+          "gameWinRate": 0.640625,
+          "gameWinRate95": [0.607421875, 0.671875],
+          "meanMarginInterval": [128.359375, 175.05859375],
+          "gameWinRateInterval": [0.607421875, 0.671875],
+          "gameWins": 328,
+          "gameTies": 0,
+          "gameLosses": 184,
+          "pairWins": 196,
+          "pairTies": 4,
+          "pairLosses": 56,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 104.53125,
+          "marginChange95": [81.6796875, 127.8125],
+          "winRateChange": 0.09765625,
+          "winRateChange95": [0.05859375, 0.13671875]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 104.53125,
+            "marginChange95": [81.6796875, 127.8125],
+            "winRateChange": 0.09765625,
+            "winRateChange95": [0.05859375, 0.13671875]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 92.5390625,
+            "marginChange95": [63.984375, 120.80078125],
+            "winRateChange": 0.08984375,
+            "winRateChange95": [0.044921875, 0.134765625]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 28.671875,
+            "marginChange95": [1.30859375, 56.09375],
+            "winRateChange": -0.00390625,
+            "winRateChange95": [-0.041015625, 0.03515625]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-04.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 252.578125,
+          "meanMargin95": [227.1875, 278.26171875],
+          "gameWinRate": 0.759765625,
+          "gameWinRate95": [0.7265625, 0.79296875],
+          "meanMarginInterval": [227.1875, 278.26171875],
+          "gameWinRateInterval": [0.7265625, 0.79296875],
+          "gameWins": 389,
+          "gameTies": 0,
+          "gameLosses": 123,
+          "pairWins": 224,
+          "pairTies": 1,
+          "pairLosses": 31,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 205.15625,
+          "marginChange95": [174.86328125, 235.546875],
+          "winRateChange": 0.216796875,
+          "winRateChange95": [0.173828125, 0.259765625]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 205.15625,
+            "marginChange95": [174.86328125, 235.546875],
+            "winRateChange": 0.216796875,
+            "winRateChange95": [0.173828125, 0.259765625]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 193.1640625,
+            "marginChange95": [161.640625, 224.55078125],
+            "winRateChange": 0.208984375,
+            "winRateChange95": [0.1640625, 0.255859375]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 129.296875,
+            "marginChange95": [99.23828125, 159.5703125],
+            "winRateChange": 0.115234375,
+            "winRateChange95": [0.076171875, 0.154296875]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-04.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 179.04296875,
+          "meanMargin95": [154.98046875, 203.6328125],
+          "gameWinRate": 0.673828125,
+          "gameWinRate95": [0.638671875, 0.708984375],
+          "meanMarginInterval": [154.98046875, 203.6328125],
+          "gameWinRateInterval": [0.638671875, 0.708984375],
+          "gameWins": 345,
+          "gameTies": 0,
+          "gameLosses": 167,
+          "pairWins": 216,
+          "pairTies": 0,
+          "pairLosses": 40,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 131.62109375,
+          "marginChange95": [107.2265625, 155.99609375],
+          "winRateChange": 0.130859375,
+          "winRateChange95": [0.087890625, 0.173828125]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 131.62109375,
+            "marginChange95": [107.2265625, 155.99609375],
+            "winRateChange": 0.130859375,
+            "winRateChange95": [0.087890625, 0.173828125]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 119.62890625,
+            "marginChange95": [88.125, 150.64453125],
+            "winRateChange": 0.123046875,
+            "winRateChange95": [0.07421875, 0.173828125]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 55.76171875,
+            "marginChange95": [27.75390625, 83.59375],
+            "winRateChange": 0.029296875,
+            "winRateChange95": [-0.01171875, 0.072265625]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-08.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 226.30859375,
+          "meanMargin95": [197.96875, 253.6328125],
+          "gameWinRate": 0.72265625,
+          "gameWinRate95": [0.689453125, 0.755859375],
+          "meanMarginInterval": [197.96875, 253.6328125],
+          "gameWinRateInterval": [0.689453125, 0.755859375],
+          "gameWins": 370,
+          "gameTies": 0,
+          "gameLosses": 142,
+          "pairWins": 216,
+          "pairTies": 0,
+          "pairLosses": 40,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 178.88671875,
+          "marginChange95": [143.65234375, 213.53515625],
+          "winRateChange": 0.1796875,
+          "winRateChange95": [0.130859375, 0.228515625]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 178.88671875,
+            "marginChange95": [143.65234375, 213.53515625],
+            "winRateChange": 0.1796875,
+            "winRateChange95": [0.130859375, 0.228515625]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 166.89453125,
+            "marginChange95": [133.65234375, 200.7421875],
+            "winRateChange": 0.171875,
+            "winRateChange95": [0.125, 0.220703125]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 103.02734375,
+            "marginChange95": [69.2578125, 137.734375],
+            "winRateChange": 0.078125,
+            "winRateChange95": [0.03515625, 0.125]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-08.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 185.9765625,
+          "meanMargin95": [161.015625, 210.44921875],
+          "gameWinRate": 0.70703125,
+          "gameWinRate95": [0.673828125, 0.73828125],
+          "meanMarginInterval": [161.015625, 210.44921875],
+          "gameWinRateInterval": [0.673828125, 0.73828125],
+          "gameWins": 362,
+          "gameTies": 0,
+          "gameLosses": 150,
+          "pairWins": 211,
+          "pairTies": 3,
+          "pairLosses": 42,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 138.5546875,
+          "marginChange95": [107.01171875, 168.1640625],
+          "winRateChange": 0.1640625,
+          "winRateChange95": [0.1171875, 0.208984375]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 138.5546875,
+            "marginChange95": [107.01171875, 168.1640625],
+            "winRateChange": 0.1640625,
+            "winRateChange95": [0.1171875, 0.208984375]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 126.5625,
+            "marginChange95": [93.84765625, 157.40234375],
+            "winRateChange": 0.15625,
+            "winRateChange95": [0.109375, 0.201171875]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 62.6953125,
+            "marginChange95": [31.58203125, 94.27734375],
+            "winRateChange": 0.0625,
+            "winRateChange95": [0.0234375, 0.103515625]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-16.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": -107.5390625,
+          "meanMargin95": [-135.44921875, -79.9609375],
+          "gameWinRate": 0.39453125,
+          "gameWinRate95": [0.359375, 0.4296875],
+          "meanMarginInterval": [-135.44921875, -79.9609375],
+          "gameWinRateInterval": [0.359375, 0.4296875],
+          "gameWins": 202,
+          "gameTies": 0,
+          "gameLosses": 310,
+          "pairWins": 83,
+          "pairTies": 1,
+          "pairLosses": 172,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": -154.9609375,
+          "marginChange95": [-189.70703125, -119.5703125],
+          "winRateChange": -0.1484375,
+          "winRateChange95": [-0.197265625, -0.1015625]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": -154.9609375,
+            "marginChange95": [-189.70703125, -119.5703125],
+            "winRateChange": -0.1484375,
+            "winRateChange95": [-0.197265625, -0.1015625]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": -166.953125,
+            "marginChange95": [-203.7890625, -129.35546875],
+            "winRateChange": -0.15625,
+            "winRateChange95": [-0.208984375, -0.10546875]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -230.8203125,
+            "marginChange95": [-269.0234375, -191.85546875],
+            "winRateChange": -0.25,
+            "winRateChange95": [-0.298828125, -0.19921875]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-16.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 10.48828125,
+          "meanMargin95": [-20.76171875, 41.69921875],
+          "gameWinRate": 0.5390625,
+          "gameWinRate95": [0.498046875, 0.576171875],
+          "meanMarginInterval": [-20.76171875, 41.69921875],
+          "gameWinRateInterval": [0.498046875, 0.576171875],
+          "gameWins": 276,
+          "gameTies": 0,
+          "gameLosses": 236,
+          "pairWins": 129,
+          "pairTies": 2,
+          "pairLosses": 125,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": -36.93359375,
+          "marginChange95": [-74.3359375, -0.91796875],
+          "winRateChange": -0.00390625,
+          "winRateChange95": [-0.052734375, 0.04296875]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": -36.93359375,
+            "marginChange95": [-74.3359375, -0.91796875],
+            "winRateChange": -0.00390625,
+            "winRateChange95": [-0.052734375, 0.04296875]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": -48.92578125,
+            "marginChange95": [-87.01171875, -10.5859375],
+            "winRateChange": -0.01171875,
+            "winRateChange95": [-0.0625, 0.0390625]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -112.79296875,
+            "marginChange95": [-151.54296875, -72.28515625],
+            "winRateChange": -0.10546875,
+            "winRateChange95": [-0.154296875, -0.056640625]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611293-08.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 256,
+          "games": 512,
+          "meanMargin": 123.28125,
+          "meanMargin95": [96.34765625, 148.4375],
+          "gameWinRate": 0.64453125,
+          "gameWinRate95": [0.611328125, 0.677734375],
+          "meanMarginInterval": [96.34765625, 148.4375],
+          "gameWinRateInterval": [0.611328125, 0.677734375],
+          "gameWins": 330,
+          "gameTies": 0,
+          "gameLosses": 182,
+          "pairWins": 184,
+          "pairTies": 2,
+          "pairLosses": 70,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 75.859375,
+          "marginChange95": [46.34765625, 104.08203125],
+          "winRateChange": 0.1015625,
+          "winRateChange95": [0.056640625, 0.14453125]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 75.859375,
+            "marginChange95": [46.34765625, 104.08203125],
+            "winRateChange": 0.1015625,
+            "winRateChange95": [0.056640625, 0.14453125]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 63.8671875,
+            "marginChange95": [32.08984375, 94.12109375],
+            "winRateChange": 0.09375,
+            "winRateChange95": [0.046875, 0.138671875]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 0,
+            "marginChange95": [0, 0],
+            "winRateChange": 0,
+            "winRateChange95": [0, 0]
+          }
+        ]
+      }
+    ],
+    "mixed": [
+      {
+        "candidate": {
+          "kind": "compact",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ]
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 28.6328125,
+          "meanMargin95": [7.6953125, 50.234375],
+          "gameWinRate": 0.55859375,
+          "gameWinRate95": [0.5234375, 0.59765625],
+          "meanMarginInterval": [7.6953125, 50.234375],
+          "gameWinRateInterval": [0.5234375, 0.59765625],
+          "gameWins": 143,
+          "gameTies": 0,
+          "gameLosses": 113,
+          "pairWins": 75,
+          "pairTies": 2,
+          "pairLosses": 51,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 0,
+          "marginChange95": [0, 0],
+          "winRateChange": 0,
+          "winRateChange95": [0, 0]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 0,
+            "marginChange95": [0, 0],
+            "winRateChange": 0,
+            "winRateChange95": [0, 0]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": -14.2578125,
+            "marginChange95": [-40.2734375, 11.40625],
+            "winRateChange": 0.015625,
+            "winRateChange95": [-0.02734375, 0.0546875]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -37.9296875,
+            "marginChange95": [-69.4921875, -5.7421875],
+            "winRateChange": -0.03125,
+            "winRateChange95": [-0.08203125, 0.0234375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "compact",
+          "parameters": [
+            1.099666262269496, 0.9137794926313889, 0.3324255031604586,
+            80.33451678453012, 53.904878902573685, 109.06372008846334,
+            1.1329045970547256, -25.400500748593046, 0.5238281261994573
+          ]
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 42.890625,
+          "meanMargin95": [15.234375, 70.1953125],
+          "gameWinRate": 0.54296875,
+          "gameWinRate95": [0.5, 0.5859375],
+          "meanMarginInterval": [15.234375, 70.1953125],
+          "gameWinRateInterval": [0.5, 0.5859375],
+          "gameWins": 139,
+          "gameTies": 0,
+          "gameLosses": 117,
+          "pairWins": 76,
+          "pairTies": 0,
+          "pairLosses": 52,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 14.2578125,
+          "marginChange95": [-11.40625, 40.2734375],
+          "winRateChange": -0.015625,
+          "winRateChange95": [-0.0546875, 0.02734375]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 14.2578125,
+            "marginChange95": [-11.40625, 40.2734375],
+            "winRateChange": -0.015625,
+            "winRateChange95": [-0.0546875, 0.02734375]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 0,
+            "marginChange95": [0, 0],
+            "winRateChange": 0,
+            "winRateChange95": [0, 0]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -23.671875,
+            "marginChange95": [-57.3046875, 11.6796875],
+            "winRateChange": -0.046875,
+            "winRateChange95": [-0.09765625, 0.0078125]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-01.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 82.0703125,
+          "meanMargin95": [51.2109375, 111.171875],
+          "gameWinRate": 0.56640625,
+          "gameWinRate95": [0.5234375, 0.609375],
+          "meanMarginInterval": [51.2109375, 111.171875],
+          "gameWinRateInterval": [0.5234375, 0.609375],
+          "gameWins": 145,
+          "gameTies": 0,
+          "gameLosses": 111,
+          "pairWins": 90,
+          "pairTies": 3,
+          "pairLosses": 35,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 53.4375,
+          "marginChange95": [23.203125, 83.359375],
+          "winRateChange": 0.0078125,
+          "winRateChange95": [-0.03515625, 0.05078125]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 53.4375,
+            "marginChange95": [23.203125, 83.359375],
+            "winRateChange": 0.0078125,
+            "winRateChange95": [-0.03515625, 0.05078125]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 39.1796875,
+            "marginChange95": [1.171875, 76.6015625],
+            "winRateChange": 0.0234375,
+            "winRateChange95": [-0.02734375, 0.07421875]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 15.5078125,
+            "marginChange95": [-20.5078125, 49.5703125],
+            "winRateChange": -0.0234375,
+            "winRateChange95": [-0.08203125, 0.03515625]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-01.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 55,
+          "meanMargin95": [27.03125, 82.6953125],
+          "gameWinRate": 0.55078125,
+          "gameWinRate95": [0.5078125, 0.59375],
+          "meanMarginInterval": [27.03125, 82.6953125],
+          "gameWinRateInterval": [0.5078125, 0.59375],
+          "gameWins": 141,
+          "gameTies": 0,
+          "gameLosses": 115,
+          "pairWins": 78,
+          "pairTies": 2,
+          "pairLosses": 48,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 26.3671875,
+          "marginChange95": [2.65625, 49.1796875],
+          "winRateChange": -0.0078125,
+          "winRateChange95": [-0.04296875, 0.02734375]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 26.3671875,
+            "marginChange95": [2.65625, 49.1796875],
+            "winRateChange": -0.0078125,
+            "winRateChange95": [-0.04296875, 0.02734375]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 12.109375,
+            "marginChange95": [-21.5234375, 44.5703125],
+            "winRateChange": 0.0078125,
+            "winRateChange95": [-0.04296875, 0.05859375]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -11.5625,
+            "marginChange95": [-40.6640625, 16.4453125],
+            "winRateChange": -0.0390625,
+            "winRateChange95": [-0.0859375, 0.0078125]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-02.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 94.0625,
+          "meanMargin95": [64.609375, 123.1640625],
+          "gameWinRate": 0.61328125,
+          "gameWinRate95": [0.5703125, 0.65625],
+          "meanMarginInterval": [64.609375, 123.1640625],
+          "gameWinRateInterval": [0.5703125, 0.65625],
+          "gameWins": 157,
+          "gameTies": 0,
+          "gameLosses": 99,
+          "pairWins": 89,
+          "pairTies": 3,
+          "pairLosses": 36,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 65.4296875,
+          "marginChange95": [38.28125, 91.5234375],
+          "winRateChange": 0.0546875,
+          "winRateChange95": [0.01171875, 0.09765625]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 65.4296875,
+            "marginChange95": [38.28125, 91.5234375],
+            "winRateChange": 0.0546875,
+            "winRateChange95": [0.01171875, 0.09765625]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 51.171875,
+            "marginChange95": [18.1640625, 82.890625],
+            "winRateChange": 0.0703125,
+            "winRateChange95": [0.01953125, 0.12109375]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 27.5,
+            "marginChange95": [-4.1015625, 58.1640625],
+            "winRateChange": 0.0234375,
+            "winRateChange95": [-0.02734375, 0.07421875]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-02.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 59.453125,
+          "meanMargin95": [33.59375, 84.453125],
+          "gameWinRate": 0.578125,
+          "gameWinRate95": [0.53125, 0.625],
+          "meanMarginInterval": [33.59375, 84.453125],
+          "gameWinRateInterval": [0.53125, 0.625],
+          "gameWins": 148,
+          "gameTies": 0,
+          "gameLosses": 108,
+          "pairWins": 86,
+          "pairTies": 3,
+          "pairLosses": 39,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 30.8203125,
+          "marginChange95": [11.2109375, 50.0390625],
+          "winRateChange": 0.01953125,
+          "winRateChange95": [-0.01953125, 0.05859375]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 30.8203125,
+            "marginChange95": [11.2109375, 50.0390625],
+            "winRateChange": 0.01953125,
+            "winRateChange95": [-0.01953125, 0.05859375]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 16.5625,
+            "marginChange95": [-13.4375, 46.328125],
+            "winRateChange": 0.03515625,
+            "winRateChange95": [-0.01171875, 0.078125]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -7.109375,
+            "marginChange95": [-38.203125, 21.875],
+            "winRateChange": -0.01171875,
+            "winRateChange95": [-0.0625, 0.0390625]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-04.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 78.4765625,
+          "meanMargin95": [46.484375, 109.453125],
+          "gameWinRate": 0.57421875,
+          "gameWinRate95": [0.5234375, 0.625],
+          "meanMarginInterval": [46.484375, 109.453125],
+          "gameWinRateInterval": [0.5234375, 0.625],
+          "gameWins": 147,
+          "gameTies": 0,
+          "gameLosses": 109,
+          "pairWins": 80,
+          "pairTies": 3,
+          "pairLosses": 45,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 49.84375,
+          "marginChange95": [17.96875, 80.3515625],
+          "winRateChange": 0.015625,
+          "winRateChange95": [-0.0390625, 0.06640625]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 49.84375,
+            "marginChange95": [17.96875, 80.3515625],
+            "winRateChange": 0.015625,
+            "winRateChange95": [-0.0390625, 0.06640625]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 35.5859375,
+            "marginChange95": [-1.4453125, 70.5859375],
+            "winRateChange": 0.03125,
+            "winRateChange95": [-0.03125, 0.08984375]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 11.9140625,
+            "marginChange95": [-22.3046875, 45.3125],
+            "winRateChange": -0.015625,
+            "winRateChange95": [-0.07421875, 0.04296875]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-04.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 80.15625,
+          "meanMargin95": [54.3359375, 107.0703125],
+          "gameWinRate": 0.59375,
+          "gameWinRate95": [0.55078125, 0.63671875],
+          "meanMarginInterval": [54.3359375, 107.0703125],
+          "gameWinRateInterval": [0.55078125, 0.63671875],
+          "gameWins": 152,
+          "gameTies": 0,
+          "gameLosses": 104,
+          "pairWins": 86,
+          "pairTies": 0,
+          "pairLosses": 42,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 51.5234375,
+          "marginChange95": [29.921875, 74.84375],
+          "winRateChange": 0.03515625,
+          "winRateChange95": [-0.00390625, 0.07421875]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 51.5234375,
+            "marginChange95": [29.921875, 74.84375],
+            "winRateChange": 0.03515625,
+            "winRateChange95": [-0.00390625, 0.07421875]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 37.265625,
+            "marginChange95": [5.6640625, 69.2578125],
+            "winRateChange": 0.05078125,
+            "winRateChange95": [0.00390625, 0.1015625]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 13.59375,
+            "marginChange95": [-15.9375, 42.96875],
+            "winRateChange": 0.00390625,
+            "winRateChange95": [-0.046875, 0.05859375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-08.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 56.3671875,
+          "meanMargin95": [21.9140625, 88.8671875],
+          "gameWinRate": 0.55078125,
+          "gameWinRate95": [0.50390625, 0.6015625],
+          "meanMarginInterval": [21.9140625, 88.8671875],
+          "gameWinRateInterval": [0.50390625, 0.6015625],
+          "gameWins": 141,
+          "gameTies": 0,
+          "gameLosses": 115,
+          "pairWins": 76,
+          "pairTies": 1,
+          "pairLosses": 51,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 27.734375,
+          "marginChange95": [-11.796875, 64.3359375],
+          "winRateChange": -0.0078125,
+          "winRateChange95": [-0.0703125, 0.0546875]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 27.734375,
+            "marginChange95": [-11.796875, 64.3359375],
+            "winRateChange": -0.0078125,
+            "winRateChange95": [-0.0703125, 0.0546875]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 13.4765625,
+            "marginChange95": [-28.1640625, 52.6953125],
+            "winRateChange": 0.0078125,
+            "winRateChange95": [-0.0546875, 0.0703125]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -10.1953125,
+            "marginChange95": [-50.3515625, 29.609375],
+            "winRateChange": -0.0390625,
+            "winRateChange95": [-0.1015625, 0.0234375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-08.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 79.375,
+          "meanMargin95": [51.71875, 107.5],
+          "gameWinRate": 0.5625,
+          "gameWinRate95": [0.515625, 0.609375],
+          "meanMarginInterval": [51.71875, 107.5],
+          "gameWinRateInterval": [0.515625, 0.609375],
+          "gameWins": 144,
+          "gameTies": 0,
+          "gameLosses": 112,
+          "pairWins": 88,
+          "pairTies": 3,
+          "pairLosses": 37,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 50.7421875,
+          "marginChange95": [23.1640625, 77.7734375],
+          "winRateChange": 0.00390625,
+          "winRateChange95": [-0.04296875, 0.05078125]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 50.7421875,
+            "marginChange95": [23.1640625, 77.7734375],
+            "winRateChange": 0.00390625,
+            "winRateChange95": [-0.04296875, 0.05078125]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 36.484375,
+            "marginChange95": [1.7578125, 70.0390625],
+            "winRateChange": 0.01953125,
+            "winRateChange95": [-0.03515625, 0.07421875]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 12.8125,
+            "marginChange95": [-18.515625, 44.0625],
+            "winRateChange": -0.02734375,
+            "winRateChange95": [-0.078125, 0.02734375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-16.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": -23.828125,
+          "meanMargin95": [-60.5078125, 11.5625],
+          "gameWinRate": 0.46875,
+          "gameWinRate95": [0.41796875, 0.51953125],
+          "meanMarginInterval": [-60.5078125, 11.5625],
+          "gameWinRateInterval": [0.41796875, 0.51953125],
+          "gameWins": 120,
+          "gameTies": 0,
+          "gameLosses": 136,
+          "pairWins": 66,
+          "pairTies": 0,
+          "pairLosses": 62,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": -52.4609375,
+          "marginChange95": [-93.671875, -10.9375],
+          "winRateChange": -0.08984375,
+          "winRateChange95": [-0.15625, -0.0234375]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": -52.4609375,
+            "marginChange95": [-93.671875, -10.9375],
+            "winRateChange": -0.08984375,
+            "winRateChange95": [-0.15625, -0.0234375]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": -66.71875,
+            "marginChange95": [-110.9765625, -21.640625],
+            "winRateChange": -0.07421875,
+            "winRateChange95": [-0.14453125, -0.00390625]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -90.390625,
+            "marginChange95": [-135.546875, -44.5703125],
+            "winRateChange": -0.12109375,
+            "winRateChange95": [-0.19140625, -0.05078125]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611295-16.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 2.8515625,
+          "meanMargin95": [-30.3125, 34.921875],
+          "gameWinRate": 0.48046875,
+          "gameWinRate95": [0.4296875, 0.53125],
+          "meanMarginInterval": [-30.3125, 34.921875],
+          "gameWinRateInterval": [0.4296875, 0.53125],
+          "gameWins": 123,
+          "gameTies": 0,
+          "gameLosses": 133,
+          "pairWins": 63,
+          "pairTies": 2,
+          "pairLosses": 63,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": -25.78125,
+          "marginChange95": [-61.09375, 8.3984375],
+          "winRateChange": -0.078125,
+          "winRateChange95": [-0.13671875, -0.0234375]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": -25.78125,
+            "marginChange95": [-61.09375, 8.3984375],
+            "winRateChange": -0.078125,
+            "winRateChange95": [-0.13671875, -0.0234375]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": -40.0390625,
+            "marginChange95": [-79.1015625, -1.25],
+            "winRateChange": -0.0625,
+            "winRateChange95": [-0.12890625, 0]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -63.7109375,
+            "marginChange95": [-104.6875, -23.046875],
+            "winRateChange": -0.109375,
+            "winRateChange95": [-0.17578125, -0.046875]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-01.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 64.921875,
+          "meanMargin95": [34.453125, 94.0234375],
+          "gameWinRate": 0.57421875,
+          "gameWinRate95": [0.5234375, 0.62109375],
+          "meanMarginInterval": [34.453125, 94.0234375],
+          "gameWinRateInterval": [0.5234375, 0.62109375],
+          "gameWins": 147,
+          "gameTies": 0,
+          "gameLosses": 109,
+          "pairWins": 86,
+          "pairTies": 0,
+          "pairLosses": 42,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 36.2890625,
+          "marginChange95": [8.984375, 63.7890625],
+          "winRateChange": 0.015625,
+          "winRateChange95": [-0.03515625, 0.06640625]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 36.2890625,
+            "marginChange95": [8.984375, 63.7890625],
+            "winRateChange": 0.015625,
+            "winRateChange95": [-0.03515625, 0.06640625]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 22.03125,
+            "marginChange95": [-12.65625, 56.484375],
+            "winRateChange": 0.03125,
+            "winRateChange95": [-0.0234375, 0.0859375]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -1.640625,
+            "marginChange95": [-33.59375, 30.234375],
+            "winRateChange": -0.015625,
+            "winRateChange95": [-0.07421875, 0.04296875]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-01.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 35.9375,
+          "meanMargin95": [10.3515625, 61.4453125],
+          "gameWinRate": 0.53515625,
+          "gameWinRate95": [0.49609375, 0.57421875],
+          "meanMarginInterval": [10.3515625, 61.4453125],
+          "gameWinRateInterval": [0.49609375, 0.57421875],
+          "gameWins": 137,
+          "gameTies": 0,
+          "gameLosses": 119,
+          "pairWins": 81,
+          "pairTies": 2,
+          "pairLosses": 45,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 7.3046875,
+          "marginChange95": [-13.75, 27.2265625],
+          "winRateChange": -0.0234375,
+          "winRateChange95": [-0.05859375, 0.01171875]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 7.3046875,
+            "marginChange95": [-13.75, 27.2265625],
+            "winRateChange": -0.0234375,
+            "winRateChange95": [-0.05859375, 0.01171875]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": -6.953125,
+            "marginChange95": [-36.8359375, 21.7578125],
+            "winRateChange": -0.0078125,
+            "winRateChange95": [-0.05078125, 0.03515625]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -30.625,
+            "marginChange95": [-58.75, -4.453125],
+            "winRateChange": -0.0546875,
+            "winRateChange95": [-0.09765625, -0.01171875]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-02.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 78.7109375,
+          "meanMargin95": [46.7578125, 109.7265625],
+          "gameWinRate": 0.6015625,
+          "gameWinRate95": [0.5546875, 0.6484375],
+          "meanMarginInterval": [46.7578125, 109.7265625],
+          "gameWinRateInterval": [0.5546875, 0.6484375],
+          "gameWins": 154,
+          "gameTies": 0,
+          "gameLosses": 102,
+          "pairWins": 88,
+          "pairTies": 0,
+          "pairLosses": 40,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 50.078125,
+          "marginChange95": [18.3203125, 81.3671875],
+          "winRateChange": 0.04296875,
+          "winRateChange95": [-0.0078125, 0.08984375]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 50.078125,
+            "marginChange95": [18.3203125, 81.3671875],
+            "winRateChange": 0.04296875,
+            "winRateChange95": [-0.0078125, 0.08984375]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 35.8203125,
+            "marginChange95": [-1.1328125, 71.9921875],
+            "winRateChange": 0.05859375,
+            "winRateChange95": [0.00390625, 0.11328125]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 12.1484375,
+            "marginChange95": [-20.5859375, 44.4140625],
+            "winRateChange": 0.01171875,
+            "winRateChange95": [-0.04296875, 0.06640625]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-02.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 53.4765625,
+          "meanMargin95": [27.9296875, 79.4921875],
+          "gameWinRate": 0.5390625,
+          "gameWinRate95": [0.49609375, 0.58203125],
+          "meanMarginInterval": [27.9296875, 79.4921875],
+          "gameWinRateInterval": [0.49609375, 0.58203125],
+          "gameWins": 138,
+          "gameTies": 0,
+          "gameLosses": 118,
+          "pairWins": 83,
+          "pairTies": 2,
+          "pairLosses": 43,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 24.84375,
+          "marginChange95": [4.296875, 45.625],
+          "winRateChange": -0.01953125,
+          "winRateChange95": [-0.0625, 0.01953125]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 24.84375,
+            "marginChange95": [4.296875, 45.625],
+            "winRateChange": -0.01953125,
+            "winRateChange95": [-0.0625, 0.01953125]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 10.5859375,
+            "marginChange95": [-20.859375, 41.015625],
+            "winRateChange": -0.00390625,
+            "winRateChange95": [-0.05078125, 0.0390625]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -13.0859375,
+            "marginChange95": [-42.3046875, 15.7421875],
+            "winRateChange": -0.05078125,
+            "winRateChange95": [-0.09765625, -0.00390625]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-04.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 98.3984375,
+          "meanMargin95": [65.46875, 130.8984375],
+          "gameWinRate": 0.62109375,
+          "gameWinRate95": [0.57421875, 0.671875],
+          "meanMarginInterval": [65.46875, 130.8984375],
+          "gameWinRateInterval": [0.57421875, 0.671875],
+          "gameWins": 159,
+          "gameTies": 0,
+          "gameLosses": 97,
+          "pairWins": 92,
+          "pairTies": 2,
+          "pairLosses": 34,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 69.765625,
+          "marginChange95": [36.9140625, 101.6015625],
+          "winRateChange": 0.0625,
+          "winRateChange95": [0.01171875, 0.11328125]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 69.765625,
+            "marginChange95": [36.9140625, 101.6015625],
+            "winRateChange": 0.0625,
+            "winRateChange95": [0.01171875, 0.11328125]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 55.5078125,
+            "marginChange95": [20.8203125, 90.8203125],
+            "winRateChange": 0.078125,
+            "winRateChange95": [0.02734375, 0.12890625]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 31.8359375,
+            "marginChange95": [-2.6171875, 66.6796875],
+            "winRateChange": 0.03125,
+            "winRateChange95": [-0.02734375, 0.08984375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-04.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 70.6640625,
+          "meanMargin95": [43.125, 97.890625],
+          "gameWinRate": 0.56640625,
+          "gameWinRate95": [0.5234375, 0.609375],
+          "meanMarginInterval": [43.125, 97.890625],
+          "gameWinRateInterval": [0.5234375, 0.609375],
+          "gameWins": 145,
+          "gameTies": 0,
+          "gameLosses": 111,
+          "pairWins": 79,
+          "pairTies": 2,
+          "pairLosses": 47,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 42.03125,
+          "marginChange95": [20.1171875, 64.4140625],
+          "winRateChange": 0.0078125,
+          "winRateChange95": [-0.03515625, 0.05078125]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 42.03125,
+            "marginChange95": [20.1171875, 64.4140625],
+            "winRateChange": 0.0078125,
+            "winRateChange95": [-0.03515625, 0.05078125]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 27.7734375,
+            "marginChange95": [-5.7421875, 60.6640625],
+            "winRateChange": 0.0234375,
+            "winRateChange95": [-0.02734375, 0.07421875]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 4.1015625,
+            "marginChange95": [-27.0703125, 33.7890625],
+            "winRateChange": -0.0234375,
+            "winRateChange95": [-0.078125, 0.02734375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-08.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 92.265625,
+          "meanMargin95": [62.1875, 120.9375],
+          "gameWinRate": 0.6171875,
+          "gameWinRate95": [0.5703125, 0.66015625],
+          "meanMarginInterval": [62.1875, 120.9375],
+          "gameWinRateInterval": [0.5703125, 0.66015625],
+          "gameWins": 158,
+          "gameTies": 0,
+          "gameLosses": 98,
+          "pairWins": 88,
+          "pairTies": 1,
+          "pairLosses": 39,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 63.6328125,
+          "marginChange95": [32.03125, 94.296875],
+          "winRateChange": 0.05859375,
+          "winRateChange95": [0.00390625, 0.109375]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 63.6328125,
+            "marginChange95": [32.03125, 94.296875],
+            "winRateChange": 0.05859375,
+            "winRateChange95": [0.00390625, 0.109375]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 49.375,
+            "marginChange95": [15.1953125, 83.6328125],
+            "winRateChange": 0.07421875,
+            "winRateChange95": [0.01953125, 0.12890625]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 25.703125,
+            "marginChange95": [-9.84375, 59.6484375],
+            "winRateChange": 0.02734375,
+            "winRateChange95": [-0.02734375, 0.0859375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-08.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 84.6484375,
+          "meanMargin95": [52.9296875, 115.5859375],
+          "gameWinRate": 0.60546875,
+          "gameWinRate95": [0.5625, 0.65234375],
+          "meanMarginInterval": [52.9296875, 115.5859375],
+          "gameWinRateInterval": [0.5625, 0.65234375],
+          "gameWins": 155,
+          "gameTies": 0,
+          "gameLosses": 101,
+          "pairWins": 91,
+          "pairTies": 0,
+          "pairLosses": 37,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 56.015625,
+          "marginChange95": [26.2890625, 85.46875],
+          "winRateChange": 0.046875,
+          "winRateChange95": [0.00390625, 0.09375]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 56.015625,
+            "marginChange95": [26.2890625, 85.46875],
+            "winRateChange": 0.046875,
+            "winRateChange95": [0.00390625, 0.09375]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 41.7578125,
+            "marginChange95": [6.40625, 76.9921875],
+            "winRateChange": 0.0625,
+            "winRateChange95": [0.01171875, 0.1171875]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 18.0859375,
+            "marginChange95": [-16.2890625, 52.2265625],
+            "winRateChange": 0.015625,
+            "winRateChange95": [-0.0390625, 0.0703125]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-16.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 10
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": -13.4765625,
+          "meanMargin95": [-51.1328125, 25.1953125],
+          "gameWinRate": 0.51171875,
+          "gameWinRate95": [0.46484375, 0.55859375],
+          "meanMarginInterval": [-51.1328125, 25.1953125],
+          "gameWinRateInterval": [0.46484375, 0.55859375],
+          "gameWins": 131,
+          "gameTies": 0,
+          "gameLosses": 125,
+          "pairWins": 58,
+          "pairTies": 1,
+          "pairLosses": 69,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": -42.109375,
+          "marginChange95": [-84.6875, 2.1484375],
+          "winRateChange": -0.046875,
+          "winRateChange95": [-0.109375, 0.015625]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": -42.109375,
+            "marginChange95": [-84.6875, 2.1484375],
+            "winRateChange": -0.046875,
+            "winRateChange95": [-0.109375, 0.015625]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": -56.3671875,
+            "marginChange95": [-100.3125, -12.34375],
+            "winRateChange": -0.03125,
+            "winRateChange95": [-0.08984375, 0.02734375]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -80.0390625,
+            "marginChange95": [-124.3359375, -35.6640625],
+            "winRateChange": -0.078125,
+            "winRateChange95": [-0.140625, -0.015625]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611296-16.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 17.9296875,
+          "meanMargin95": [-15.78125, 50.4296875],
+          "gameWinRate": 0.50390625,
+          "gameWinRate95": [0.453125, 0.5546875],
+          "meanMarginInterval": [-15.78125, 50.4296875],
+          "gameWinRateInterval": [0.453125, 0.5546875],
+          "gameWins": 129,
+          "gameTies": 0,
+          "gameLosses": 127,
+          "pairWins": 71,
+          "pairTies": 0,
+          "pairLosses": 57,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": -10.703125,
+          "marginChange95": [-48.28125, 26.3671875],
+          "winRateChange": -0.0546875,
+          "winRateChange95": [-0.11328125, 0.00390625]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": -10.703125,
+            "marginChange95": [-48.28125, 26.3671875],
+            "winRateChange": -0.0546875,
+            "winRateChange95": [-0.11328125, 0.00390625]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": -24.9609375,
+            "marginChange95": [-63.4765625, 14.765625],
+            "winRateChange": -0.0390625,
+            "winRateChange95": [-0.09765625, 0.01953125]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": -48.6328125,
+            "marginChange95": [-88.7109375, -9.4140625],
+            "winRateChange": -0.0859375,
+            "winRateChange95": [-0.14453125, -0.02734375]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "kind": "neural",
+          "path": "model-202611293-08.json",
+          "parameters": [
+            1.6030659377096614, 3.1619068668125525, 3.5640611437272103,
+            279.46010403560786, 93.13313379322823, 131.40548736767374,
+            -0.7114988202491452, -64.46692211150847, 0.0958042330166671
+          ],
+          "threshold": 20
+        },
+        "statistics": {
+          "pairs": 128,
+          "games": 256,
+          "meanMargin": 66.5625,
+          "meanMargin95": [37.6953125, 94.8046875],
+          "gameWinRate": 0.58984375,
+          "gameWinRate95": [0.54296875, 0.63671875],
+          "meanMarginInterval": [37.6953125, 94.8046875],
+          "gameWinRateInterval": [0.54296875, 0.63671875],
+          "gameWins": 151,
+          "gameTies": 0,
+          "gameLosses": 105,
+          "pairWins": 80,
+          "pairTies": 2,
+          "pairLosses": 46,
+          "bootstrap": {
+            "unit": "mirrored-deck-pair",
+            "resamples": 5000,
+            "seed": 731,
+            "method": "percentile",
+            "confidence": 0.95
+          }
+        },
+        "relativeToFirstCandidate": {
+          "meanMarginChange": 37.9296875,
+          "marginChange95": [5.7421875, 69.4921875],
+          "winRateChange": 0.03125,
+          "winRateChange95": [-0.0234375, 0.08203125]
+        },
+        "relativeToCandidates": [
+          {
+            "candidateIndex": 0,
+            "meanMarginChange": 37.9296875,
+            "marginChange95": [5.7421875, 69.4921875],
+            "winRateChange": 0.03125,
+            "winRateChange95": [-0.0234375, 0.08203125]
+          },
+          {
+            "candidateIndex": 1,
+            "meanMarginChange": 23.671875,
+            "marginChange95": [-11.6796875, 57.3046875],
+            "winRateChange": 0.046875,
+            "winRateChange95": [-0.0078125, 0.09765625]
+          },
+          {
+            "candidateIndex": 22,
+            "meanMarginChange": 0,
+            "marginChange95": [0, 0],
+            "winRateChange": 0,
+            "winRateChange95": [0, 0]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -7,7 +7,25 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 18:30 KST):** expanded-data pipeline session
+- **Latest continuation (Nov 29, about 18:38 KST):** scale-development **69572
+  exited 0**, all 23 policies / 17,664 full matches complete. See
+  `SCALE_DEVELOPMENT_RESULTS.md` and full aggregate JSON. Natural-data reference
+  retained: seed **202611296 / epoch 4 / threshold 10**, team **75.98%**, mixed
+  **62.11%**. Paired improvement over selected compact is +20.90/+7.81 percentage
+  points respectively; these are development results, not final/human proof.
+  Both epoch-16 models collapse at threshold 10 despite lower training loss.
+  Separate declaration curriculum is implemented, registered and now generating:
+  **session 43641**, supervisor **27493**, child **27496**, 16 CPU actors,
+  `declaration-data/status.json`, root `.log`, `runtime-declaration-data/` (48
+  hashed files). TRAIN 32,768 / stress validation 4,096 groups; no automatic fit.
+  Uses real legal calls, Large first-ten visibility and per-role reservoirs; no
+  production changes. Freeze replay/fit/comparison before its training stage.
+  Targeted engine/replay tests and real 24-game generator→12-game audit→coverage
+  smoke passed. **313 unit + 113 UI / 240 Python (5 optional skips)**, full check,
+  format/build and Ruff passed. CPU measured 1,470% on preceding 16-actor comparison,
+  swap zero. Main 8eec4cb saved preceding scale-fit/coverage results. Final set and
+  release remain due; keep this day goal active.
+- **Previous continuation (Nov 29, about 18:30 KST):** expanded-data pipeline session
   **12161 exited 0**. TRAIN 65,536 games / 360,841 choices / 1,283,283 branches;
   validation 8,192 games / 45,200 choices / 160,605 branches. Both sealed audits
   and all ten 128-row portable-model parity checks passed. Actual MPS fit used

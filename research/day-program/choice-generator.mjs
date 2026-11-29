@@ -28,8 +28,9 @@ if (!isMainThread) {
         namespace: task.namespace,
         game: task.start + i,
         parameters: task.parameters,
-        audit: task.start + i < 4,
+        audit: task.start + i < (task.curriculum ? 12 : 4),
         fastHistory: task.fastHistory,
+        curriculum: task.curriculum,
       }),
     );
     const bytes = gzipSync(JSON.stringify(games), { level: 1 });
@@ -61,6 +62,7 @@ if (!isMainThread) {
       actors: { type: 'string', default: '14' },
       deadline: { type: 'string' },
       'fast-history': { type: 'boolean', default: false },
+      curriculum: { type: 'string' },
     },
   });
   const games = Number(values.games),
@@ -70,6 +72,7 @@ if (!isMainThread) {
   assert.ok(Number.isInteger(actors) && actors > 0 && actors <= 16);
   assert.ok(Number.isFinite(deadline) && deadline > Date.now() / 1000);
   assert.ok(values.namespace?.length && values.namespace.length <= 200);
+  assert.ok(!values.curriculum || values.curriculum === 'declaration-v1');
   const out = resolve(values.out),
     modelBytes = readFileSync(values.model);
   const parameters = JSON.parse(modelBytes).parameters;
@@ -81,6 +84,7 @@ if (!isMainThread) {
     actors,
     deadline,
     fastHistory: values['fast-history'],
+    ...(values.curriculum ? { curriculum: values.curriculum } : {}),
     featureCount: FEATURE_COUNT,
     featureVersion: FEATURE_VERSION,
     parameters,
@@ -126,6 +130,7 @@ if (!isMainThread) {
       namespace: values.namespace,
       parameters,
       fastHistory: values['fast-history'],
+      curriculum: values.curriculum ?? null,
     });
   };
   try {

@@ -10,6 +10,8 @@ const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const manifestBytes = readFileSync(resolve(root, 'manifest.json'));
 const manifest = JSON.parse(manifestBytes);
 assert.equal(manifest.status, 'complete');
+assert.ok(!manifest.curriculum || manifest.curriculum === 'declaration-v1');
+const replayGames = manifest.curriculum ? 12 : 4;
 const ids = new Set(),
   deals = new Set();
 let samples = 0,
@@ -24,6 +26,30 @@ for (const shard of manifest.shards) {
     assert.ok(!ids.has(game.game) && !deals.has(game.dealSHA256));
     ids.add(game.game);
     deals.add(game.dealSHA256);
+    if (manifest.curriculum) {
+      const declaration = game.declaration;
+      assert.equal(declaration.seat, game.game % 6);
+      assert.equal(
+        declaration.kind,
+        Math.floor(game.game / 6) % 2 ? 'large' : 'small',
+      );
+      assert.equal(declaration.played, false);
+      assert.equal(
+        declaration.phase,
+        declaration.kind === 'large' ? 'grand' : 'exchange',
+      );
+      assert.equal(
+        new Set(declaration.visibleIds).size,
+        declaration.kind === 'large' ? 10 : 18,
+      );
+      for (const sample of game.samples) {
+        const callerOffset = (declaration.seat - sample.seat + 6) % 6;
+        const expected = Array(6).fill(0);
+        expected[callerOffset] = declaration.kind === 'large' ? 1 : 0.5;
+        for (const row of sample.rows)
+          assert.deepEqual(row.slice(263, 269), expected);
+      }
+    }
     samples += game.samples.length;
     for (const sample of game.samples) {
       rows += sample.rows.length;
@@ -36,7 +62,7 @@ for (const shard of manifest.shards) {
       for (const outcome of sample.outcomes)
         assert.ok(Number.isFinite(outcome.margin));
     }
-    if (game.game < 4) {
+    if (game.game < replayGames) {
       assert.deepEqual(
         game,
         generateChoices({
@@ -45,6 +71,7 @@ for (const shard of manifest.shards) {
           parameters: manifest.parameters,
           audit: true,
           fastHistory: manifest.fastHistory === true,
+          curriculum: manifest.curriculum ?? null,
         }),
       );
       replayed++;
@@ -58,7 +85,7 @@ assert.deepEqual(
 );
 assert.equal(samples, manifest.samples);
 assert.equal(rows, manifest.rows);
-assert.equal(replayed, Math.min(4, manifest.games));
+assert.equal(replayed, Math.min(replayGames, manifest.games));
 const report = {
   passed: true,
   manifestSHA256: digest(manifestBytes),

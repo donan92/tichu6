@@ -10,6 +10,10 @@
 첫 확대 개발 검증 9,216매치에서는 초기 신경망 후보의 팀 승률이 64.65%였고,
 동일 덱의 소형 모델 대비 승률 차이는 +8.69%p였다. 혼합 팀의 추가 이득은
 불확실하다. 이 후보를 보존하여 확대 데이터 모델과 비교하며, 최종 채택·배포는 아직이다.
+이후 확대 데이터의 23개 후보를 17,664매치로 비교한 결과, 초기 저장 모델의
+팀 승률 75.98%, 혼합 팀 62.11%가 관측됐다. 이는 선택용 개발 평가이며,
+사람 상대나 독립 최종 평가 결과가 아니다. 후반 과적합은 실제 대국에서도
+악화를 일으켰다. 부족한 선언 상황을 별도 생성하고 일반 대국을 유지해 보강한다.
 
 - [하루 계획과 자원 기준](day-program/PLAN.md)
 - [첫 전략 탐색 결과와 평균 변환 수정](day-program/COMPACT_PILOT_RESULTS.md)
@@ -20,6 +24,8 @@
 - [선언 상황이 부족한 데이터 분포 감사](day-program/SCALE_COVERAGE.md)
 - [초기 신경망 확대 대국 결과와 혼합 팀 한계](day-program/NEURAL_WIDE_RESULTS.md)
 - [확대 데이터 모델의 모든 저장 시점 검증 계획](day-program/SCALE_DEVELOPMENT.md)
+- [확대 데이터 모델의 전체 대국 결과와 회고](day-program/SCALE_DEVELOPMENT_RESULTS.md)
+- [합법적 선언 상황을 보강하는 데이터 계획](day-program/DECLARATION_CURRICULUM.md)
 - [실제 로컬 Worker 추론 비용과 결과 일치](day-program/WORKER_PROBE.md)
 - [독립 최종 확인과 배포 기준](day-program/FINAL_CONFIRMATION.md)
 - [현재 실행 상태와 재개 지점](../docs/STATUS.md)
