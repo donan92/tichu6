@@ -86,6 +86,13 @@ not editorial accuracy, so review the one-line summary before merging.
 
 ## Server architecture
 
+Application bot decisions use `src/bot-policy.ts`: its immutable version/action pair
+is shared by isolated room execution, local fallback, practice and deadline
+takeover. Keep `allowDeclarations: false` for forced human actions. The engine
+bot remains the incumbent research reference; do not change that baseline merely
+to switch an application model. A model release must verify all execution paths,
+permission-sensitive decision caches and actual local Worker behavior.
+
 - `server/worker.ts` uses Hono for HTTP routing, origin checks and connection limits. Durable Object WebSocket upgrades bypass response wrapping; Hono does not own gameplay sockets.
 - `server/lounge.ts` wires services and owns the concurrency gate, persist-before-ack ordering, hibernation and alarm callbacks. Never move an acknowledgement ahead of a successful repository save.
 - `session/` handles token authentication and identity reconnects; `room/` handles membership and public snapshots; `game/` invokes the shared engine; `lifecycle/` handles idle takeover and expiry; `persistence/` owns the unchanged `lounge` storage key. Dependencies are explicit constructor arguments.

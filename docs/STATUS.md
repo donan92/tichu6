@@ -7,7 +7,21 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 19:21 KST):** curriculum **77375 verified
+- **Latest continuation (Nov 29, about 19:36 KST):** added a common immutable
+  application policy entry point across isolated RoomEngine, fallback executor,
+  practice, legacy rooms and deadline takeover. Policy identity now labels cached
+  decisions and recordings consistently. Default remains the unchanged incumbent;
+  no neural candidate has been selected or deployed. Human forced actions retain
+  disabled declarations. Internal injection tests cover both execution paths,
+  permission-sensitive caching, no state mutation and ignored request policy fields.
+  **320 unit + 113 UI**, check/typecheck, format and build passed. Real local
+  Worker capacity/protocol, idle and flow suites passed, including 100/101 users,
+  20/21 room race, bot alarms, privacy, reconnect/grace, persisted deadlines and
+  private invitations. The first local CLI launch rejected duplicate port flags;
+  direct CLI invocation fixed it before all integration checks. No production
+  traffic or state was used. Curriculum **77375** remains live; analyze its complete
+  135 comparisons before selecting candidates. Final confirmation/release still due.
+- **Previous continuation (Nov 29, about 19:21 KST):** curriculum **77375 verified
   live**, 16 actors, 23/135 comparisons complete; no partial ranking or selection.
   Audited the current chooser boundary on 96 fresh engineering rounds with the
   retained natural model. Natural sample: 613/2,164 play decisions reached a

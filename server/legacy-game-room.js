@@ -1,5 +1,6 @@
 // Retained for existing GameRoom Durable Objects; new traffic uses Lounge.
-import { newGame, startRound, act, view, botAction } from '../src/game.js';
+import { newGame, startRound, act, view } from '../src/game.js';
+import { botPolicy } from '../src/bot-policy.ts';
 const TTL = 86400000,
   GRACE = 45000;
 const json = (value, status = 200) => Response.json(value, { status });
@@ -268,7 +269,7 @@ export class GameRoom {
           this.data.state = act(
             s,
             seat,
-            botAction(s, seat, { allowDeclarations: false }),
+            botPolicy.action(s, seat, { allowDeclarations: false }),
           );
       }
       await this.save();

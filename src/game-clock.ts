@@ -1,4 +1,5 @@
-import { act, botAction, recipientSeats } from './game.js';
+import { act, recipientSeats } from './game.js';
+import { botPolicy } from './bot-policy.ts';
 import type { GameAction, LobbyState, RoundState } from './types';
 export const PREPARATION_MS = 180_000;
 export const TURN_MS = 30_000;
@@ -71,7 +72,7 @@ export function dueAction(
       action:
         state.phase === 'grand'
           ? { type: 'grand', call: false }
-          : botAction(state, seat),
+          : botPolicy.action(state, seat),
     };
   }
   if (state.phase === 'trick' && state.last != null)
@@ -95,7 +96,7 @@ export function dueAction(
     // A lead or an enforceable wish cannot be passed under the game rules.
     return {
       seat,
-      action: botAction(state, seat, { allowDeclarations: false }),
+      action: botPolicy.action(state, seat, { allowDeclarations: false }),
     };
   }
 }

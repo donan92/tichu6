@@ -1,7 +1,8 @@
 import { syncDeadline, dueAction, botDelay } from '../game-clock';
 import { computed, onScopeDispose, ref, shallowRef } from 'vue';
 import { defineStore } from 'pinia';
-import { act, botAction, newGame, startRound, view, shuffle } from '../game.js';
+import { act, newGame, startRound, view, shuffle } from '../game.js';
+import { botPolicy } from '../bot-policy';
 import { AppError, errorEvent } from '../messages.js';
 import { Room, savedRoom } from '../server-room';
 import { savePractice, loadPractice, clearPractice } from '../practice-storage';
@@ -232,7 +233,7 @@ export const useSessionStore = defineStore('session', () => {
       );
     else if (practice.phase === 'play') next = practice.turn ?? -1;
     else if (practice.phase === 'trick') next = practice.last ?? -1;
-    const action = next > 0 ? botAction(practice, next) : null;
+    const action = next > 0 ? botPolicy.action(practice, next) : null;
     const thinking = action
       ? botDelay(practice, action, Date.now(), 800)
       : Infinity;
@@ -252,7 +253,7 @@ export const useSessionStore = defineStore('session', () => {
       botTimer = setTimeout(() => {
         if (!practice || mode.value !== 'demo') return;
         try {
-          practice = act(practice, next, botAction(practice, next));
+          practice = act(practice, next, botPolicy.action(practice, next));
           publish();
         } catch (error) {
           notify(error);

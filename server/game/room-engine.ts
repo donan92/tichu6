@@ -1,10 +1,6 @@
 import { Alarm } from '../persistence/alarm.ts';
-import {
-  act,
-  botAction,
-  startRound,
-  BOT_POLICY_VERSION,
-} from '../../src/game.js';
+import { act, startRound } from '../../src/game.js';
+import { botPolicy, type BotPolicy } from '../../src/bot-policy.ts';
 import { AppError, errorEvent } from '../../src/messages.js';
 import type { GameAction, RoundState } from '../../src/types';
 import type { GameState } from '../types.ts';
@@ -19,8 +15,10 @@ export class RoomEngine {
   // result; durable `last` stays available for randomized deal/action retries.
   private decision: { key: string; value: { action: GameAction } } | undefined;
   readonly ctx: DurableObjectState;
-  constructor(ctx: DurableObjectState) {
+  readonly policy: BotPolicy;
+  constructor(ctx: DurableObjectState, _env?: unknown, policy = botPolicy) {
     this.ctx = ctx;
+    this.policy = policy;
     this.expiry = new Alarm(ctx.storage);
   }
   async fetch(request: Request) {
@@ -50,14 +48,18 @@ export class RoomEngine {
             typeof input.allowDeclarations !== 'boolean'
           )
             throw new AppError('error.invalidRequest');
-          const decisionKey = `${BOT_POLICY_VERSION}:${key}`;
+          const decisionKey = `${this.policy.version}:${key}`;
           if (this.decision?.key !== decisionKey) {
             this.decision = {
               key: decisionKey,
               value: {
-                action: botAction(input.state as RoundState, input.seat, {
-                  allowDeclarations: input.allowDeclarations ?? true,
-                }),
+                action: this.policy.action(
+                  input.state as RoundState,
+                  input.seat,
+                  {
+                    allowDeclarations: input.allowDeclarations ?? true,
+                  },
+                ),
               },
             };
           }

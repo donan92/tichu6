@@ -10,7 +10,7 @@ import {
 import type { RoundState, GameAction } from '../../src/types.ts';
 import type { Room } from '../types.ts';
 import { AppError } from '../../src/messages.js';
-import { shuffle, BOT_POLICY_VERSION } from '../../src/game.js';
+import { shuffle } from '../../src/game.js';
 import { gameAction } from '../transport/protocol.ts';
 import { GRACE } from '../policy.ts';
 import type { Member, JsonObject } from '../types.ts';
@@ -167,7 +167,7 @@ export class GameService {
     seat: number,
     action: GameAction,
     source: 'human' | 'bot',
-    policyVersion = BOT_POLICY_VERSION,
+    policyVersion = this.executor.policy.version,
   ) {
     // Record opted-in players, including their offline bot takeover, only.
     if (r.members[seat]?.trainingConsent === true) {

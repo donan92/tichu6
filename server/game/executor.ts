@@ -1,9 +1,5 @@
-import {
-  act,
-  botAction,
-  startRound,
-  BOT_POLICY_VERSION,
-} from '../../src/game.js';
+import { act, startRound } from '../../src/game.js';
+import { botPolicy, type BotPolicy } from '../../src/bot-policy.ts';
 import { AppError } from '../../src/messages.js';
 import type { GameAction, RoundState } from '../../src/types';
 import type { GameState } from '../types.ts';
@@ -25,8 +21,10 @@ export class GameExecutor {
     >
   >();
   readonly engines?: DurableObjectNamespace;
-  constructor(engines?: DurableObjectNamespace) {
+  readonly policy: BotPolicy;
+  constructor(engines?: DurableObjectNamespace, policy = botPolicy) {
     this.engines = engines;
+    this.policy = policy;
   }
   private async request(id: string, payload: object) {
     const response = await this.engines!.get(
@@ -71,14 +69,14 @@ export class GameExecutor {
     if (
       cached?.id === id &&
       cached.revision === state.revision &&
-      cached.policy === BOT_POLICY_VERSION &&
+      cached.policy === this.policy.version &&
       cached.allowDeclarations === allowDeclarations
     )
       return cached.action;
     const entry = {
       id,
       revision: state.revision,
-      policy: BOT_POLICY_VERSION,
+      policy: this.policy.version,
       allowDeclarations,
       action: this.engines
         ? this.request(id, {
@@ -87,7 +85,9 @@ export class GameExecutor {
             seat,
             allowDeclarations,
           }).then((result) => result.action)
-        : Promise.resolve(botAction(state, seat, { allowDeclarations })),
+        : Promise.resolve(
+            this.policy.action(state, seat, { allowDeclarations }),
+          ),
     };
     seats.set(seat, entry);
     try {
