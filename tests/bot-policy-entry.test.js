@@ -12,7 +12,7 @@ import { GameExecutor } from '../server/game/executor.ts';
 import { RoomEngine } from '../server/game/room-engine.ts';
 
 test('application policy preserves declaration decisions and disabled human declarations', () => {
-  assert.equal(botPolicy.version, 'neural-choice-4027ff645df1fc5d-t10-v1');
+  assert.equal(botPolicy.version, 'neural-choice-c0d2b139ff363bf5-t5-v1');
   assert.notEqual(botPolicy.version, BOT_POLICY_VERSION);
   assert.ok(Object.isFrozen(botPolicy));
   const state = startRound(newGame(), deck());

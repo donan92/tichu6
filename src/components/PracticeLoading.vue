@@ -2,7 +2,7 @@
 import { useSessionStore } from '../stores/session';
 import { useText } from '../composables/useText';
 const session = useSessionStore();
-const { t } = useText();
+const { t, message } = useText();
 </script>
 <template>
   <main
@@ -28,6 +28,7 @@ const { t } = useText();
           )
         }}
       </p>
+      <p v-if="session.notice" role="alert">{{ message(session.notice) }}</p>
       <button
         v-if="session.practiceStatus === 'failed'"
         type="button"

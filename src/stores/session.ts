@@ -8,7 +8,12 @@ import {
 } from '../load-practice-runtime';
 import { AppError, errorEvent } from '../messages.js';
 import { Room, savedRoom } from '../server-room';
-import { savePractice, loadPractice, clearPractice } from '../practice-storage';
+import {
+  savePractice,
+  loadPractice,
+  clearPractice,
+  suspendPractice,
+} from '../practice-storage';
 import type {
   GameAction,
   GameView,
@@ -107,6 +112,12 @@ export const useSessionStore = defineStore('session', () => {
   }
   function cancelPracticeLoading() {
     if (mode.value !== 'demo' || practiceStatus.value === 'ready') return;
+    try {
+      suspendPractice();
+    } catch {
+      notify({ code: 'practice.saveFailed' });
+      return;
+    }
     stopPractice();
     mode.value = 'home';
     game.value = null;
@@ -325,10 +336,10 @@ export const useSessionStore = defineStore('session', () => {
     clearTimeout(botTimer);
     practice = null;
   }
-  function restorePractice() {
+  function restorePractice(manual = false) {
     try {
       const saved = loadPractice();
-      if (!saved) return false;
+      if (!saved || (saved.suspended && !manual)) return false;
       stopPractice();
       nickname.value = saved.nickname;
       practice = saved.state;
@@ -356,6 +367,7 @@ export const useSessionStore = defineStore('session', () => {
       connected.value = false;
       busy.value = false;
       pending.value = false;
+      if (mode.value !== 'demo' && restorePractice(true)) return;
       stopPractice();
       selected.value = [];
       restored();

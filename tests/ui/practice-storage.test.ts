@@ -9,6 +9,7 @@ import {
   PRACTICE_KEY,
   savePractice,
   loadPractice,
+  suspendPractice,
 } from '../../src/practice-storage';
 import { act, botAction, newGame, startRound } from '../../src/game.js';
 let pinia: ReturnType<typeof createPinia>;
@@ -82,6 +83,24 @@ it('restores practice ahead of an old server session on application mount', () =
   });
   expect(session.mode).toBe('demo');
   expect(connect).not.toHaveBeenCalled();
+  wrapper.unmount();
+});
+it('suspended practice does not replace an online session when the app reloads', () => {
+  savePractice(startRound(newGame()), 'Local');
+  suspendPractice();
+  const saved = loadPractice();
+  localStorage.setItem(
+    'tichu6-session-v4',
+    JSON.stringify({ token: 'a'.repeat(64), name: 'Online', roomId: 'online' }),
+  );
+  const session = fresh();
+  const connect = vi.spyOn(session, 'enterHall').mockResolvedValue(undefined);
+  const wrapper = mount(App, {
+    global: { plugins: [pinia, [I18NextVue, { i18next }]] },
+  });
+  expect(session.mode).not.toBe('demo');
+  expect(connect).toHaveBeenCalledExactlyOnceWith(false);
+  expect(loadPractice()).toEqual(saved);
   wrapper.unmount();
 });
 it('invalid or incompatible saves do not crash startup or activate bots', () => {

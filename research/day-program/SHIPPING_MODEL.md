@@ -1,4 +1,53 @@
-# Neural application release candidate — not deployed
+# Current neural application candidate — not deployed
+
+The separate choice calibration selected expanded student9 at threshold5, with
+independent team80.11%, mixed61.87%, duo69.19% against the incumbent on synthetic
+development matches. See CHOICE_CALIBRATION_RESULTS.md. The app now uses this
+exact preferred finalist; this remains a Pages-skipped checkpoint. Production
+is unchanged and final confirmation is unopened. The wider-teacher study may
+replace it only through its separately registered independent gates.
+
+- Policy `neural-choice-c0d2b139ff363bf5-t5-v1`.
+- Raw artifact `c0d2b139ff363bf53b49eb536824a7910a3a13ced21e3d8f5a8778e21284d9d5`.
+- Packed canonical hash `240118dc36af81214a86e021cd6e3c50a784819fec74b58ca8ecc1eed329134c`.
+- Inference hash `ac97839765f1849c4514a082e7606932bf2143c6f1f4a769edfdae5139f07a7a`.
+- Same401→256→128→64→1 graph and nine parameters; threshold5, natural calls.
+  All144,931 values round-trip exactly; no compression quantization.
+- Frozen original calibration runtime generated84 dense oracle actions. Actual
+  app matches them, preserves state/legality and passes hidden-hand read guards.
+- Real SQLite Worker90 fixtures: warm57107/restored47898 exited0, workers
+  79628/62127 stopped143. Total2,148 requests; ordinary p955/5ms, dense21/21ms,
+  maximum25ms. Local elapsed timing only. See student5-worker-preflight.json.
+- Full replay11741 is queued behind the wider study's closed actor pool. It will
+  reproduce the selected model's12,288 existing full matches and1,024 diagnostic
+  rounds; no new strength deals. It checks actual source hashes before starting.
+  **This replay is pending, not passed. Do not change its source/model meanwhile.**
+- Full25735 exited0:366 unit+122 UI, format/build and real Worker flow/idle.
+  Check85538 passed (Wrangler log path emitted sandbox EPERM, typecheck exited0).
+  The initial test sandbox socket denial was rerun successfully with local access.
+
+## Practice loading cancellation
+
+Cancelling a pending/failed practice download preserves the deal with a validated
+suspension marker. Automatic reload respects suspension, so an online session can
+restore; explicitly starting practice resumes the saved deal instead of replacing
+it. Normal save clears the marker. A failed storage write keeps the loading screen
+and displays a localized error. Existing saved deadlines remain unchanged.
+
+Tests cover exact hand/deadline preservation, late import completion, new-store
+reload, online recovery precedence and visible storage failure. A real built
+390×844 browser with an intentionally delayed local model download showed loading,
+cancel→home→reload staying home, manual resume,15-second timeout and successful
+retry into the same named practice game. Its preparation deadline elapsed during
+inspection and the existing bot timeout completed exchange; browser evidence does
+not claim an unchanged phase. Console errors were absent. An initial8-second delay
+completed before a cancel click; the second30-second delay exercised cancellation.
+No physical-phone or real offline-network claim. Both temporary previews stopped143,
+viewport reset and tab closed. No production changes or version bump.
+
+---
+
+# Original parent application preflight — historical, not deployed
 
 The independent development replication retained the original parent, expanded
 index 16. The current checkout connects that exact model through

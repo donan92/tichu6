@@ -2,6 +2,24 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Student5 application and practice recovery checkpoint (Nov 30, 08:06 KST):**
+  source policy nowc0d2b139…threshold5, packed240118dc…134c;84 independent raw
+  calibration goldens pass. Real warm57107/restored47898 exited0,2,148 requests;
+  Workers79628/62127 stopped143. Full25735 passed366 unit+122 UI, format/build,
+  actual Worker flow/idle; check85538 passed. Practice suspension preserves saved
+  games across cancel/reload and prevents overriding online restoration; exact
+  state/deadline and storage-failure regressions pass. Actual390×844 delayed-model
+  cancel/reload/timeout/retry observed, no console errors; not a physical phone.
+  Previews70861/15867 stopped143 and browser tab closed/viewport reset.
+  **11741 queues12,288-match+1,024-round exact replay after wider-study closure**;
+  preserve its sources/artifact until actual exit. No final deals or deployment.
+  Wider supervisor12390 is active: MPS fit completed and all9 portable exports
+  passed; useful tensor cache13,068,790,532 bytes, peak RSS16,949,985,280 bytes,
+  MPS13,363,441,408 bytes (unified memory overlaps), free67%, swap0. Fixed8-epoch
+  teacher selectedseed202612031; eight matched students now evaluated with16
+  actors. Frozen91-source hash3c6b7972…6392. Both1985502 and5088fe2 Verify/Python
+  CI passed. Deadline12:46:55/15:46:55 KST unchanged; production remains0.8.51.
+
 - **16-hour review and bounded wider-teacher study (Nov 30, 07:51 KST):**
   preferred student5 remains independently replicated80.11% team/61.87% mixed;
   no final deals or deployment. Saved complete calibration and exact inference

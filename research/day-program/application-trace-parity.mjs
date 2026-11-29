@@ -37,25 +37,43 @@ if (!isMainThread) {
     rss: process.memoryUsage().rss,
   });
 } else {
+  const calibration = process.argv.at(-1) === '--calibration';
   assert.equal(
     process.argv.length,
-    6,
-    'Usage: application-trace-parity.mjs replication-root frozen-runtime do-preflight output',
+    calibration ? 7 : 6,
+    'Usage: application-trace-parity.mjs replication-root frozen-runtime do-preflight output [--calibration]',
   );
   const [root, runtime, preflight, output] = process.argv
-    .slice(2)
+    .slice(2, 6)
     .map((p) => resolve(p));
   const manifest = read(resolve(root, 'manifest.json'));
-  const receipt = read(resolve(root, 'exit-receipt.json'));
-  assert.equal(receipt.verifiedSession, 26361);
+  const receiptRoot = calibration ? resolve(root, '..') : root;
+  const receipt = read(resolve(receiptRoot, 'exit-receipt.json'));
+  assert.equal(receipt.verifiedSession, calibration ? 19227 : 26361);
   assert.equal(receipt.exitCode, 0);
   for (const name of ['manifest.json', 'status.json'])
-    assert.equal(hash(resolve(root, name)), receipt[name]);
+    assert.equal(
+      hash(resolve(root, name)),
+      calibration ? receipt.stages.replicate[name] : receipt[name],
+    );
   assert.equal(read(resolve(root, 'status.json')).status, 'complete');
-  assert.equal(manifest.sourceIndices[0], 16);
+  const modelIndex = calibration ? 2 : 0;
+  if (calibration) {
+    assert.equal(manifest.stage, 'replicate');
+    assert.equal(
+      hash(resolve(receiptRoot, 'result.json')),
+      receipt['result.json'],
+    );
+    assert.deepEqual(read(resolve(receiptRoot, 'result.json')).decision, {
+      selectedThreshold: 5,
+      promoted: true,
+      releaseAuthorized: false,
+    });
+    assert.equal(manifest.models[modelIndex].threshold, 5);
+  } else assert.equal(manifest.sourceIndices[0], 16);
   for (const [name, digest] of Object.entries(manifest.sources))
     assert.equal(hash(resolve(runtime, name)), digest);
-  const model = manifest.models[0];
+  const model = manifest.models[modelIndex];
   assert.deepEqual(botPolicySpecification.parameters, model.parameters);
   assert.equal(botPolicySpecification.threshold, model.threshold);
   assert.deepEqual(botPolicySpecification.declarations, model.declarations);
@@ -72,6 +90,14 @@ if (!isMainThread) {
   const sources = Object.fromEntries(
     [...names].map((name) => [name, hash(name)]),
   );
+  for (const [name, expected] of Object.entries(
+    read(resolve(preflight, 'manifest.json')).sources,
+  ))
+    assert.equal(
+      sources[name],
+      expected,
+      'Application differs from frozen DO preflight',
+    );
   const inputs = {},
     tasks = [];
   const counts = { fullMatches: 0, diagnosticRounds: 0 };
@@ -79,7 +105,7 @@ if (!isMainThread) {
     scenario,
     [pairs, mode, configuration, declaration],
   ] of Object.entries(manifest.scenarios)) {
-    const path = resolve(root, `${scenario}-0.json`);
+    const path = resolve(root, `${scenario}-${modelIndex}.json`);
     inputs[path] = hash(path);
     const cell = read(path);
     assert.deepEqual(cell.model, model);
@@ -128,11 +154,20 @@ if (!isMainThread) {
         ),
       ),
       new Promise((_, reject) => {
-        timer = setTimeout(() => reject(Error('Parity deadline')), 600000);
+        timer = setTimeout(
+          () => reject(Error('Parity deadline')),
+          calibration ? 1800000 : 600000,
+        );
       }),
     ]);
     for (const [path, digest] of Object.entries({ ...sources, ...inputs }))
       assert.equal(hash(path), digest, 'Parity input changed during execution');
+    for (const [name, digest] of Object.entries(manifest.sources))
+      assert.equal(
+        hash(resolve(runtime, name)),
+        digest,
+        'Frozen oracle changed during execution',
+      );
     assert.equal(
       results.reduce((n, row) => n + row.pairs, 0),
       tasks.length,

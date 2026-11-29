@@ -19,6 +19,7 @@ interface PracticeSave {
   version: 1;
   nickname: string;
   state: RoundState;
+  suspended?: boolean;
 }
 // This is local practice data only, never a server identity or authoritative move.
 export function savePractice(state: RoundState, nickname: string) {
@@ -29,6 +30,13 @@ export function savePractice(state: RoundState, nickname: string) {
 export function clearPractice() {
   localStorage.removeItem(PRACTICE_KEY);
 }
+export function suspendPractice() {
+  const saved = loadPractice();
+  if (!saved) throw new Error('Missing practice save');
+  const value = JSON.stringify({ ...saved, suspended: true });
+  if (value.length > MAX_BYTES) throw new Error('Practice save too large');
+  localStorage.setItem(PRACTICE_KEY, value);
+}
 export function loadPractice(): PracticeSave | null {
   const raw = localStorage.getItem(PRACTICE_KEY);
   if (!raw) return null;
@@ -37,6 +45,7 @@ export function loadPractice(): PracticeSave | null {
   const state = saved?.state;
   if (
     saved?.version !== 1 ||
+    (saved.suspended !== undefined && typeof saved.suspended !== 'boolean') ||
     typeof saved.nickname !== 'string' ||
     !/^[A-Za-z0-9]{0,8}$/.test(saved.nickname) ||
     !state ||

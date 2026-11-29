@@ -6,12 +6,12 @@ import { denseChoiceFixtures } from '../research/day-program/dense-choice-fixtur
 import expected from './fixtures/shipping-neural-actions.json' with { type: 'json' };
 import { act } from '../src/game.js';
 
-test('shipping artifact and chooser settings match the independently frozen parent', () => {
+test('shipping artifact and chooser settings match the independently replicated student', () => {
   assert.equal(
     createHash('sha256')
       .update(JSON.stringify(botPolicySpecification.packed))
       .digest('hex'),
-    'c55f895d788e44ad775aa75c30bfe275601982c84479b159408687389839cf92',
+    '240118dc36af81214a86e021cd6e3c50a784819fec74b58ca8ecc1eed329134c',
   );
   assert.deepEqual(botPolicySpecification.parameters, expected.parameters);
   assert.equal(botPolicySpecification.threshold, expected.threshold);
@@ -20,7 +20,7 @@ test('shipping artifact and chooser settings match the independently frozen pare
   assert.ok(Object.isFrozen(botPolicySpecification.parameters));
 });
 
-test('application decisions match frozen raw-parent goldens without hidden-hand reads', () => {
+test('application decisions match frozen raw-student goldens without hidden-hand reads', () => {
   const fixtures = denseChoiceFixtures();
   assert.equal(fixtures.length, expected.rows.length);
   for (const [index, { id, state, seat }] of fixtures.entries()) {

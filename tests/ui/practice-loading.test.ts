@@ -103,7 +103,7 @@ it('times out and rejects late completion from an older attempt after retry', as
 it('cancel preserves the save and a late import cannot restart the game', async () => {
   const session = useSessionStore();
   session.startPractice();
-  const saved = localStorage.getItem(PRACTICE_KEY);
+  const saved = loadPractice();
   const wrapper = mount(PracticeLoading, {
     global: { plugins: [pinia, [I18NextVue, { i18next }]] },
   });
@@ -114,11 +114,59 @@ it('cancel preserves the save and a late import cannot restart the game', async 
   await vi.advanceTimersByTimeAsync(10_000);
   expect(session.mode).toBe('home');
   expect(session.game).toBeNull();
-  expect(localStorage.getItem(PRACTICE_KEY)).toBe(saved);
-  expect(session.restorePractice()).toBe(true);
+  expect(loadPractice()).toEqual({ ...saved, suspended: true });
+  expect(session.restorePractice()).toBe(false);
+  session.startPractice();
   resolve(runtime);
   await flushPromises();
   expect(session.practiceStatus).toBe('ready');
+  expect(loadPractice()).toEqual(saved);
+});
+
+it('cancelled loading stays suspended across store recreation and manual entry resumes the same game', async () => {
+  let session = useSessionStore();
+  session.startPractice();
+  const saved = loadPractice();
+  session.cancelPracticeLoading();
+  disposePinia(pinia);
+  pinia = createPinia();
+  setActivePinia(pinia);
+  session = useSessionStore();
+  vi.mocked(loadPracticeRuntime).mockClear();
+  expect(session.restorePractice()).toBe(false);
+  expect(session.mode).toBe('home');
+  expect(loadPracticeRuntime).not.toHaveBeenCalled();
+  session.startPractice();
+  resolve(runtime);
+  await flushPromises();
+  expect(loadPractice()).toEqual(saved);
+  expect(session.practiceStatus).toBe('ready');
+});
+
+it('failed suspension keeps the saved game and shows a visible storage error', async () => {
+  const session = useSessionStore();
+  session.startPractice();
+  const saved = localStorage.getItem(PRACTICE_KEY);
+  const wrapper = mount(PracticeLoading, {
+    global: { plugins: [pinia, [I18NextVue, { i18next }]] },
+  });
+  mounted.push(wrapper);
+  const write = vi
+    .spyOn(Storage.prototype, 'setItem')
+    .mockImplementation(() => {
+      throw new Error('storage unavailable');
+    });
+  try {
+    session.cancelPracticeLoading();
+    await flushPromises();
+    expect(session.mode).toBe('demo');
+    expect(session.practiceStatus).toBe('loading');
+    expect(session.notice?.code).toBe('practice.saveFailed');
+    expect(wrapper.get('[role="alert"]').text()).toContain('browser storage');
+    expect(localStorage.getItem(PRACTICE_KEY)).toBe(saved);
+  } finally {
+    write.mockRestore();
+  }
 });
 
 it('a disposed store and an earlier new-game load cannot overwrite a replacement', async () => {
