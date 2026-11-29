@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
+import codec from '@msgpack/msgpack/package.json' with { type: 'json' };
 
 const root = resolve(process.argv[2]),
   endpoint = new URL(process.argv[3]),
@@ -22,6 +23,8 @@ const hash = (name) =>
 const manifest = read('manifest.json');
 assert.equal(hash('fixtures.json'), manifest.fixturesSHA256);
 assert.equal(hash('policy.json'), manifest.policySHA256);
+if (manifest.dependencies)
+  assert.equal(manifest.dependencies[codec.name], codec.version);
 for (const [name, expected] of Object.entries(manifest.sources))
   assert.equal(hash(`runtime/${name}`), expected);
 const { act, deck, botAction } = await import(
@@ -30,8 +33,20 @@ const { act, deck, botAction } = await import(
 const { neuralPolicy } = await import(
   pathToFileURL(resolve(root, 'runtime/research/day-program/neural-policy.js'))
 );
-const spec = read('policy.json'),
+const bundled = read('policy.json');
+if (manifest.packed) {
+  assert.equal(hash('reference-policy.json'), manifest.referencePolicySHA256);
+  assert.equal(hash('encoding.json'), manifest.encodingSHA256);
+  assert.equal(bundled.model, undefined);
+  assert.ok(bundled.packed);
+}
+const spec = manifest.packed ? read('reference-policy.json') : bundled,
   fixtures = read('fixtures.json');
+if (manifest.packed) {
+  const { model: _model, ...referenceSettings } = spec;
+  const { packed: _packed, ...bundledSettings } = bundled;
+  assert.deepEqual(bundledSettings, referenceSettings);
+}
 const policies = {
   candidate: neuralPolicy(
     spec.model,

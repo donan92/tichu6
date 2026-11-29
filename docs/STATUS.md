@@ -2,6 +2,28 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Latest continuation (Nov 30, about 01:00 KST):** prepared lossless model
+  packaging while the 16-actor collector runs. See
+  `research/day-program/NETWORK_PACKAGING.md`. Stable MessagePack 3.1.3,
+  strict bounded shared decoder and exclusive artifact builder preserve every
+  original value (float64 fallback when float32 is not exact); metadata is omitted.
+  Retained parent **4027ff64**, all **144,931** values exact. Vite ES2026 bundles
+  including decoder gzip **1,365,165 →645,589 bytes (−52.71%)**; all 128 Node-run
+  bundle predictions identical. This is not physical-phone startup testing.
+  Original raw Node oracle vs packed actual SQLite DO: **91 fixtures /2,172
+  requests /724 checks**, warm **29543** and restart **78250 exited 0**; ordinary
+  p95 **15/14 ms**, dense **74/48 ms**, max **98/60 ms**, all local guards pass.
+  Owned Workers **4184/16068** stopped (143). Dry-run Worker gzip **664.65 KiB**
+  includes fixtures, not the final app. **351 unit +113 UI**, check/native+Vue
+  types/format/build pass (**72289/52507/73054 exited 0**). Initial check **15314**
+  hit sandbox local-listen EPERM; unrestricted identical retry passed. Dependency
+  checkpoint **933b282** Verify/Python CI succeeded. No policy/version activation,
+  no deployment, no changes to live frozen collection/learning runtimes or Python.
+  Actual data **32634** continues TRAIN; learner **36296** waits for actual exit
+  receipt. Continue existing collection →learning →independent replication gates;
+  next major review **01:46:55 KST**, final three-hour confirmation/release reserve
+  unchanged. Selected shipping weights must be rechecked after final selection.
+
 - New explicit user goal: work for one day toward the best evidence-supported
   model, then deploy and verify production; do not overreach. Additional explicit
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new

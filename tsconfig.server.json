@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "types": ["./worker-configuration.d.ts"]
   },
-  "include": ["server/**/*.ts", "tests/types/**/*.ts"]
+  "include": ["server/**/*.ts", "src/bot-network.ts", "tests/types/**/*.ts"]
 }

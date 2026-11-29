@@ -6,10 +6,21 @@ import { deck, newGame, startRound, botAction } from '../../src/game.js';
 import { generateChoices } from './choice-data.mjs';
 import { neuralChooser, neuralPolicy } from './neural-policy.js';
 import { denseChoiceFixtures } from './dense-choice-fixtures.mjs';
+import { packNetwork } from '../../scripts/pack-bot-network.mjs';
+import codec from '@msgpack/msgpack/package.json' with { type: 'json' };
 
-assert.ok(process.argv[4] === undefined || process.argv[4] === '--dense');
-const dense = process.argv[4] === '--dense';
+const flags = process.argv.slice(4);
+assert.ok(
+  flags.every((flag) => ['--dense', '--packed'].includes(flag)) &&
+    new Set(flags).size === flags.length,
+);
+const dense = flags.includes('--dense'),
+  packed = flags.includes('--packed');
 const sourceFiles = [
+  'package.json',
+  'package-lock.json',
+  'src/bot-network.ts',
+  'scripts/pack-bot-network.mjs',
   'src/game.js',
   'src/messages.js',
   'src/bot-structure.js',
@@ -104,12 +115,28 @@ const specification = {
     : { declarations: spec.declarations }),
 };
 write('fixtures.json', fixtures);
-write('policy.json', specification);
+const encoding = packed ? packNetwork(model) : null;
+if (packed) {
+  write('reference-policy.json', specification);
+  const { model: _model, ...rest } = specification;
+  write('policy.json', { ...rest, packed: encoding.artifact });
+  write('encoding.json', encoding.report);
+} else write('policy.json', specification);
 write('manifest.json', {
   purpose:
     'LOCAL real RoomEngine/SQLite DO compatibility; not strength or production CPU accounting',
   namespace,
   denseFixtures: dense ? 42 : 0,
+  packed,
+  dependencies: { [codec.name]: codec.version },
+  ...(packed
+    ? {
+        referencePolicySHA256: hash(
+          readFileSync(resolve(out, 'reference-policy.json')),
+        ),
+        encodingSHA256: hash(readFileSync(resolve(out, 'encoding.json'))),
+      }
+    : {}),
   fixtures: fixtures.length,
   sources,
   specificationSHA256: hash(specBytes),

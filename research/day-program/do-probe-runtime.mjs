@@ -3,6 +3,7 @@ import { RoomEngine } from '../../server/game/room-engine.ts';
 import { GameExecutor } from '../../server/game/executor.ts';
 import { botAction, BOT_POLICY_VERSION } from '../../src/game.js';
 import { neuralPolicy } from './neural-policy.js';
+import { decodePackedNetwork } from '../../src/bot-network.ts';
 
 function instrument(policy) {
   return class extends RoomEngine {
@@ -52,10 +53,17 @@ function instrument(policy) {
 }
 
 export function createRoomEngineProbe(fixtures, specification) {
+  if (
+    Object.hasOwn(specification, 'model') ===
+    Object.hasOwn(specification, 'packed')
+  )
+    throw new TypeError('Exactly one probe network representation is required');
   const candidate = Object.freeze({
     version: specification.id,
     action: neuralPolicy(
-      specification.model,
+      Object.hasOwn(specification, 'packed')
+        ? decodePackedNetwork(specification.packed)
+        : specification.model,
       specification.parameters,
       specification.threshold,
       specification.declarations,
