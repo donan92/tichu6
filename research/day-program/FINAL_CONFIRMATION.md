@@ -93,8 +93,17 @@ compact parameters or the existing neural specification), and absolute paths to
 development selection, inference parity, privacy/legality and local Worker
 measurements; merely supplying a file is not proof those requirements passed.
 
-Freeze a new runtime after the preflight checks, then run from that immutable
-runtime with `--runtime`, `--config`, `--out` and `--actors 16`. The runner freezes
+Freeze a new runtime after the preflight checks with
+`node research/day-program/freeze-final.mjs <new-private-runtime>`, from a clean,
+committed `main` checkout. This captures all regular tracked files, including
+the complete application adapter/model, clock modules, assets and dependency
+locks; do not reuse the early research-only source list. It records the exact
+commit and hashes and rejects dirty trees, other branches and existing output.
+Ignored datasets, environments and credentials remain outside the snapshot.
+Freezing code does not open final deals or authorize release.
+
+Run from that immutable runtime with `--runtime`, `--config`, `--out` and
+`--actors 16`. The runner freezes
 the configuration, sources, artifacts and fixed comparisons before opening data.
 It journals every 128-pair chunk with a checksum. An explicit `--resume` accepts
 only identical inputs and intact chunks. A stale `running.lock` must first be

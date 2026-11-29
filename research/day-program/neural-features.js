@@ -2,6 +2,8 @@ import { deck, partners, points, team } from '../../src/game.js';
 import { estimateRemainingTurns } from '../duplicate-plan/strategy.js';
 
 export const FEATURE_COUNT = 401;
+// Own-hand features precede every action-dependent field in this feature contract.
+export const OWN_FEATURE_COUNT = 122;
 export const FEATURE_VERSION = 'day-choice-public-v1';
 const SPECIALS = ['mahjong', 'dog', 'phoenix', 'dragon'];
 const KINDS = [
@@ -105,6 +107,8 @@ export function featureBuilder(state, seat, shapes) {
     estimateRemainingTurns(hand, shapes, ids) / 18,
   ];
   const own = handFeatures(hand, []);
+  if (own.length !== OWN_FEATURE_COUNT)
+    throw Error('Invalid own-hand feature prefix');
   const knownSent = partners(seat).flatMap((_, index) => {
     // Only this actor's exchange IDs. Card metadata is constant deck data.
     const card = CARDS.get(state.exchanges?.[seat]?.[index]);

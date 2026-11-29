@@ -1,0 +1,1052 @@
+{
+  "purpose": "Separate DEVELOPMENT calibration; no final or deployment authorization",
+  "stage": "screen",
+  "sourceManifestSHA256": "5e33537f1c81e67f38058e51595335c97a8233de080cab2773aac26dd86de9b5",
+  "analysisSourceSHA256": "0d5a3194183cb71daa4c65898aff989e6bf531f0939f594d470cbb975333ae28",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261201,
+    "confidence": 0.95
+  },
+  "scenarios": {
+    "team": [
+      {
+        "index": 0,
+        "threshold": 10,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 253.4375,
+        "marginInterval": [234.833984375, 271.611328125],
+        "winRate": 0.751953125,
+        "winRateInterval": [0.728515625, 0.775390625],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 0,
+              "interval": [0, 0]
+            },
+            "winRate": {
+              "mean": 0,
+              "interval": [0, 0]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -15.048828125,
+              "interval": [-33.740234375, 4.0234375]
+            },
+            "winRate": {
+              "mean": -0.001953125,
+              "interval": [-0.02734375, 0.0234375]
+            }
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "threshold": 10,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 268.486328125,
+        "marginInterval": [249.98046875, 287.28515625],
+        "winRate": 0.75390625,
+        "winRateInterval": [0.7294921875, 0.7783203125],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 15.048828125,
+              "interval": [-4.0234375, 33.740234375]
+            },
+            "winRate": {
+              "mean": 0.001953125,
+              "interval": [-0.0234375, 0.02734375]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 0,
+              "interval": [0, 0]
+            },
+            "winRate": {
+              "mean": 0,
+              "interval": [0, 0]
+            }
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "threshold": 0,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 290.625,
+        "marginInterval": [271.73828125, 309.736328125],
+        "winRate": 0.775390625,
+        "winRateInterval": [0.7529296875, 0.7978515625],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 37.1875,
+              "interval": [13.232421875, 61.38671875]
+            },
+            "winRate": {
+              "mean": 0.0234375,
+              "interval": [-0.005859375, 0.0517578125]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 22.138671875,
+              "interval": [-1.796875, 45.703125]
+            },
+            "winRate": {
+              "mean": 0.021484375,
+              "interval": [-0.0087890625, 0.0517578125]
+            }
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "threshold": 5,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 313.125,
+        "marginInterval": [295.380859375, 331.09375],
+        "winRate": 0.806640625,
+        "winRateInterval": [0.78515625, 0.828125],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 59.6875,
+              "interval": [39.74609375, 79.521484375]
+            },
+            "winRate": {
+              "mean": 0.0546875,
+              "interval": [0.029296875, 0.080078125]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 44.638671875,
+              "interval": [26.298828125, 62.666015625]
+            },
+            "winRate": {
+              "mean": 0.052734375,
+              "interval": [0.0283203125, 0.0771484375]
+            }
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "threshold": 20,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 166.650390625,
+        "marginInterval": [148.857421875, 184.62890625],
+        "winRate": 0.66796875,
+        "winRateInterval": [0.6435546875, 0.69140625],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": -86.787109375,
+              "interval": [-106.552734375, -66.66015625]
+            },
+            "winRate": {
+              "mean": -0.083984375,
+              "interval": [-0.111328125, -0.056640625]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -101.8359375,
+              "interval": [-119.8046875, -84.130859375]
+            },
+            "winRate": {
+              "mean": -0.0859375,
+              "interval": [-0.1123046875, -0.0595703125]
+            }
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "threshold": 40,
+        "pairs": 512,
+        "unit": "full-match",
+        "meanMargin": 82.79296875,
+        "marginInterval": [65.76171875, 100.166015625],
+        "winRate": 0.5859375,
+        "winRateInterval": [0.5625, 0.609375],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": -170.64453125,
+              "interval": [-192.236328125, -148.88671875]
+            },
+            "winRate": {
+              "mean": -0.166015625,
+              "interval": [-0.1953125, -0.13671875]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -185.693359375,
+              "interval": [-206.904296875, -164.8828125]
+            },
+            "winRate": {
+              "mean": -0.16796875,
+              "interval": [-0.1982421875, -0.138671875]
+            }
+          }
+        ]
+      }
+    ],
+    "mixed": [
+      {
+        "index": 0,
+        "threshold": 10,
+        "pairs": 256,
+        "unit": "full-match",
+        "meanMargin": 85.8984375,
+        "marginInterval": [63.69140625, 108.125],
+        "winRate": 0.6015625,
+        "winRateInterval": [0.5703125, 0.6328125],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 0,
+              "interval": [0, 0]
+            },
+            "winRate": {
+              "mean": 0,
+              "interval": [0, 0]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -3.73046875,
+              "interval": [-22.6953125, 14.921875]
+            },
+            "winRate": {
+              "mean": 0.001953125,
+              "interval": [-0.029296875, 0.033203125]
+            }
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "threshold": 10,
+        "pairs": 256,
+        "unit": "full-match",
+        "meanMargin": 89.62890625,
+        "marginInterval": [68.06640625, 110.9375],
+        "winRate": 0.599609375,
+        "winRateInterval": [0.568359375, 0.630859375],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 3.73046875,
+              "interval": [-14.921875, 22.6953125]
+            },
+            "winRate": {
+              "mean": -0.001953125,
+              "interval": [-0.033203125, 0.029296875]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 0,
+              "interval": [0, 0]
+            },
+            "winRate": {
+              "mean": 0,
+              "interval": [0, 0]
+            }
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "threshold": 0,
+        "pairs": 256,
+        "unit": "full-match",
+        "meanMargin": 110.37109375,
+        "marginInterval": [86.73828125, 134.04296875],
+        "winRate": 0.607421875,
+        "winRateInterval": [0.57421875, 0.640625],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 24.47265625,
+              "interval": [-0.1171875, 50.33203125]
+            },
+            "winRate": {
+              "mean": 0.005859375,
+              "interval": [-0.033203125, 0.044921875]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 20.7421875,
+              "interval": [-3.88671875, 45.83984375]
+            },
+            "winRate": {
+              "mean": 0.0078125,
+              "interval": [-0.03125, 0.048828125]
+            }
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "threshold": 5,
+        "pairs": 256,
+        "unit": "full-match",
+        "meanMargin": 110.68359375,
+        "marginInterval": [86.62109375, 134.375],
+        "winRate": 0.6171875,
+        "winRateInterval": [0.58203125, 0.650390625],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 24.78515625,
+              "interval": [4.04296875, 45.8203125]
+            },
+            "winRate": {
+              "mean": 0.015625,
+              "interval": [-0.01953125, 0.05078125]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 21.0546875,
+              "interval": [1.7578125, 40.78125]
+            },
+            "winRate": {
+              "mean": 0.017578125,
+              "interval": [-0.015625, 0.052734375]
+            }
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "threshold": 20,
+        "pairs": 256,
+        "unit": "full-match",
+        "meanMargin": 64.82421875,
+        "marginInterval": [44.98046875, 83.96484375],
+        "winRate": 0.5625,
+        "winRateInterval": [0.53515625, 0.591796875],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": -21.07421875,
+              "interval": [-42.265625, 0.625]
+            },
+            "winRate": {
+              "mean": -0.0390625,
+              "interval": [-0.072265625, -0.005859375]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -24.8046875,
+              "interval": [-42.34375, -7.40234375]
+            },
+            "winRate": {
+              "mean": -0.037109375,
+              "interval": [-0.068359375, -0.005859375]
+            }
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "threshold": 40,
+        "pairs": 256,
+        "unit": "full-match",
+        "meanMargin": 24.2578125,
+        "marginInterval": [5.2734375, 43.2421875],
+        "winRate": 0.51953125,
+        "winRateInterval": [0.490234375, 0.548828125],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": -61.640625,
+              "interval": [-85.078125, -38.125]
+            },
+            "winRate": {
+              "mean": -0.08203125,
+              "interval": [-0.1171875, -0.044921875]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -65.37109375,
+              "interval": [-86.77734375, -44.296875]
+            },
+            "winRate": {
+              "mean": -0.080078125,
+              "interval": [-0.1171875, -0.04296875]
+            }
+          }
+        ]
+      }
+    ],
+    "duo": [
+      {
+        "index": 0,
+        "threshold": 10,
+        "pairs": 256,
+        "unit": "full-match",
+        "meanMargin": 157.03125,
+        "marginInterval": [133.30078125, 180.95703125],
+        "winRate": 0.662109375,
+        "winRateInterval": [0.625, 0.697265625],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 0,
+              "interval": [0, 0]
+            },
+            "winRate": {
+              "mean": 0,
+              "interval": [0, 0]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -12.1875,
+              "interval": [-36.796875, 12.734375]
+            },
+            "winRate": {
+              "mean": -0.01171875,
+              "interval": [-0.048828125, 0.025390625]
+            }
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "threshold": 10,
+        "pairs": 256,
+        "unit": "full-match",
+        "meanMargin": 169.21875,
+        "marginInterval": [143.2421875, 194.86328125],
+        "winRate": 0.673828125,
+        "winRateInterval": [0.640625, 0.70703125],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 12.1875,
+              "interval": [-12.734375, 36.796875]
+            },
+            "winRate": {
+              "mean": 0.01171875,
+              "interval": [-0.025390625, 0.048828125]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 0,
+              "interval": [0, 0]
+            },
+            "winRate": {
+              "mean": 0,
+              "interval": [0, 0]
+            }
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "threshold": 0,
+        "pairs": 256,
+        "unit": "full-match",
+        "meanMargin": 213.28125,
+        "marginInterval": [188.3984375, 237.7734375],
+        "winRate": 0.701171875,
+        "winRateInterval": [0.666015625, 0.734375],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 56.25,
+              "interval": [26.23046875, 86.54296875]
+            },
+            "winRate": {
+              "mean": 0.0390625,
+              "interval": [-0.005859375, 0.083984375]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 44.0625,
+              "interval": [11.015625, 77.3046875]
+            },
+            "winRate": {
+              "mean": 0.02734375,
+              "interval": [-0.015625, 0.0703125]
+            }
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "threshold": 5,
+        "pairs": 256,
+        "unit": "full-match",
+        "meanMargin": 208.18359375,
+        "marginInterval": [182.1484375, 233.84765625],
+        "winRate": 0.705078125,
+        "winRateInterval": [0.669921875, 0.740234375],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 51.15234375,
+              "interval": [27.1484375, 75.1953125]
+            },
+            "winRate": {
+              "mean": 0.04296875,
+              "interval": [0.00390625, 0.083984375]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 38.96484375,
+              "interval": [13.125, 65.5078125]
+            },
+            "winRate": {
+              "mean": 0.03125,
+              "interval": [-0.0078125, 0.0703125]
+            }
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "threshold": 20,
+        "pairs": 256,
+        "unit": "full-match",
+        "meanMargin": 113.41796875,
+        "marginInterval": [90.25390625, 136.796875],
+        "winRate": 0.61328125,
+        "winRateInterval": [0.580078125, 0.6484375],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": -43.61328125,
+              "interval": [-69.1796875, -18.57421875]
+            },
+            "winRate": {
+              "mean": -0.048828125,
+              "interval": [-0.08984375, -0.0078125]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -55.80078125,
+              "interval": [-78.359375, -33.2421875]
+            },
+            "winRate": {
+              "mean": -0.060546875,
+              "interval": [-0.095703125, -0.025390625]
+            }
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "threshold": 40,
+        "pairs": 256,
+        "unit": "full-match",
+        "meanMargin": 61.25,
+        "marginInterval": [40.0390625, 82.83203125],
+        "winRate": 0.572265625,
+        "winRateInterval": [0.54296875, 0.603515625],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": -95.78125,
+              "interval": [-122.94921875, -68.5546875]
+            },
+            "winRate": {
+              "mean": -0.08984375,
+              "interval": [-0.1328125, -0.046875]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -107.96875,
+              "interval": [-132.6171875, -83.57421875]
+            },
+            "winRate": {
+              "mean": -0.1015625,
+              "interval": [-0.140625, -0.0625]
+            }
+          }
+        ]
+      }
+    ],
+    "small": [
+      {
+        "index": 0,
+        "threshold": 10,
+        "pairs": 128,
+        "unit": "forced-call-round",
+        "meanMargin": 26.484375,
+        "marginInterval": [9.9609375, 43.125],
+        "positiveMarginRate": 0.51953125,
+        "positiveMarginRateInterval": [0.4765625, 0.56640625],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 0,
+              "interval": [0, 0]
+            },
+            "positiveMarginRate": {
+              "mean": 0,
+              "interval": [0, 0]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -8.984375,
+              "interval": [-25.15625, 6.7578125]
+            },
+            "positiveMarginRate": {
+              "mean": -0.01953125,
+              "interval": [-0.06640625, 0.02734375]
+            }
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "threshold": 10,
+        "pairs": 128,
+        "unit": "forced-call-round",
+        "meanMargin": 35.46875,
+        "marginInterval": [18.59375, 53.0859375],
+        "positiveMarginRate": 0.5390625,
+        "positiveMarginRateInterval": [0.4921875, 0.5859375],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 8.984375,
+              "interval": [-6.7578125, 25.15625]
+            },
+            "positiveMarginRate": {
+              "mean": 0.01953125,
+              "interval": [-0.02734375, 0.06640625]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 0,
+              "interval": [0, 0]
+            },
+            "positiveMarginRate": {
+              "mean": 0,
+              "interval": [0, 0]
+            }
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "threshold": 0,
+        "pairs": 128,
+        "unit": "forced-call-round",
+        "meanMargin": 44.84375,
+        "marginInterval": [27.8125, 61.796875],
+        "positiveMarginRate": 0.5703125,
+        "positiveMarginRateInterval": [0.5234375, 0.6171875],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 18.359375,
+              "interval": [-3.1640625, 39.609375]
+            },
+            "positiveMarginRate": {
+              "mean": 0.05078125,
+              "interval": [-0.0078125, 0.109375]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 9.375,
+              "interval": [-13.828125, 32.3828125]
+            },
+            "positiveMarginRate": {
+              "mean": 0.03125,
+              "interval": [-0.02734375, 0.08984375]
+            }
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "threshold": 5,
+        "pairs": 128,
+        "unit": "forced-call-round",
+        "meanMargin": 38.4765625,
+        "marginInterval": [19.609375, 57.65625],
+        "positiveMarginRate": 0.5546875,
+        "positiveMarginRateInterval": [0.50390625, 0.60546875],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 11.9921875,
+              "interval": [-8.203125, 32.03125]
+            },
+            "positiveMarginRate": {
+              "mean": 0.03515625,
+              "interval": [-0.01953125, 0.08984375]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 3.0078125,
+              "interval": [-15.234375, 21.2109375]
+            },
+            "positiveMarginRate": {
+              "mean": 0.015625,
+              "interval": [-0.03125, 0.0625]
+            }
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "threshold": 20,
+        "pairs": 128,
+        "unit": "forced-call-round",
+        "meanMargin": 32.6171875,
+        "marginInterval": [16.640625, 48.4765625],
+        "positiveMarginRate": 0.5390625,
+        "positiveMarginRateInterval": [0.5, 0.58203125],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 6.1328125,
+              "interval": [-10.6640625, 22.6171875]
+            },
+            "positiveMarginRate": {
+              "mean": 0.01953125,
+              "interval": [-0.02734375, 0.06640625]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -2.8515625,
+              "interval": [-18.3203125, 12.9296875]
+            },
+            "positiveMarginRate": {
+              "mean": 0,
+              "interval": [-0.04296875, 0.04296875]
+            }
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "threshold": 40,
+        "pairs": 128,
+        "unit": "forced-call-round",
+        "meanMargin": 5.9375,
+        "marginInterval": [-9.5703125, 21.5625],
+        "positiveMarginRate": 0.484375,
+        "positiveMarginRateInterval": [0.4453125, 0.5234375],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": -20.546875,
+              "interval": [-40.0390625, -1.25]
+            },
+            "positiveMarginRate": {
+              "mean": -0.03515625,
+              "interval": [-0.0859375, 0.015625]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -29.53125,
+              "interval": [-47.1484375, -11.953125]
+            },
+            "positiveMarginRate": {
+              "mean": -0.0546875,
+              "interval": [-0.10546875, -0.00390625]
+            }
+          }
+        ]
+      }
+    ],
+    "large": [
+      {
+        "index": 0,
+        "threshold": 10,
+        "pairs": 128,
+        "unit": "forced-call-round",
+        "meanMargin": 16.8359375,
+        "marginInterval": [-6.4453125, 40.1953125],
+        "positiveMarginRate": 0.4921875,
+        "positiveMarginRateInterval": [0.44921875, 0.53515625],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 0,
+              "interval": [0, 0]
+            },
+            "positiveMarginRate": {
+              "mean": 0,
+              "interval": [0, 0]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -5.8984375,
+              "interval": [-26.484375, 15.625]
+            },
+            "positiveMarginRate": {
+              "mean": -0.00390625,
+              "interval": [-0.04296875, 0.03515625]
+            }
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "threshold": 10,
+        "pairs": 128,
+        "unit": "forced-call-round",
+        "meanMargin": 22.734375,
+        "marginInterval": [-1.8359375, 46.953125],
+        "positiveMarginRate": 0.49609375,
+        "positiveMarginRateInterval": [0.44921875, 0.54296875],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 5.8984375,
+              "interval": [-15.625, 26.484375]
+            },
+            "positiveMarginRate": {
+              "mean": 0.00390625,
+              "interval": [-0.03515625, 0.04296875]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 0,
+              "interval": [0, 0]
+            },
+            "positiveMarginRate": {
+              "mean": 0,
+              "interval": [0, 0]
+            }
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "threshold": 0,
+        "pairs": 128,
+        "unit": "forced-call-round",
+        "meanMargin": 38.359375,
+        "marginInterval": [14.1015625, 62.8125],
+        "positiveMarginRate": 0.5546875,
+        "positiveMarginRateInterval": [0.5078125, 0.6015625],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 21.5234375,
+              "interval": [-9.0234375, 52.109375]
+            },
+            "positiveMarginRate": {
+              "mean": 0.0625,
+              "interval": [0.0078125, 0.12109375]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 15.625,
+              "interval": [-14.4140625, 46.171875]
+            },
+            "positiveMarginRate": {
+              "mean": 0.05859375,
+              "interval": [0, 0.1171875]
+            }
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "threshold": 5,
+        "pairs": 128,
+        "unit": "forced-call-round",
+        "meanMargin": 51.7578125,
+        "marginInterval": [26.25, 77.109375],
+        "positiveMarginRate": 0.55078125,
+        "positiveMarginRateInterval": [0.50390625, 0.59765625],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 34.921875,
+              "interval": [11.640625, 58.7109375]
+            },
+            "positiveMarginRate": {
+              "mean": 0.05859375,
+              "interval": [0.015625, 0.1015625]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 29.0234375,
+              "interval": [5.8203125, 53.0859375]
+            },
+            "positiveMarginRate": {
+              "mean": 0.0546875,
+              "interval": [0.01171875, 0.1015625]
+            }
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "threshold": 20,
+        "pairs": 128,
+        "unit": "forced-call-round",
+        "meanMargin": 23.75,
+        "marginInterval": [1.2890625, 45.9765625],
+        "positiveMarginRate": 0.5078125,
+        "positiveMarginRateInterval": [0.46484375, 0.55078125],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": 6.9140625,
+              "interval": [-20.9765625, 35.234375]
+            },
+            "positiveMarginRate": {
+              "mean": 0.015625,
+              "interval": [-0.03515625, 0.06640625]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": 1.015625,
+              "interval": [-25.15625, 28.0859375]
+            },
+            "positiveMarginRate": {
+              "mean": 0.01171875,
+              "interval": [-0.03515625, 0.05859375]
+            }
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "threshold": 40,
+        "pairs": 128,
+        "unit": "forced-call-round",
+        "meanMargin": 11.0546875,
+        "marginInterval": [-13.3984375, 34.3359375],
+        "positiveMarginRate": 0.49609375,
+        "positiveMarginRateInterval": [0.453125, 0.5390625],
+        "changes": [
+          {
+            "reference": 0,
+            "margin": {
+              "mean": -5.78125,
+              "interval": [-35.6640625, 24.6875]
+            },
+            "positiveMarginRate": {
+              "mean": 0.00390625,
+              "interval": [-0.05078125, 0.05859375]
+            }
+          },
+          {
+            "reference": 1,
+            "margin": {
+              "mean": -11.6796875,
+              "interval": [-39.1796875, 16.015625]
+            },
+            "positiveMarginRate": {
+              "mean": 0,
+              "interval": [-0.05078125, 0.05078125]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "decision": {
+    "selectedThreshold": 5,
+    "promoted": false,
+    "releaseAuthorized": false
+  },
+  "limits": [
+    "Whole mirrored pairs, selected policies and synthetic deals only",
+    "Forced-call rates are round diagnostics; no human-performance claim"
+  ]
+}

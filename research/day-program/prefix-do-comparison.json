@@ -1,0 +1,5066 @@
+{
+  "scope": "Paired local Worker inference elapsed time, alternating order and permissions, same fixtures/artifact, concurrent evaluation load; not production CPU or mobile latency",
+  "policy": "neural-choice-4027ff645df1fc5d-t10-v1",
+  "scriptSHA256": "3340d9960a65ed485f0dacb769e699e671ae6d0d9d4fe1ba13c563b5a865f7cb",
+  "manifests": [
+    "cb5dae91110a67b636a78931c0905f5df824565ffa5b4ceddeb49220e884c5a3",
+    "50b80c908d1bacd11a95f9a481c2b22595075de421266e6c589436463da49023"
+  ],
+  "fixtures": 90,
+  "pairedDecisions": 720,
+  "before": {
+    "count": 720,
+    "mean": 11.645833333333334,
+    "p95": 36,
+    "max": 48
+  },
+  "after": {
+    "count": 720,
+    "mean": 9.791666666666666,
+    "p95": 32,
+    "max": 41
+  },
+  "meanRatio": 0.8407871198568873,
+  "rows": [
+    {
+      "round": 0,
+      "fixture": 0,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 1,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 0,
+      "fixture": 2,
+      "category": "lead",
+      "beforeMs": 10,
+      "afterMs": 9
+    },
+    {
+      "round": 0,
+      "fixture": 3,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 0,
+      "fixture": 4,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 0,
+      "fixture": 5,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 0,
+      "fixture": 6,
+      "category": "bomb",
+      "beforeMs": 10,
+      "afterMs": 9
+    },
+    {
+      "round": 0,
+      "fixture": 7,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 2
+    },
+    {
+      "round": 0,
+      "fixture": 8,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 0,
+      "fixture": 9,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 0,
+      "fixture": 10,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 0,
+      "fixture": 11,
+      "category": "response",
+      "beforeMs": 5,
+      "afterMs": 4
+    },
+    {
+      "round": 0,
+      "fixture": 12,
+      "category": "bomb",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 0,
+      "fixture": 13,
+      "category": "bomb",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 0,
+      "fixture": 14,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 0,
+      "fixture": 15,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 0,
+      "fixture": 16,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 17,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 0,
+      "fixture": 18,
+      "category": "bomb",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 0,
+      "fixture": 19,
+      "category": "bomb",
+      "beforeMs": 14,
+      "afterMs": 7
+    },
+    {
+      "round": 0,
+      "fixture": 20,
+      "category": "lead",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 0,
+      "fixture": 21,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 0,
+      "fixture": 22,
+      "category": "lead",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 0,
+      "fixture": 23,
+      "category": "lead",
+      "beforeMs": 33,
+      "afterMs": 35
+    },
+    {
+      "round": 0,
+      "fixture": 24,
+      "category": "bomb",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 0,
+      "fixture": 25,
+      "category": "response",
+      "beforeMs": 6,
+      "afterMs": 5
+    },
+    {
+      "round": 0,
+      "fixture": 26,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 0,
+      "fixture": 27,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 28,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 3
+    },
+    {
+      "round": 0,
+      "fixture": 29,
+      "category": "bomb",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 0,
+      "fixture": 30,
+      "category": "bomb",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 0,
+      "fixture": 31,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 32,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 33,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 0
+    },
+    {
+      "round": 0,
+      "fixture": 34,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 4
+    },
+    {
+      "round": 0,
+      "fixture": 35,
+      "category": "bomb",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 0,
+      "fixture": 36,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 0,
+      "fixture": 37,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 38,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 6
+    },
+    {
+      "round": 0,
+      "fixture": 39,
+      "category": "lead",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 0,
+      "fixture": 40,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 41,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 42,
+      "category": "lead",
+      "beforeMs": 19,
+      "afterMs": 12
+    },
+    {
+      "round": 0,
+      "fixture": 43,
+      "category": "bomb",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 0,
+      "fixture": 44,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 45,
+      "category": "lead",
+      "beforeMs": 1,
+      "afterMs": 0
+    },
+    {
+      "round": 0,
+      "fixture": 46,
+      "category": "response",
+      "beforeMs": 0,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 47,
+      "category": "dense-paired-run",
+      "beforeMs": 28,
+      "afterMs": 24
+    },
+    {
+      "round": 0,
+      "fixture": 48,
+      "category": "dense-paired-run",
+      "beforeMs": 28,
+      "afterMs": 23
+    },
+    {
+      "round": 0,
+      "fixture": 49,
+      "category": "dense-paired-run",
+      "beforeMs": 28,
+      "afterMs": 23
+    },
+    {
+      "round": 0,
+      "fixture": 50,
+      "category": "dense-paired-run",
+      "beforeMs": 27,
+      "afterMs": 24
+    },
+    {
+      "round": 0,
+      "fixture": 51,
+      "category": "dense-paired-run",
+      "beforeMs": 32,
+      "afterMs": 23
+    },
+    {
+      "round": 0,
+      "fixture": 52,
+      "category": "dense-paired-run",
+      "beforeMs": 27,
+      "afterMs": 24
+    },
+    {
+      "round": 0,
+      "fixture": 53,
+      "category": "dense-triple-run",
+      "beforeMs": 16,
+      "afterMs": 12
+    },
+    {
+      "round": 0,
+      "fixture": 54,
+      "category": "dense-triple-run",
+      "beforeMs": 16,
+      "afterMs": 13
+    },
+    {
+      "round": 0,
+      "fixture": 55,
+      "category": "dense-triple-run",
+      "beforeMs": 16,
+      "afterMs": 13
+    },
+    {
+      "round": 0,
+      "fixture": 56,
+      "category": "dense-triple-run",
+      "beforeMs": 16,
+      "afterMs": 12
+    },
+    {
+      "round": 0,
+      "fixture": 57,
+      "category": "dense-triple-run",
+      "beforeMs": 15,
+      "afterMs": 13
+    },
+    {
+      "round": 0,
+      "fixture": 58,
+      "category": "dense-triple-run",
+      "beforeMs": 16,
+      "afterMs": 12
+    },
+    {
+      "round": 0,
+      "fixture": 59,
+      "category": "dense-four-bombs",
+      "beforeMs": 0,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 60,
+      "category": "dense-four-bombs",
+      "beforeMs": 1,
+      "afterMs": 0
+    },
+    {
+      "round": 0,
+      "fixture": 61,
+      "category": "dense-four-bombs",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 62,
+      "category": "dense-four-bombs",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 63,
+      "category": "dense-four-bombs",
+      "beforeMs": 0,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 64,
+      "category": "dense-four-bombs",
+      "beforeMs": 0,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 65,
+      "category": "dense-double-eight",
+      "beforeMs": 0,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 66,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 0
+    },
+    {
+      "round": 0,
+      "fixture": 67,
+      "category": "dense-double-eight",
+      "beforeMs": 0,
+      "afterMs": 0
+    },
+    {
+      "round": 0,
+      "fixture": 68,
+      "category": "dense-double-eight",
+      "beforeMs": 0,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 69,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 70,
+      "category": "dense-double-eight",
+      "beforeMs": 0,
+      "afterMs": 0
+    },
+    {
+      "round": 0,
+      "fixture": 71,
+      "category": "dense-same-suit-run",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 72,
+      "category": "dense-same-suit-run",
+      "beforeMs": 1,
+      "afterMs": 0
+    },
+    {
+      "round": 0,
+      "fixture": 73,
+      "category": "dense-same-suit-run",
+      "beforeMs": 1,
+      "afterMs": 0
+    },
+    {
+      "round": 0,
+      "fixture": 74,
+      "category": "dense-same-suit-run",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 75,
+      "category": "dense-same-suit-run",
+      "beforeMs": 1,
+      "afterMs": 0
+    },
+    {
+      "round": 0,
+      "fixture": 76,
+      "category": "dense-same-suit-run",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 0,
+      "fixture": 77,
+      "category": "dense-rainbow-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 0,
+      "fixture": 78,
+      "category": "dense-rainbow-run",
+      "beforeMs": 22,
+      "afterMs": 18
+    },
+    {
+      "round": 0,
+      "fixture": 79,
+      "category": "dense-rainbow-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 0,
+      "fixture": 80,
+      "category": "dense-rainbow-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 0,
+      "fixture": 81,
+      "category": "dense-rainbow-run",
+      "beforeMs": 20,
+      "afterMs": 17
+    },
+    {
+      "round": 0,
+      "fixture": 82,
+      "category": "dense-rainbow-run",
+      "beforeMs": 29,
+      "afterMs": 34
+    },
+    {
+      "round": 0,
+      "fixture": 83,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 26
+    },
+    {
+      "round": 0,
+      "fixture": 84,
+      "category": "dense-mixed-specials",
+      "beforeMs": 30,
+      "afterMs": 25
+    },
+    {
+      "round": 0,
+      "fixture": 85,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 25
+    },
+    {
+      "round": 0,
+      "fixture": 86,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 20
+    },
+    {
+      "round": 0,
+      "fixture": 87,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 20
+    },
+    {
+      "round": 0,
+      "fixture": 88,
+      "category": "dense-mixed-specials",
+      "beforeMs": 18,
+      "afterMs": 23
+    },
+    {
+      "round": 0,
+      "fixture": 89,
+      "category": "grand",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 0,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 1,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 2,
+      "category": "lead",
+      "beforeMs": 10,
+      "afterMs": 8
+    },
+    {
+      "round": 1,
+      "fixture": 3,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 1,
+      "fixture": 4,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 1,
+      "fixture": 5,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 4
+    },
+    {
+      "round": 1,
+      "fixture": 6,
+      "category": "bomb",
+      "beforeMs": 11,
+      "afterMs": 7
+    },
+    {
+      "round": 1,
+      "fixture": 7,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 3
+    },
+    {
+      "round": 1,
+      "fixture": 8,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 1,
+      "fixture": 9,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 10,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 4
+    },
+    {
+      "round": 1,
+      "fixture": 11,
+      "category": "response",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 1,
+      "fixture": 12,
+      "category": "bomb",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 1,
+      "fixture": 13,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 1,
+      "fixture": 14,
+      "category": "lead",
+      "beforeMs": 7,
+      "afterMs": 4
+    },
+    {
+      "round": 1,
+      "fixture": 15,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 1,
+      "fixture": 16,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 17,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 1,
+      "fixture": 18,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 19,
+      "category": "bomb",
+      "beforeMs": 11,
+      "afterMs": 9
+    },
+    {
+      "round": 1,
+      "fixture": 20,
+      "category": "lead",
+      "beforeMs": 8,
+      "afterMs": 5
+    },
+    {
+      "round": 1,
+      "fixture": 21,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 1,
+      "fixture": 22,
+      "category": "lead",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 1,
+      "fixture": 23,
+      "category": "lead",
+      "beforeMs": 37,
+      "afterMs": 32
+    },
+    {
+      "round": 1,
+      "fixture": 24,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 25,
+      "category": "response",
+      "beforeMs": 6,
+      "afterMs": 5
+    },
+    {
+      "round": 1,
+      "fixture": 26,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 1,
+      "fixture": 27,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 28,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 3
+    },
+    {
+      "round": 1,
+      "fixture": 29,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 1,
+      "fixture": 30,
+      "category": "bomb",
+      "beforeMs": 8,
+      "afterMs": 5
+    },
+    {
+      "round": 1,
+      "fixture": 31,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 1,
+      "fixture": 32,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 33,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 34,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 1,
+      "fixture": 35,
+      "category": "bomb",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 1,
+      "fixture": 36,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 37,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 38,
+      "category": "lead",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 1,
+      "fixture": 39,
+      "category": "lead",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 1,
+      "fixture": 40,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 41,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 42,
+      "category": "lead",
+      "beforeMs": 20,
+      "afterMs": 18
+    },
+    {
+      "round": 1,
+      "fixture": 43,
+      "category": "bomb",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 1,
+      "fixture": 44,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 45,
+      "category": "lead",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 1,
+      "fixture": 46,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 1,
+      "fixture": 47,
+      "category": "dense-paired-run",
+      "beforeMs": 38,
+      "afterMs": 38
+    },
+    {
+      "round": 1,
+      "fixture": 48,
+      "category": "dense-paired-run",
+      "beforeMs": 48,
+      "afterMs": 34
+    },
+    {
+      "round": 1,
+      "fixture": 49,
+      "category": "dense-paired-run",
+      "beforeMs": 45,
+      "afterMs": 39
+    },
+    {
+      "round": 1,
+      "fixture": 50,
+      "category": "dense-paired-run",
+      "beforeMs": 41,
+      "afterMs": 40
+    },
+    {
+      "round": 1,
+      "fixture": 51,
+      "category": "dense-paired-run",
+      "beforeMs": 44,
+      "afterMs": 27
+    },
+    {
+      "round": 1,
+      "fixture": 52,
+      "category": "dense-paired-run",
+      "beforeMs": 44,
+      "afterMs": 34
+    },
+    {
+      "round": 1,
+      "fixture": 53,
+      "category": "dense-triple-run",
+      "beforeMs": 27,
+      "afterMs": 18
+    },
+    {
+      "round": 1,
+      "fixture": 54,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 21
+    },
+    {
+      "round": 1,
+      "fixture": 55,
+      "category": "dense-triple-run",
+      "beforeMs": 25,
+      "afterMs": 18
+    },
+    {
+      "round": 1,
+      "fixture": 56,
+      "category": "dense-triple-run",
+      "beforeMs": 28,
+      "afterMs": 17
+    },
+    {
+      "round": 1,
+      "fixture": 57,
+      "category": "dense-triple-run",
+      "beforeMs": 25,
+      "afterMs": 18
+    },
+    {
+      "round": 1,
+      "fixture": 58,
+      "category": "dense-triple-run",
+      "beforeMs": 26,
+      "afterMs": 17
+    },
+    {
+      "round": 1,
+      "fixture": 59,
+      "category": "dense-four-bombs",
+      "beforeMs": 13,
+      "afterMs": 12
+    },
+    {
+      "round": 1,
+      "fixture": 60,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 11
+    },
+    {
+      "round": 1,
+      "fixture": 61,
+      "category": "dense-four-bombs",
+      "beforeMs": 17,
+      "afterMs": 11
+    },
+    {
+      "round": 1,
+      "fixture": 62,
+      "category": "dense-four-bombs",
+      "beforeMs": 13,
+      "afterMs": 11
+    },
+    {
+      "round": 1,
+      "fixture": 63,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 14
+    },
+    {
+      "round": 1,
+      "fixture": 64,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 12
+    },
+    {
+      "round": 1,
+      "fixture": 65,
+      "category": "dense-double-eight",
+      "beforeMs": 10,
+      "afterMs": 6
+    },
+    {
+      "round": 1,
+      "fixture": 66,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 1,
+      "fixture": 67,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 1,
+      "fixture": 68,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 7
+    },
+    {
+      "round": 1,
+      "fixture": 69,
+      "category": "dense-double-eight",
+      "beforeMs": 4,
+      "afterMs": 6
+    },
+    {
+      "round": 1,
+      "fixture": 70,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 7
+    },
+    {
+      "round": 1,
+      "fixture": 71,
+      "category": "dense-same-suit-run",
+      "beforeMs": 33,
+      "afterMs": 29
+    },
+    {
+      "round": 1,
+      "fixture": 72,
+      "category": "dense-same-suit-run",
+      "beforeMs": 29,
+      "afterMs": 30
+    },
+    {
+      "round": 1,
+      "fixture": 73,
+      "category": "dense-same-suit-run",
+      "beforeMs": 37,
+      "afterMs": 29
+    },
+    {
+      "round": 1,
+      "fixture": 74,
+      "category": "dense-same-suit-run",
+      "beforeMs": 40,
+      "afterMs": 29
+    },
+    {
+      "round": 1,
+      "fixture": 75,
+      "category": "dense-same-suit-run",
+      "beforeMs": 27,
+      "afterMs": 29
+    },
+    {
+      "round": 1,
+      "fixture": 76,
+      "category": "dense-same-suit-run",
+      "beforeMs": 27,
+      "afterMs": 29
+    },
+    {
+      "round": 1,
+      "fixture": 77,
+      "category": "dense-rainbow-run",
+      "beforeMs": 33,
+      "afterMs": 32
+    },
+    {
+      "round": 1,
+      "fixture": 78,
+      "category": "dense-rainbow-run",
+      "beforeMs": 33,
+      "afterMs": 29
+    },
+    {
+      "round": 1,
+      "fixture": 79,
+      "category": "dense-rainbow-run",
+      "beforeMs": 31,
+      "afterMs": 29
+    },
+    {
+      "round": 1,
+      "fixture": 80,
+      "category": "dense-rainbow-run",
+      "beforeMs": 33,
+      "afterMs": 29
+    },
+    {
+      "round": 1,
+      "fixture": 81,
+      "category": "dense-rainbow-run",
+      "beforeMs": 30,
+      "afterMs": 26
+    },
+    {
+      "round": 1,
+      "fixture": 82,
+      "category": "dense-rainbow-run",
+      "beforeMs": 39,
+      "afterMs": 29
+    },
+    {
+      "round": 1,
+      "fixture": 83,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 21
+    },
+    {
+      "round": 1,
+      "fixture": 84,
+      "category": "dense-mixed-specials",
+      "beforeMs": 28,
+      "afterMs": 20
+    },
+    {
+      "round": 1,
+      "fixture": 85,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 24
+    },
+    {
+      "round": 1,
+      "fixture": 86,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 25
+    },
+    {
+      "round": 1,
+      "fixture": 87,
+      "category": "dense-mixed-specials",
+      "beforeMs": 27,
+      "afterMs": 25
+    },
+    {
+      "round": 1,
+      "fixture": 88,
+      "category": "dense-mixed-specials",
+      "beforeMs": 31,
+      "afterMs": 25
+    },
+    {
+      "round": 1,
+      "fixture": 89,
+      "category": "grand",
+      "beforeMs": 0,
+      "afterMs": 0
+    },
+    {
+      "round": 2,
+      "fixture": 0,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 1,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 2,
+      "category": "lead",
+      "beforeMs": 11,
+      "afterMs": 8
+    },
+    {
+      "round": 2,
+      "fixture": 3,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 4,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 5,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 4
+    },
+    {
+      "round": 2,
+      "fixture": 6,
+      "category": "bomb",
+      "beforeMs": 10,
+      "afterMs": 8
+    },
+    {
+      "round": 2,
+      "fixture": 7,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 3
+    },
+    {
+      "round": 2,
+      "fixture": 8,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 9,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 10,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 2,
+      "fixture": 11,
+      "category": "response",
+      "beforeMs": 5,
+      "afterMs": 4
+    },
+    {
+      "round": 2,
+      "fixture": 12,
+      "category": "bomb",
+      "beforeMs": 6,
+      "afterMs": 5
+    },
+    {
+      "round": 2,
+      "fixture": 13,
+      "category": "bomb",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 14,
+      "category": "lead",
+      "beforeMs": 7,
+      "afterMs": 4
+    },
+    {
+      "round": 2,
+      "fixture": 15,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 16,
+      "category": "lead",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 17,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 2,
+      "fixture": 18,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 3
+    },
+    {
+      "round": 2,
+      "fixture": 19,
+      "category": "bomb",
+      "beforeMs": 11,
+      "afterMs": 9
+    },
+    {
+      "round": 2,
+      "fixture": 20,
+      "category": "lead",
+      "beforeMs": 8,
+      "afterMs": 5
+    },
+    {
+      "round": 2,
+      "fixture": 21,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 22,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 3
+    },
+    {
+      "round": 2,
+      "fixture": 23,
+      "category": "lead",
+      "beforeMs": 40,
+      "afterMs": 35
+    },
+    {
+      "round": 2,
+      "fixture": 24,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 25,
+      "category": "response",
+      "beforeMs": 6,
+      "afterMs": 5
+    },
+    {
+      "round": 2,
+      "fixture": 26,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 3
+    },
+    {
+      "round": 2,
+      "fixture": 27,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 28,
+      "category": "lead",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 2,
+      "fixture": 29,
+      "category": "bomb",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 30,
+      "category": "bomb",
+      "beforeMs": 8,
+      "afterMs": 5
+    },
+    {
+      "round": 2,
+      "fixture": 31,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 32,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 33,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 34,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 2,
+      "fixture": 35,
+      "category": "bomb",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 2,
+      "fixture": 36,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 2,
+      "fixture": 37,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 38,
+      "category": "lead",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 2,
+      "fixture": 39,
+      "category": "lead",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 40,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 41,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 42,
+      "category": "lead",
+      "beforeMs": 23,
+      "afterMs": 22
+    },
+    {
+      "round": 2,
+      "fixture": 43,
+      "category": "bomb",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 2,
+      "fixture": 44,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 45,
+      "category": "lead",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 46,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 47,
+      "category": "dense-paired-run",
+      "beforeMs": 39,
+      "afterMs": 39
+    },
+    {
+      "round": 2,
+      "fixture": 48,
+      "category": "dense-paired-run",
+      "beforeMs": 41,
+      "afterMs": 41
+    },
+    {
+      "round": 2,
+      "fixture": 49,
+      "category": "dense-paired-run",
+      "beforeMs": 44,
+      "afterMs": 37
+    },
+    {
+      "round": 2,
+      "fixture": 50,
+      "category": "dense-paired-run",
+      "beforeMs": 33,
+      "afterMs": 38
+    },
+    {
+      "round": 2,
+      "fixture": 51,
+      "category": "dense-paired-run",
+      "beforeMs": 34,
+      "afterMs": 37
+    },
+    {
+      "round": 2,
+      "fixture": 52,
+      "category": "dense-paired-run",
+      "beforeMs": 32,
+      "afterMs": 37
+    },
+    {
+      "round": 2,
+      "fixture": 53,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 17
+    },
+    {
+      "round": 2,
+      "fixture": 54,
+      "category": "dense-triple-run",
+      "beforeMs": 27,
+      "afterMs": 18
+    },
+    {
+      "round": 2,
+      "fixture": 55,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 2,
+      "fixture": 56,
+      "category": "dense-triple-run",
+      "beforeMs": 27,
+      "afterMs": 18
+    },
+    {
+      "round": 2,
+      "fixture": 57,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 19
+    },
+    {
+      "round": 2,
+      "fixture": 58,
+      "category": "dense-triple-run",
+      "beforeMs": 22,
+      "afterMs": 18
+    },
+    {
+      "round": 2,
+      "fixture": 59,
+      "category": "dense-four-bombs",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 60,
+      "category": "dense-four-bombs",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 61,
+      "category": "dense-four-bombs",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 62,
+      "category": "dense-four-bombs",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 63,
+      "category": "dense-four-bombs",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 64,
+      "category": "dense-four-bombs",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 65,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 66,
+      "category": "dense-double-eight",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 67,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 68,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 69,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 70,
+      "category": "dense-double-eight",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 71,
+      "category": "dense-same-suit-run",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 72,
+      "category": "dense-same-suit-run",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 73,
+      "category": "dense-same-suit-run",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 74,
+      "category": "dense-same-suit-run",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 75,
+      "category": "dense-same-suit-run",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 2,
+      "fixture": 76,
+      "category": "dense-same-suit-run",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 2,
+      "fixture": 77,
+      "category": "dense-rainbow-run",
+      "beforeMs": 28,
+      "afterMs": 32
+    },
+    {
+      "round": 2,
+      "fixture": 78,
+      "category": "dense-rainbow-run",
+      "beforeMs": 27,
+      "afterMs": 18
+    },
+    {
+      "round": 2,
+      "fixture": 79,
+      "category": "dense-rainbow-run",
+      "beforeMs": 25,
+      "afterMs": 24
+    },
+    {
+      "round": 2,
+      "fixture": 80,
+      "category": "dense-rainbow-run",
+      "beforeMs": 27,
+      "afterMs": 29
+    },
+    {
+      "round": 2,
+      "fixture": 81,
+      "category": "dense-rainbow-run",
+      "beforeMs": 23,
+      "afterMs": 30
+    },
+    {
+      "round": 2,
+      "fixture": 82,
+      "category": "dense-rainbow-run",
+      "beforeMs": 27,
+      "afterMs": 29
+    },
+    {
+      "round": 2,
+      "fixture": 83,
+      "category": "dense-mixed-specials",
+      "beforeMs": 24,
+      "afterMs": 20
+    },
+    {
+      "round": 2,
+      "fixture": 84,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 25
+    },
+    {
+      "round": 2,
+      "fixture": 85,
+      "category": "dense-mixed-specials",
+      "beforeMs": 30,
+      "afterMs": 18
+    },
+    {
+      "round": 2,
+      "fixture": 86,
+      "category": "dense-mixed-specials",
+      "beforeMs": 24,
+      "afterMs": 20
+    },
+    {
+      "round": 2,
+      "fixture": 87,
+      "category": "dense-mixed-specials",
+      "beforeMs": 24,
+      "afterMs": 26
+    },
+    {
+      "round": 2,
+      "fixture": 88,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 20
+    },
+    {
+      "round": 2,
+      "fixture": 89,
+      "category": "grand",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 3,
+      "fixture": 0,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 1,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 3,
+      "fixture": 2,
+      "category": "lead",
+      "beforeMs": 10,
+      "afterMs": 8
+    },
+    {
+      "round": 3,
+      "fixture": 3,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 4,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 5,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 3,
+      "fixture": 6,
+      "category": "bomb",
+      "beforeMs": 9,
+      "afterMs": 7
+    },
+    {
+      "round": 3,
+      "fixture": 7,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 3
+    },
+    {
+      "round": 3,
+      "fixture": 8,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 9,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 10,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 3,
+      "fixture": 11,
+      "category": "response",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 3,
+      "fixture": 12,
+      "category": "bomb",
+      "beforeMs": 5,
+      "afterMs": 3
+    },
+    {
+      "round": 3,
+      "fixture": 13,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 14,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 3,
+      "fixture": 15,
+      "category": "response",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 3,
+      "fixture": 16,
+      "category": "lead",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 3,
+      "fixture": 17,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 3,
+      "fixture": 18,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 3,
+      "fixture": 19,
+      "category": "bomb",
+      "beforeMs": 11,
+      "afterMs": 9
+    },
+    {
+      "round": 3,
+      "fixture": 20,
+      "category": "lead",
+      "beforeMs": 8,
+      "afterMs": 5
+    },
+    {
+      "round": 3,
+      "fixture": 21,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 22,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 3
+    },
+    {
+      "round": 3,
+      "fixture": 23,
+      "category": "lead",
+      "beforeMs": 31,
+      "afterMs": 29
+    },
+    {
+      "round": 3,
+      "fixture": 24,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 25,
+      "category": "response",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 3,
+      "fixture": 26,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 27,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 28,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 4
+    },
+    {
+      "round": 3,
+      "fixture": 29,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 3,
+      "fixture": 30,
+      "category": "bomb",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 3,
+      "fixture": 31,
+      "category": "lead",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 32,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 3,
+      "fixture": 33,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 3,
+      "fixture": 34,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 4
+    },
+    {
+      "round": 3,
+      "fixture": 35,
+      "category": "bomb",
+      "beforeMs": 8,
+      "afterMs": 5
+    },
+    {
+      "round": 3,
+      "fixture": 36,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 37,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 3,
+      "fixture": 38,
+      "category": "lead",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 3,
+      "fixture": 39,
+      "category": "lead",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 40,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 3,
+      "fixture": 41,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 3,
+      "fixture": 42,
+      "category": "lead",
+      "beforeMs": 19,
+      "afterMs": 11
+    },
+    {
+      "round": 3,
+      "fixture": 43,
+      "category": "bomb",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 3,
+      "fixture": 44,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 45,
+      "category": "lead",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 3,
+      "fixture": 46,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 3,
+      "fixture": 47,
+      "category": "dense-paired-run",
+      "beforeMs": 38,
+      "afterMs": 33
+    },
+    {
+      "round": 3,
+      "fixture": 48,
+      "category": "dense-paired-run",
+      "beforeMs": 38,
+      "afterMs": 33
+    },
+    {
+      "round": 3,
+      "fixture": 49,
+      "category": "dense-paired-run",
+      "beforeMs": 39,
+      "afterMs": 33
+    },
+    {
+      "round": 3,
+      "fixture": 50,
+      "category": "dense-paired-run",
+      "beforeMs": 38,
+      "afterMs": 34
+    },
+    {
+      "round": 3,
+      "fixture": 51,
+      "category": "dense-paired-run",
+      "beforeMs": 32,
+      "afterMs": 33
+    },
+    {
+      "round": 3,
+      "fixture": 52,
+      "category": "dense-paired-run",
+      "beforeMs": 41,
+      "afterMs": 34
+    },
+    {
+      "round": 3,
+      "fixture": 53,
+      "category": "dense-triple-run",
+      "beforeMs": 27,
+      "afterMs": 17
+    },
+    {
+      "round": 3,
+      "fixture": 54,
+      "category": "dense-triple-run",
+      "beforeMs": 14,
+      "afterMs": 24
+    },
+    {
+      "round": 3,
+      "fixture": 55,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 3,
+      "fixture": 56,
+      "category": "dense-triple-run",
+      "beforeMs": 26,
+      "afterMs": 22
+    },
+    {
+      "round": 3,
+      "fixture": 57,
+      "category": "dense-triple-run",
+      "beforeMs": 20,
+      "afterMs": 17
+    },
+    {
+      "round": 3,
+      "fixture": 58,
+      "category": "dense-triple-run",
+      "beforeMs": 27,
+      "afterMs": 17
+    },
+    {
+      "round": 3,
+      "fixture": 59,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 14
+    },
+    {
+      "round": 3,
+      "fixture": 60,
+      "category": "dense-four-bombs",
+      "beforeMs": 13,
+      "afterMs": 11
+    },
+    {
+      "round": 3,
+      "fixture": 61,
+      "category": "dense-four-bombs",
+      "beforeMs": 16,
+      "afterMs": 12
+    },
+    {
+      "round": 3,
+      "fixture": 62,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 11
+    },
+    {
+      "round": 3,
+      "fixture": 63,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 12
+    },
+    {
+      "round": 3,
+      "fixture": 64,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 12
+    },
+    {
+      "round": 3,
+      "fixture": 65,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 7
+    },
+    {
+      "round": 3,
+      "fixture": 66,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 3,
+      "fixture": 67,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 3,
+      "fixture": 68,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 7
+    },
+    {
+      "round": 3,
+      "fixture": 69,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 3,
+      "fixture": 70,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 7
+    },
+    {
+      "round": 3,
+      "fixture": 71,
+      "category": "dense-same-suit-run",
+      "beforeMs": 27,
+      "afterMs": 22
+    },
+    {
+      "round": 3,
+      "fixture": 72,
+      "category": "dense-same-suit-run",
+      "beforeMs": 28,
+      "afterMs": 26
+    },
+    {
+      "round": 3,
+      "fixture": 73,
+      "category": "dense-same-suit-run",
+      "beforeMs": 39,
+      "afterMs": 29
+    },
+    {
+      "round": 3,
+      "fixture": 74,
+      "category": "dense-same-suit-run",
+      "beforeMs": 33,
+      "afterMs": 23
+    },
+    {
+      "round": 3,
+      "fixture": 75,
+      "category": "dense-same-suit-run",
+      "beforeMs": 29,
+      "afterMs": 23
+    },
+    {
+      "round": 3,
+      "fixture": 76,
+      "category": "dense-same-suit-run",
+      "beforeMs": 27,
+      "afterMs": 35
+    },
+    {
+      "round": 3,
+      "fixture": 77,
+      "category": "dense-rainbow-run",
+      "beforeMs": 26,
+      "afterMs": 29
+    },
+    {
+      "round": 3,
+      "fixture": 78,
+      "category": "dense-rainbow-run",
+      "beforeMs": 26,
+      "afterMs": 23
+    },
+    {
+      "round": 3,
+      "fixture": 79,
+      "category": "dense-rainbow-run",
+      "beforeMs": 26,
+      "afterMs": 23
+    },
+    {
+      "round": 3,
+      "fixture": 80,
+      "category": "dense-rainbow-run",
+      "beforeMs": 27,
+      "afterMs": 29
+    },
+    {
+      "round": 3,
+      "fixture": 81,
+      "category": "dense-rainbow-run",
+      "beforeMs": 27,
+      "afterMs": 29
+    },
+    {
+      "round": 3,
+      "fixture": 82,
+      "category": "dense-rainbow-run",
+      "beforeMs": 27,
+      "afterMs": 23
+    },
+    {
+      "round": 3,
+      "fixture": 83,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 20
+    },
+    {
+      "round": 3,
+      "fixture": 84,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 23
+    },
+    {
+      "round": 3,
+      "fixture": 85,
+      "category": "dense-mixed-specials",
+      "beforeMs": 22,
+      "afterMs": 19
+    },
+    {
+      "round": 3,
+      "fixture": 86,
+      "category": "dense-mixed-specials",
+      "beforeMs": 22,
+      "afterMs": 25
+    },
+    {
+      "round": 3,
+      "fixture": 87,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 19
+    },
+    {
+      "round": 3,
+      "fixture": 88,
+      "category": "dense-mixed-specials",
+      "beforeMs": 23,
+      "afterMs": 25
+    },
+    {
+      "round": 3,
+      "fixture": 89,
+      "category": "grand",
+      "beforeMs": 0,
+      "afterMs": 0
+    },
+    {
+      "round": 4,
+      "fixture": 0,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 1,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 2,
+      "category": "lead",
+      "beforeMs": 10,
+      "afterMs": 8
+    },
+    {
+      "round": 4,
+      "fixture": 3,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 4,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 5,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 4
+    },
+    {
+      "round": 4,
+      "fixture": 6,
+      "category": "bomb",
+      "beforeMs": 10,
+      "afterMs": 8
+    },
+    {
+      "round": 4,
+      "fixture": 7,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 4
+    },
+    {
+      "round": 4,
+      "fixture": 8,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 9,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 10,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 3
+    },
+    {
+      "round": 4,
+      "fixture": 11,
+      "category": "response",
+      "beforeMs": 5,
+      "afterMs": 4
+    },
+    {
+      "round": 4,
+      "fixture": 12,
+      "category": "bomb",
+      "beforeMs": 6,
+      "afterMs": 5
+    },
+    {
+      "round": 4,
+      "fixture": 13,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 14,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 5
+    },
+    {
+      "round": 4,
+      "fixture": 15,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 4,
+      "fixture": 16,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 17,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 4,
+      "fixture": 18,
+      "category": "bomb",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 4,
+      "fixture": 19,
+      "category": "bomb",
+      "beforeMs": 11,
+      "afterMs": 9
+    },
+    {
+      "round": 4,
+      "fixture": 20,
+      "category": "lead",
+      "beforeMs": 7,
+      "afterMs": 5
+    },
+    {
+      "round": 4,
+      "fixture": 21,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 22,
+      "category": "lead",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 4,
+      "fixture": 23,
+      "category": "lead",
+      "beforeMs": 31,
+      "afterMs": 30
+    },
+    {
+      "round": 4,
+      "fixture": 24,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 25,
+      "category": "response",
+      "beforeMs": 6,
+      "afterMs": 3
+    },
+    {
+      "round": 4,
+      "fixture": 26,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 27,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 28,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 3
+    },
+    {
+      "round": 4,
+      "fixture": 29,
+      "category": "bomb",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 4,
+      "fixture": 30,
+      "category": "bomb",
+      "beforeMs": 7,
+      "afterMs": 6
+    },
+    {
+      "round": 4,
+      "fixture": 31,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 32,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 33,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 34,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 4,
+      "fixture": 35,
+      "category": "bomb",
+      "beforeMs": 8,
+      "afterMs": 5
+    },
+    {
+      "round": 4,
+      "fixture": 36,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 4,
+      "fixture": 37,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 38,
+      "category": "lead",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 4,
+      "fixture": 39,
+      "category": "lead",
+      "beforeMs": 4,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 40,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 41,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 42,
+      "category": "lead",
+      "beforeMs": 19,
+      "afterMs": 22
+    },
+    {
+      "round": 4,
+      "fixture": 43,
+      "category": "bomb",
+      "beforeMs": 5,
+      "afterMs": 6
+    },
+    {
+      "round": 4,
+      "fixture": 44,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 45,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 46,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 47,
+      "category": "dense-paired-run",
+      "beforeMs": 39,
+      "afterMs": 29
+    },
+    {
+      "round": 4,
+      "fixture": 48,
+      "category": "dense-paired-run",
+      "beforeMs": 39,
+      "afterMs": 30
+    },
+    {
+      "round": 4,
+      "fixture": 49,
+      "category": "dense-paired-run",
+      "beforeMs": 36,
+      "afterMs": 34
+    },
+    {
+      "round": 4,
+      "fixture": 50,
+      "category": "dense-paired-run",
+      "beforeMs": 34,
+      "afterMs": 34
+    },
+    {
+      "round": 4,
+      "fixture": 51,
+      "category": "dense-paired-run",
+      "beforeMs": 39,
+      "afterMs": 34
+    },
+    {
+      "round": 4,
+      "fixture": 52,
+      "category": "dense-paired-run",
+      "beforeMs": 39,
+      "afterMs": 34
+    },
+    {
+      "round": 4,
+      "fixture": 53,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 4,
+      "fixture": 54,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 4,
+      "fixture": 55,
+      "category": "dense-triple-run",
+      "beforeMs": 27,
+      "afterMs": 18
+    },
+    {
+      "round": 4,
+      "fixture": 56,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 4,
+      "fixture": 57,
+      "category": "dense-triple-run",
+      "beforeMs": 29,
+      "afterMs": 16
+    },
+    {
+      "round": 4,
+      "fixture": 58,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 4,
+      "fixture": 59,
+      "category": "dense-four-bombs",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 60,
+      "category": "dense-four-bombs",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 61,
+      "category": "dense-four-bombs",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 62,
+      "category": "dense-four-bombs",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 63,
+      "category": "dense-four-bombs",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 64,
+      "category": "dense-four-bombs",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 65,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 66,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 67,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 68,
+      "category": "dense-double-eight",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 69,
+      "category": "dense-double-eight",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 70,
+      "category": "dense-double-eight",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 71,
+      "category": "dense-same-suit-run",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 72,
+      "category": "dense-same-suit-run",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 73,
+      "category": "dense-same-suit-run",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 4,
+      "fixture": 74,
+      "category": "dense-same-suit-run",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 75,
+      "category": "dense-same-suit-run",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 76,
+      "category": "dense-same-suit-run",
+      "beforeMs": 4,
+      "afterMs": 2
+    },
+    {
+      "round": 4,
+      "fixture": 77,
+      "category": "dense-rainbow-run",
+      "beforeMs": 33,
+      "afterMs": 22
+    },
+    {
+      "round": 4,
+      "fixture": 78,
+      "category": "dense-rainbow-run",
+      "beforeMs": 40,
+      "afterMs": 18
+    },
+    {
+      "round": 4,
+      "fixture": 79,
+      "category": "dense-rainbow-run",
+      "beforeMs": 27,
+      "afterMs": 24
+    },
+    {
+      "round": 4,
+      "fixture": 80,
+      "category": "dense-rainbow-run",
+      "beforeMs": 22,
+      "afterMs": 30
+    },
+    {
+      "round": 4,
+      "fixture": 81,
+      "category": "dense-rainbow-run",
+      "beforeMs": 24,
+      "afterMs": 18
+    },
+    {
+      "round": 4,
+      "fixture": 82,
+      "category": "dense-rainbow-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 4,
+      "fixture": 83,
+      "category": "dense-mixed-specials",
+      "beforeMs": 18,
+      "afterMs": 14
+    },
+    {
+      "round": 4,
+      "fixture": 84,
+      "category": "dense-mixed-specials",
+      "beforeMs": 18,
+      "afterMs": 15
+    },
+    {
+      "round": 4,
+      "fixture": 85,
+      "category": "dense-mixed-specials",
+      "beforeMs": 18,
+      "afterMs": 14
+    },
+    {
+      "round": 4,
+      "fixture": 86,
+      "category": "dense-mixed-specials",
+      "beforeMs": 17,
+      "afterMs": 15
+    },
+    {
+      "round": 4,
+      "fixture": 87,
+      "category": "dense-mixed-specials",
+      "beforeMs": 17,
+      "afterMs": 15
+    },
+    {
+      "round": 4,
+      "fixture": 88,
+      "category": "dense-mixed-specials",
+      "beforeMs": 18,
+      "afterMs": 14
+    },
+    {
+      "round": 4,
+      "fixture": 89,
+      "category": "grand",
+      "beforeMs": 1,
+      "afterMs": 0
+    },
+    {
+      "round": 5,
+      "fixture": 0,
+      "category": "bomb",
+      "beforeMs": 0,
+      "afterMs": 0
+    },
+    {
+      "round": 5,
+      "fixture": 1,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 0
+    },
+    {
+      "round": 5,
+      "fixture": 2,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 4
+    },
+    {
+      "round": 5,
+      "fixture": 3,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 4,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 5,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 5,
+      "fixture": 6,
+      "category": "bomb",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 5,
+      "fixture": 7,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 5,
+      "fixture": 8,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 9,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 0
+    },
+    {
+      "round": 5,
+      "fixture": 10,
+      "category": "lead",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 5,
+      "fixture": 11,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 12,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 5,
+      "fixture": 13,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 14,
+      "category": "lead",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 5,
+      "fixture": 15,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 16,
+      "category": "lead",
+      "beforeMs": 0,
+      "afterMs": 0
+    },
+    {
+      "round": 5,
+      "fixture": 17,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 18,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 0
+    },
+    {
+      "round": 5,
+      "fixture": 19,
+      "category": "bomb",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 5,
+      "fixture": 20,
+      "category": "lead",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 5,
+      "fixture": 21,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 22,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 5,
+      "fixture": 23,
+      "category": "lead",
+      "beforeMs": 21,
+      "afterMs": 17
+    },
+    {
+      "round": 5,
+      "fixture": 24,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 0
+    },
+    {
+      "round": 5,
+      "fixture": 25,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 5,
+      "fixture": 26,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 27,
+      "category": "bomb",
+      "beforeMs": 0,
+      "afterMs": 0
+    },
+    {
+      "round": 5,
+      "fixture": 28,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 29,
+      "category": "bomb",
+      "beforeMs": 0,
+      "afterMs": 0
+    },
+    {
+      "round": 5,
+      "fixture": 30,
+      "category": "bomb",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 5,
+      "fixture": 31,
+      "category": "lead",
+      "beforeMs": 1,
+      "afterMs": 0
+    },
+    {
+      "round": 5,
+      "fixture": 32,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 33,
+      "category": "response",
+      "beforeMs": 0,
+      "afterMs": 0
+    },
+    {
+      "round": 5,
+      "fixture": 34,
+      "category": "lead",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 5,
+      "fixture": 35,
+      "category": "bomb",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 5,
+      "fixture": 36,
+      "category": "response",
+      "beforeMs": 0,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 37,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 38,
+      "category": "lead",
+      "beforeMs": 4,
+      "afterMs": 2
+    },
+    {
+      "round": 5,
+      "fixture": 39,
+      "category": "lead",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 40,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 41,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 42,
+      "category": "lead",
+      "beforeMs": 13,
+      "afterMs": 11
+    },
+    {
+      "round": 5,
+      "fixture": 43,
+      "category": "bomb",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 5,
+      "fixture": 44,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 5,
+      "fixture": 45,
+      "category": "lead",
+      "beforeMs": 0,
+      "afterMs": 0
+    },
+    {
+      "round": 5,
+      "fixture": 46,
+      "category": "response",
+      "beforeMs": 0,
+      "afterMs": 0
+    },
+    {
+      "round": 5,
+      "fixture": 47,
+      "category": "dense-paired-run",
+      "beforeMs": 26,
+      "afterMs": 22
+    },
+    {
+      "round": 5,
+      "fixture": 48,
+      "category": "dense-paired-run",
+      "beforeMs": 25,
+      "afterMs": 22
+    },
+    {
+      "round": 5,
+      "fixture": 49,
+      "category": "dense-paired-run",
+      "beforeMs": 26,
+      "afterMs": 22
+    },
+    {
+      "round": 5,
+      "fixture": 50,
+      "category": "dense-paired-run",
+      "beforeMs": 26,
+      "afterMs": 21
+    },
+    {
+      "round": 5,
+      "fixture": 51,
+      "category": "dense-paired-run",
+      "beforeMs": 25,
+      "afterMs": 21
+    },
+    {
+      "round": 5,
+      "fixture": 52,
+      "category": "dense-paired-run",
+      "beforeMs": 26,
+      "afterMs": 21
+    },
+    {
+      "round": 5,
+      "fixture": 53,
+      "category": "dense-triple-run",
+      "beforeMs": 15,
+      "afterMs": 11
+    },
+    {
+      "round": 5,
+      "fixture": 54,
+      "category": "dense-triple-run",
+      "beforeMs": 14,
+      "afterMs": 12
+    },
+    {
+      "round": 5,
+      "fixture": 55,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 16
+    },
+    {
+      "round": 5,
+      "fixture": 56,
+      "category": "dense-triple-run",
+      "beforeMs": 26,
+      "afterMs": 18
+    },
+    {
+      "round": 5,
+      "fixture": 57,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 5,
+      "fixture": 58,
+      "category": "dense-triple-run",
+      "beforeMs": 24,
+      "afterMs": 20
+    },
+    {
+      "round": 5,
+      "fixture": 59,
+      "category": "dense-four-bombs",
+      "beforeMs": 12,
+      "afterMs": 11
+    },
+    {
+      "round": 5,
+      "fixture": 60,
+      "category": "dense-four-bombs",
+      "beforeMs": 20,
+      "afterMs": 15
+    },
+    {
+      "round": 5,
+      "fixture": 61,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 12
+    },
+    {
+      "round": 5,
+      "fixture": 62,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 12
+    },
+    {
+      "round": 5,
+      "fixture": 63,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 12
+    },
+    {
+      "round": 5,
+      "fixture": 64,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 12
+    },
+    {
+      "round": 5,
+      "fixture": 65,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 5,
+      "fixture": 66,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 5,
+      "fixture": 67,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 5,
+      "fixture": 68,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 7
+    },
+    {
+      "round": 5,
+      "fixture": 69,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 7
+    },
+    {
+      "round": 5,
+      "fixture": 70,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 5,
+      "fixture": 71,
+      "category": "dense-same-suit-run",
+      "beforeMs": 33,
+      "afterMs": 22
+    },
+    {
+      "round": 5,
+      "fixture": 72,
+      "category": "dense-same-suit-run",
+      "beforeMs": 30,
+      "afterMs": 29
+    },
+    {
+      "round": 5,
+      "fixture": 73,
+      "category": "dense-same-suit-run",
+      "beforeMs": 32,
+      "afterMs": 23
+    },
+    {
+      "round": 5,
+      "fixture": 74,
+      "category": "dense-same-suit-run",
+      "beforeMs": 33,
+      "afterMs": 23
+    },
+    {
+      "round": 5,
+      "fixture": 75,
+      "category": "dense-same-suit-run",
+      "beforeMs": 28,
+      "afterMs": 17
+    },
+    {
+      "round": 5,
+      "fixture": 76,
+      "category": "dense-same-suit-run",
+      "beforeMs": 26,
+      "afterMs": 29
+    },
+    {
+      "round": 5,
+      "fixture": 77,
+      "category": "dense-rainbow-run",
+      "beforeMs": 26,
+      "afterMs": 29
+    },
+    {
+      "round": 5,
+      "fixture": 78,
+      "category": "dense-rainbow-run",
+      "beforeMs": 33,
+      "afterMs": 23
+    },
+    {
+      "round": 5,
+      "fixture": 79,
+      "category": "dense-rainbow-run",
+      "beforeMs": 27,
+      "afterMs": 23
+    },
+    {
+      "round": 5,
+      "fixture": 80,
+      "category": "dense-rainbow-run",
+      "beforeMs": 26,
+      "afterMs": 29
+    },
+    {
+      "round": 5,
+      "fixture": 81,
+      "category": "dense-rainbow-run",
+      "beforeMs": 26,
+      "afterMs": 29
+    },
+    {
+      "round": 5,
+      "fixture": 82,
+      "category": "dense-rainbow-run",
+      "beforeMs": 33,
+      "afterMs": 23
+    },
+    {
+      "round": 5,
+      "fixture": 83,
+      "category": "dense-mixed-specials",
+      "beforeMs": 22,
+      "afterMs": 19
+    },
+    {
+      "round": 5,
+      "fixture": 84,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 23
+    },
+    {
+      "round": 5,
+      "fixture": 85,
+      "category": "dense-mixed-specials",
+      "beforeMs": 22,
+      "afterMs": 19
+    },
+    {
+      "round": 5,
+      "fixture": 86,
+      "category": "dense-mixed-specials",
+      "beforeMs": 23,
+      "afterMs": 25
+    },
+    {
+      "round": 5,
+      "fixture": 87,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 17
+    },
+    {
+      "round": 5,
+      "fixture": 88,
+      "category": "dense-mixed-specials",
+      "beforeMs": 22,
+      "afterMs": 29
+    },
+    {
+      "round": 5,
+      "fixture": 89,
+      "category": "grand",
+      "beforeMs": 0,
+      "afterMs": 0
+    },
+    {
+      "round": 6,
+      "fixture": 0,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 1,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 2,
+      "category": "lead",
+      "beforeMs": 13,
+      "afterMs": 8
+    },
+    {
+      "round": 6,
+      "fixture": 3,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 4,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 5,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 4
+    },
+    {
+      "round": 6,
+      "fixture": 6,
+      "category": "bomb",
+      "beforeMs": 10,
+      "afterMs": 8
+    },
+    {
+      "round": 6,
+      "fixture": 7,
+      "category": "lead",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 6,
+      "fixture": 8,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 9,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 10,
+      "category": "lead",
+      "beforeMs": 8,
+      "afterMs": 4
+    },
+    {
+      "round": 6,
+      "fixture": 11,
+      "category": "response",
+      "beforeMs": 5,
+      "afterMs": 5
+    },
+    {
+      "round": 6,
+      "fixture": 12,
+      "category": "bomb",
+      "beforeMs": 6,
+      "afterMs": 5
+    },
+    {
+      "round": 6,
+      "fixture": 13,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 14,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 5
+    },
+    {
+      "round": 6,
+      "fixture": 15,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 6,
+      "fixture": 16,
+      "category": "lead",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 17,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 18,
+      "category": "bomb",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 19,
+      "category": "bomb",
+      "beforeMs": 11,
+      "afterMs": 5
+    },
+    {
+      "round": 6,
+      "fixture": 20,
+      "category": "lead",
+      "beforeMs": 8,
+      "afterMs": 5
+    },
+    {
+      "round": 6,
+      "fixture": 21,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 22,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 3
+    },
+    {
+      "round": 6,
+      "fixture": 23,
+      "category": "lead",
+      "beforeMs": 29,
+      "afterMs": 30
+    },
+    {
+      "round": 6,
+      "fixture": 24,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 3
+    },
+    {
+      "round": 6,
+      "fixture": 25,
+      "category": "response",
+      "beforeMs": 5,
+      "afterMs": 5
+    },
+    {
+      "round": 6,
+      "fixture": 26,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 27,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 28,
+      "category": "lead",
+      "beforeMs": 4,
+      "afterMs": 4
+    },
+    {
+      "round": 6,
+      "fixture": 29,
+      "category": "bomb",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 30,
+      "category": "bomb",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 6,
+      "fixture": 31,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 32,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 33,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 34,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 6,
+      "fixture": 35,
+      "category": "bomb",
+      "beforeMs": 8,
+      "afterMs": 5
+    },
+    {
+      "round": 6,
+      "fixture": 36,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 6,
+      "fixture": 37,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 38,
+      "category": "lead",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 6,
+      "fixture": 39,
+      "category": "lead",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 6,
+      "fixture": 40,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 41,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 42,
+      "category": "lead",
+      "beforeMs": 19,
+      "afterMs": 22
+    },
+    {
+      "round": 6,
+      "fixture": 43,
+      "category": "bomb",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 6,
+      "fixture": 44,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 45,
+      "category": "lead",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 46,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 47,
+      "category": "dense-paired-run",
+      "beforeMs": 39,
+      "afterMs": 34
+    },
+    {
+      "round": 6,
+      "fixture": 48,
+      "category": "dense-paired-run",
+      "beforeMs": 39,
+      "afterMs": 34
+    },
+    {
+      "round": 6,
+      "fixture": 49,
+      "category": "dense-paired-run",
+      "beforeMs": 33,
+      "afterMs": 34
+    },
+    {
+      "round": 6,
+      "fixture": 50,
+      "category": "dense-paired-run",
+      "beforeMs": 40,
+      "afterMs": 34
+    },
+    {
+      "round": 6,
+      "fixture": 51,
+      "category": "dense-paired-run",
+      "beforeMs": 39,
+      "afterMs": 34
+    },
+    {
+      "round": 6,
+      "fixture": 52,
+      "category": "dense-paired-run",
+      "beforeMs": 39,
+      "afterMs": 28
+    },
+    {
+      "round": 6,
+      "fixture": 53,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 19
+    },
+    {
+      "round": 6,
+      "fixture": 54,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 6,
+      "fixture": 55,
+      "category": "dense-triple-run",
+      "beforeMs": 27,
+      "afterMs": 17
+    },
+    {
+      "round": 6,
+      "fixture": 56,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 6,
+      "fixture": 57,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 6,
+      "fixture": 58,
+      "category": "dense-triple-run",
+      "beforeMs": 21,
+      "afterMs": 18
+    },
+    {
+      "round": 6,
+      "fixture": 59,
+      "category": "dense-four-bombs",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 60,
+      "category": "dense-four-bombs",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 61,
+      "category": "dense-four-bombs",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 62,
+      "category": "dense-four-bombs",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 63,
+      "category": "dense-four-bombs",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 64,
+      "category": "dense-four-bombs",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 65,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 66,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 67,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 68,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 69,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 70,
+      "category": "dense-double-eight",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 71,
+      "category": "dense-same-suit-run",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 72,
+      "category": "dense-same-suit-run",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 73,
+      "category": "dense-same-suit-run",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 74,
+      "category": "dense-same-suit-run",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 75,
+      "category": "dense-same-suit-run",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 6,
+      "fixture": 76,
+      "category": "dense-same-suit-run",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 6,
+      "fixture": 77,
+      "category": "dense-rainbow-run",
+      "beforeMs": 34,
+      "afterMs": 24
+    },
+    {
+      "round": 6,
+      "fixture": 78,
+      "category": "dense-rainbow-run",
+      "beforeMs": 33,
+      "afterMs": 26
+    },
+    {
+      "round": 6,
+      "fixture": 79,
+      "category": "dense-rainbow-run",
+      "beforeMs": 30,
+      "afterMs": 29
+    },
+    {
+      "round": 6,
+      "fixture": 80,
+      "category": "dense-rainbow-run",
+      "beforeMs": 28,
+      "afterMs": 29
+    },
+    {
+      "round": 6,
+      "fixture": 81,
+      "category": "dense-rainbow-run",
+      "beforeMs": 27,
+      "afterMs": 30
+    },
+    {
+      "round": 6,
+      "fixture": 82,
+      "category": "dense-rainbow-run",
+      "beforeMs": 27,
+      "afterMs": 23
+    },
+    {
+      "round": 6,
+      "fixture": 83,
+      "category": "dense-mixed-specials",
+      "beforeMs": 23,
+      "afterMs": 20
+    },
+    {
+      "round": 6,
+      "fixture": 84,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 28
+    },
+    {
+      "round": 6,
+      "fixture": 85,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 19
+    },
+    {
+      "round": 6,
+      "fixture": 86,
+      "category": "dense-mixed-specials",
+      "beforeMs": 25,
+      "afterMs": 24
+    },
+    {
+      "round": 6,
+      "fixture": 87,
+      "category": "dense-mixed-specials",
+      "beforeMs": 17,
+      "afterMs": 17
+    },
+    {
+      "round": 6,
+      "fixture": 88,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 20
+    },
+    {
+      "round": 6,
+      "fixture": 89,
+      "category": "grand",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 0,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 2
+    },
+    {
+      "round": 7,
+      "fixture": 1,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 2,
+      "category": "lead",
+      "beforeMs": 10,
+      "afterMs": 8
+    },
+    {
+      "round": 7,
+      "fixture": 3,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 4,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 7,
+      "fixture": 5,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 7,
+      "fixture": 6,
+      "category": "bomb",
+      "beforeMs": 9,
+      "afterMs": 7
+    },
+    {
+      "round": 7,
+      "fixture": 7,
+      "category": "lead",
+      "beforeMs": 5,
+      "afterMs": 4
+    },
+    {
+      "round": 7,
+      "fixture": 8,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 7,
+      "fixture": 9,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 7,
+      "fixture": 10,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 7,
+      "fixture": 11,
+      "category": "response",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 7,
+      "fixture": 12,
+      "category": "bomb",
+      "beforeMs": 4,
+      "afterMs": 4
+    },
+    {
+      "round": 7,
+      "fixture": 13,
+      "category": "bomb",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 7,
+      "fixture": 14,
+      "category": "lead",
+      "beforeMs": 7,
+      "afterMs": 4
+    },
+    {
+      "round": 7,
+      "fixture": 15,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 3
+    },
+    {
+      "round": 7,
+      "fixture": 16,
+      "category": "lead",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 17,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 7,
+      "fixture": 18,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 19,
+      "category": "bomb",
+      "beforeMs": 6,
+      "afterMs": 5
+    },
+    {
+      "round": 7,
+      "fixture": 20,
+      "category": "lead",
+      "beforeMs": 8,
+      "afterMs": 5
+    },
+    {
+      "round": 7,
+      "fixture": 21,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 7,
+      "fixture": 22,
+      "category": "lead",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 7,
+      "fixture": 23,
+      "category": "lead",
+      "beforeMs": 26,
+      "afterMs": 23
+    },
+    {
+      "round": 7,
+      "fixture": 24,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 25,
+      "category": "response",
+      "beforeMs": 5,
+      "afterMs": 5
+    },
+    {
+      "round": 7,
+      "fixture": 26,
+      "category": "response",
+      "beforeMs": 3,
+      "afterMs": 2
+    },
+    {
+      "round": 7,
+      "fixture": 27,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 28,
+      "category": "lead",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 7,
+      "fixture": 29,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 30,
+      "category": "bomb",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 7,
+      "fixture": 31,
+      "category": "lead",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 7,
+      "fixture": 32,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 33,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 34,
+      "category": "lead",
+      "beforeMs": 6,
+      "afterMs": 4
+    },
+    {
+      "round": 7,
+      "fixture": 35,
+      "category": "bomb",
+      "beforeMs": 8,
+      "afterMs": 6
+    },
+    {
+      "round": 7,
+      "fixture": 36,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 2
+    },
+    {
+      "round": 7,
+      "fixture": 37,
+      "category": "bomb",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 38,
+      "category": "lead",
+      "beforeMs": 4,
+      "afterMs": 5
+    },
+    {
+      "round": 7,
+      "fixture": 39,
+      "category": "lead",
+      "beforeMs": 4,
+      "afterMs": 3
+    },
+    {
+      "round": 7,
+      "fixture": 40,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 41,
+      "category": "bomb",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 42,
+      "category": "lead",
+      "beforeMs": 15,
+      "afterMs": 22
+    },
+    {
+      "round": 7,
+      "fixture": 43,
+      "category": "bomb",
+      "beforeMs": 4,
+      "afterMs": 6
+    },
+    {
+      "round": 7,
+      "fixture": 44,
+      "category": "response",
+      "beforeMs": 2,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 45,
+      "category": "lead",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 46,
+      "category": "response",
+      "beforeMs": 1,
+      "afterMs": 1
+    },
+    {
+      "round": 7,
+      "fixture": 47,
+      "category": "dense-paired-run",
+      "beforeMs": 38,
+      "afterMs": 34
+    },
+    {
+      "round": 7,
+      "fixture": 48,
+      "category": "dense-paired-run",
+      "beforeMs": 38,
+      "afterMs": 33
+    },
+    {
+      "round": 7,
+      "fixture": 49,
+      "category": "dense-paired-run",
+      "beforeMs": 38,
+      "afterMs": 34
+    },
+    {
+      "round": 7,
+      "fixture": 50,
+      "category": "dense-paired-run",
+      "beforeMs": 38,
+      "afterMs": 27
+    },
+    {
+      "round": 7,
+      "fixture": 51,
+      "category": "dense-paired-run",
+      "beforeMs": 38,
+      "afterMs": 29
+    },
+    {
+      "round": 7,
+      "fixture": 52,
+      "category": "dense-paired-run",
+      "beforeMs": 44,
+      "afterMs": 28
+    },
+    {
+      "round": 7,
+      "fixture": 53,
+      "category": "dense-triple-run",
+      "beforeMs": 28,
+      "afterMs": 18
+    },
+    {
+      "round": 7,
+      "fixture": 54,
+      "category": "dense-triple-run",
+      "beforeMs": 20,
+      "afterMs": 12
+    },
+    {
+      "round": 7,
+      "fixture": 55,
+      "category": "dense-triple-run",
+      "beforeMs": 20,
+      "afterMs": 17
+    },
+    {
+      "round": 7,
+      "fixture": 56,
+      "category": "dense-triple-run",
+      "beforeMs": 26,
+      "afterMs": 17
+    },
+    {
+      "round": 7,
+      "fixture": 57,
+      "category": "dense-triple-run",
+      "beforeMs": 20,
+      "afterMs": 18
+    },
+    {
+      "round": 7,
+      "fixture": 58,
+      "category": "dense-triple-run",
+      "beforeMs": 27,
+      "afterMs": 18
+    },
+    {
+      "round": 7,
+      "fixture": 59,
+      "category": "dense-four-bombs",
+      "beforeMs": 12,
+      "afterMs": 11
+    },
+    {
+      "round": 7,
+      "fixture": 60,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 12
+    },
+    {
+      "round": 7,
+      "fixture": 61,
+      "category": "dense-four-bombs",
+      "beforeMs": 16,
+      "afterMs": 11
+    },
+    {
+      "round": 7,
+      "fixture": 62,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 11
+    },
+    {
+      "round": 7,
+      "fixture": 63,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 12
+    },
+    {
+      "round": 7,
+      "fixture": 64,
+      "category": "dense-four-bombs",
+      "beforeMs": 14,
+      "afterMs": 12
+    },
+    {
+      "round": 7,
+      "fixture": 65,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 3
+    },
+    {
+      "round": 7,
+      "fixture": 66,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 7,
+      "fixture": 67,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 6
+    },
+    {
+      "round": 7,
+      "fixture": 68,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 7
+    },
+    {
+      "round": 7,
+      "fixture": 69,
+      "category": "dense-double-eight",
+      "beforeMs": 10,
+      "afterMs": 8
+    },
+    {
+      "round": 7,
+      "fixture": 70,
+      "category": "dense-double-eight",
+      "beforeMs": 9,
+      "afterMs": 8
+    },
+    {
+      "round": 7,
+      "fixture": 71,
+      "category": "dense-same-suit-run",
+      "beforeMs": 33,
+      "afterMs": 32
+    },
+    {
+      "round": 7,
+      "fixture": 72,
+      "category": "dense-same-suit-run",
+      "beforeMs": 33,
+      "afterMs": 30
+    },
+    {
+      "round": 7,
+      "fixture": 73,
+      "category": "dense-same-suit-run",
+      "beforeMs": 33,
+      "afterMs": 25
+    },
+    {
+      "round": 7,
+      "fixture": 74,
+      "category": "dense-same-suit-run",
+      "beforeMs": 27,
+      "afterMs": 23
+    },
+    {
+      "round": 7,
+      "fixture": 75,
+      "category": "dense-same-suit-run",
+      "beforeMs": 27,
+      "afterMs": 23
+    },
+    {
+      "round": 7,
+      "fixture": 76,
+      "category": "dense-same-suit-run",
+      "beforeMs": 27,
+      "afterMs": 22
+    },
+    {
+      "round": 7,
+      "fixture": 77,
+      "category": "dense-rainbow-run",
+      "beforeMs": 26,
+      "afterMs": 23
+    },
+    {
+      "round": 7,
+      "fixture": 78,
+      "category": "dense-rainbow-run",
+      "beforeMs": 27,
+      "afterMs": 23
+    },
+    {
+      "round": 7,
+      "fixture": 79,
+      "category": "dense-rainbow-run",
+      "beforeMs": 26,
+      "afterMs": 23
+    },
+    {
+      "round": 7,
+      "fixture": 80,
+      "category": "dense-rainbow-run",
+      "beforeMs": 27,
+      "afterMs": 23
+    },
+    {
+      "round": 7,
+      "fixture": 81,
+      "category": "dense-rainbow-run",
+      "beforeMs": 27,
+      "afterMs": 24
+    },
+    {
+      "round": 7,
+      "fixture": 82,
+      "category": "dense-rainbow-run",
+      "beforeMs": 26,
+      "afterMs": 24
+    },
+    {
+      "round": 7,
+      "fixture": 83,
+      "category": "dense-mixed-specials",
+      "beforeMs": 23,
+      "afterMs": 20
+    },
+    {
+      "round": 7,
+      "fixture": 84,
+      "category": "dense-mixed-specials",
+      "beforeMs": 29,
+      "afterMs": 26
+    },
+    {
+      "round": 7,
+      "fixture": 85,
+      "category": "dense-mixed-specials",
+      "beforeMs": 23,
+      "afterMs": 20
+    },
+    {
+      "round": 7,
+      "fixture": 86,
+      "category": "dense-mixed-specials",
+      "beforeMs": 22,
+      "afterMs": 19
+    },
+    {
+      "round": 7,
+      "fixture": 87,
+      "category": "dense-mixed-specials",
+      "beforeMs": 24,
+      "afterMs": 20
+    },
+    {
+      "round": 7,
+      "fixture": 88,
+      "category": "dense-mixed-specials",
+      "beforeMs": 23,
+      "afterMs": 20
+    },
+    {
+      "round": 7,
+      "fixture": 89,
+      "category": "grand",
+      "beforeMs": 0,
+      "afterMs": 0
+    }
+  ]
+}

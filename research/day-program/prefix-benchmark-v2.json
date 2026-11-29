@@ -1,0 +1,111 @@
+{
+  "scriptSHA256": "bb0a4e323dfe5cd2f0e4afe018eeed93efd2f9279ada33f360b82c46733bd054",
+  "seed": 20261130,
+  "scope": "Paired synthetic-vector microbenchmark including per-choice prefix setup; not production or mobile latency",
+  "policy": "neural-choice-4027ff645df1fc5d-t10-v1",
+  "artifactSHA256": "c252e521df2d7abc46c241eafd917062c6e31752f26efad5614a46c446b1e142",
+  "sourceSHA256": "8099438ddda9f76c6b67bd00335897a6b224f3169aac4c1f6b344341038fb34c",
+  "originalSourceSHA256": "677c3f2acd06bae5ef21430cc1dfdfa3e8c39d8751ae8dd2170f6fc3d1684ecc",
+  "prefix": 122,
+  "groups": 32,
+  "bitExactVectors": 240,
+  "measurements": [
+    {
+      "round": 0,
+      "originalMs": 150.895375,
+      "preparedMs": 120.7115,
+      "ratio": 0.7999681898799085
+    },
+    {
+      "round": 1,
+      "originalMs": 156.55991699999993,
+      "preparedMs": 133.070875,
+      "ratio": 0.8499677155551894
+    },
+    {
+      "round": 2,
+      "originalMs": 184.0742499999999,
+      "preparedMs": 134.75600000000009,
+      "ratio": 0.7320741494261156
+    },
+    {
+      "round": 3,
+      "originalMs": 143.62091699999996,
+      "preparedMs": 123.65037499999994,
+      "ratio": 0.8609496275532064
+    },
+    {
+      "round": 4,
+      "originalMs": 185.567542,
+      "preparedMs": 139.3292080000001,
+      "ratio": 0.7508274696013385
+    },
+    {
+      "round": 5,
+      "originalMs": 177.0302909999998,
+      "preparedMs": 138.61287500000003,
+      "ratio": 0.7829895901826213
+    },
+    {
+      "round": 6,
+      "originalMs": 186.0766249999997,
+      "preparedMs": 142.19254100000035,
+      "ratio": 0.7641612212173376
+    },
+    {
+      "round": 7,
+      "originalMs": 159.22958300000028,
+      "preparedMs": 134.40466700000025,
+      "ratio": 0.84409356896953
+    },
+    {
+      "round": 8,
+      "originalMs": 207.82883300000003,
+      "preparedMs": 132.37699999999995,
+      "ratio": 0.6369520440890891
+    },
+    {
+      "round": 9,
+      "originalMs": 198.37791700000025,
+      "preparedMs": 109.28916600000002,
+      "ratio": 0.5509139709335686
+    },
+    {
+      "round": 10,
+      "originalMs": 182.5077080000001,
+      "preparedMs": 136.85699999999997,
+      "ratio": 0.7498696986540421
+    },
+    {
+      "round": 11,
+      "originalMs": 173.9249590000004,
+      "preparedMs": 147.83704199999966,
+      "ratio": 0.8500047540617751
+    },
+    {
+      "round": 12,
+      "originalMs": 170.62833300000057,
+      "preparedMs": 133.45579199999975,
+      "ratio": 0.7821432094750601
+    },
+    {
+      "round": 13,
+      "originalMs": 132.76233299999967,
+      "preparedMs": 141.27937500000007,
+      "ratio": 1.0641525484491179
+    },
+    {
+      "round": 14,
+      "originalMs": 550.2615830000004,
+      "preparedMs": 101.15820799999983,
+      "ratio": 0.18383658086484977
+    },
+    {
+      "round": 15,
+      "originalMs": 390.17462500000056,
+      "preparedMs": 384.9718750000002,
+      "ratio": 0.9866655859539806
+    }
+  ],
+  "medianRatio": 0.7825663998288407
+}

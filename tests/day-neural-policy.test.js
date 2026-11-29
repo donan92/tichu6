@@ -55,3 +55,36 @@ test('neutral neural scores preserve the actual reference action and reject bad 
   assert.throws(() => predictor(zeroModel())([NaN]), /Invalid/);
   assert.throws(() => neuralPolicy(zeroModel(), BASELINE, -1), /threshold/);
 });
+
+test('prepared prefixes preserve exact arithmetic and reject cross-hand reuse or malformed prefixes', () => {
+  const model = zeroModel();
+  for (const layer of model.layers)
+    for (let target = 0; target < layer.bias.length; target++) {
+      layer.bias[target] = ((target % 7) - 3) * 0.01;
+      layer.weight[target] = layer.weight[target].map(
+        (_, source) => (((source * 17 + target * 31) % 29) - 14) * 0.003,
+      );
+    }
+  const predict = predictor(model);
+  const input = Array.from({ length: 401 }, (_, i) => Math.sin(i));
+  for (const count of [0, 1, 122, 401]) {
+    const prepared = predict.withPrefix(input, count);
+    for (let sample = 0; sample < 10; sample++) {
+      const row = input.map((value, index) =>
+        index < count ? value : Math.cos(index + sample),
+      );
+      assert.ok(Object.is(prepared(row), predict(row)));
+    }
+    if (count) {
+      const wrong = [...input];
+      wrong[0] = -0;
+      assert.throws(() => prepared(wrong), /Changed.*prefix/);
+    }
+  }
+  for (const count of [-1, 402, 0.5, NaN])
+    assert.throws(() => predict.withPrefix(input, count), /prefix length/);
+  const prepared = predict.withPrefix(input, 122);
+  input[0] = 0.5;
+  assert.throws(() => prepared(input), /Changed.*prefix/);
+  assert.throws(() => predict.withPrefix([NaN], 0), /Invalid choice input/);
+});

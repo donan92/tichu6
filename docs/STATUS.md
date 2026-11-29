@@ -2,6 +2,50 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Calibration and exact optimized replay complete (Nov 30, 07:41 KST):**
+  original calibration **19227 actually exited0**, all30 screen and15 replication
+  cells; receipt sealed afterwards. New threshold5 student is promoted to the
+  **preferred neural finalist**, not production: artifactc0d2b139…84d9d5,
+  expanded modelr1-a0-202611305-02. Independent36,864 matches+3,072 stress rounds:
+  team80.11%, mixed61.87%, duo69.19%; original parent74.46/59.08/66.31% on the
+  same decks. Paired team margin+62.10 [52.41,71.36]99% versus parent and
+  +46.03 [37.79,54.43] versus unchanged-student10; all registered gates passed.
+  See CHOICE_CALIBRATION_RESULTS.md and both complete aggregate JSON reports.
+  Parent prefix replay **11190 exited0**:4,096 matches+1,024 rounds,
+  5,870,859 exact actions. No extra strength population opened. Updated prefix
+  preflight evidence marks trace complete. Latest full49880 passed366 unit+119 UI;
+  71801 check/format passed, earlier97014 build passed. Frozen study runtimes
+  unchanged, no active Worker/preview. App source still has the previous parent;
+  integrate/preflight the newly selected student only after this checkpoint.
+  Canonical Pages read via existing auth:466579f7…91fc3, source9190e90f, version
+  0.8.51. Skipped newer rows are not live. Actual current Worker rollback version
+  28ce83c9…c419 saved privately; health lacks app/policy IDs. No release performed.
+
+- **Exact-arithmetic inference optimization in validation (Nov 30, 07:31 KST):**
+  a choice's122 own-hand features are unchanged across alternatives. Reuse only
+  their first-layer accumulation prefix, in the original multiplication/addition
+  order; do not separately sum/reassociate the suffix. Cross-hand prefix reuse
+  fails explicitly. Actual original frozen predictor matched240 vectors bit for
+  bit; corrected-median microbenchmark4226 exited0, paired ratio0.783. Earlier
+  72664 reported an upper median0.803; retain both, no game-strength conclusion.
+  Real paired original/optimized Workers **27672 exited0**,720 paired decisions
+  all equal; mean11.646→9.792 ms (ratio0.841), p9536→32 ms under the same concurrent
+  workload. Prior standalone timings are not a fair speed comparison.
+  Actual optimized SQLite DO warm99916/restored72667 exited0,2,172 requests;
+  both Workers10185/44886 and comparison baseline29853 actually stopped143.
+  Full52621 passed365 unit+119 UI;97014 check/format/build passed. New benchmark
+  scripts lint/format passed46552. All artifacts are engineering evidence only.
+  **Queued11190** waits for choice-calibration result (closed actor pool), then
+  runs16-actor exact replay of old completed parent matches. It rechecks source
+  hashes before starting; **do not change those sources/artifact while queued**.
+  Full trace parity is still pending: no final snapshot, promotion or deployment.
+  Added clean-main whole-tracked-repository final freezer; focused21944 passed.
+  Both34653df andbe425cb Verify/Python CI passed. Read-only deployment metadata
+  saved privately; current live health exposes onlyok/protocol6, no release or
+  policy identity yet. Pages' latest skipped rows areIdle, not live releases.
+  Refresh rollback references and verify the actual canonical deployment near
+  release. Final cutoff12:46:55/release15:46:55 KST remain unchanged.
+
 - **Compact finalist preflight complete (Nov 30, about 07:12 KST):** independent
   compact family remains seed202611292 generation16 repaired mean, selected by
   the original wider-development ranking. Added inactive typed adapter around

@@ -4,9 +4,10 @@ import type { BotPolicy } from '../../src/bot-policy.ts';
 import type { RoundState } from '../../src/types';
 
 /** Declaration boundary for the regression-tested portable JavaScript runtime. */
-export function predictor(
-  model: PortableNetwork,
-): (features: number[]) => number;
+export type Predictor = ((features: number[]) => number) & {
+  withPrefix(features: number[], count: number): (features: number[]) => number;
+};
+export function predictor(model: PortableNetwork): Predictor;
 export function neuralChooser(
   model: PortableNetwork,
   parameters: number[],
