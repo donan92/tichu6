@@ -1,0 +1,89 @@
+{
+  "scope": "Descriptive sampled-choice coverage, not coverage of all legal hands/actions or human play",
+  "manifestSHA256": "5dd1308fc4571678d1f97a21a728c3bff79e7c7deaf88bff3311b2ab19b66bb0",
+  "games": 327680,
+  "choices": 1800606,
+  "rows": 6374283,
+  "categories": {
+    "bomb": 497901,
+    "lead": 638397,
+    "response": 640972,
+    "caller": 23336
+  },
+  "rounds": {
+    "1": 225269,
+    "2": 225108,
+    "3": 224951,
+    "4": 226415,
+    "5": 232868,
+    "6": 246708,
+    "7": 241728,
+    "8": 177559
+  },
+  "mixtures": {
+    "0": 451189,
+    "1": 448996,
+    "2": 449900,
+    "3": 450521
+  },
+  "handSizes": {
+    "2": 69475,
+    "3": 80014,
+    "4": 77282,
+    "5": 74193,
+    "6": 88117,
+    "7": 92795,
+    "8": 93899,
+    "9": 89375,
+    "10": 84798,
+    "11": 90642,
+    "12": 107889,
+    "13": 131332,
+    "14": 86788,
+    "15": 57941,
+    "16": 74343,
+    "17": 139868,
+    "18": 361855
+  },
+  "calls": {
+    "none": 1777270,
+    "opponent.small": 11138,
+    "teammate.small": 8171,
+    "own.small": 3466,
+    "own.large": 107,
+    "opponent.large": 332,
+    "teammate.large": 229
+  },
+  "actionRows": {
+    "bomb": 358568,
+    "single": 3976361,
+    "straight": 136235,
+    "fullhouse": 738413,
+    "pair": 709635,
+    "triple": 192437,
+    "pairs": 203594,
+    "dog": 59040
+  },
+  "choiceHasAction": {
+    "bomb": 269645,
+    "single": 1474917,
+    "straight": 99470,
+    "fullhouse": 399142,
+    "pair": 505290,
+    "triple": 168563,
+    "pairs": 165428,
+    "dog": 59040
+  },
+  "outcomes": {
+    "allTied": 384481,
+    "alternativeBetter": 774918,
+    "alternativeWorse": 976579
+  },
+  "sampledOracleRoundMargin": 44.56378574768717,
+  "limitations": [
+    "Choices within a game are correlated; counts are not independent sample sizes",
+    "Call-role counts overlap; a choice can contain calls from several roles",
+    "Only 2–4 sampled alternatives per choice, with deterministic reference continuation",
+    "Oracle round-margin advantage uses hidden simulator outcomes and is not achievable policy performance"
+  ]
+}

@@ -2,6 +2,26 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **TRAIN completion (Nov 30, about 04:52–04:56 KST):** the original supervisor
+  records **generate-train exit 0**, then **audit-train exit 0**. All **327,680
+  TRAIN rounds /1,800,606 choices /6,374,283 rows** are sealed and audited, with
+  manifest SHA256 **5dd1308fc4571678d1f97a21a728c3bff79e7c7deaf88bff3311b2ab19b66bb0**.
+  The bounded observer **78201 exited 0** on the phase change. Original overall
+  collection **32634** remains live and has moved to **generate-validation**;
+  actual validation child **91224**, 16 actors /about 1,554% CPU. Queued learning
+  **36296** is still waiting. **Do not write an overall exit receipt yet.**
+  Separate 40,960 validation rounds and validation audit must finish first.
+  Read-only full TRAIN coverage **41761 exited 0**; aggregate-only evidence is
+  `research/day-program/expanded-train-coverage.json`. Four policy mixtures have
+  448,996–451,189 choices each; categories include 497,901 bomb, 638,397 lead,
+  640,972 response and 23,336 caller choices. Small-call role counts: own 3,466,
+  teammate 8,171, opponent 11,138; Large: own 107, teammate 229, opponent 332.
+  Role counts overlap and natural Large contexts remain rare. This is sampled
+  choice coverage, not a percentage of all legal hands or proof of human-game
+  strength. Preserve the registered forced-call diagnostics and learning gates;
+  do not reinterpret hindsight outcome maxima as deployable performance.
+  **a53a2fd** Verify/Python CI succeeded. No model/version activation or deployment.
+  Next major review **05:46:55 KST**; full-goal deadlines unchanged.
 - **Twelve-hour review (Nov 30, 03:47 KST):** see
   `research/day-program/TWELVE_HOUR_REVIEW.md` and `twelve-hour-progress.json`.
   Original **32634/36296** re-polled live. Observer **7197 exited 0** after about
