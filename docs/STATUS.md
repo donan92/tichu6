@@ -7,7 +7,21 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 17:32 KST):** implemented the registered
+- **Latest continuation (Nov 29, about 17:38 KST):** real local `workerd`
+  compatibility/cost probe completed on 44 synthetic decisions from eight fresh
+  engineering trajectories. All seven policies produced exact Node/workerd action
+  parity and legal moves across 2,772 calls. Selected compact inference mean/p95
+  was 1.14/3 ms; early neural policies 3.80–4.05/12–14 ms under concurrent training.
+  These are local elapsed timings, not production CPU billing or DO capacity.
+  `WORKER_PROBE.md` and `worker-probe-results.json` preserve results/source hashes
+  and limitations. Local no-binding Wrangler session **41079** exited 130 after
+  requested Ctrl-C; checker **64061** exited 0. No live service was touched.
+  **309 unit + 113 UI**, check/typecheck, format and build passed. No Python code
+  changed this continuation; previous 233-pass run remains applicable. Main
+  2a8f7df Verify/Python CI passed. Scale TRAIN passed 32,960/65,536 games; both
+  training handles below remain live. Final preflight must use the eventual exact
+  selected artifact and real DO path, not extrapolate this engineering probe.
+- **Previous continuation (Nov 29, about 17:32 KST):** implemented the registered
   final execution and statistical audit, without opening final evaluation deals.
   `confirm_day_final.py` enforces the time window, fixed comparison counts and
   immutable inputs; it journals 128-pair chunks and refuses changed/missing

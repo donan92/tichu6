@@ -1,0 +1,203 @@
+{
+  "scope": "Local workerd, real synthetic game decisions; not production CPU accounting or service capacity",
+  "limitations": [
+    "Concurrent 14 data + 2 evaluation actors can inflate elapsed times",
+    "No Durable Object persistence/transport measured",
+    "Engineering states do not establish rare-case maximum cost"
+  ],
+  "manifestSHA256": "f549199ef515796448e0e95f911344a10b0b2ba0e773e89b30301abdd0367ae1",
+  "fixtures": 44,
+  "reports": [
+    {
+      "policy": "incumbent",
+      "calls": 352,
+      "inferenceElapsedMs": {
+        "count": 352,
+        "mean": 0.7784090909090909,
+        "median": 1,
+        "p95": 3,
+        "max": 12
+      },
+      "fullRequestWallMs": {
+        "count": 8,
+        "mean": 42.71309887500024,
+        "median": 46.36512500000026,
+        "p95": 57.564666000000216,
+        "max": 57.564666000000216
+      },
+      "firstRequest": {
+        "initializationMs": 10,
+        "wallMs": 95.89416700000004,
+        "cold": true
+      },
+      "exactNodeActionParity": true,
+      "acceptedByEngine": true
+    },
+    {
+      "policy": "compact-reference",
+      "calls": 352,
+      "inferenceElapsedMs": {
+        "count": 352,
+        "mean": 1.0880681818181819,
+        "median": 1,
+        "p95": 3,
+        "max": 14
+      },
+      "fullRequestWallMs": {
+        "count": 8,
+        "mean": 55.12022412500005,
+        "median": 56.147042000000056,
+        "p95": 70.74345799999992,
+        "max": 70.74345799999992
+      },
+      "firstRequest": {
+        "initializationMs": 0,
+        "wallMs": 66.70466599999986,
+        "cold": false
+      },
+      "exactNodeActionParity": true,
+      "acceptedByEngine": true
+    },
+    {
+      "policy": "compact-wide-selected",
+      "calls": 352,
+      "inferenceElapsedMs": {
+        "count": 352,
+        "mean": 1.1448863636363635,
+        "median": 1,
+        "p95": 3,
+        "max": 17
+      },
+      "fullRequestWallMs": {
+        "count": 8,
+        "mean": 59.00691137500013,
+        "median": 61.06574999999975,
+        "p95": 73.1785830000008,
+        "max": 73.1785830000008
+      },
+      "firstRequest": {
+        "initializationMs": 0,
+        "wallMs": 65.21920900000009,
+        "cold": false
+      },
+      "exactNodeActionParity": true,
+      "acceptedByEngine": true
+    },
+    {
+      "policy": "neural-wide-0",
+      "calls": 352,
+      "inferenceElapsedMs": {
+        "count": 352,
+        "mean": 3.7954545454545454,
+        "median": 2,
+        "p95": 12,
+        "max": 37
+      },
+      "fullRequestWallMs": {
+        "count": 8,
+        "mean": 175.209182375,
+        "median": 187.86987500000032,
+        "p95": 195.41733300000033,
+        "max": 195.41733300000033
+      },
+      "firstRequest": {
+        "initializationMs": 0,
+        "wallMs": 146.40616699999987,
+        "cold": false
+      },
+      "exactNodeActionParity": true,
+      "acceptedByEngine": true
+    },
+    {
+      "policy": "neural-wide-1",
+      "calls": 352,
+      "inferenceElapsedMs": {
+        "count": 352,
+        "mean": 3.9119318181818183,
+        "median": 2,
+        "p95": 12,
+        "max": 41
+      },
+      "fullRequestWallMs": {
+        "count": 8,
+        "mean": 180.46796337499995,
+        "median": 179.74541599999975,
+        "p95": 211.34920899999997,
+        "max": 211.34920899999997
+      },
+      "firstRequest": {
+        "initializationMs": 0,
+        "wallMs": 155.34050000000002,
+        "cold": false
+      },
+      "exactNodeActionParity": true,
+      "acceptedByEngine": true
+    },
+    {
+      "policy": "neural-wide-2",
+      "calls": 352,
+      "inferenceElapsedMs": {
+        "count": 352,
+        "mean": 4.045454545454546,
+        "median": 2,
+        "p95": 14,
+        "max": 33
+      },
+      "fullRequestWallMs": {
+        "count": 8,
+        "mean": 185.64344287500006,
+        "median": 188.35662500000035,
+        "p95": 201.32887500000015,
+        "max": 201.32887500000015
+      },
+      "firstRequest": {
+        "initializationMs": 0,
+        "wallMs": 160.28262500000005,
+        "cold": false
+      },
+      "exactNodeActionParity": true,
+      "acceptedByEngine": true
+    },
+    {
+      "policy": "neural-wide-3",
+      "calls": 352,
+      "inferenceElapsedMs": {
+        "count": 352,
+        "mean": 3.9545454545454546,
+        "median": 2,
+        "p95": 12,
+        "max": 39
+      },
+      "fullRequestWallMs": {
+        "count": 8,
+        "mean": 181.22699500000016,
+        "median": 179.2224580000002,
+        "p95": 197.62679200000002,
+        "max": 197.62679200000002
+      },
+      "firstRequest": {
+        "initializationMs": 0,
+        "wallMs": 151.44562500000006,
+        "cold": false
+      },
+      "exactNodeActionParity": true,
+      "acceptedByEngine": true
+    }
+  ],
+  "sourceAudit": {
+    "timing": "Hashes recorded immediately after completed probe; none of these files changed during measurement.",
+    "sources": {
+      "src/game.js": "1b3c8c67a91db4ee4dddc9c19f9753db147d878f73d10e6c1aca0087b31e0bb1",
+      "src/messages.js": "256519d2300f0d196c3c1424a6a32dc119ad860a3ca0359393c3d7a8eee1e998",
+      "src/bot-structure.js": "bcbf7f0031fbb4344b6bdd5b606ccf2114432a8878b710d9df25585cf222879b",
+      "src/bot-declaration.js": "7cb560f02d8e1641bc2a88e5d68b1b219d49b81b4322090b6ead73f8202e69a9",
+      "research/duplicate-plan/strategy.js": "0a4df41998b512e697ee0c87d5eb34f7d7f293de510d682004bcb26bae150882",
+      "research/day-program/policy.js": "96ec77f776cab0b6924b094c3347f77f3d5a9e1750e013c50304d6927e32876d",
+      "research/day-program/neural-policy.js": "ef0c9d838fd23c56529b2857af11ae048fd3f803c9ea89be1b714e0417c31fc7",
+      "research/day-program/neural-features.js": "9d7f24d1b8287d3fd80b5866f755110633ff1d66680201231cbd648982794845",
+      "research/day-program/worker-probe-runtime.mjs": "070adf708b638489ba7f1915e094b555b5b28ae86373dbaedea9e083f962906d",
+      "research/day-program/prepare-worker-probe.mjs": "94b01b1952d86dd4af360723ca3e3c2afc172953649f44d4c256f50ed0b1cc8e",
+      "research/day-program/check-worker-probe.mjs": "14035a4388e77dbd36d7e106ad9bf7bb3a59001bed436b5f1beecbc066826694"
+    }
+  }
+}
