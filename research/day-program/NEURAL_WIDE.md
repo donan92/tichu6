@@ -27,3 +27,9 @@ failures visible. Rank mean team margin subject to mixed mean win rate ≥50%;
 intervals here are descriptive and unadjusted for selection. No deployment gate
 is satisfied by this study alone. At most two frozen finalists may enter the
 program's separate 97.5%-interval confirmation after development is finished.
+
+After successful completion, `summarize-development.mjs <private-output> neural
+<new-summary.json> 0,5` records paired score/win changes against both the original
+compact data reference (index 0) and the wider-selected compact policy (index 5).
+Keep the same mirrored pair IDs; independent unpaired intervals cannot establish
+the neural increment over either reference.

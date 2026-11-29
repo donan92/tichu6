@@ -7,12 +7,19 @@
 첫 전략 계수 탐색은 231,661라운드를 마쳤다. 선택용 개발 평가에서 긍정적인
 후보가 나왔지만, 독립 최종 평가 전이므로 성능 향상이나 배포 완료가 아니다.
 신경망은 별도 게임 그룹에서 실제 행동별 팀 점수 차이를 학습한다.
+첫 확대 개발 검증 9,216매치에서는 초기 신경망 후보의 팀 승률이 64.65%였고,
+동일 덱의 소형 모델 대비 승률 차이는 +8.69%p였다. 혼합 팀의 추가 이득은
+불확실하다. 이 후보를 보존하여 확대 데이터 모델과 비교하며, 최종 채택·배포는 아직이다.
 
 - [하루 계획과 자원 기준](day-program/PLAN.md)
 - [첫 전략 탐색 결과와 평균 변환 수정](day-program/COMPACT_PILOT_RESULTS.md)
 - [신경망 데이터·학습 사전 계획](day-program/NEURAL_PILOT.md)
 - [신경망 초기 과적합과 병목 측정 결과](day-program/NEURAL_PILOT_RESULTS.md)
 - [더 다양한 게임 데이터로 확장하는 계획](day-program/NEURAL_SCALE.md)
+- [초기 신경망 확대 대국 결과와 혼합 팀 한계](day-program/NEURAL_WIDE_RESULTS.md)
+- [확대 데이터 모델의 모든 저장 시점 검증 계획](day-program/SCALE_DEVELOPMENT.md)
+- [실제 로컬 Worker 추론 비용과 결과 일치](day-program/WORKER_PROBE.md)
+- [독립 최종 확인과 배포 기준](day-program/FINAL_CONFIRMATION.md)
 - [현재 실행 상태와 재개 지점](../docs/STATUS.md)
 
 ## 2026-11-29 적용 평가: 승격 없음

@@ -7,6 +7,12 @@ import { pairedStatistics } from '../bots/paired-statistics.mjs';
 const root = resolve(process.argv[2]);
 const kind = process.argv[3];
 assert.ok(['compact', 'neural'].includes(kind));
+const requestedReferences =
+  process.argv[5]?.split(',').map((value) => {
+    assert.match(value, /^\d+$/);
+    return Number(value);
+  }) ?? [];
+const referenceIndices = [...new Set([0, ...requestedReferences])];
 const read = (name) => JSON.parse(readFileSync(resolve(root, name), 'utf8'));
 assert.equal(read('status.json').status, 'complete');
 const manifest = read('manifest.json');
@@ -41,6 +47,11 @@ for (const scenario of ['team', 'mixed']) {
     );
   }
   const reference = batches[0];
+  assert.ok(
+    referenceIndices.every(
+      (i) => Number.isSafeInteger(i) && i < batches.length,
+    ),
+  );
   output.scenarios[scenario] = batches.map((pairs, index) => {
     assert.deepEqual(
       pairs.map((pair) => pair.pair),
@@ -54,28 +65,38 @@ for (const scenario of ['team', 'mixed']) {
       'Completed matches cannot tie',
     );
     const stats = pairedStatistics(margins);
-    const difference = pairedStatistics(
-      margins.map((pair, i) =>
-        pair.map((margin, side) => margin - reference[i].results[side].margin),
-      ),
-    );
-    const wins = pairedStatistics(
-      margins.map((pair, i) =>
-        pair.map(
-          (margin, side) =>
-            Number(margin > 0) - Number(reference[i].results[side].margin > 0),
-        ),
-      ),
-    );
-    return {
-      candidate: candidates[index],
-      statistics: stats,
-      relativeToFirstCandidate: {
+    const relativeToCandidates = referenceIndices.map((candidateIndex) => {
+      const comparison = batches[candidateIndex];
+      assert.deepEqual(
+        comparison.map((pair) => pair.pair),
+        pairs.map((pair) => pair.pair),
+      );
+      const delta = (value) =>
+        pairedStatistics(
+          margins.map((pair, i) =>
+            pair.map(
+              (margin, side) =>
+                value(margin) - value(comparison[i].results[side].margin),
+            ),
+          ),
+        );
+      const difference = delta((margin) => margin);
+      const wins = delta((margin) => Number(margin > 0));
+      return {
+        candidateIndex,
         meanMarginChange: difference.meanMargin,
         marginChange95: difference.meanMargin95,
         winRateChange: wins.meanMargin,
         winRateChange95: wins.meanMargin95,
-      },
+      };
+    });
+    const { candidateIndex: _referenceIndex, ...relativeToFirstCandidate } =
+      relativeToCandidates[0];
+    return {
+      candidate: candidates[index],
+      statistics: stats,
+      relativeToFirstCandidate,
+      ...(requestedReferences.length ? { relativeToCandidates } : {}),
     };
   });
 }

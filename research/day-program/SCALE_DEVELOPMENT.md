@@ -19,6 +19,8 @@ data-generation or learning conditions and consumes no final confirmation deals.
   source parity and model hashes. Report all seed/epoch/threshold results,
   descriptive paired intervals and paired changes versus both compact baselines.
   This is development selection, not final confirmation or permission to deploy.
+  Summarize the complete output with `summarize-development.mjs <private-output>
+neural <new-summary.json> 0,1`; those two references are fixed at indices 0/1.
 
 Queue behind **both** actual supervisor processes for expanded-data fitting/parity
 and initial broader neural evaluation. A complete status file is insufficient

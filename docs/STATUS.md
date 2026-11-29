@@ -7,7 +7,24 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 17:52 KST):** registered and queued
+- **Latest continuation (Nov 29, about 18:08 KST):** broader early-neural evaluation
+  session **85444 exited 0**, all 12 comparisons / 9,216 full matches complete.
+  `NEURAL_WIDE_RESULTS.md` and JSON retain every candidate and paired changes
+  against both compact references. Seed **202611293 / epoch 8 / threshold 20**
+  leads the registered development ranking: team **64.65%**, mixed **52.15%**.
+  Team increment over selected compact is **+8.69 pp** (descriptive 95% CI
+  5.47–12.01); mixed increment **−1.95 pp** (−6.05–1.95) remains uncertain.
+  Retain this exact early artifact in the already-queued scale comparison; no
+  final promotion or human-team benefit is established. The compact's 58.89%
+  earlier and 55.96% here use identical weights on different populations, not
+  evidence of training deterioration. Source/model comparisons were verified.
+  **310 unit + 113 UI**, check/typecheck, format and build passed; no Python
+  changes this continuation. Read-only Worker/Pages deployment preflight succeeded;
+  private `deployment-preflight.json` records identifiers without author emails.
+  Pages research checkpoints show Idle; listing metadata is not proof of a new
+  release or application behavior. Current Worker version ID was captured only
+  for later release/rollback checks. No deployment/configuration was changed.
+- **Previous continuation (Nov 29, about 17:52 KST):** registered and queued
   `SCALE_DEVELOPMENT.md` before expanded-data fit results. It compares all ten
   saved networks at thresholds 10/20, two compact references, and at most one
   retained early neural reference selected by the prespecified completed-wide
@@ -60,12 +77,10 @@
   `NEURAL_PILOT_RESULTS.md` and JSON record all snapshots, not just the favorable
   ones. Validation contained 1,024 games / 5,665 choices / 20,137 action branches.
   All eight JS exports passed 128-row float64 parity. No model was promoted.
-- **Currently live (supersedes older process bullets below):**
-  - Broader neural development: session **85444**, supervisor **89690**, actor
-    bridge **89694**, **2 actors**, `neural-wide/`, `neural-wide.log`, immutable
-    `runtime-neural-wide/` (40 hashed files). `NEURAL_WIDE.md` freezes six policies,
-    512 team / 256 mixed pairs each on new development decks. Durable 128-pair
-    chunks retain absolute deck IDs; do not adapt counts after partial outcomes.
+- **Current job records (supersedes older process bullets below):**
+  - Broader neural development **completed**: session **85444** exited 0,
+    `neural-wide/`, `neural-wide.log`, immutable `runtime-neural-wide/` (40 hashes).
+    Do not restart this completed study. Its selected early reference is above.
   - Compact retry session **91583** and initial neural session **20186** exited 0;
     their complete outputs are preserved. Do not restart these completed studies.
   - Larger-data pipeline: session **12161**, supervisor **85128**,
@@ -96,9 +111,9 @@
   final execution, runtime tie-break if needed, production integration and release
   remain to be completed after development. Do not treat synthetic tests as final
   model-strength or actual Worker evidence.
-- **Next:** poll sessions 85444 and 12161 plus queued 69572; review complete broader
-  neural evidence, expanded-data fit and registered full-match comparisons before
-  choosing any further change to training conditions. Keep
+- **Next:** poll expanded-data session 12161 and queued 69572. Review expanded-data
+  fit and registered full-match comparisons against the now-retained early network
+  before choosing any further change to training conditions. Keep
   frozen early candidates and independent final data. Final confirmation and actual
   production release remain due at the end of the day. Do not mark goal complete.
 - Window: Nov 29 15:46:55 → Nov 30 15:46:55 KST (UTC 06:46:55). Reserve final
