@@ -7,6 +7,33 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 29, about 23:13 KST):** registered `DENSE_PREFLIGHT.md`
+  and added 42 dense-hand fixtures (seven constructions × six seats), reached
+  only through legal dealing/declines/exchanges, **27–121 legal options**.
+  The real SQLite DO probe now supports explicit `--dense`, per-case timing,
+  separate dense/ordinary summaries and fixed latency guardrails. Default probe
+  behavior remains supported; research-only changes, no application policy change.
+  Actual preparation **18971 exited 0**, **91 fixtures / 22 source hashes**.
+  Actual warm checker **91689 exited 0**, owned Worker **2640 / PID 49047**
+  stopped (143); same SQLite store restarted, restored checker **38894 exited
+  0**, Worker **60858 / PID 49906** stopped afterward (143). No probe Worker
+  remains intentionally running. All **2,172 requests / 724 grouped checks /
+  720 uncached decisions** passed exact action/state, permission invalidation,
+  invalid-action atomicity, cold retry and randomized-deal persistence checks.
+  Candidate ordinary p95 **15 / 12 ms**, dense p95 **39 / 104 ms**, overall max
+  **65 / 118 ms**, below registered local guardrails. Background 16-actor data
+  generation continued; restart phase also overlapped tests, so this is not an
+  isolated speed comparison or production CPU/capacity evidence. Local dry run
+  exited 0, **1,342.30 KiB gzip** including research fixtures; not a deployment.
+  See `DENSE_PREFLIGHT_RESULTS.md` and `dense-do-results.json`. Preserve exact
+  inference; rerun with the final selected weights/runtime before release.
+  **341 unit + 113 UI**, check/typecheck, format/build passed. Python unchanged
+  from the prior **307 passed / 5 optional skips**. Prior **1b5c3c7** Verify and
+  Python CI succeeded. Data **32634 / 36987 / 36989** and queued learner
+  **36296 / 43193** stay active, with their immutable snapshots unchanged.
+  Follow the actual data-exit receipt instructions below; do not start a second
+  actor pool or use partial data. Next major review **23:46:55 KST**. All final
+  populations remain unopened and the full goal includes verified release.
 - **Latest continuation (Nov 29, about 22:56 KST):** registered and implemented
   `EXPANDED_LEARNING.md`, memory-bounded expanded learner and complete pipeline.
   Rates **3e−6 / 3e−5**, anchors **0/1**, seeds **305/306**, snapshots **1/2**:

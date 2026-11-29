@@ -5,7 +5,10 @@ import { createHash } from 'node:crypto';
 import { deck, newGame, startRound, botAction } from '../../src/game.js';
 import { generateChoices } from './choice-data.mjs';
 import { neuralChooser, neuralPolicy } from './neural-policy.js';
+import { denseChoiceFixtures } from './dense-choice-fixtures.mjs';
 
+assert.ok(process.argv[4] === undefined || process.argv[4] === '--dense');
+const dense = process.argv[4] === '--dense';
 const sourceFiles = [
   'src/game.js',
   'src/messages.js',
@@ -28,6 +31,7 @@ const sourceFiles = [
   'research/bots/verify-declarations.mjs',
   'research/day-program/prepare-do-probe.mjs',
   'research/day-program/check-do-probe.mjs',
+  'research/day-program/dense-choice-fixtures.mjs',
 ];
 const hash = (raw) => createHash('sha256').update(raw).digest('hex');
 const specPath = resolve(process.argv[2]),
@@ -70,6 +74,7 @@ for (const game of [0, 17, 34, 51, 68, 85, 102, 119]) {
       category: sample.category,
     });
 }
+if (dense) fixtures.push(...denseChoiceFixtures());
 const strength = (card) =>
   card.special === 'dragon' ? 100 : card.special === 'phoenix' ? 99 : card.rank;
 const grand = startRound(
@@ -104,6 +109,7 @@ write('manifest.json', {
   purpose:
     'LOCAL real RoomEngine/SQLite DO compatibility; not strength or production CPU accounting',
   namespace,
+  denseFixtures: dense ? 42 : 0,
   fixtures: fixtures.length,
   sources,
   specificationSHA256: hash(specBytes),

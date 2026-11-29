@@ -1,0 +1,157 @@
+{
+  "purpose": "Actual local dense-hand RoomEngine/SQLite checks; not game strength, full population coverage, production CPU accounting or capacity",
+  "modelSHA256": "4027ff645df1fc5dab3ec530c8853697433560e4bf8ec445c7b9ae5fc496ff8c",
+  "sourceManifestSHA256": "c7f937b666d12fdde234c6529da6f3e42e85140aed868301bb7a50c598b73494",
+  "sourceFiles": 22,
+  "fixtureCount": 91,
+  "denseFixtures": 42,
+  "denseLegalOptions": {
+    "dense-double-eight": 27,
+    "dense-four-bombs": 51,
+    "dense-mixed-specials": 90,
+    "dense-paired-run": 121,
+    "dense-rainbow-run": 98,
+    "dense-same-suit-run": 98,
+    "dense-triple-run": 79
+  },
+  "verifiedPreparation": {
+    "session": 18971,
+    "exitCode": 0
+  },
+  "verifiedProcesses": {
+    "warm": {
+      "checkerSession": 91689,
+      "checkerExitCode": 0,
+      "ownedWorkerSession": 2640,
+      "ownedWorkerPID": 49047,
+      "workerExitCode": 143
+    },
+    "restored": {
+      "checkerSession": 38894,
+      "checkerExitCode": 0,
+      "ownedWorkerSession": 60858,
+      "ownedWorkerPID": 49906,
+      "workerExitCode": 143
+    }
+  },
+  "phases": {
+    "warm": {
+      "resultSHA256": "6f001b8f208d0bf2299f260af245ef3ddcbb3acc6333b9e0c84561e3d915ade8",
+      "requests": 1086,
+      "checks": 362,
+      "inferenceElapsedMs": {
+        "candidate": {
+          "count": 180,
+          "mean": 13.055555555555555,
+          "p95": 39,
+          "max": 65
+        },
+        "incumbent": {
+          "count": 180,
+          "mean": 0.6666666666666666,
+          "p95": 2,
+          "max": 3
+        }
+      },
+      "ordinaryElapsedMs": {
+        "candidate": {
+          "count": 48,
+          "mean": 5.270833333333333,
+          "p95": 15,
+          "max": 31
+        },
+        "incumbent": {
+          "count": 48,
+          "mean": 0.5,
+          "p95": 2,
+          "max": 2
+        }
+      },
+      "denseElapsedMs": {
+        "candidate": {
+          "count": 42,
+          "mean": 26.761904761904763,
+          "p95": 39,
+          "max": 60
+        },
+        "incumbent": {
+          "count": 42,
+          "mean": 0.6904761904761905,
+          "p95": 1,
+          "max": 2
+        }
+      },
+      "latencyTargets": {
+        "ordinaryP95Ms": 100,
+        "denseP95Ms": 250,
+        "maxMs": 1000
+      },
+      "latencyPassed": true
+    },
+    "restored": {
+      "resultSHA256": "1baa33eb1118ed2070b7d0967da12eea13403852c5bcbc6264330d13ffbcf3cf",
+      "requests": 1086,
+      "checks": 362,
+      "inferenceElapsedMs": {
+        "candidate": {
+          "count": 180,
+          "mean": 21.716666666666665,
+          "p95": 86,
+          "max": 118
+        },
+        "incumbent": {
+          "count": 180,
+          "mean": 0.9555555555555556,
+          "p95": 3,
+          "max": 5
+        }
+      },
+      "ordinaryElapsedMs": {
+        "candidate": {
+          "count": 48,
+          "mean": 3.875,
+          "p95": 12,
+          "max": 48
+        },
+        "incumbent": {
+          "count": 48,
+          "mean": 0.4166666666666667,
+          "p95": 2,
+          "max": 2
+        }
+      },
+      "denseElapsedMs": {
+        "candidate": {
+          "count": 42,
+          "mean": 48.166666666666664,
+          "p95": 104,
+          "max": 118
+        },
+        "incumbent": {
+          "count": 42,
+          "mean": 0.35714285714285715,
+          "p95": 1,
+          "max": 1
+        }
+      },
+      "latencyTargets": {
+        "ordinaryP95Ms": 100,
+        "denseP95Ms": 250,
+        "maxMs": 1000
+      },
+      "latencyPassed": true
+    }
+  },
+  "limits": [
+    "Concurrent 16-actor synthetic generation; restarted phase also overlapped regression tests",
+    "Local elapsed timing is not Cloudflare CPU billing/quota evidence",
+    "No new model adoption, live-room changes, production load or final strength data"
+  ],
+  "localDryRun": {
+    "exitCode": 0,
+    "uploadKiB": 3698.99,
+    "gzipKiB": 1342.3,
+    "logSHA256": "ce559dd170944004b863bdfe035ef43f6203c9bb8e52713bc676d3866d5a927d",
+    "scope": "Local probe bundle including synthetic fixtures, not the final application bundle or a deployment"
+  }
+}

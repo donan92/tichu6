@@ -157,6 +157,11 @@ for (const [index, fixture] of fixtures.entries()) {
       );
       rows.push({
         fixture: fixture.id,
+        category: fixture.category,
+        inferenceElapsedMs: first.observations.reduce(
+          (sum, row) => sum + row.inferenceMs,
+          0,
+        ),
         name,
         allow,
         randomized,
@@ -172,9 +177,11 @@ const summarize = (values) => {
   const sorted = [...values].sort((a, b) => a - b);
   return {
     count: sorted.length,
-    mean: sorted.reduce((a, b) => a + b, 0) / sorted.length,
-    p95: sorted[Math.floor(sorted.length * 0.95)],
-    max: sorted.at(-1),
+    mean: sorted.length
+      ? sorted.reduce((a, b) => a + b, 0) / sorted.length
+      : null,
+    p95: sorted[Math.floor(sorted.length * 0.95)] ?? null,
+    max: sorted.at(-1) ?? null,
   };
 };
 const result = {
@@ -188,8 +195,49 @@ const result = {
   inferenceElapsedMs: Object.fromEntries(
     Object.entries(timings).map(([name, values]) => [name, summarize(values)]),
   ),
+  ordinaryElapsedMs: Object.fromEntries(
+    Object.keys(policies).map((name) => [
+      name,
+      summarize(
+        rows
+          .filter(
+            (row) =>
+              row.name === name &&
+              !row.randomized &&
+              !row.category.startsWith('dense-') &&
+              !row.allow,
+          )
+          .map((row) => row.inferenceElapsedMs),
+      ),
+    ]),
+  ),
+  denseElapsedMs: Object.fromEntries(
+    Object.keys(policies).map((name) => [
+      name,
+      summarize(
+        rows
+          .filter(
+            (row) =>
+              row.name === name &&
+              row.category.startsWith('dense-') &&
+              !row.allow,
+          )
+          .map((row) => row.inferenceElapsedMs),
+      ),
+    ]),
+  ),
   randomDeals,
 };
+assert.equal(
+  result.denseElapsedMs.candidate.count,
+  manifest.denseFixtures ?? 0,
+);
+result.latencyTargets = { ordinaryP95Ms: 100, denseP95Ms: 250, maxMs: 1000 };
+result.latencyPassed =
+  result.ordinaryElapsedMs.candidate.p95 < 100 &&
+  (!result.denseElapsedMs.candidate.count ||
+    result.denseElapsedMs.candidate.p95 < 250) &&
+  result.inferenceElapsedMs.candidate.max < 1000;
 writeFileSync(output, JSON.stringify(result, null, 2) + '\n', { flag: 'wx' });
 console.log(
   JSON.stringify({
@@ -198,5 +246,13 @@ console.log(
     requests,
     checks: rows.length,
     inferenceElapsedMs: result.inferenceElapsedMs,
+    ordinaryElapsedMs: result.ordinaryElapsedMs,
+    denseElapsedMs: result.denseElapsedMs,
+    latencyPassed: result.latencyPassed,
   }),
+);
+
+assert.ok(
+  result.latencyPassed,
+  'Local engineering latency guardrail missed; evidence preserved',
 );
