@@ -27,15 +27,17 @@ afterEach(() => {
   disposePinia(pinia);
   vi.useRealTimers();
 });
-it('restores the exact ten-card deal, then resumes bot decisions and exchange after reload', () => {
+it('restores the exact ten-card deal, then resumes bot decisions and exchange after reload', async () => {
   let session = useSessionStore();
   session.nickname = 'Reload';
   session.startPractice();
+  await vi.dynamicImportSettled();
   const first = structuredClone(session.game);
   session = fresh();
   expect(session.restorePractice()).toBe(true);
   expect(session.mode).toBe('demo');
   expect(session.nickname).toBe('Reload');
+  await vi.dynamicImportSettled();
   expect(session.game).toEqual(first);
   session.submit({ type: 'grand', call: false });
   vi.advanceTimersByTime(5000);
@@ -48,6 +50,7 @@ it('restores the exact ten-card deal, then resumes bot decisions and exchange af
   const snapshot = structuredClone(session.game);
   session = fresh();
   expect(session.restorePractice()).toBe(true);
+  await vi.dynamicImportSettled();
   expect(session.game).toEqual(snapshot);
   vi.advanceTimersByTime(5000);
   expect(['play', 'trick']).toContain(session.game?.phase);

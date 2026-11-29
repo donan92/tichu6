@@ -75,11 +75,32 @@ existing confirmation dialog; its confirmation was not submitted. No console
 errors were observed. A **390×844 viewport** displayed the hand and recovery;
 this is not a physical iPhone/Galaxy test or a measured mobile latency benchmark.
 
-The main browser JS is **1,331.31 kB raw /764.38 kB gzip**, versus the previous
-**340.54 /115.85 kB**. Packing avoids the larger raw-network representation but
-does not eliminate the download/startup cost. The model currently loads with the
-application, including online clients. Do not hide that tradeoff by increasing a
-bundle-warning limit or claim mobile startup performance without measurement.
+The initial integrated bundle was **1,331.31 kB raw /764.38 kB gzip**,
+versus the previous **340.54 /115.85 kB**. The subsequent delivery refactor moves
+model loading behind local practice entry/recovery. Initial JS now consists of
+**326.08 /111.32 kB** plus the shared game chunk **18.44 /6.56 kB**, totaling
+**117.88 kB gzip**. Practice adds **991.48 /648.70 kB**. The HTML preloads only
+the shared game chunk, not the practice/model chunk. The large-chunk warning
+remains visible; this reduces online startup downloads, not model computation
+or the total first-practice download.
+
+`game-timing.ts` contains pure clocks; `game-timeout.ts` preserves the exact
+configured-policy deadline actions, with the old `game-clock.ts` entrypoint
+retained for servers. Practice waits for its dynamic module before accepting
+moves. Loading failure/15-second timeout offers retry or return without deleting
+the save; attempt generations ignore late completion after cancel/retry/dispose.
+Existing persisted deadlines are not extended. One already computed decision
+is reused for its scheduled bot turn, guarded by the exact state identity.
+
+Full **77164 exited 0: 361 unit +119 UI**, including six loading/lifecycle tests.
+The first sandbox run failed on a Unix-socket EPERM; the first unrestricted UI
+run found two tests that submitted before the now-asynchronous model was ready.
+Those tests now await actual import settlement before submitting; the full
+rerun passed. **20655 check/format/build exited 0**. Actual local Worker flow
+and idle suites **63815 exited 0**, preserving clocks, private admission,
+reconnect and expiry. Built browser startup, declaration, exchange and refresh
+recovery passed at390×844, with no observed console errors. Network failure and
+retry are covered by controlled component tests, not a real phone/offline test.
 
 Final confirmation, current version/release notes, exact release build and Worker
 dry run, backend-before-frontend activation, live policy/version/behavior checks

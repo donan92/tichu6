@@ -468,5 +468,11 @@
   "patches.longRunStability": "Bug fixes.",
   "patches.trainingByteAccounting": "Bug fixes.",
   "patches.trainingSerialization": "Bug fixes.",
-  "patches.trainingPruning": "Bug fixes."
+  "patches.trainingPruning": "Bug fixes.",
+  "practice.loading": "Preparing practice",
+  "practice.loadingDescription": "Downloading the bot. Your saved game is kept safely.",
+  "practice.loadFailed": "The practice bot could not load",
+  "practice.loadFailedDescription": "Check your connection and try again. If this continues, refresh the page. Your saved game has not been deleted.",
+  "practice.loadRetry": "Try again",
+  "practice.loadCancel": "Back to home"
 }

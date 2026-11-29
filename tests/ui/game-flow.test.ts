@@ -117,6 +117,7 @@ it('counts down and restores a persisted practice deadline without extending it'
   savePractice(state, 'Tester');
   const session = useSessionStore();
   session.restorePractice();
+  await vi.dynamicImportSettled();
   expect(session.round?.deadline).toBe(31000);
   const w = mount(TurnClock, {
     props: { phase: 'play', deadline: 31000 },
@@ -126,6 +127,7 @@ it('counts down and restores a persisted practice deadline without extending it'
   await vi.advanceTimersByTimeAsync(1000);
   expect(w.text()).toContain('29s');
   session.restorePractice();
+  await vi.dynamicImportSettled();
   expect(session.round?.deadline).toBe(31000);
   await vi.advanceTimersByTimeAsync(29000);
   expect(session.round?.passed).toContain(0);

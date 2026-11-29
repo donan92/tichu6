@@ -2,6 +2,24 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Practice delivery optimization (Nov 30, about 07:08 KST):** source now loads
+  neural weights only on practice entry/recovery; online initial JS is
+  **117.88 kB gzip** (111.32 entry +6.56 shared game), compared with764.38 kB
+  before splitting. First practice adds648.70 kB; no mobile compute claim.
+  Pure timing module preserves the server clock facade and timeout policy.
+  Localized loading/error/retry/cancel UI keeps saved games; 15-second timeout
+  and attempt generations reject stale async completions. Practice no longer
+  runs inference twice for the same scheduled action. **77164 exited0:
+  361 unit +119 UI**; **20655 check/format/build exited0**; real Worker
+  flow/idle **63815 exited0**. Sandbox socket EPERM and two old synchronous UI
+  test assumptions were corrected/retested, not suppressed. Actual built browser
+  declaration/exchange/refresh passed at390×844; no console errors, no physical
+  phone/offline-network test. See SHIPPING_MODEL.md for exact scope.
+  Choice calibration supervisor19227 remains running: screen complete,
+  registered threshold5 selected for its independent replication, not promoted.
+  Frozen calibration runtime untouched. **7b7ea18** checkpoint pushed to main.
+  No final deals opened, no deployment, cutoff12:46:55/release15:46:55 KST remain.
+
 - **Separate choice calibration started (Nov 30, 06:54:51 KST):** closed
   replication still retains parent16. New `CHOICE_CALIBRATION.md` preregisters
   student9 thresholds **0/5/20/40** against parent10 and unchanged-student10;

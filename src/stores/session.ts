@@ -1,8 +1,11 @@
-import { syncDeadline, dueAction, botDelay } from '../game-clock';
+import { syncDeadline, botDelay } from '../game-timing';
 import { computed, onScopeDispose, ref, shallowRef } from 'vue';
 import { defineStore } from 'pinia';
 import { act, newGame, startRound, view, shuffle } from '../game.js';
-import { botPolicy } from '../bot-policy';
+import {
+  loadPracticeRuntime,
+  type PracticeRuntime,
+} from '../load-practice-runtime';
 import { AppError, errorEvent } from '../messages.js';
 import { Room, savedRoom } from '../server-room';
 import { savePractice, loadPractice, clearPractice } from '../practice-storage';
@@ -62,6 +65,53 @@ export const useSessionStore = defineStore('session', () => {
   let room: Room | null = null;
   // Keep engine state outside Vue's proxies: act() clones it with structuredClone.
   let practice: RoundState | null = null;
+  let practiceRuntime: PracticeRuntime | null = null;
+  let practiceGeneration = 0;
+  let practiceLoadTimer: ReturnType<typeof setTimeout> | undefined;
+  const practiceStatus = ref<'ready' | 'loading' | 'failed'>('ready');
+  function preparePractice() {
+    if (practiceRuntime) {
+      practiceStatus.value = 'ready';
+      publish();
+      return;
+    }
+    const generation = ++practiceGeneration;
+    practiceStatus.value = 'loading';
+    publish();
+    const current = () =>
+      generation === practiceGeneration && mode.value === 'demo' && !!practice;
+    clearTimeout(practiceLoadTimer);
+    practiceLoadTimer = setTimeout(() => {
+      if (!current()) return;
+      ++practiceGeneration;
+      practiceStatus.value = 'failed';
+    }, 15_000);
+    void loadPracticeRuntime()
+      .then((runtime) => {
+        if (!current()) return;
+        clearTimeout(practiceLoadTimer);
+        practiceRuntime = runtime;
+        practiceStatus.value = 'ready';
+        publish();
+      })
+      .catch(() => {
+        if (!current()) return;
+        clearTimeout(practiceLoadTimer);
+        practiceRuntime = null;
+        practiceStatus.value = 'failed';
+      });
+  }
+  function retryPractice() {
+    if (mode.value === 'demo' && practiceStatus.value === 'failed' && practice)
+      preparePractice();
+  }
+  function cancelPracticeLoading() {
+    if (mode.value !== 'demo' || practiceStatus.value === 'ready') return;
+    stopPractice();
+    mode.value = 'home';
+    game.value = null;
+    selected.value = [];
+  }
   let botTimer: ReturnType<typeof setTimeout> | undefined;
   let restoreTimer: ReturnType<typeof setTimeout> | undefined;
   function restored() {
@@ -215,7 +265,7 @@ export const useSessionStore = defineStore('session', () => {
     }
     game.value = {
       ...view(practice, 0),
-      paused: false,
+      paused: practiceStatus.value !== 'ready',
       bots: [false, true, true, true, true, true],
     };
     reconcileSelection();
@@ -223,7 +273,15 @@ export const useSessionStore = defineStore('session', () => {
   }
   function scheduleBot() {
     clearTimeout(botTimer);
-    if (mode.value !== 'demo' || !practice) return;
+    if (
+      mode.value !== 'demo' ||
+      !practice ||
+      !practiceRuntime ||
+      practiceStatus.value !== 'ready'
+    )
+      return;
+    const state = practice;
+    const { botPolicy, dueAction } = practiceRuntime;
     let next = -1;
     if (practice.phase === 'grand')
       next = practice.ready.findIndex((ready, index) => index > 0 && !ready);
@@ -242,18 +300,18 @@ export const useSessionStore = defineStore('session', () => {
     const delay = timed == null ? Infinity : Math.max(0, timed - Date.now());
     if (delay <= thinking && Number.isFinite(delay)) {
       botTimer = setTimeout(() => {
-        if (!practice || mode.value !== 'demo') return;
+        if (practice !== state || mode.value !== 'demo') return;
         const due = dueAction(practice);
         if (due) {
           practice = act(practice, due.seat, due.action);
           publish();
         }
       }, delay);
-    } else if (next > 0)
+    } else if (next > 0 && action)
       botTimer = setTimeout(() => {
-        if (!practice || mode.value !== 'demo') return;
+        if (practice !== state || mode.value !== 'demo') return;
         try {
-          practice = act(practice, next, botPolicy.action(practice, next));
+          practice = act(state, next, action);
           publish();
         } catch (error) {
           notify(error);
@@ -261,6 +319,9 @@ export const useSessionStore = defineStore('session', () => {
       }, thinking);
   }
   function stopPractice() {
+    ++practiceGeneration;
+    clearTimeout(practiceLoadTimer);
+    practiceStatus.value = 'ready';
     clearTimeout(botTimer);
     practice = null;
   }
@@ -275,7 +336,7 @@ export const useSessionStore = defineStore('session', () => {
       mode.value = 'demo';
       selected.value = [];
       online.value = Array(6).fill(true);
-      publish();
+      preparePractice();
       return true;
     } catch {
       try {
@@ -306,7 +367,7 @@ export const useSessionStore = defineStore('session', () => {
           ...shuffle(['SkyBot', 'StarBot', 'RiverBot', 'SunBot', 'SeaBot']),
         ]),
       );
-      publish();
+      preparePractice();
     } catch (error) {
       notify(error);
     }
@@ -314,6 +375,7 @@ export const useSessionStore = defineStore('session', () => {
   function submit(action: GameAction) {
     try {
       if (mode.value === 'demo' && practice) {
+        if (practiceStatus.value !== 'ready') return;
         practice =
           action.type === 'next'
             ? startRound(practice)
@@ -407,6 +469,9 @@ export const useSessionStore = defineStore('session', () => {
   }
   onScopeDispose(dispose);
   return {
+    practiceStatus,
+    retryPractice,
+    cancelPracticeLoading,
     mode,
     restoring,
     nickname,

@@ -11,6 +11,7 @@ import HallView from './views/HallView.vue';
 import RoomView from './views/RoomView.vue';
 import GameView from './views/GameView.vue';
 import ConnectionLoading from './components/ConnectionLoading.vue';
+import PracticeLoading from './components/PracticeLoading.vue';
 import TrainingConsent from './components/TrainingConsent.vue';
 import { useGameAudio } from './composables/useGameAudio';
 import PrivateInvite from './components/PrivateInvite.vue';
@@ -31,6 +32,9 @@ onMounted(() => {
 </script>
 <template>
   <ConnectionLoading v-if="session.restoring" />
+  <PracticeLoading
+    v-else-if="session.mode === 'demo' && session.practiceStatus !== 'ready'"
+  />
   <template v-else>
     <AppHeader />
     <div
