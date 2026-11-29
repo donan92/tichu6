@@ -5,6 +5,7 @@ import { botAction, BOT_POLICY_VERSION } from '../../src/game.js';
 import { neuralPolicy } from './neural-policy.js';
 import { decodePackedNetwork } from '../../src/bot-network.ts';
 import { botPolicy } from '../../src/bot-policy.ts';
+import { createCompactPolicy } from '../../src/create-compact-bot.ts';
 
 function instrument(policy) {
   return class extends RoomEngine {
@@ -54,26 +55,37 @@ function instrument(policy) {
 }
 
 export function createRoomEngineProbe(fixtures, specification) {
+  const compact = specification.kind === 'compact';
   if (
+    compact &&
+    ['model', 'packed', 'threshold', 'declarations', 'applicationPolicy'].some(
+      (key) => Object.hasOwn(specification, key),
+    )
+  )
+    throw new TypeError('Compact probe must contain only compact settings');
+  if (
+    !compact &&
     Object.hasOwn(specification, 'model') ===
-    Object.hasOwn(specification, 'packed')
+      Object.hasOwn(specification, 'packed')
   )
     throw new TypeError('Exactly one probe network representation is required');
   if (specification.applicationPolicy && specification.id !== botPolicy.version)
     throw new TypeError('Application probe policy version differs');
-  const candidate = specification.applicationPolicy
-    ? botPolicy
-    : Object.freeze({
-        version: specification.id,
-        action: neuralPolicy(
-          Object.hasOwn(specification, 'packed')
-            ? decodePackedNetwork(specification.packed)
-            : specification.model,
-          specification.parameters,
-          specification.threshold,
-          specification.declarations,
-        ),
-      });
+  const candidate = compact
+    ? createCompactPolicy(specification.id, specification.parameters)
+    : specification.applicationPolicy
+      ? botPolicy
+      : Object.freeze({
+          version: specification.id,
+          action: neuralPolicy(
+            Object.hasOwn(specification, 'packed')
+              ? decodePackedNetwork(specification.packed)
+              : specification.model,
+            specification.parameters,
+            specification.threshold,
+            specification.declarations,
+          ),
+        });
   const incumbent = Object.freeze({
     version: BOT_POLICY_VERSION,
     action: botAction,

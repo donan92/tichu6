@@ -51,8 +51,8 @@ function binding(Engine) {
   };
 }
 
-for (const packed of [false, true])
-  test(`real-engine ${packed ? 'packed' : 'plain'} probe observes permission caches and restart retries without writing its own state`, async () => {
+for (const representation of ['plain', 'packed', 'compact'])
+  test(`real-engine ${representation} probe observes permission caches and restart retries without writing its own state`, async () => {
     const strength = (card) =>
       card.special === 'dragon'
         ? 100
@@ -69,7 +69,12 @@ for (const packed of [false, true])
     ];
     const before = structuredClone(fixtures);
     const spec = specification();
-    if (packed) {
+    if (representation === 'compact') {
+      delete spec.model;
+      delete spec.threshold;
+      spec.kind = 'compact';
+    }
+    if (representation === 'packed') {
       spec.packed = packNetwork(spec.model).artifact;
       assert.throws(() => createRoomEngineProbe(fixtures, spec), /Exactly one/);
       delete spec.model;

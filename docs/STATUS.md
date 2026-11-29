@@ -2,6 +2,21 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Compact finalist preflight complete (Nov 30, about 07:12 KST):** independent
+  compact family remains seed202611292 generation16 repaired mean, selected by
+  the original wider-development ranking. Added inactive typed adapter around
+  the exact evaluated JS chooser; no weights or application policy changed.
+  **84 dense-fixture actions** passed exact oracle, legality, state purity,
+  private-hand and declaration-permission checks. Actual SQLite DO90 fixtures:
+  warm **56191 exited0**, Worker16608 stopped143; same-storage restarted
+  **5440 exited0**, Worker78146 stopped143. **2,148 requests**, retry/cache/
+  invalid-action/restart checks passed. Ordinary p95 **2/2 ms**, dense **10/6 ms**;
+  elapsed local timing only. See COMPACT_FINALIST.md and aggregate JSON.
+  Full **76966 exited0:364 unit +119 UI**, **65636 check**, **37434 format/build**
+  passed. All owned preview/Workers stopped. Choice calibration19227 continues
+  untouched with16 actors;64 GiB/16 CPU verified, swap0. No final population or
+  release. Next major review07:46:55 KST; cutoff12:46:55/release15:46:55 unchanged.
+
 - **Practice delivery optimization (Nov 30, about 07:08 KST):** source now loads
   neural weights only on practice entry/recovery; online initial JS is
   **117.88 kB gzip** (111.32 entry +6.56 shared game), compared with764.38 kB

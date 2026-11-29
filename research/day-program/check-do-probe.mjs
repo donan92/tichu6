@@ -33,6 +33,9 @@ const { act, deck, botAction } = await import(
 const { neuralPolicy } = await import(
   pathToFileURL(resolve(root, 'runtime/research/day-program/neural-policy.js'))
 );
+const { createChooser } = await import(
+  pathToFileURL(resolve(root, 'runtime/research/day-program/policy.js'))
+);
 const bundled = read('policy.json');
 if (manifest.packed) {
   assert.equal(hash('reference-policy.json'), manifest.referencePolicySHA256);
@@ -47,13 +50,19 @@ if (manifest.packed) {
   const { packed: _packed, ...bundledSettings } = bundled;
   assert.deepEqual(bundledSettings, referenceSettings);
 }
+const chooseOption =
+  spec.kind === 'compact' ? createChooser(spec.parameters) : null;
 const policies = {
-  candidate: neuralPolicy(
-    spec.model,
-    spec.parameters,
-    spec.threshold,
-    spec.declarations,
-  ),
+  candidate:
+    spec.kind === 'compact'
+      ? (state, seat, options) =>
+          botAction(state, seat, { ...options, chooseOption })
+      : neuralPolicy(
+          spec.model,
+          spec.parameters,
+          spec.threshold,
+          spec.declarations,
+        ),
   incumbent: botAction,
 };
 const warm = phase === 'restored' ? read('result-warm.json') : null;

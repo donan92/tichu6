@@ -4,6 +4,8 @@ import { resolve, dirname, isAbsolute } from 'node:path';
 import { createHash } from 'node:crypto';
 import { deck, newGame, startRound, botAction } from '../../src/game.js';
 import { generateChoices } from './choice-data.mjs';
+import { createChooser } from './policy.js';
+import { createCompactPolicy } from '../../src/create-compact-bot.ts';
 import { neuralChooser, neuralPolicy } from './neural-policy.js';
 import { denseChoiceFixtures } from './dense-choice-fixtures.mjs';
 import { packNetwork } from '../../scripts/pack-bot-network.mjs';
@@ -28,6 +30,8 @@ const sourceFiles = [
   'package-lock.json',
   'src/bot-network.ts',
   'src/create-neural-bot.ts',
+  'src/create-compact-bot.ts',
+  'research/day-program/policy.d.ts',
   'src/bot-model-network.json',
   'scripts/pack-bot-network.mjs',
   'src/game.js',
@@ -58,18 +62,28 @@ const specPath = resolve(process.argv[2]),
   out = resolve(process.argv[3]);
 const specBytes = readFileSync(specPath),
   spec = JSON.parse(specBytes);
-assert.equal(spec.kind, 'neural');
-assert.ok(isAbsolute(spec.path));
-const modelBytes = readFileSync(spec.path),
-  model = JSON.parse(modelBytes);
+assert.ok(['compact', 'neural'].includes(spec.kind));
+const compact = spec.kind === 'compact';
+assert.ok(
+  !compact || (!packed && !applicationPolicy),
+  'Compact preflight cannot request neural packing or activation',
+);
+if (!compact) assert.ok(isAbsolute(spec.path));
+const modelBytes = compact
+    ? Buffer.from(JSON.stringify(spec.parameters))
+    : readFileSync(spec.path),
+  model = compact ? null : JSON.parse(modelBytes);
 if (applicationPolicy) {
   assert.deepEqual(botPolicySpecification.packed, packNetwork(model).artifact);
   assert.deepEqual(botPolicySpecification.parameters, spec.parameters);
   assert.equal(botPolicySpecification.threshold, spec.threshold);
   assert.deepEqual(botPolicySpecification.declarations, spec.declarations);
 }
-neuralPolicy(model, spec.parameters, spec.threshold, spec.declarations);
-const chooserFactory = neuralChooser(model, spec.parameters, spec.threshold);
+if (compact) createCompactPolicy('compact-preflight', spec.parameters);
+else neuralPolicy(model, spec.parameters, spec.threshold, spec.declarations);
+const chooserFactory = compact
+  ? () => createChooser(spec.parameters)
+  : neuralChooser(model, spec.parameters, spec.threshold);
 mkdirSync(out, { recursive: false });
 const write = (name, object) =>
   writeFileSync(resolve(out, name), JSON.stringify(object), { flag: 'wx' });
@@ -120,18 +134,24 @@ fixtures.push({
   seat: 0,
   category: 'lobby',
 });
-const specification = {
-  id: applicationPolicy
-    ? botPolicy.version
-    : `neural-${hash(modelBytes).slice(0, 16)}-t${spec.threshold}${spec.declarations === undefined ? '' : `-c${hash(JSON.stringify(spec.declarations)).slice(0, 12)}`}`,
-  ...(applicationPolicy ? { applicationPolicy: true } : {}),
-  model,
-  parameters: spec.parameters,
-  threshold: spec.threshold,
-  ...(spec.declarations === undefined
-    ? {}
-    : { declarations: spec.declarations }),
-};
+const specification = compact
+  ? {
+      kind: 'compact',
+      id: `compact-${hash(modelBytes).slice(0, 16)}-v1`,
+      parameters: spec.parameters,
+    }
+  : {
+      id: applicationPolicy
+        ? botPolicy.version
+        : `neural-${hash(modelBytes).slice(0, 16)}-t${spec.threshold}${spec.declarations === undefined ? '' : `-c${hash(JSON.stringify(spec.declarations)).slice(0, 12)}`}`,
+      ...(applicationPolicy ? { applicationPolicy: true } : {}),
+      model,
+      parameters: spec.parameters,
+      threshold: spec.threshold,
+      ...(spec.declarations === undefined
+        ? {}
+        : { declarations: spec.declarations }),
+    };
 write('fixtures.json', fixtures);
 const encoding = packed ? packNetwork(model) : null;
 if (packed) {
@@ -146,6 +166,7 @@ write('manifest.json', {
   namespace,
   denseFixtures: dense ? 42 : 0,
   packed,
+  kind: spec.kind,
   applicationPolicy,
   dependencies: { [codec.name]: codec.version },
   ...(packed
