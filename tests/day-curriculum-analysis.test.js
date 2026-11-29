@@ -16,6 +16,7 @@ import {
   analyzeParent,
   analyzeCalibration,
   analyzeTeacher,
+  analyzeDevelopment,
 } from '../research/day-program/curriculum-analysis.mjs';
 
 const sha = (raw) => createHash('sha256').update(raw).digest('hex');
@@ -30,7 +31,44 @@ function fixture(kind = 'curriculum') {
     writeFileSync(resolve(root, name), JSON.stringify(value));
   const models = [],
     provenance = [];
-  if (kind === 'teacher') {
+  if (kind === 'expanded') {
+    const parent = {
+      kind: 'neural',
+      path: '/private/natural.json',
+      parameters: [1, 2],
+      threshold: 10,
+    };
+    for (const [rateIndex, rate] of [0.000003, 0.00003].entries())
+      for (const anchor of [0, 1])
+        for (const seed of [202611305, 202611306])
+          for (const epoch of [1, 2]) {
+            models.push({
+              ...parent,
+              path: `/private/r${rateIndex}-a${anchor}-${seed}-${epoch}.json`,
+            });
+            provenance.push({
+              rateIndex,
+              rate,
+              anchor,
+              seed,
+              epoch,
+              threshold: 10,
+              engineering: false,
+            });
+          }
+    models.push(
+      parent,
+      { ...parent, path: '/private/warm4.json' },
+      { ...parent, path: '/private/warm10.json' },
+      { ...parent, declarations: { large: 3.5, small: 7 } },
+    );
+    provenance.push(
+      { kind: 'retained-natural', scaleIndex: 16 },
+      { kind: 'retained-warm', teacherIndex: 4 },
+      { kind: 'retained-warm', teacherIndex: 10 },
+      { kind: 'retained-calibration', calibrationIndex: 1 },
+    );
+  } else if (kind === 'teacher') {
     for (const anchor of [0, 1, 4])
       for (const seed of [202611303, 202611304])
         for (const epoch of [1, 2, 4]) {
@@ -382,6 +420,51 @@ test('residual analysis uses all seventeen policies and parent reference without
     data.models[0].parentPath = '/private/different.json';
     writeFileSync(file, JSON.stringify(data));
     assert.throws(() => analyzeResidual(f.root, f.runtime, { resamples: 100 }));
+  } finally {
+    rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test('expanded analysis requires all twenty policies and matches the same rate/seed/epoch zero anchor', () => {
+  const f = fixture('expanded');
+  try {
+    const run = () =>
+      analyzeDevelopment(f.root, f.runtime, { resamples: 100 }, 'expanded');
+    const report = run();
+    for (const scenario of Object.values(report.scenarios)) {
+      assert.equal(scenario.candidates.length, 20);
+      for (const candidate of scenario.candidates) {
+        assert.equal(candidate.comparisons[0].referenceIndex, 16);
+        const matched = candidate.comparisons.find((c) => c.matchedZeroAnchor);
+        if (candidate.index < 16)
+          assert.equal(
+            matched.referenceIndex,
+            Math.floor(candidate.index / 8) * 8 + (candidate.index % 4),
+          );
+        else assert.equal(matched, undefined);
+      }
+    }
+    const path = resolve(f.root, 'manifest.json'),
+      raw = readFileSync(path);
+    for (const mutate of [
+      (m) => {
+        m.provenance[8].rate = 0.000003;
+      },
+      (m) => {
+        m.provenance[0].engineering = true;
+      },
+      (m) => {
+        m.models[19].declarations.large = 5.5;
+      },
+      (m) => {
+        m.models[0].declarations = { large: 3.5, small: 7 };
+      },
+    ]) {
+      const m = JSON.parse(raw);
+      mutate(m);
+      writeFileSync(path, JSON.stringify(m));
+      assert.throws(run);
+    }
   } finally {
     rmSync(f.root, { recursive: true, force: true });
   }

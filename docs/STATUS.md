@@ -7,6 +7,43 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 29, about 22:56 KST):** registered and implemented
+  `EXPANDED_LEARNING.md`, memory-bounded expanded learner and complete pipeline.
+  Rates **3e−6 / 3e−5**, anchors **0/1**, seeds **305/306**, snapshots **1/2**:
+  16 candidates initialized from the exact strong parent. Expected useful arrays
+  about 12 GiB; sealed-shape peak allocation gate **2× tensors + 4 GiB ≤40 GiB**,
+  additional 8 GiB free/reclaimable headroom, chunked in-place normalization,
+  ≤16 GiB useful MPS cache, swap/headroom checks, one-time detached teacher cache.
+  All full-data fit/development remains unstarted pending complete data.
+  Actual separate engineering **42200 exited 0**, checker **86553 exited 0**:
+  eight arms + initial model, all **nine 128-row parities**, max point error
+  **1.066e−13**; 0.153 GiB useful cached tensors, peak 0.721 GiB RSS / 0.158 GiB
+  MPS. Eight update epochs 1.33s; current-load MPS kernel about 3.78× CPU.
+  This is engineering only; see `EXPANDED_ENGINEERING_RESULTS.md` and full JSON.
+  Actual hash-bound engineering receipt is present, and full pipeline verified
+  the actual retained model/reference identities before queuing.
+  **Data still live: 32634 / supervisor 36987 / generator 36989**, 16 actors,
+  **expanded-parent-v2/** / **runtime-expanded-collection-v2/** unchanged.
+  **Queued learner/comparison: 36296 / PID 43193**, immutable
+  **runtime-expanded-learning/** (74 sources), output **expanded-learning/**,
+  root **expanded-learning.log**; waits for the actual successful data receipt.
+  Do not launch another actor pool. After actual data handle 32634 exits 0,
+  verify four phases/audits, write **expanded-parent-v2/exit-receipt.json** with
+  `verifiedSession:32634`, `exitCode:0`, SHA256 fields `manifest.json` and
+  `status.json`. Never write this from a status flag alone. The queued pipeline
+  then fits, checks all 17 exports and evaluates **all 100 cells / 20,480 full
+  matches + 10,240 forced-call rounds**, with a two-hour cap and original cutoff.
+  Only after actual 36296 exits 0, use its frozen `curriculum-analysis.mjs
+<expanded-learning> <runtime-expanded-learning> <new-summary.json> expanded`.
+  Preserve all outcomes and matched zero-anchor comparisons. Register the larger
+  independent replication of any selected warm/calibration candidate before
+  opening its deals. Final populations remain unopened and release is due.
+  **340 unit + 113 UI / 307 Python (5 optional skips)**, Ruff, check/typecheck,
+  format/build passed. No application/protocol implementation changed.
+  Extended analyzer **8040 exited 0**, reproducing all 95 prior teacher cells
+  and paired statistics exactly. Previous **37d9f92** Verify/Python CI succeeded;
+  this checkpoint is also non-release.
+  Next major review remains **23:46:55 KST**, not every queued-status poll.
 - **Latest continuation (Nov 29, about 22:40 KST):** teacher comparison **77413
   exited 0**, frozen analyzer **39056 exited 0**. All **95 cells / 19,456 full
   matches + 9,728 stress rounds** validated. Sixteen of eighteen warm-start

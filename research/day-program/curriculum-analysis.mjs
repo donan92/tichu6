@@ -22,16 +22,32 @@ export function analyzeDevelopment(
   kind = 'curriculum',
 ) {
   assert.ok(
-    ['curriculum', 'residual', 'parent', 'calibration', 'teacher'].includes(
-      kind,
-    ),
+    [
+      'curriculum',
+      'residual',
+      'parent',
+      'calibration',
+      'teacher',
+      'expanded',
+    ].includes(kind),
   );
   const residual = kind === 'residual',
     parent = kind === 'parent',
     calibration = kind === 'calibration',
     teacher = kind === 'teacher',
-    singleReference = residual || parent || calibration || teacher,
-    count = residual ? 17 : parent ? 13 : calibration ? 9 : teacher ? 19 : 27,
+    expanded = kind === 'expanded',
+    singleReference = residual || parent || calibration || teacher || expanded,
+    count = expanded
+      ? 20
+      : residual
+        ? 17
+        : parent
+          ? 13
+          : calibration
+            ? 9
+            : teacher
+              ? 19
+              : 27,
     scenarios = calibration
       ? {
           team: [512, 'match', 'team', null],
@@ -62,7 +78,54 @@ export function analyzeDevelopment(
   for (const [path, expected] of Object.entries(manifest.artifacts))
     assert.equal(hash(readFileSync(path)), expected, 'Input artifact changed');
   let index = 0;
-  if (teacher) {
+  if (expanded) {
+    const reference = manifest.models[16];
+    assert.equal(reference.kind, 'neural');
+    assert.equal(reference.threshold, 10);
+    assert.equal(reference.declarations, undefined);
+    for (const [rateIndex, rate] of [0.000003, 0.00003].entries())
+      for (const anchor of [0, 1])
+        for (const seed of [202611305, 202611306])
+          for (const epoch of [1, 2]) {
+            const p = manifest.provenance[index],
+              model = manifest.models[index];
+            assert.deepEqual(
+              [
+                p.rateIndex,
+                p.rate,
+                p.anchor,
+                p.seed,
+                p.epoch,
+                p.threshold,
+                p.engineering,
+              ],
+              [rateIndex, rate, anchor, seed, epoch, 10, false],
+            );
+            assert.equal(model.kind, 'neural');
+            assert.equal(model.threshold, 10);
+            assert.equal(model.declarations, undefined);
+            assert.deepEqual(model.parameters, reference.parameters);
+            index++;
+          }
+    assert.deepEqual(manifest.provenance.slice(16), [
+      { kind: 'retained-natural', scaleIndex: 16 },
+      { kind: 'retained-warm', teacherIndex: 4 },
+      { kind: 'retained-warm', teacherIndex: 10 },
+      { kind: 'retained-calibration', calibrationIndex: 1 },
+    ]);
+    for (const index of [17, 18]) {
+      const model = manifest.models[index];
+      assert.equal(model.kind, 'neural');
+      assert.equal(model.threshold, 10);
+      assert.equal(model.declarations, undefined);
+      assert.deepEqual(model.parameters, reference.parameters);
+      assert.notEqual(model.path, reference.path);
+    }
+    assert.deepEqual(manifest.models[19], {
+      ...reference,
+      declarations: { large: 3.5, small: 7 },
+    });
+  } else if (teacher) {
     const reference = manifest.models[18];
     assert.equal(reference.kind, 'neural');
     assert.equal(reference.threshold, 10);
@@ -158,18 +221,20 @@ export function analyzeDevelopment(
     scenarios: {},
     limits: [
       'Normal scenarios are full matches against incumbent bots, not humans',
-      teacher
+      teacher || expanded
         ? 'Warm-start arms share initial weights and matched minibatch seeds; compare with zero-anchor controls'
         : calibration
           ? 'Natural call totals are descriptive; success rate alone is not team strength'
           : 'Small/Large diagnostics are forced-call rounds; positive margin is not a match win',
-      calibration
-        ? 'Natural declaration thresholds differ; weights and all other strategy stay fixed'
-        : residual
-          ? 'Residual policies retain the same parent and are compared on paired decks'
-          : parent
-            ? 'Stronger-parent students are compared with the retained parent on paired decks'
-            : 'Matched replay/control comparisons hold initial seed and natural minibatch order fixed',
+      expanded
+        ? 'Tenfold independent outcome data; paired learning-rate and anchor controls, with fixed prior references'
+        : calibration
+          ? 'Natural declaration thresholds differ; weights and all other strategy stay fixed'
+          : residual
+            ? 'Residual policies retain the same parent and are compared on paired decks'
+            : parent
+              ? 'Stronger-parent students are compared with the retained parent on paired decks'
+              : 'Matched replay/control comparisons hold initial seed and natural minibatch order fixed',
       'No final confirmation population is used and no deployment decision is automatic',
     ],
   };
@@ -243,18 +308,25 @@ export function analyzeDevelopment(
         mode === 'match' ? 'full-1000-point-match' : 'forced-declaration-round',
       candidates: batches.map((values, modelIndex) => {
         const stats = statistics(values);
-        const references = teacher
-          ? [18, ...(modelIndex < 18 ? [modelIndex % 6] : [])]
-          : singleReference
-            ? [calibration ? 4 : count - 1]
-            : [
-                24,
-                25,
-                26,
-                ...(modelIndex < 24
-                  ? [modelIndex < 12 ? modelIndex + 12 : modelIndex - 12]
-                  : []),
-              ];
+        const references = expanded
+          ? [
+              16,
+              ...(modelIndex < 16
+                ? [Math.floor(modelIndex / 8) * 8 + (modelIndex % 4)]
+                : []),
+            ]
+          : teacher
+            ? [18, ...(modelIndex < 18 ? [modelIndex % 6] : [])]
+            : singleReference
+              ? [calibration ? 4 : count - 1]
+              : [
+                  24,
+                  25,
+                  26,
+                  ...(modelIndex < 24
+                    ? [modelIndex < 12 ? modelIndex + 12 : modelIndex - 12]
+                    : []),
+                ];
         const comparisons = [...new Set(references)].map((referenceIndex) => {
           const delta = (transform) =>
             statistics(
@@ -274,10 +346,13 @@ export function analyzeDevelopment(
               modelIndex < 24 &&
               referenceIndex < 24 &&
               Math.abs(modelIndex - referenceIndex) === 12,
-            ...(teacher
+            ...(teacher || expanded
               ? {
-                  matchedZeroAnchor:
-                    modelIndex < 18 && referenceIndex === modelIndex % 6,
+                  matchedZeroAnchor: expanded
+                    ? modelIndex < 16 &&
+                      referenceIndex ===
+                        Math.floor(modelIndex / 8) * 8 + (modelIndex % 4)
+                    : modelIndex < 18 && referenceIndex === modelIndex % 6,
                 }
               : {}),
             meanMarginChange: margin.meanMargin,
