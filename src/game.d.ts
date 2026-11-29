@@ -39,10 +39,18 @@ export function view(state: RoundState, seat: number): RoundView;
 export function currentTrickStarter(
   state: LobbyState | RoundState,
 ): number | null;
+export type BotPlayOption = { cards: Card[]; play: Combination };
+/** Internal strategy injection for deterministic evaluation; never a wire field. */
+export type BotStrategy = (
+  hand: Card[],
+  shapes: BotPlayOption[],
+  options: BotPlayOption[],
+  context: { hasTop: boolean; urgent: boolean; pilePoints: number },
+) => BotPlayOption | undefined;
 export function botAction(
   state: RoundState,
   seat: number,
-  options?: { allowDeclarations?: boolean },
+  options?: { allowDeclarations?: boolean; chooseOption?: BotStrategy },
 ): GameAction;
 
 export function exchangeReview(

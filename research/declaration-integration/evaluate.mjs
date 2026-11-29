@@ -81,7 +81,7 @@ export function playMatch(
         (scenario === 'team' || seat === candidateTeam + 2 * (pair % 3));
       const learned = candidate ? choose(state, seat) : null;
       const action = learned || botAction(state, seat);
-      if (learned) modelCalls.add(`${state.round}:${seat}`);
+      if (learned?.type === 'tichu') modelCalls.add(`${state.round}:${seat}`);
       trace.update(JSON.stringify({ round: state.round, seat, action }) + '\n');
       state = act(state, seat, action);
     }

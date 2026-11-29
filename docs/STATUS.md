@@ -1,6 +1,35 @@
 # Project status / resume point
 
-## Bot integration completion — November 29 (evaluation running)
+## Bot completion work — November 29 (duplicate-card repair evaluating)
+
+- Closed the old learned-model application check: 2,048 matches; candidate win
+  rates 45.12% (three bots) and 46.39% (one with incumbent teammates). Both gates
+  failed. Numerical parity was correct; no neural policy was activated. Evidence
+  and retrospective: `research/declaration-integration/RESULTS.md`, source
+  checkpoint `f6ef7c1`.
+- A separately registered actual-engine corrective study generated 90,112 paired
+  branch rounds / 14,452,247 accepted actions. Replay of 32 contexts / 768 branches
+  and independent encoding of all 4,864 hands passed. Two MPS networks trained
+  64 epochs; no checkpoint/threshold qualified. Later validation loss increased.
+  A first-epoch MPS→CPU double conversion failure was repaired and GPU-tested
+  before restarting unchanged seeds/data/hyperparameters. Closed evidence is in
+  `research/declaration-current-engine/RESULTS.md`, checkpoint `540334f`. No final
+  population was generated for that failed selector; do not rescue/tune it.
+- Found a separate deterministic remainder-planning defect: initial legal groups
+  were bound to particular physical card IDs, so playing the first straight hid
+  the remaining duplicate straight. A regression reproduces unnecessary Queen
+  bomb use. The single candidate rebinds legal patterns to remaining cards while
+  respecting suits/specials, leaving costs and rules unchanged.
+- Candidate source and fresh evaluation protocol:
+  `research/duplicate-plan/PLAN.md`. Smoke (eight full matches) and reproducing
+  tests passed. On 256 synthetic 18-card hands, planner mean 0.3825 ms, p95
+  1.2877 ms, max 2.5520 ms (local CPU only). A fixed 2,048-match final is running
+  under `.research-private/duplicate-plan-20261129/final/` (session 2619).
+  Default production selector still uses the incumbent; internal strategy
+  injection is never read from a client message. Do not ship before adoption
+  gate, full regression and local Worker validation. No version bump/deployment.
+
+## Portable declaration model preparation — November 29
 
 - The user requested completing bot improvement after the closed research study.
   Added a separately registered application evaluation in

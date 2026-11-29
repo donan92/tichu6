@@ -847,7 +847,11 @@ function botWish(s, seat) {
   }
   return 14;
 }
-export function botAction(s, seat, { allowDeclarations = true } = {}) {
+export function botAction(
+  s,
+  seat,
+  { allowDeclarations = true, chooseOption = chooseStructureOption } = {},
+) {
   const declarationContext = {
     legalPlays,
     phase: s.phase,
@@ -918,7 +922,7 @@ export function botAction(s, seat, { allowDeclarations = true } = {}) {
   }
   const o =
     finishing ||
-    chooseStructureOption(hand, shapes, options, {
+    chooseOption(hand, shapes, options, {
       hasTop: !!s.top,
       urgent,
       pilePoints: points(s.pile),
