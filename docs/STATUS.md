@@ -7,6 +7,35 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 30, about 00:05 KST):** used the data-generation
+  wait to validate current npm stable updates in an isolated detached checkout.
+  Updated twelve existing direct packages and added native TypeScript 7.0.2 via
+  `typescript-compiler`; `typescript` now aliases Microsoft's maintained
+  `@typescript/typescript6` 6.0.2 package, exposing API 6.0.3 for Vue/ESLint.
+  This resolves the actual old TypeScript PR peer conflict without force/legacy
+  flags or unreleased native APIs. The `@typescript/native` alias collides with
+  ESLint's optional 7.1 prerelease API peer, so use the separate compiler alias.
+  Actual npm ci also links bare tsc to the compatibility dependency; server
+  checking therefore invokes **node node_modules/typescript-compiler/bin/tsc**
+  explicitly. Actual version **7.0.2**, API **6.0.3**, strict native server check
+  **11213 exited 0**. Both stable checkers still list named targets only through
+  ES2025; Vite remains ES2026 and no-emit checking ESNext. AGENTS, CONTRIBUTING
+  and README explain the actual configuration, with the official migration link.
+  Latest registry query `npm outdated --json` returned **{}**; clean npm ci,
+  npm ls --all and audit passed, **0 vulnerabilities**. New direct versions are
+  stable. Wrangler's vendor-pinned Miniflare beta is an existing development-only
+  transitive emulator, not a production prerelease or a manually selected API.
+  With Node **26.10.0**, actual checks **15060 /93985 /22276 /63233 exited 0**:
+  **346 unit +113 UI**, release/lint/native+Vue types, format/build, real Worker
+  idle/flow and 100/101 identity /20/21 room admission races, spectator/player
+  hand isolation, authenticated reconnect, bots and preparation flow. Owned
+  lounge Worker **53283 /PID 74230** was stopped afterward (143); other integration
+  suites cleaned up their own Workers. No production load or deployment occurred.
+  Python/torch locks and environment, fixed actors and immutable experiment
+  snapshots remain unchanged. Keep actual data **32634** and queued learner
+  **36296**; normal exit receipts, replication, final confirmation and release
+  remain pending. Integrate this validated checkpoint on main and preserve the
+  next major review at **01:46:55 KST**. No model/version promotion.
 - **Approximately eight-hour review (Nov 29, 23:42 KST snapshot):** see
   `research/day-program/EIGHT_HOUR_REVIEW.md` and `eight-hour-progress.json`.
   Warm-start studies show promising selected means, but no confirmed anchor

@@ -106,7 +106,7 @@ Node.js 22.13 이상을 사용합니다. `npm run dev`는 5173 포트에서 화�
 
 `npm run check`는 ESLint(경고 0개)와 vue-tsc를 실행합니다. `npm test`는 기존 서버/규칙 테스트와 Vue UI/연결 테스트를 실행하고, `npm run format:check`로 Prettier 형식을 검증합니다. GitHub Actions에서도 같은 검증과 로컬 Worker 통합 테스트를 실행합니다.
 
-Vite 개발·배포 JavaScript 대상은 **ES2026**입니다. 현재 안정 버전 TypeScript 6.0.3에는 ES2026 이름의 target/lib가 없어 타입 검사만 ESNext를 사용합니다. CSS 호환 대상은 별도 설정합니다. 기존 세션 키와 서버 프로토콜을 유지하므로 프런트엔드 교체 후 같은 브라우저에서 재접속할 수 있습니다.
+Vite 개발·배포 JavaScript 대상은 **ES2026**입니다. 서버는 안정 버전 TypeScript 7.0.2로 검사하고, Vue·ESLint는 공식 TypeScript 6 호환 API(현재 6.0.3)를 사용합니다. 두 검사기 모두 ES2026 이름의 target/lib가 없어 타입 검사만 ESNext를 사용합니다. 서버 검사는 `npm run typecheck:server`로 실행하며, npm이 구형 호환 실행 파일에 연결할 수 있는 단독 `tsc` 명령에 의존하지 않습니다. CSS 호환 대상은 별도 설정합니다. 기존 세션 키와 서버 프로토콜을 유지하므로 프런트엔드 교체 후 같은 브라우저에서 재접속할 수 있습니다.
 
 빈 좌석은 게임 시작 시 봇으로 채웁니다. 새 게임의 팀은 사람·봇 수가 양쪽에서 최대 한 명 차이 나도록 균등하게 무작위로 정하고 라운드 사이에는 유지합니다. 봇은 접속자 100명 제한에 포함하지 않으며, 실제 플레이어가 모두 접속을 끊으면 진행을 멈춥니다.
 
