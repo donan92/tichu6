@@ -7,6 +7,23 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 29, about 21:18 KST):** measured legal-shape scan
+  bottleneck optimized with per-call first-physical-card suit/rank indexes.
+  No global cache or card/rule/option-order change. Frozen benchmark **69419
+  exited 0**: 12,288 ordered option queries, 24 full matches + 24 call-stress
+  rounds, 38,276 trace actions per engine, and all counterfactual rows/actions/
+  outcomes matched exactly. ABBA generation measured **1.190× throughput**,
+  about 15.9% less elapsed time under concurrent training. `SUIT_INDEX.md` and
+  aggregate JSON retain evidence; candidate runtime differs only in `src/game.js`.
+  **332 unit + 113 UI**, check/typecheck, format/build and real local Worker flow
+  suite passed (preparation, reconnect/grace, deadlines, Dog/Dragon, private routes).
+  Python unchanged. **1594 and 3902 re-polled live**, data about 26,560/32,768 TRAIN.
+  Both active runtimes remain on the original frozen engine; do not restart them.
+  Subsequent studies may use the optimization. Earlier real-DO preflight hashes
+  refer to the original engine, so final selected artifact/application preflight
+  must still be rerun. Next verify both data audits and actual 1594 exit 0, write
+  its receipt, let queued 3902 finish every comparison, and analyze all cells.
+  Final confirmation and production release remain due.
 - **Latest continuation (Nov 29, about 21:05 KST):** actual local SQLite DO
   preflight passed for the retained natural model. `REAL_DO_PREFLIGHT.md` and
   aggregate JSON preserve 49 synthetic fixtures, 1,164 HTTP requests / 388 grouped

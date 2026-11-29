@@ -1,0 +1,248 @@
+{
+  "scope": "Engineering parity and ABBA generation timing under concurrent training; not a strength comparison",
+  "modelSHA256": "4027ff645df1fc5dab3ec530c8853697433560e4bf8ec445c7b9ae5fc496ff8c",
+  "engineSHA256": {
+    "before": "1b3c8c67a91db4ee4dddc9c19f9753db147d878f73d10e6c1aca0087b31e0bb1",
+    "indexed": "13ea1d12a692b75634efb4dbd315cef8f7725be2ec82c6b33113be08e89d1ad5"
+  },
+  "queries": 12288,
+  "matches": 24,
+  "stressRounds": 24,
+  "traceMovesPerEngine": 38276,
+  "traces": [
+    {
+      "scenario": "team",
+      "pair": 0,
+      "hashes": [
+        "c3c40c8e2d7458074874e54d286ea3f49020431b32253982b5a70fbdb874c829",
+        "9fac3ed9839562b1ebed84fd5c2c2895bfb4b270386fcf8301f397d8bb054152"
+      ]
+    },
+    {
+      "scenario": "team",
+      "pair": 1,
+      "hashes": [
+        "5916efc42d523c0f1905a1bc1ae72f8862786e4694654d1bc811ff7ff9ba6975",
+        "8f54472bfcf5e20da934a188f2d8e0979a0cbfeb97213b79e8737de947be3507"
+      ]
+    },
+    {
+      "scenario": "team",
+      "pair": 2,
+      "hashes": [
+        "eab431f1a6152d050c8ae4dd44847b534072882ffd5fe104196e5f8360996ebd",
+        "7e2a2a5c62e7d242255f6f2dca1bba2f5e1227fb6bf145fb056c88f93f1ffe51"
+      ]
+    },
+    {
+      "scenario": "team",
+      "pair": 3,
+      "hashes": [
+        "816b2d33bae22df89e40260ccdf2682c4f08d4ca4e46913a52c97890a06cb1c9",
+        "dbebca13fd714f64c8b70e37d5565a85e798154903a3e1e9bd2647b015b7868a"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "pair": 0,
+      "hashes": [
+        "ba87be9152579df477fd486aae1411eed96f6f95b599c5939ed2c6b2458fdb57",
+        "225f87a298e2a7ee23b188c7810b44c90aebf0e62fe3411e2956884ca9f04ae1"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "pair": 1,
+      "hashes": [
+        "1f7c7d14e2e4851fa4d77eca79c1cf41105837f6bbfee1a2245b79d4dbeedbf8",
+        "3229e85a19867e764fb610cc26069eeecfe6e3258181fbd9d7808875d600144d"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "pair": 2,
+      "hashes": [
+        "9ec261a6e28786ce7467c25470c070902a4ef275ae6fde0b219b9e221e8d6ef1",
+        "d38389a4985538d4016a20056bd924f673a8ab5f9b4abe9cc325a288a753430d"
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "pair": 3,
+      "hashes": [
+        "11e3efdc65141e44486aa811fd2f330e0664ef3a4c383c708dfea141417dea41",
+        "7cbd56712a255b4a6fd70f08bb638baa33e0588ed43548099b76e71715698c0c"
+      ]
+    },
+    {
+      "scenario": "duo",
+      "pair": 0,
+      "hashes": [
+        "5e5cc27de88c81ae4f270d738bb2d189e5f49aee84ee4869143b692d7d3bfc2b",
+        "4be7ffbf996534f51f53a53d4f699ba32e2fd169c46b33135b9daceeffc7bb5d"
+      ]
+    },
+    {
+      "scenario": "duo",
+      "pair": 1,
+      "hashes": [
+        "a83e9598953300fb8d557a49e4bfd4fd2741d963689a334bc15a16d73d1ff481",
+        "bb03b52169246da20846561bf4b1e0bb33ff28bc4d6c0a21675ffe3d731be207"
+      ]
+    },
+    {
+      "scenario": "duo",
+      "pair": 2,
+      "hashes": [
+        "e9a1bb5b75b6660fd20b2dfd6250ae916fff06cbf7b38d84b8bd8e67ebd2d857",
+        "dc3d77f7644a7582df640518d32d89ad826b2f4b411a33eb2ea8549db7e131cf"
+      ]
+    },
+    {
+      "scenario": "duo",
+      "pair": 3,
+      "hashes": [
+        "948a81e90876884313e3b944b77c64d08358d56153893d481d9914170f833102",
+        "a024e01a4e8d3109eaa5b84b03053e7038a91d7eadfc3fab06c1ca6609adee06"
+      ]
+    },
+    {
+      "scenario": "small",
+      "pair": 0,
+      "hashes": [
+        "c7affde094b5628da896b49694b2a581928573f3046516f68dac1e6cff119b63",
+        "db1bca613497ec6aa89fa80dbc6dc9969a9a4b655e608009b8f7f357560c4552"
+      ]
+    },
+    {
+      "scenario": "small",
+      "pair": 1,
+      "hashes": [
+        "174735a3272202a4d30597e20042c09518e3e9349e135b2d690efc212704570c",
+        "8513291364881ee3f568362e92534872df679c6e2137d5b296ff1473f317c42d"
+      ]
+    },
+    {
+      "scenario": "small",
+      "pair": 2,
+      "hashes": [
+        "ff38e6c95991abf03e9de33d41809d94e3b6de57087d9ce625a55520c654be23",
+        "4f9a08e840a11ec76061ac30fe174373b8948c39eb0a29181a16675f9385935c"
+      ]
+    },
+    {
+      "scenario": "small",
+      "pair": 3,
+      "hashes": [
+        "2c40ea9e3ea8b8d94c296cd703066711ce5431ba20ca12d918d9c99878adf652",
+        "412aff6b5bb2ad403ed6d5f1b5b7eaf3595a279ed02996e0ff3c9d2830ee1a46"
+      ]
+    },
+    {
+      "scenario": "small",
+      "pair": 4,
+      "hashes": [
+        "5702996f47f673a2d71f6744e0a75cfb1ca83775867db83c83dd67ec44dc60e7",
+        "5702996f47f673a2d71f6744e0a75cfb1ca83775867db83c83dd67ec44dc60e7"
+      ]
+    },
+    {
+      "scenario": "small",
+      "pair": 5,
+      "hashes": [
+        "3e3621b0d62d9f0379e25e3adc383bca9c5929edde11beb3301e36833bba5fa3",
+        "3c351f97e6e2ca422dbb03dacb17feb62a3c046b496c58a94d830bff22615d37"
+      ]
+    },
+    {
+      "scenario": "large",
+      "pair": 0,
+      "hashes": [
+        "0b512457ff9cb62f95a9dfd94f8c34bed10a6d400a9a9eafa06a60c6f02cfbdd",
+        "ef13e074b73ed3b562cf10d362172f46441d150f9513c077f6e5f148a48ce426"
+      ]
+    },
+    {
+      "scenario": "large",
+      "pair": 1,
+      "hashes": [
+        "db9f2f898f5b601d517f389f2f016a843a9e83815430a5afcb4d1ca41e271512",
+        "5d6c368b0d584ee4ecbc979d309672dfd2b86e165414c16d296115e0a3a330d5"
+      ]
+    },
+    {
+      "scenario": "large",
+      "pair": 2,
+      "hashes": [
+        "700ff8c6b8add4e89ea48ee8f40ff36a02139c356d8e52d199a8f8c31ce067be",
+        "72965eb3192435b0d4809f1ba279b8a192ce25dfd5f751df90882d36d6df437e"
+      ]
+    },
+    {
+      "scenario": "large",
+      "pair": 3,
+      "hashes": [
+        "f6dd93efb35a2219263e184cb62c96ceebb2d6849ae0581079ef4cbcb9a1213d",
+        "f290addad07d50fa721a7202cf54c6b4ca27581bd45bbf0f1c6db9119b20fd5d"
+      ]
+    },
+    {
+      "scenario": "large",
+      "pair": 4,
+      "hashes": [
+        "e635ee97db5b564a14b44961e201fd0266500bb6a840ae4d5ad9583fb126d2ec",
+        "94fcc36f569617babf389b3bc2a647797bb9c908b7215d417b1251a3edbf4b50"
+      ]
+    },
+    {
+      "scenario": "large",
+      "pair": 5,
+      "hashes": [
+        "deed17926065e5e04e57c71406dc576001aeb6c4ad5da134704b7a015f55e4d7",
+        "5b38eefe76e28336c2bd641803aa1693ce7f371253d8533d61850ab3623c5f3c"
+      ]
+    }
+  ],
+  "exactChoiceGroups": true,
+  "choiceHashes": {
+    "0": "53c7a043b1f3332f93fe3beb19ad9f7cbabbf86cece6215093844dd3ff838a96",
+    "17": "2015baebec9cdd2df188415b7135287a6c136f80f809702f662dc99d129ab825",
+    "34": "9c968ab883f813a9fd1002718f56789573e5807fc7cdc111ce1bd6bb994c71be",
+    "51": "a9403b4d5c71e4155614975c42be9baa9b3d0a1609d18fc74d3f49f55f1ad059",
+    "68": "e6ef05e1193119cd00d7df84bf6a9994137fb81bef197bcc86ef81dc05245835",
+    "85": "0136e50059b19570ef7d3868c566867af437b3ba5c9fb317d1bb401226a06491",
+    "102": "c00c543aa788f579415d9eb97a4e594f461b1ae62217db28fe8a54d000f7ad7b",
+    "119": "fc32f93b9fd5badb0c5cf74d77e1b5445bb4b60c46ba83912177ec4703a4f052"
+  },
+  "runs": [
+    {
+      "runtime": "before",
+      "elapsedMs": 9450.774416,
+      "games": 8,
+      "transitions": 20981,
+      "branches": 161
+    },
+    {
+      "runtime": "indexed",
+      "elapsedMs": 7885.302374999999,
+      "games": 8,
+      "transitions": 20981,
+      "branches": 161
+    },
+    {
+      "runtime": "indexed",
+      "elapsedMs": 7815.491332999998,
+      "games": 8,
+      "transitions": 20981,
+      "branches": 161
+    },
+    {
+      "runtime": "before",
+      "elapsedMs": 9228.388084000006,
+      "games": 8,
+      "transitions": 20981,
+      "branches": 161
+    }
+  ],
+  "speedup": 1.189695428612787
+}

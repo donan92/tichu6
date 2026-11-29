@@ -103,6 +103,48 @@ test('straight bomb beats four-of-a-kind and compares length before rank', () =>
   assert.ok(beats(classify(flush(2, 6)), classify(flush(9, 5))));
   assert.equal(beats(classify(flush(2, 5)), classify(flush(2, 5))), false);
 });
+test('flush generation preserves the first physical copy, filters wishes and never substitutes specials', () => {
+  for (const suit of [0, 1, 2, 3]) {
+    const copies = all.filter(
+      (card) =>
+        !card.special && card.suit === suit && card.rank >= 4 && card.rank <= 9,
+    );
+    // Reverse physical-copy order so an index must honor input order, not ID order.
+    const hand = [
+      ...copies.toReversed(),
+      special('phoenix'),
+      special('mahjong'),
+    ];
+    const before = structuredClone(hand);
+    const bombs = legalPlays(hand).filter((option) => option.play.bomb === 2);
+    assert.equal(bombs.length, 3);
+    for (const option of bombs) {
+      assert.ok(
+        option.cards.every((card) => !card.special && hand.includes(card)),
+      );
+      for (const card of option.cards)
+        assert.equal(
+          card,
+          hand.find(
+            (candidate) =>
+              candidate.rank === card.rank && candidate.suit === suit,
+          ),
+        );
+    }
+    assert.ok(
+      legalPlays(hand, null, 4)
+        .filter((option) => option.play.bomb === 2)
+        .every((option) => option.cards.some((card) => card.rank === 4)),
+    );
+    assert.equal(legalPlays(hand, null, 12).length, 0);
+    const missing = hand.filter((card) => card.rank !== 6);
+    assert.equal(
+      legalPlays(missing).filter((option) => option.play.bomb === 2).length,
+      0,
+    );
+    assert.deepEqual(hand, before);
+  }
+});
 test('phoenix: 1.5 lead, half step response, no dragon win or bomb substitution', () => {
   const p = special('phoenix');
   assert.equal(classify([p]).power, 1.5);

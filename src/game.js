@@ -161,10 +161,21 @@ export function legalPlays(hand, top = null, wish = null) {
   const result = [],
     seen = new Set(),
     pools = new Map(),
+    suited = Array.from({ length: 4 }, () => new Map()),
     phoenix = hand.find((c) => c.special === 'phoenix');
   for (const c of hand.filter((c) => !c.special || c.special === 'mahjong')) {
     if (!pools.has(c.rank)) pools.set(c.rank, []);
     pools.get(c.rank).push(c);
+    // Preserve hand.find's first physical copy for each suit/rank. Reuse this
+    // index across every straight window instead of scanning the hand again.
+    if (
+      !c.special &&
+      Number.isInteger(c.suit) &&
+      c.suit >= 0 &&
+      c.suit < 4 &&
+      !suited[c.suit].has(c.rank)
+    )
+      suited[c.suit].set(c.rank, c);
   }
   const add = (cards) => {
     if (wish && !cards.some((c) => !c.special && c.rank === wish)) return;
@@ -216,9 +227,7 @@ export function legalPlays(hand, top = null, wish = null) {
       else if (missing.length === 1 && missing[0] !== 1 && phoenix)
         add([...cards, phoenix]);
       for (let suit = 0; suit < 4; suit++) {
-        const same = ranks.map((r) =>
-          hand.find((c) => !c.special && c.rank === r && c.suit === suit),
-        );
+        const same = ranks.map((r) => suited[suit].get(r));
         if (same.every(Boolean)) add(same);
       }
     }
