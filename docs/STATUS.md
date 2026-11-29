@@ -7,7 +7,23 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
-- **Latest continuation (Nov 29, about 18:08 KST):** broader early-neural evaluation
+- **Latest continuation (Nov 29, about 18:30 KST):** expanded-data pipeline session
+  **12161 exited 0**. TRAIN 65,536 games / 360,841 choices / 1,283,283 branches;
+  validation 8,192 games / 45,200 choices / 160,605 branches. Both sealed audits
+  and all ten 128-row portable-model parity checks passed. Actual MPS fit used
+  2.43 GiB cached tensors, peak process RSS 11.75 GiB, 22.40 seconds of updates;
+  simulation remains the bottleneck. Both seeds overfit by epoch 16; preserve
+  every registered checkpoint in the comparison, not just the lowest MSE.
+  **69572 remains live**, supervisor 8495 / bridge 20367, now 16 CPU actors and
+  all 23 fixed policies. See `NEURAL_SCALE_RESULTS.md` and `SCALE_COVERAGE.md`.
+  Coverage auditing found only 24 own-Large TRAIN choices and one own-Large
+  validation choice: natural-data scale alone did not address declaration
+  interaction. Next prepare a separate legal-declaration curriculum with natural
+  replay and independent stress validation; do not change the running study or
+  claim the action chooser learns when to declare. **311 unit + 113 UI**, full
+  check/typecheck, format and build passed. Final population remains unopened;
+  no production code/version/deployment changed. Goal and final release remain due.
+- **Previous continuation (Nov 29, about 18:08 KST):** broader early-neural evaluation
   session **85444 exited 0**, all 12 comparisons / 9,216 full matches complete.
   `NEURAL_WIDE_RESULTS.md` and JSON retain every candidate and paired changes
   against both compact references. Seed **202611293 / epoch 8 / threshold 20**

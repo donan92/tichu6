@@ -1,0 +1,89 @@
+{
+  "scope": "Descriptive sampled-choice coverage, not coverage of all legal hands/actions or human play",
+  "manifestSHA256": "ca1faf1bb75ca8ff8689f16b6cacdae8952d22f58414b74aa692a54349dd50a3",
+  "games": 65536,
+  "choices": 360841,
+  "rows": 1283283,
+  "categories": {
+    "bomb": 100381,
+    "response": 128061,
+    "lead": 127405,
+    "caller": 4994
+  },
+  "rounds": {
+    "1": 45061,
+    "2": 45122,
+    "3": 45141,
+    "4": 45287,
+    "5": 46472,
+    "6": 48974,
+    "7": 48449,
+    "8": 36335
+  },
+  "mixtures": {
+    "0": 90052,
+    "1": 90488,
+    "2": 90256,
+    "3": 90045
+  },
+  "handSizes": {
+    "2": 12704,
+    "3": 15129,
+    "4": 14476,
+    "5": 14609,
+    "6": 17434,
+    "7": 18870,
+    "8": 19304,
+    "9": 18311,
+    "10": 17575,
+    "11": 19213,
+    "12": 22201,
+    "13": 26465,
+    "14": 17247,
+    "15": 12301,
+    "16": 16066,
+    "17": 28100,
+    "18": 70836
+  },
+  "calls": {
+    "none": 355847,
+    "opponent.small": 2373,
+    "teammate.small": 1730,
+    "own.small": 797,
+    "teammate.large": 45,
+    "opponent.large": 61,
+    "own.large": 24
+  },
+  "actionRows": {
+    "triple": 34901,
+    "single": 806269,
+    "bomb": 73412,
+    "pair": 144301,
+    "dog": 11174,
+    "fullhouse": 148794,
+    "pairs": 37769,
+    "straight": 26663
+  },
+  "choiceHasAction": {
+    "triple": 30906,
+    "single": 296450,
+    "bomb": 54818,
+    "pair": 101812,
+    "dog": 11174,
+    "fullhouse": 79146,
+    "pairs": 31189,
+    "straight": 19807
+  },
+  "outcomes": {
+    "allTied": 77587,
+    "alternativeBetter": 156172,
+    "alternativeWorse": 194589
+  },
+  "sampledOracleRoundMargin": 44.404238986146254,
+  "limitations": [
+    "Choices within a game are correlated; counts are not independent sample sizes",
+    "Call-role counts overlap; a choice can contain calls from several roles",
+    "Only 2–4 sampled alternatives per choice, with deterministic reference continuation",
+    "Oracle round-margin advantage uses hidden simulator outcomes and is not achievable policy performance"
+  ]
+}

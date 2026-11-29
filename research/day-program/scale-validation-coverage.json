@@ -1,0 +1,89 @@
+{
+  "scope": "Descriptive sampled-choice coverage, not coverage of all legal hands/actions or human play",
+  "manifestSHA256": "9508749db09651b5d1a3e53e24b9430994dc4b001cbc0ccfbaec6b35bbad99bb",
+  "games": 8192,
+  "choices": 45200,
+  "rows": 160605,
+  "categories": {
+    "bomb": 12603,
+    "lead": 15976,
+    "response": 16059,
+    "caller": 562
+  },
+  "rounds": {
+    "1": 5629,
+    "2": 5659,
+    "3": 5646,
+    "4": 5679,
+    "5": 5827,
+    "6": 6105,
+    "7": 6115,
+    "8": 4540
+  },
+  "mixtures": {
+    "0": 11335,
+    "1": 11301,
+    "2": 11305,
+    "3": 11259
+  },
+  "handSizes": {
+    "2": 1617,
+    "3": 1850,
+    "4": 1880,
+    "5": 1800,
+    "6": 2225,
+    "7": 2371,
+    "8": 2368,
+    "9": 2208,
+    "10": 2215,
+    "11": 2399,
+    "12": 2784,
+    "13": 3327,
+    "14": 2217,
+    "15": 1570,
+    "16": 2004,
+    "17": 3570,
+    "18": 8795
+  },
+  "calls": {
+    "none": 44638,
+    "own.small": 95,
+    "opponent.small": 269,
+    "teammate.small": 194,
+    "opponent.large": 2,
+    "own.large": 1,
+    "teammate.large": 1
+  },
+  "actionRows": {
+    "single": 101516,
+    "fullhouse": 18306,
+    "bomb": 9218,
+    "pair": 17889,
+    "pairs": 4692,
+    "dog": 1430,
+    "triple": 4356,
+    "straight": 3198
+  },
+  "choiceHasAction": {
+    "single": 37261,
+    "fullhouse": 9833,
+    "bomb": 6898,
+    "pair": 12703,
+    "pairs": 3896,
+    "dog": 1430,
+    "triple": 3877,
+    "straight": 2374
+  },
+  "outcomes": {
+    "allTied": 9566,
+    "alternativeBetter": 19557,
+    "alternativeWorse": 24531
+  },
+  "sampledOracleRoundMargin": 44.72566371681416,
+  "limitations": [
+    "Choices within a game are correlated; counts are not independent sample sizes",
+    "Call-role counts overlap; a choice can contain calls from several roles",
+    "Only 2–4 sampled alternatives per choice, with deterministic reference continuation",
+    "Oracle round-margin advantage uses hidden simulator outcomes and is not achievable policy performance"
+  ]
+}

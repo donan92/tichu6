@@ -16,6 +16,8 @@
 - [신경망 데이터·학습 사전 계획](day-program/NEURAL_PILOT.md)
 - [신경망 초기 과적합과 병목 측정 결과](day-program/NEURAL_PILOT_RESULTS.md)
 - [더 다양한 게임 데이터로 확장하는 계획](day-program/NEURAL_SCALE.md)
+- [확대 데이터 GPU 학습과 재발한 과적합](day-program/NEURAL_SCALE_RESULTS.md)
+- [선언 상황이 부족한 데이터 분포 감사](day-program/SCALE_COVERAGE.md)
 - [초기 신경망 확대 대국 결과와 혼합 팀 한계](day-program/NEURAL_WIDE_RESULTS.md)
 - [확대 데이터 모델의 모든 저장 시점 검증 계획](day-program/SCALE_DEVELOPMENT.md)
 - [실제 로컬 Worker 추론 비용과 결과 일치](day-program/WORKER_PROBE.md)
