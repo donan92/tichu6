@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 import torch
 
-from train_day_choice import FEATURES, export, load_data, model, objective
+from train_day_choice import FEATURES, export, load_data, model, objective, run
 
 
 def test_paired_loss_masks_padding_and_compares_actual_alternatives():
@@ -42,3 +42,15 @@ def test_learner_rejects_unsealed_or_changed_data(tmp_path):
     )
     with pytest.raises(ValueError, match="Unsealed"):
         load_data(tmp_path)
+
+
+def test_learner_rejects_invalid_schedule_before_gpu_or_file_access(tmp_path):
+    for seeds, epochs, snapshots in (
+        ((), 16, (1,)),
+        ((1, 1), 16, (1,)),
+        ((1,), 0, (1,)),
+        ((1,), 16, (17,)),
+    ):
+        with pytest.raises(ValueError, match="schedule"):
+            run(tmp_path, tmp_path, tmp_path / "output", 1, seeds, epochs, snapshots)
+    assert not (tmp_path / "output").exists()

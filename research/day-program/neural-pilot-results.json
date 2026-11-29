@@ -1,0 +1,307 @@
+{
+  "purpose": "DEVELOPMENT ONLY",
+  "device": "mps",
+  "cacheMPS": true,
+  "tensorBytes": 181347172,
+  "rows": [22512, 5665],
+  "data": [
+    "f6fa2e4c6ea24b4b3f1157a1d8116d600ca3efb9883abda95e80358fecb94607",
+    "92daea3c96eaa7ce09aa198dca7e20b7afc6c14c6959836a2f1475f388f64ce2"
+  ],
+  "categories": {
+    "train": {
+      "bomb": 6235,
+      "response": 8010,
+      "lead": 7977,
+      "caller": 290
+    },
+    "validation": {
+      "bomb": 1594,
+      "response": 2011,
+      "lead": 1996,
+      "caller": 64
+    }
+  },
+  "trainingEpochSeconds": 5.57704624987673,
+  "rssPeakBytes": 1368621056,
+  "snapshots": [
+    {
+      "seed": 202611293,
+      "epoch": 8,
+      "trainLoss": 0.08825345690591842,
+      "seconds": 0.04401108296588063,
+      "rssBytes": 1356955648,
+      "mpsBytes": 193085184,
+      "validation": {
+        "loss": 0.09278633445501328,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -0.8367166519165039,
+            "changeRate": 0.35445719329214476
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": -0.07413945347070694,
+            "changeRate": 0.21429832303618712
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.0776699036359787,
+            "changeRate": 0.12868490732568402
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": -0.008826125413179398,
+            "changeRate": 0.053133274492497794
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611293,
+      "epoch": 16,
+      "trainLoss": 0.0727234157259022,
+      "seconds": 0.04308708303142339,
+      "rssBytes": 1363083264,
+      "mpsBytes": 193085184,
+      "validation": {
+        "loss": 0.10385923087596893,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -3.0626654624938965,
+            "changeRate": 0.5262135922330097
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": -2.324801445007324,
+            "changeRate": 0.44254192409532217
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": -2.331862211227417,
+            "changeRate": 0.36540158870255957
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": -1.5551632642745972,
+            "changeRate": 0.23353927625772286
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611293,
+      "epoch": 32,
+      "trainLoss": 0.0510260707459809,
+      "seconds": 0.04313845804426819,
+      "rssBytes": 1364099072,
+      "mpsBytes": 193085184,
+      "validation": {
+        "loss": 0.12426531314849854,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -5.127978801727295,
+            "changeRate": 0.5738746690203
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": -4.413062572479248,
+            "changeRate": 0.523036187113857
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": -3.78993821144104,
+            "changeRate": 0.4725507502206531
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": -2.9355692863464355,
+            "changeRate": 0.3759929390997352
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611293,
+      "epoch": 64,
+      "trainLoss": 0.03303608308362893,
+      "seconds": 0.04258941602893174,
+      "rssBytes": 1365803008,
+      "mpsBytes": 193085184,
+      "validation": {
+        "loss": 0.14980024099349976,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -6.049426078796387,
+            "changeRate": 0.5985878199470432
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": -5.473962783813477,
+            "changeRate": 0.5636363636363636
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": -4.873786449432373,
+            "changeRate": 0.5246248896734333
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": -4.317740440368652,
+            "changeRate": 0.4564872021182701
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611294,
+      "epoch": 8,
+      "trainLoss": 0.0880498102658932,
+      "seconds": 0.043121083988808095,
+      "rssBytes": 1366671360,
+      "mpsBytes": 193085184,
+      "validation": {
+        "loss": 0.09275680035352707,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 0.9514563083648682,
+            "changeRate": 0.4010591350397176
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 0.550750195980072,
+            "changeRate": 0.24801412180052956
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.3177404999732971,
+            "changeRate": 0.15639894086496028
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.291262149810791,
+            "changeRate": 0.06425419240953222
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611294,
+      "epoch": 16,
+      "trainLoss": 0.07139924734131868,
+      "seconds": 0.042575000086799264,
+      "rssBytes": 1367064576,
+      "mpsBytes": 193085184,
+      "validation": {
+        "loss": 0.10463655740022659,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -3.458076000213623,
+            "changeRate": 0.5015004413062666
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": -2.8949692249298096,
+            "changeRate": 0.4224183583406884
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": -2.035304546356201,
+            "changeRate": 0.35481023830538394
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": -0.6178287863731384,
+            "changeRate": 0.23071491615180936
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611294,
+      "epoch": 32,
+      "trainLoss": 0.05000910182518576,
+      "seconds": 0.04286808299366385,
+      "rssBytes": 1367408640,
+      "mpsBytes": 193085184,
+      "validation": {
+        "loss": 0.12184539437294006,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -5.073256969451904,
+            "changeRate": 0.588702559576346
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": -4.783760070800781,
+            "changeRate": 0.5392762577228597
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": -4.331862449645996,
+            "changeRate": 0.4886142983230362
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": -3.5551633834838867,
+            "changeRate": 0.38693733451015005
+          }
+        ]
+      }
+    },
+    {
+      "seed": 202611294,
+      "epoch": 64,
+      "trainLoss": 0.033229842130690496,
+      "seconds": 0.04293937503825873,
+      "rssBytes": 1368621056,
+      "mpsBytes": 193085184,
+      "validation": {
+        "loss": 0.14637748897075653,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": -5.878199577331543,
+            "changeRate": 0.5869373345101501
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": -5.549867630004883,
+            "changeRate": 0.547396293027361
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": -5.438658237457275,
+            "changeRate": 0.5085613415710503
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": -4.561341762542725,
+            "changeRate": 0.43936451897616946
+          }
+        ]
+      }
+    }
+  ],
+  "numericParity": {
+    "snapshots": 8,
+    "rowsPerSnapshot": 128,
+    "maxError": 3.126388037344441e-13
+  },
+  "latency": {
+    "samples": 22,
+    "calls": 66,
+    "meanMs": 3.074071924242423,
+    "p95Ms": 12.351875000000007,
+    "maxMs": 22.86345800000001,
+    "legality": "passed",
+    "scope": "local CPU; not Cloudflare Worker timing"
+  }
+}

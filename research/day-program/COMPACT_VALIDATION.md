@@ -16,3 +16,11 @@ from this selector. The program's independent confirmation/gates remain unchange
 Do not repeatedly resample until a candidate looks favorable. If all are mixed
 regressions, retain the incumbent while investigating on separately registered
 development studies. CPU actors ≤14 when the GPU learner uses two CPU threads.
+
+Engineering retry, November 29: the first all-eight-model request reached the
+bridge's 600-second batch cap before returning an aggregate. It exited 1 and its
+actor pool stopped; no partial estimate was used. Preserve `compact-wide/` and
+its log. Retry the exact same eight models/decks/counts into a new directory,
+one durable model batch at a time, using the independently parity-verified
+archive-pruning simulator. This changes execution cost, not the comparison or
+selection criterion. Save failure status and each completed model immediately.

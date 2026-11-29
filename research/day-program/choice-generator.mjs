@@ -29,6 +29,7 @@ if (!isMainThread) {
         game: task.start + i,
         parameters: task.parameters,
         audit: task.start + i < 4,
+        fastHistory: task.fastHistory,
       }),
     );
     const bytes = gzipSync(JSON.stringify(games), { level: 1 });
@@ -59,6 +60,7 @@ if (!isMainThread) {
       games: { type: 'string', default: '4096' },
       actors: { type: 'string', default: '14' },
       deadline: { type: 'string' },
+      'fast-history': { type: 'boolean', default: false },
     },
   });
   const games = Number(values.games),
@@ -78,6 +80,7 @@ if (!isMainThread) {
     games,
     actors,
     deadline,
+    fastHistory: values['fast-history'],
     featureCount: FEATURE_COUNT,
     featureVersion: FEATURE_VERSION,
     parameters,
@@ -122,6 +125,7 @@ if (!isMainThread) {
       out,
       namespace: values.namespace,
       parameters,
+      fastHistory: values['fast-history'],
     });
   };
   try {

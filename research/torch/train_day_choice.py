@@ -234,7 +234,23 @@ def evaluate(net, data, device):
     return {"loss": loss, "restrictedChoices": reports}
 
 
-def run(train_root, validation_root, out, deadline):
+def run(
+    train_root,
+    validation_root,
+    out,
+    deadline,
+    seeds=SEEDS,
+    epochs=64,
+    snapshots=SNAPSHOTS,
+):
+    if (
+        not seeds
+        or len(set(seeds)) != len(seeds)
+        or not 1 <= epochs <= 64
+        or not snapshots
+        or any(epoch < 1 or epoch > epochs for epoch in snapshots)
+    ):
+        raise ValueError("Invalid registered training schedule")
     torch.set_num_threads(2)
     torch.set_num_interop_threads(2)
     if not torch.backends.mps.is_available():
@@ -280,20 +296,22 @@ def run(train_root, validation_root, out, deadline):
             "train": train["categories"],
             "validation": validation["categories"],
         },
-        "seeds": SEEDS,
+        "seeds": seeds,
+        "epochs": epochs,
+        "snapshots": snapshots,
         "rows": [len(train["x"]), len(validation["x"])],
         "startedAt": time.time(),
         "history": [],
     }
     try:
-        for seed in SEEDS:
+        for seed in seeds:
             torch.manual_seed(seed)
             rng = np.random.default_rng(seed)
             net = model().to(device)
             optimizer = torch.optim.AdamW(
                 net.parameters(), lr=0.0003, weight_decay=0.0001
             )
-            for epoch in range(1, 65):
+            for epoch in range(1, epochs + 1):
                 if time.time() >= min(deadline, TRAINING_END):
                     raise TimeoutError("Training deadline reached")
                 started = time.perf_counter()
@@ -324,7 +342,7 @@ def run(train_root, validation_root, out, deadline):
                     "rssBytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                     "mpsBytes": torch.mps.current_allocated_memory(),
                 }
-                if epoch in SNAPSHOTS:
+                if epoch in snapshots:
                     report["validation"] = evaluate(net, validation, device)
                     metadata = {"seed": seed, "epoch": epoch, "data": manifest["data"]}
                     export(
@@ -374,5 +392,16 @@ if __name__ == "__main__":
     parser.add_argument("--validation", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--deadline", type=float, required=True)
+    parser.add_argument("--seeds", default=",".join(map(str, SEEDS)))
+    parser.add_argument("--epochs", type=int, default=64)
+    parser.add_argument("--snapshots", default=",".join(map(str, SNAPSHOTS)))
     args = parser.parse_args()
-    run(args.train, args.validation, args.out, args.deadline)
+    run(
+        args.train,
+        args.validation,
+        args.out,
+        args.deadline,
+        tuple(map(int, args.seeds.split(","))),
+        args.epochs,
+        tuple(map(int, args.snapshots.split(","))),
+    )

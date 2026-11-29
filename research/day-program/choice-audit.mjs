@@ -44,6 +44,7 @@ for (const shard of manifest.shards) {
           game: game.game,
           parameters: manifest.parameters,
           audit: true,
+          fastHistory: manifest.fastHistory === true,
         }),
       );
       replayed++;

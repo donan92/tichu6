@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -24,27 +25,54 @@ def run(runtime, results, out, actors):
         {"sources": sources, "candidates": candidates, "purpose": "DEVELOPMENT"},
     )
     bridge = Bridge(runtime, actors, out, time.time() + 3600)
+    status = {
+        "status": "running",
+        "pid": os.getpid(),
+        "actorPid": bridge.child.pid,
+        "completed": [],
+    }
+    atomic(out / "status.json", status)
     try:
         for scenario, pairs in (("team", 512), ("mixed", 256)):
-            result = bridge.request(
-                namespace=f"day-compact-wide-development-20261129:{scenario}",
-                models=[row["parameters"] for row in candidates],
-                pairs=pairs,
-                mode="match",
-                scenario=scenario,
-            )
+            rows = []
+            for index, candidate in enumerate(candidates):
+                result = bridge.request(
+                    namespace=f"day-compact-wide-development-20261129:{scenario}",
+                    models=[candidate["parameters"]],
+                    pairs=pairs,
+                    mode="match",
+                    scenario=scenario,
+                    fastHistory=True,
+                )
+                outcome = result["models"][0]
+                rows.append(outcome)
+                report = summary(outcome)
+                atomic(
+                    out / f"{scenario}-{index}.json",
+                    {"candidate": candidate, "report": report, "pairs": outcome},
+                )
+                status["completed"].append(
+                    {"scenario": scenario, "candidate": index, **report}
+                )
+                atomic(out / "status.json", status)
+                print(json.dumps(status["completed"][-1]), flush=True)
             atomic(
                 out / f"{scenario}.json",
                 {
                     "candidates": candidates,
-                    "reports": [summary(rows) for rows in result["models"]],
-                    "pairs": result["models"],
+                    "reports": [summary(outcome) for outcome in rows],
+                    "pairs": rows,
                 },
             )
+        verify_runtime(runtime)
+        status["status"] = "complete"
+    except Exception as error:
+        status["status"] = "failed"
+        status["error"] = repr(error)
+        raise
     finally:
         bridge.close()
-    verify_runtime(runtime)
-    atomic(out / "status.json", {"status": "complete"})
+        atomic(out / "status.json", status)
 
 
 if __name__ == "__main__":

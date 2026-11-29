@@ -65,6 +65,7 @@ export class ActorPool {
     mode = 'round',
     scenario = 'team',
     opponent,
+    fastHistory = false,
   }) {
     if (this.broken) throw this.broken;
     assert.equal(this.pending, null, 'One batch per pool at a time');
@@ -82,6 +83,7 @@ export class ActorPool {
         mode,
         scenario,
         opponent,
+        fastHistory,
         id: `${model}:${chunk}`,
       })),
     );

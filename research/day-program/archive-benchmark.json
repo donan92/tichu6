@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "exactRowsActionsOutcomes": true,
+  "gameIds": [0, 17, 34, 51, 68, 85, 102, 119, 8, 25, 42, 59, 76, 93, 110, 127],
+  "runs": [
+    {
+      "fastHistory": false,
+      "games": 16,
+      "elapsedMs": 29391.007375,
+      "moves": 43309,
+      "branches": 314
+    },
+    {
+      "fastHistory": true,
+      "games": 16,
+      "elapsedMs": 12844.751875000002,
+      "moves": 43309,
+      "branches": 314
+    },
+    {
+      "fastHistory": true,
+      "games": 16,
+      "elapsedMs": 12678.813749999994,
+      "moves": 43309,
+      "branches": 314
+    },
+    {
+      "fastHistory": false,
+      "games": 16,
+      "elapsedMs": 29500.4465,
+      "moves": 43309,
+      "branches": 314
+    }
+  ],
+  "speedup": 2.307336472507454,
+  "expectedSHA256": {
+    "0": "e50c08bd65a147aa08cdd3dc63e9adfb3b60b195c53911646a1819b3c692e9b5",
+    "8": "5656f40a8dbefd94ed2ccfaafe1f387b44a06f39ecb9fe35c43c9eb86e9e7394",
+    "17": "e400baf7f94bd2fc91dd3c49b9eb3f059507177f31ae2a134c3b25e82dbe5772",
+    "25": "68039b0e3e787428c31464018e87aa4d1f7fdf0c1b2173782f62906935c4c40d",
+    "34": "033186e8d0b79ab442e42da254d67f67f94b82e6fa86c2bdcc734a150761bb35",
+    "42": "7efd7a8a7ec399c8da8b7c86ce91f3c21262a679502f8cde6622c18c70e1fc46",
+    "51": "ee9e9cbbc5aced56a88cbe1ec559daf3dd265264e037d2301d78dc08a2e73c95",
+    "59": "de2f15c0d21a7ca8f7c5e56003430eb2290ebc53ecd715ef728bbca2e90ba1e6",
+    "68": "48b9de8cc9d3e0062274d8cc3e7666a6f5a83d384dbbe28443669c8ce98402b9",
+    "76": "aaf08cdaada621eaf6378fc6f1c557a2cb6f043a4491d85658f8819eae4b0229",
+    "85": "de8a764dbf319a880eb1b06c666566acf9a16840a09880d659d20c23026ddbec",
+    "93": "b03d49e966ee6dd430e157c6979f966ca8554a7f19ca04b8e7719dd883f32913",
+    "102": "be343e65a75386bf30eec1a2ae3526a7bd438288b17894adc15053ddebb4728f",
+    "110": "7646d617673b7388600c36b128fe927f798ec0332a36e4ffb3db37d4908592b5",
+    "119": "3e6a7d1e0f72f18e12948e3c20de74dc7d8f5ff013953a4bdb9320219cc946e4",
+    "127": "d0ea8b3c2f5019a227f3b1002bc17250ccf6473f1046377f24b881817fbad057"
+  }
+}

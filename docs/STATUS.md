@@ -7,6 +7,47 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 29, about 17:00 KST):** initial neural data/fit/parity
+  pipeline completed, session 83265 exited 0. Two MPS seeds overfit after epoch 8;
+  `NEURAL_PILOT_RESULTS.md` and JSON record all snapshots, not just the favorable
+  ones. Validation contained 1,024 games / 5,665 choices / 20,137 action branches.
+  All eight JS exports passed 128-row float64 parity. No model was promoted.
+- **Currently live / queued (supersedes older process bullets below):**
+  - Compact wide evaluation retry: session **91583**, supervisor **82378**, actor
+    bridge **82380**, 14 actors; `compact-wide-retry/`, log with same stem,
+    `runtime-scale/`. Original session 74966 exited 1 at its 600-second batch
+    limit, with no completed aggregate; original files preserved. Retry uses
+    exact same candidates/decks/counts in durable single-model batches.
+  - Initial neural full-match development: session **20186**, supervisor **80303**,
+    bridge **80305**, **2 actors**,
+    `neural-development/` and `.log`, `runtime-fast-neural-development/`.
+    Six early network/threshold combinations plus fixed compact reference.
+    Do not interpret partial favorable team results as confirmed improvement;
+    seed/threshold differences are substantial and mixed results are pending.
+  - Larger-data pipeline: session **12161**, supervisor **85128**,
+    `neural-scale/status.json`, `.log`, `runtime-scale-validated/`. It is queued
+    behind compact supervisor 82378: checks actual PID termination AND complete
+    dependency status before acquiring its 14 CPU actors. Never launch a duplicate
+    just because no generation shard exists during this verified dependency wait.
+    `program.json` contains current handles; re-poll them before any restart.
+- `NEURAL_SCALE.md` freezes 65,536 fresh TRAIN / 8,192 validation game groups,
+  same features/objective/network/reference, new seeds, at most 16 epochs with
+  snapshots 1/2/4/8/16. Pipeline generates, audits, trains on MPS and checks every
+  JS export. Stage deadline **Nov 29 19:46:55 KST**; global goal/cutoff unchanged.
+- Profile: ~72% of later-round generation time copied old trick archives. The
+  research-only `simulationAct` omits completed presentation archives, retaining
+  current dedup entries and all gameplay/public observation state. Transition,
+  full-match trace and counterfactual-row/outcome parity passed; alternating-order
+  benchmark measured **2.31× speedup**. Production engine/history unchanged.
+- Current checks: **303 unit + 113 UI**, **226 Python (5 optional skips)**,
+  check/typecheck, format, build, Ruff/format passed. Actual MPS cached learning
+  and all exports separately verified. Main 8439dbf Verify and Python CI passed.
+- **Next:** verify three live handles/queued transition, review complete wide
+  compact and neural full-match DEVELOPMENT results, then monitor the larger-data
+  stage. Investigate full-action/recursive-policy distribution shift if neural
+  restricted-choice scores fail to predict match performance. Keep frozen early
+  candidates and independent final data; final confirmation and actual production
+  release remain required at the end of the day. Do not mark this goal complete.
 - Window: Nov 29 15:46:55 → Nov 30 15:46:55 KST (UTC 06:46:55). Reserve final
   three hours for confirmation/integration/release. `research/day-program/PLAN.md`
   records the complete scope, resource limits, neural plus compact-policy tracks,
@@ -42,12 +83,11 @@
 - TRAIN generation **completed**, session 77087 exited 0: 4,096 game groups,
   22,512 choices / 80,100 action branches / 11,202,851 accepted moves in 574.2s.
   Immutable data runtime `runtime-neural-pilot/` has 24 source hashes.
-- **Active pipeline**: exec session **83265**, supervisor PID **75549**, status
+- Earlier pipeline (now complete): exec session **83265**, supervisor PID **75549**, status
   `neural-pipeline.json`, logs `neural-pipeline.log` and phase-specific logs.
-  Current phase generates 1,024 separate validation games with 16 actors, then
-  audits/replays both splits, fits both registered models and checks all eight
-  JS export snapshots. Do not start another CPU actor pool until validation
-  generation/audits finish. Re-poll this real session before restarting anything.
+  It generated 1,024 separate validation games with 16 actors, audited/replayed
+  both splits, fit both registered models and checked all eight JS exports.
+  That process is terminal; use the current handles above for ongoing work.
 - Pipeline runtime `runtime-neural-fit/` has 31 source hashes; it verifies the
   data-generating source files match the original TRAIN runtime. Learner updates
   add ≤4 GiB MPS tensor caching and export fixtures, not changed labels/features.

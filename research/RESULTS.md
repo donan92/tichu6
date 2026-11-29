@@ -11,6 +11,8 @@
 - [하루 계획과 자원 기준](day-program/PLAN.md)
 - [첫 전략 탐색 결과와 평균 변환 수정](day-program/COMPACT_PILOT_RESULTS.md)
 - [신경망 데이터·학습 사전 계획](day-program/NEURAL_PILOT.md)
+- [신경망 초기 과적합과 병목 측정 결과](day-program/NEURAL_PILOT_RESULTS.md)
+- [더 다양한 게임 데이터로 확장하는 계획](day-program/NEURAL_SCALE.md)
 - [현재 실행 상태와 재개 지점](../docs/STATUS.md)
 
 ## 2026-11-29 적용 평가: 승격 없음

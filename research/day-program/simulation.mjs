@@ -10,6 +10,7 @@ import {
 } from '../../src/game.js';
 import { declarationDeal } from '../bots/verify-declarations.mjs';
 import { createChooser } from './policy.js';
+import { simulationAct } from './simulation-act.js';
 
 export function simulatePair({
   namespace,
@@ -19,6 +20,7 @@ export function simulatePair({
   scenario = 'team',
   actionForCandidate,
   actionForOpponent,
+  fastHistory = false,
 }) {
   assert.ok(typeof namespace === 'string' && namespace.length <= 200);
   assert.ok(Number.isSafeInteger(pair) && pair >= 0);
@@ -26,6 +28,7 @@ export function simulatePair({
   assert.ok(['team', 'mixed'].includes(scenario));
   const chooser = actionForCandidate ? null : createChooser(parameters),
     results = [];
+  const step = fastHistory ? simulationAct : act;
   for (const candidateTeam of [0, 1]) {
     let state = newGame(),
       moves = 0;
@@ -63,7 +66,7 @@ export function simulatePair({
         trace.update(
           JSON.stringify({ round: state.round, seat, action }) + '\n',
         );
-        state = act(state, seat, action);
+        state = step(state, seat, action);
       }
       moves += roundMoves;
     } while (mode === 'match' && state.phase !== 'matchEnd');

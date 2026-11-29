@@ -11,6 +11,7 @@ import {
 import { declarationDeal } from '../bots/verify-declarations.mjs';
 import { BASELINE, createChooser } from './policy.js';
 import { featureBuilder } from './neural-features.js';
+import { simulationAct } from './simulation-act.js';
 
 export function nextSeat(state) {
   return state.phase === 'grand'
@@ -42,9 +43,11 @@ export function generateChoices({
   game,
   parameters,
   audit = false,
+  fastHistory = false,
 }) {
   assert.ok(typeof namespace === 'string' && namespace.length <= 200);
   assert.ok(Number.isSafeInteger(game) && game >= 0);
+  const step = fastHistory ? simulationAct : act;
   const rng = random(namespace, game),
     compact = createChooser(parameters);
   const mixture = game % 4,
@@ -70,7 +73,7 @@ export function generateChoices({
     while (!terminal(state)) {
       assert.ok(++steps <= 2000);
       const seat = nextSeat(state);
-      state = act(state, seat, policy(state, seat));
+      state = step(state, seat, policy(state, seat));
     }
     prefixMoves += steps;
     if (state.phase === 'matchEnd') {
@@ -115,7 +118,7 @@ export function generateChoices({
         };
       reservoirs.set(category, items);
     }
-    state = act(state, seat, action);
+    state = step(state, seat, action);
   }
   let branches = 0,
     branchMoves = 0;
@@ -135,12 +138,12 @@ export function generateChoices({
     );
     assert.deepEqual(actions[0], sample.action);
     const outcomes = actions.map((action) => {
-      let branch = act(sample.state, sample.seat, action),
+      let branch = step(sample.state, sample.seat, action),
         steps = 1;
       while (!terminal(branch)) {
         assert.ok(++steps <= 2000);
         const seat = nextSeat(branch);
-        branch = act(branch, seat, policy(branch, seat));
+        branch = step(branch, seat, policy(branch, seat));
       }
       branches++;
       branchMoves += steps;
