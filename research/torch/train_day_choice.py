@@ -67,6 +67,16 @@ def load_data(root):
         or audit["manifestSHA256"] != digest(raw)
     ):
         raise ValueError("Unsealed choice data")
+    continuation = manifest.get("continuation")
+    if continuation not in (None, "neural-parent-v1"):
+        raise ValueError("Unknown choice continuation")
+    if continuation and (
+        digest((root / "parent.json").read_bytes()) != manifest.get("parentSHA256")
+        or type(manifest.get("parentThreshold")) not in (int, float)
+        or not np.isfinite(manifest["parentThreshold"])
+        or manifest["parentThreshold"] < 0
+    ):
+        raise ValueError("Choice continuation artifact differs")
     n = manifest["samples"]
     x = np.zeros((n, 4, FEATURES), dtype=np.float32)
     y = np.zeros((n, 4), dtype=np.float32)
@@ -264,6 +274,11 @@ def run(
     train, validation = read_data(train_root), read_data(validation_root)
     if train["manifest"]["modelSHA256"] != validation["manifest"]["modelSHA256"]:
         raise ValueError("Data reference policies differ")
+    if any(
+        train["manifest"].get(key) != validation["manifest"].get(key)
+        for key in ("continuation", "parentSHA256", "parentThreshold")
+    ):
+        raise ValueError("Data continuation policies differ")
     if (
         train["deals"] & validation["deals"]
         or train["manifest"]["namespace"] == validation["manifest"]["namespace"]

@@ -61,29 +61,35 @@ export function predictor(model) {
 }
 
 export function neuralPolicy(model, parameters, threshold = 0) {
+  const chooser = neuralChooser(model, parameters, threshold);
+  return (state, seat, { allowDeclarations = true } = {}) =>
+    botAction(state, seat, {
+      allowDeclarations,
+      chooseOption: chooser(state, seat),
+    });
+}
+
+/** The same chooser is used by policy execution and counterfactual collection. */
+export function neuralChooser(model, parameters, threshold = 0) {
   if (!Number.isFinite(threshold) || threshold < 0)
     throw TypeError('Invalid threshold');
   const predict = predictor(model),
     reference = createChooser(parameters);
-  return (state, seat, { allowDeclarations = true } = {}) =>
-    botAction(state, seat, {
-      allowDeclarations,
-      chooseOption: (hand, shapes, options, context) => {
-        const base = reference(hand, shapes, options, context);
-        if (options.length < 2) return base;
-        const encode = featureBuilder(state, seat, shapes);
-        const baseValue = predict(encode(base));
-        let best = base,
-          bestValue = baseValue + threshold;
-        for (const option of options)
-          if (option !== base) {
-            const value = predict(encode(option));
-            if (value > bestValue) {
-              best = option;
-              bestValue = value;
-            }
-          }
-        return best;
-      },
-    });
+  return (state, seat) => (hand, shapes, options, context) => {
+    const base = reference(hand, shapes, options, context);
+    if (options.length < 2) return base;
+    const encode = featureBuilder(state, seat, shapes);
+    const baseValue = predict(encode(base));
+    let best = base,
+      bestValue = baseValue + threshold;
+    for (const option of options)
+      if (option !== base) {
+        const value = predict(encode(option));
+        if (value > bestValue) {
+          best = option;
+          bestValue = value;
+        }
+      }
+    return best;
+  };
 }

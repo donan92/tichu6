@@ -1,4 +1,9 @@
-import { isMainThread, parentPort, Worker } from 'node:worker_threads';
+import {
+  isMainThread,
+  parentPort,
+  workerData,
+  Worker,
+} from 'node:worker_threads';
 import {
   mkdirSync,
   readFileSync,
@@ -13,6 +18,7 @@ import { parseArgs } from 'node:util';
 import assert from 'node:assert/strict';
 import { generateChoices } from './choice-data.mjs';
 import { FEATURE_COUNT, FEATURE_VERSION } from './neural-features.js';
+import { neuralChooser } from './neural-policy.js';
 
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const atomic = (path, object) => {
@@ -21,6 +27,13 @@ const atomic = (path, object) => {
 };
 
 if (!isMainThread) {
+  const chooserFactory = workerData?.parent
+    ? neuralChooser(
+        workerData.parent,
+        workerData.parameters,
+        workerData.threshold,
+      )
+    : null;
   parentPort.on('message', (task) => {
     const started = performance.now();
     const games = Array.from({ length: task.count }, (_, i) =>
@@ -31,6 +44,7 @@ if (!isMainThread) {
         audit: task.start + i < (task.curriculum ? 12 : 4),
         fastHistory: task.fastHistory,
         curriculum: task.curriculum,
+        chooserFactory,
       }),
     );
     const bytes = gzipSync(JSON.stringify(games), { level: 1 });
@@ -63,6 +77,8 @@ if (!isMainThread) {
       deadline: { type: 'string' },
       'fast-history': { type: 'boolean', default: false },
       curriculum: { type: 'string' },
+      parent: { type: 'string' },
+      'parent-threshold': { type: 'string', default: '10' },
     },
   });
   const games = Number(values.games),
@@ -76,7 +92,13 @@ if (!isMainThread) {
   const out = resolve(values.out),
     modelBytes = readFileSync(values.model);
   const parameters = JSON.parse(modelBytes).parameters;
+  const parentBytes = values.parent ? readFileSync(values.parent) : null;
+  const parent = parentBytes ? JSON.parse(parentBytes) : null;
+  const threshold = Number(values['parent-threshold']);
+  if (parent) neuralChooser(parent, parameters, threshold);
   mkdirSync(out, { recursive: false });
+  if (parentBytes)
+    writeFileSync(resolve(out, 'parent.json'), parentBytes, { flag: 'wx' });
   const manifest = {
     status: 'running',
     namespace: values.namespace,
@@ -85,6 +107,13 @@ if (!isMainThread) {
     deadline,
     fastHistory: values['fast-history'],
     ...(values.curriculum ? { curriculum: values.curriculum } : {}),
+    ...(parentBytes
+      ? {
+          continuation: 'neural-parent-v1',
+          parentSHA256: digest(parentBytes),
+          parentThreshold: threshold,
+        }
+      : {}),
     featureCount: FEATURE_COUNT,
     featureVersion: FEATURE_VERSION,
     parameters,
@@ -101,7 +130,10 @@ if (!isMainThread) {
   };
   const workers = Array.from(
     { length: actors },
-    () => new Worker(new URL(import.meta.url)),
+    () =>
+      new Worker(new URL(import.meta.url), {
+        workerData: { parent, parameters, threshold },
+      }),
   );
   let next = 0,
     closing = false;

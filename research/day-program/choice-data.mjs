@@ -45,10 +45,12 @@ export function generateChoices({
   audit = false,
   fastHistory = false,
   curriculum = null,
+  chooserFactory = null,
 }) {
   assert.ok(typeof namespace === 'string' && namespace.length <= 200);
   assert.ok(Number.isSafeInteger(game) && game >= 0);
   assert.ok(curriculum === null || curriculum === 'declaration-v1');
+  assert.ok(chooserFactory === null || typeof chooserFactory === 'function');
   // Synthetic stress distribution: a single legal caller, not a declaration policy.
   // Cross caller seat/kind with policy mixture and score context independently.
   const declaration = curriculum
@@ -60,17 +62,17 @@ export function generateChoices({
     compact = createChooser(parameters);
   const mixture = contextGame % 4,
     side = Math.floor(contextGame / 4) % 2;
-  const chooserFor = (seat) =>
+  const chooserFor = (state, seat) =>
     mixture === 0
       ? undefined
       : mixture === 1 ||
           (team(seat) === side &&
             (mixture === 2 ||
               seat === side + 2 * (Math.floor(contextGame / 8) % 3)))
-        ? compact
+        ? (chooserFactory?.(state, seat) ?? compact)
         : undefined;
   let stressRound = false;
-  const policy = (state, seat, chooseOption = chooserFor(seat)) => {
+  const policy = (state, seat, chooseOption = chooserFor(state, seat)) => {
     if (stressRound && state.phase === 'grand')
       return {
         type: 'grand',
@@ -124,11 +126,21 @@ export function generateChoices({
       continue;
     }
     const seat = nextSeat(state);
-    const base = chooserFor(seat) ?? createChooser(BASELINE);
+    const base = chooserFor(state, seat) ?? createChooser(BASELINE);
     let captured;
     const action = policy(state, seat, (hand, shapes, options, context) => {
       const chosen = base(hand, shapes, options, context);
-      if (options.length > 1) captured = { shapes, options, chosen };
+      if (options.length > 1)
+        captured = {
+          shapes,
+          options,
+          chosen,
+          // Always observe the deployment chooser's compact fallback when using
+          // neural continuations; remaining alternatives stay uniformly sampled.
+          anchor: chooserFactory
+            ? compact(hand, shapes, options, context)
+            : chosen,
+        };
       return chosen;
     });
     if (declaration?.kind === 'large' && action.type === 'grand' && action.call)
@@ -176,13 +188,17 @@ export function generateChoices({
   for (const sample of [...reservoirs.values()]
     .flat()
     .toSorted((a, b) => a.move - b.move)) {
-    const others = sample.options.filter((option) => option !== sample.chosen);
+    const anchors =
+      sample.anchor === sample.chosen
+        ? [sample.chosen]
+        : [sample.chosen, sample.anchor];
+    const others = sample.options.filter((option) => !anchors.includes(option));
     // Uniform sampling without replacement; no outcome-based alternative selection.
     for (let i = others.length - 1; i > 0; i--) {
       const j = Math.floor(rng() * (i + 1));
       [others[i], others[j]] = [others[j], others[i]];
     }
-    const options = [sample.chosen, ...others.slice(0, 3)],
+    const options = [...anchors, ...others.slice(0, 4 - anchors.length)],
       encode = featureBuilder(sample.state, sample.seat, sample.shapes);
     const actions = options.map((option) =>
       policy(sample.state, sample.seat, () => option),

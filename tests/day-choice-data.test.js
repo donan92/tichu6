@@ -105,3 +105,66 @@ test('choice data includes actual later-round score contexts and shared team cal
     featureBuilder({ ...state, phase: 'grand' }, sample.seat, shapes),
   );
 });
+
+test('state-aware continuation choices are captured and replayed without changing mixtures', () => {
+  const chooserFactory = (state, seat) => (hand, shapes, options) => {
+    assert.equal(hand, state.hands[seat]);
+    return options.toSorted((a, b) => b.cards.length - a.cards.length)[0];
+  };
+  for (const game of [1, 6, 11, 17]) {
+    const input = { ...request, game, chooserFactory };
+    const result = generateChoices(input);
+    const comparable = (data) =>
+      JSON.parse(
+        JSON.stringify(data, (key, value) =>
+          key === 'trickHistory' ? undefined : value,
+        ),
+      );
+    assert.deepEqual(
+      comparable(generateChoices({ ...input, fastHistory: true })),
+      comparable(result),
+    );
+    const chooseFor = (state, seat) => {
+      const mixture = game % 4,
+        side = Math.floor(game / 4) % 2;
+      return mixture === 1 ||
+        (team(seat) === side &&
+          (mixture === 2 || seat === side + 2 * (Math.floor(game / 8) % 3)))
+        ? chooserFactory(state, seat)
+        : undefined;
+    };
+    for (const sample of result.samples) {
+      const fallback = botAction(sample.state, sample.seat);
+      assert.ok(
+        sample.actions.some(
+          (action) => JSON.stringify(action) === JSON.stringify(fallback),
+        ),
+        'The deployed compact fallback must be among the paired alternatives',
+      );
+      assert.deepEqual(
+        sample.actions[0],
+        botAction(sample.state, sample.seat, {
+          chooseOption: chooseFor(sample.state, sample.seat),
+        }),
+      );
+      for (let i = 0; i < sample.actions.length; i++) {
+        let state = act(sample.state, sample.seat, sample.actions[i]);
+        while (!['roundEnd', 'matchEnd'].includes(state.phase)) {
+          const seat = nextSeat(state);
+          state = act(
+            state,
+            seat,
+            botAction(state, seat, {
+              chooseOption: chooseFor(state, seat),
+            }),
+          );
+        }
+        assert.equal(
+          sample.outcomes[i].margin,
+          state.delta[team(sample.seat)] - state.delta[1 - team(sample.seat)],
+        );
+      }
+    }
+  }
+  assert.throws(() => generateChoices({ ...request, chooserFactory: {} }));
+});

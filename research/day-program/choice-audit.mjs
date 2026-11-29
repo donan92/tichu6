@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { generateChoices } from './choice-data.mjs';
+import { neuralChooser } from './neural-policy.js';
 
 const root = resolve(process.argv[2]);
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -11,6 +12,19 @@ const manifestBytes = readFileSync(resolve(root, 'manifest.json'));
 const manifest = JSON.parse(manifestBytes);
 assert.equal(manifest.status, 'complete');
 assert.ok(!manifest.curriculum || manifest.curriculum === 'declaration-v1');
+assert.ok(
+  !manifest.continuation || manifest.continuation === 'neural-parent-v1',
+);
+let chooserFactory = null;
+if (manifest.continuation) {
+  const bytes = readFileSync(resolve(root, 'parent.json'));
+  assert.equal(digest(bytes), manifest.parentSHA256);
+  chooserFactory = neuralChooser(
+    JSON.parse(bytes),
+    manifest.parameters,
+    manifest.parentThreshold,
+  );
+}
 const replayGames = manifest.curriculum ? 12 : 4;
 const ids = new Set(),
   deals = new Set();
@@ -72,6 +86,7 @@ for (const shard of manifest.shards) {
           audit: true,
           fastHistory: manifest.fastHistory === true,
           curriculum: manifest.curriculum ?? null,
+          chooserFactory,
         }),
       );
       replayed++;

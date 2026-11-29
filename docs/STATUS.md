@@ -7,6 +7,28 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 29, about 20:44 KST):** residual **78297 exited 0**;
+  all 85 comparisons/hash/count checks passed. `RESIDUAL_RESULTS.md` and all-cell
+  JSON retain 17,408 full matches + 8,704 forced-call rounds. Every residual has
+  lower paired team margin than the unchanged natural parent; all sixteen
+  descriptive difference intervals are below zero. Retain parent (team 77.54%,
+  mixed 58.20%, duo 63.28% on these fresh development decks). No residual selected.
+  `PARENT_CONTINUATION.md` registers fresh stronger-parent continuations in the
+  original guarded choice space, explicitly including the compact fallback among
+  alternatives. Shared chooser exactly matches 152 frozen-policy actions; replay,
+  hidden-state boundary and sealed-artifact tests pass. Actual-parent engineering
+  **34508 exited 0**: 512 games in 46.235s, 2,790 groups / 9,905 branches,
+  1.70 GiB peak RSS; audit **93462 exited 0**, four replays and Python loading pass.
+  **Parent data session 1594 is live**, supervisor **84852**, generator **84854**,
+  16 actors (~1543% CPU, zero swap). `runtime-parent-training-data/` is immutable
+  (64 hashed files); `parent-data/status.json`, `parent-data/train/manifest.json`,
+  root `parent-data.log`. Target 32,768 TRAIN + 4,096 validation, sequential audits,
+  six-hour bound; do not duplicate. **329 unit + 113 UI / 264 Python (5 optional
+  skips)**, check/typecheck, format/build and Ruff passed. Initial sandboxed test
+  run could not open its existing Unix socket; the actual permitted full rerun
+  passed. Next implement/test the registered 13-policy parent fit/comparison
+  pipeline while generation runs; only write its receipt after actual 1594 exits 0.
+  Final confirmation, exact application/DO preflight and end-of-day release remain due.
 - **Latest continuation (Nov 29, about 20:21 KST):** data **68337 exited 0**;
   TRAIN 10,240 pairs / 74,031 choices, validation 1,280 pairs / 9,247 choices;
   both 18-pair replay audits passed. Coverage verifies actual rounds 1–8 and all

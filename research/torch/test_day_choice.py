@@ -1,3 +1,4 @@
+import hashlib
 import json
 
 import numpy as np
@@ -54,3 +55,35 @@ def test_learner_rejects_invalid_schedule_before_gpu_or_file_access(tmp_path):
         with pytest.raises(ValueError, match="schedule"):
             run(tmp_path, tmp_path, tmp_path / "output", 1, seeds, epochs, snapshots)
     assert not (tmp_path / "output").exists()
+
+
+@pytest.mark.parametrize("mutation", ["artifact", "threshold", "mode"])
+def test_learner_rejects_changed_parent_continuation(tmp_path, mutation):
+    parent = b"sealed test parent"
+    (tmp_path / "parent.json").write_bytes(parent)
+    manifest = {
+        "status": "complete",
+        "featureCount": FEATURES,
+        "featureVersion": "day-choice-public-v1",
+        "continuation": "neural-parent-v1",
+        "parentSHA256": hashlib.sha256(parent).hexdigest(),
+        "parentThreshold": 10,
+    }
+    if mutation == "artifact":
+        (tmp_path / "parent.json").write_bytes(b"changed")
+    elif mutation == "threshold":
+        manifest["parentThreshold"] = -1
+    else:
+        manifest["continuation"] = "unknown"
+    raw = json.dumps(manifest).encode()
+    (tmp_path / "manifest.json").write_bytes(raw)
+    (tmp_path / "audit.json").write_text(
+        json.dumps(
+            {
+                "passed": True,
+                "manifestSHA256": hashlib.sha256(raw).hexdigest(),
+            }
+        )
+    )
+    with pytest.raises(ValueError, match="continuation"):
+        load_data(tmp_path)
