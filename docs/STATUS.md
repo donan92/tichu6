@@ -1,5 +1,28 @@
 # Project status / resume point
 
+## Bot integration completion — November 29 (evaluation running)
+
+- The user requested completing bot improvement after the closed research study.
+  Added a separately registered application evaluation in
+  `research/declaration-integration/PLAN.md`; old studies remain immutable.
+- Exported only the two previously selected structured epoch-32 networks and
+  normalization with pinned source/checkpoint hashes. Raw checkpoints and all
+  gameplay/training records remain ignored. The portable JSON is a synthesized
+  inference artifact, not a human gameplay export.
+- All 182 features and predictions match original PyTorch on 96 fresh synthetic
+  fixtures within 1e-9 points. Input validation/privacy and full-match evaluator
+  tests passed. Local inference: 5,000 calls, mean 0.0154 ms, p95 0.0162 ms;
+  this is a local CPU benchmark, not a Worker latency guarantee.
+- Engineering smoke completed eight matches without action/integrity failures.
+  The fixed final run evaluates 2,048 matches against the current-main heuristic,
+  including mixed teammate configurations, using eight local workers. No interim
+  performance selection. Results stay in ignored
+  `.research-private/declaration-integration-20261129/final/`.
+- Initial check, 284 unit + 113 UI tests, build, Ruff/format and 215 Python tests
+  passed (five opt-in GPU tests skipped); two further evaluator tests passed.
+  Model remains research-only until the registered adoption gates and application
+  regression/Worker checks pass. No release or deployment yet.
+
 ## Trunk-based integration checkpoint — November 29
 
 - The user requires all development to use `main` as the canonical trunk.
