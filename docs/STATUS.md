@@ -7,6 +7,52 @@
   requirement: maximize useful local CPU/GPU/RAM utilization. This is a new
   authorization; previous failed studies remain closed and their final sets
   cannot be reused. **The goal is active and production release is still due.**
+- **Latest continuation (Nov 29, about 22:40 KST):** teacher comparison **77413
+  exited 0**, frozen analyzer **39056 exited 0**. All **95 cells / 19,456 full
+  matches + 9,728 stress rounds** validated. Sixteen of eighteen warm-start
+  snapshots show positive observed team margin change, unlike the rejected
+  from-scratch study. Best mean index 4 (anchor 0 / seed 304 / epoch 2) is
+  **+22.32 [−0.43, +46.02]**; index 10 (anchor 1 / same seed/epoch) is
+  **+20.74 [+1.11, +40.23]**, but its matched-zero-anchor difference is
+  **−1.58 [−21.17, +18.67]**. These are selected, descriptive development
+  comparisons, not confirmed improvement. Preserve all cells in
+  `TEACHER_PRESERVATION_RESULTS.md` and aggregate JSON; retain original parent
+  as the continuation reference. Actual exit receipt written only after both
+  processes completed. No new model adopted, no final deals opened.
+  Resource engineering **62294 exited 0**, exact **4,096/512 rounds**, both
+  audits passed. Measured **12.8345 rounds/s**, peak **1.86 GiB RSS**; timing
+  conservatively includes normal QA overlap. The registered 12-fold proposal
+  actually failed its time gate (12.78h needed vs 12.14h available). Explicitly
+  revised **before any learner data generation** to **327,680 TRAIN / 40,960
+  validation**, fixed new **v2 namespaces**, same parent hash/t10. Budget now
+  **10.71h**, including 30% slowdown + 20min audits, deadline **Nov 30 10:46:55
+  KST**; keeps two further training/development hours plus the original separate
+  three-hour final/release reserve. See `EXPANDED_PARENT_DATA.md` and
+  `expanded-resource-results.json`. Benchmark is never training data.
+  **Active expanded data session 32634**, supervisor **36987**, 16 actors,
+  immutable **runtime-expanded-collection-v2/** (70 files), output
+  **expanded-parent-v2/**, root **expanded-parent-v2.log**. Do not duplicate.
+  Actual generator **36989** observed at **1,564.8% CPU**, about **1.8 GiB RSS**,
+  zero swap and 89% system free memory; owned caffeinate assertion is active.
+  The prior benchmark snapshot remains intact; only budget wrapper and plan
+  differ, every generation/audit/engine/inference source hash must match.
+  Next monitor counts/resources without opening partial data for learning;
+  register/implement a memory-bounded expanded learner and its complete comparison
+  before fitting. Expected padded tensors about 12 GiB; normalize in place,
+  budget actual shapes before allocating, preserve the plan's 40 GiB allocation
+  limit / 8 GiB reclaimable headroom. No expanded learner is implemented yet.
+  After actual 32634 exits 0, verify all four phases and both complete audits,
+  save a hash-bound exit receipt, then audit coverage. No truncation/relabeling
+  of a timed-out dataset. Independent replication of warm-start/calibration
+  candidates remains due before final selection; do not transfer calibration
+  thresholds into a different model without testing the combined policy.
+  **339 unit + 113 UI / 292 Python (5 optional skips)**, Ruff, check/typecheck,
+  format/build passed. Initial sandboxed socket tests failed on EPERM and were
+  rerun successfully with actual local IPC permissions; writable Wrangler log
+  path avoids the unrelated log-directory warning. No application/protocol code
+  changed. Main **208ac90** Verify/Python CI succeeded. Owned caffeinate
+  **30905 / PID 28343** remains bounded to goal end. Next major review about
+  **23:46:55 KST**; keep the full day goal active through final verified release.
 - **Latest continuation (Nov 29, about 22:10 KST):** calibration **53036 exited
   0**, frozen analysis validated all 27 cells / 18,432 full matches. Large 3.5 /
   Small 7 has the best observed team margin change **+6.49 [+0.59, +12.60]**, but

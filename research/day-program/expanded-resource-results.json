@@ -1,0 +1,53 @@
+{
+  "purpose": "ENGINEERING throughput, not learning data or playing strength",
+  "verifiedSession": 62294,
+  "exitCode": 0,
+  "measuredGamesPerSecond": 12.834474825433873,
+  "initialProposedCounts": [393216, 49152],
+  "rejectedBudgetSeconds": 46007.31840000001,
+  "secondsUntilDataDeadline": 43709.819543123245,
+  "rejection": "Expansion would consume fit/development reserve",
+  "registeredReplacementCounts": [327680, 40960],
+  "replacementBudgetSeconds": 38539.43200000001,
+  "splits": {
+    "train": {
+      "generation": {
+        "games": 4096,
+        "samples": 22580,
+        "rows": 79881,
+        "moves": 11128611,
+        "elapsedMs": 317491,
+        "peakRss": 1998962688,
+        "bytes": 12366699
+      },
+      "audit": {
+        "passed": true,
+        "manifestSHA256": "c1e7b47c89d3be294fa80076fa2976f8a175da07a8000747d9f8f2be53822543",
+        "games": 4096,
+        "samples": 22580,
+        "rows": 79881,
+        "replayed": 4
+      }
+    },
+    "validation": {
+      "generation": {
+        "games": 512,
+        "samples": 2802,
+        "rows": 9913,
+        "moves": 1369995,
+        "elapsedMs": 41542,
+        "peakRss": 1815887872,
+        "bytes": 1542494
+      },
+      "audit": {
+        "passed": true,
+        "manifestSHA256": "e3e958e821ff33b7502305fcae5620e882afbb675a38765824bac5df855586bd",
+        "games": 512,
+        "samples": 2802,
+        "rows": 9913,
+        "replayed": 4
+      }
+    }
+  },
+  "limit": "Benchmark overlapped normal local QA load; kept without removing slower intervals. Conservative forecast, not guaranteed completion."
+}

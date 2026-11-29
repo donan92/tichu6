@@ -1,4 +1,4 @@
-# Teacher-preserving fit complete; gameplay comparison pending
+# Teacher-preserving fit complete
 
 The new learner initializes every student with exactly the retained parent's
 normalization and parameters. It does not start from random weights. The initial
@@ -9,8 +9,8 @@ and fitted engineering models passed 80-row JavaScript parity. See
 
 The full immutable pipeline has now completed fitting and **all nineteen 128-row
 portability checks**: initial model plus eighteen registered snapshots. The complete
-95-cell actual-game comparison is running; no candidate is selected from fit loss
-or partial outcomes. `teacher-fit-results.json` retains all epochs and checks.
+95-cell actual-game comparison has since completed; see
+`TEACHER_PRESERVATION_RESULTS.md`. No candidate is selected from fit loss alone. `teacher-fit-results.json` retains all epochs and checks.
 
 ## Resource use
 
