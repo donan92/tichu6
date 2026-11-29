@@ -2,6 +2,22 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Twelve-hour review (Nov 30, 03:47 KST):** see
+  `research/day-program/TWELVE_HOUR_REVIEW.md` and `twelve-hour-progress.json`.
+  Original **32634/36296** re-polled live. Observer **7197 exited 0** after about
+  85 minutes of real PID checks and growth; no original-job restart. **270,656
+  /327,680 TRAIN (82.6%)**, 1,487,381 choices /5,264,757 rows /731,942,093 moves;
+  separate 40,960 validation plus audits still pending. **14.636 rounds/s**,
+  **1,557.2% CPU /1.79 GiB RSS /zero swap /90% free RAM /619 GiB disk**; no
+  recorded thermal/performance warning. Current rate +30% time +20m audits
+  forecasts **06:32 KST**, 4h14m before the data cutoff; estimate only. All frozen
+  **70/74/77** sources reverified. Main fetched twice, no additional remote work;
+  **4bd17d5** Verify/Python CI succeeded. No new strength result or GPU full-data
+  fit, no promotion/deployment. A completed TRAIN manifest is not a data-exit
+  receipt: require all four phases and actual **32634 exit 0**, then seal final
+  manifest/status hashes for the queued learner. Complete full learning and
+  independent replication before final confirmation. Next major review
+  **05:46:55 KST**; final training/release deadlines unchanged.
 - **Ten-hour review (Nov 30, 01:47 KST):** see
   `research/day-program/TEN_HOUR_REVIEW.md` and `ten-hour-progress.json`.
   Actual handles **32634/36296** remain live. Observer **16824 exited 0** after

@@ -1,0 +1,49 @@
+{
+  "observedAt": "2026-11-29T18:47:26.998428+00:00",
+  "elapsedGoalHours": 12.008888452185525,
+  "trainCompleted": 270656,
+  "trainTarget": 327680,
+  "validationTarget": 40960,
+  "choiceGroups": 1487381,
+  "counterfactualRows": 5264757,
+  "simulatedMoves": 731942093,
+  "elapsedCollectionSeconds": 18492.413,
+  "observedRoundsPerSecond": 14.636056419462403,
+  "remainingRounds": 97984,
+  "conservativeRemainingSeconds": 9903.10938611965,
+  "conservativeCompletionUTC": "2026-11-29T21:32:30.107814+00:00",
+  "dataDeadlineUTC": "2026-11-30T01:46:55+00:00",
+  "forecastSlackSeconds": 15264.892186012461,
+  "forecastAssumption": "current aggregate rate, 30% additional time plus 20 minutes audit; estimate only",
+  "growthSinceTenHourReview": 105984,
+  "resourceSample": {
+    "generatorPid": 36989,
+    "cpuPercent": 1557.2,
+    "rssKiB": 1874832,
+    "swapMiB": 0,
+    "systemFreePercent": 90,
+    "diskAvailableGiB": 619.0848617553711,
+    "actors": 16,
+    "observedAt": "2026-11-29T18:44:50+00:00",
+    "thermalWarningRecorded": false,
+    "performanceWarningRecorded": false
+  },
+  "actualLiveSessions": [32634, 36296],
+  "productionPolicyChanged": false,
+  "fullExpandedLearningStarted": false,
+  "finalPopulationOpened": false,
+  "runtimeIntegrity": {
+    "runtime-expanded-collection-v2": {
+      "sources": 70,
+      "manifestSHA256": "b975fe122e2c7479e447d81f405e9c33dd62cef4fa7304b062a15cdb4ecf2e2b"
+    },
+    "runtime-expanded-learning": {
+      "sources": 74,
+      "manifestSHA256": "56a9f8b8012ed6884da034d7540970f58c13db04ccffb187a01553ac6a0d5085"
+    },
+    "runtime-development-replication": {
+      "sources": 77,
+      "manifestSHA256": "bdae0b4d88657d42670590262aad1238c4514f16e265c483250af881e61c0898"
+    }
+  }
+}
