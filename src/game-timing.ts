@@ -3,6 +3,7 @@ export const PREPARATION_MS = 180_000;
 export const TURN_MS = 30_000;
 export const OPENING_TURN_MS = 60_000;
 export const TRICK_MS = 5_000;
+export const BOT_PASS_MS = 1_000;
 // Stable across reconnects, unrelated declarations and Durable Object hibernation.
 export function syncDeadline(state: LobbyState | RoundState, now = Date.now()) {
   if (state.phase === 'lobby') return;
@@ -67,6 +68,6 @@ export function botDelay(
     (state.deadline ?? now) - (state.deadlineDuration ?? TURN_MS);
   return Math.max(
     0,
-    started + (action.type === 'pass' ? 5000 : TRICK_MS) - now,
+    started + (action.type === 'pass' ? BOT_PASS_MS : TRICK_MS) - now,
   );
 }

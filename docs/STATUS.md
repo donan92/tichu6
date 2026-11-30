@@ -1,5 +1,10 @@
 # Project status / resume point
 
+## Faster bot passes — November 30
+
+- Reduced shared bot pass wait from5s to1s from turn start, including extended deadlines. Server and local practice share the same clock helper. Trick completion and Dragon collection remain5s; ordinary bot actions unchanged.
+- Updated server boundary regression to check999ms/1000ms; retained Dragon14999/15000ms regression. Validation passed: check,370 unit+122 UI tests, format and build. Initial sandbox Unix-socket denial resolved by rerunning local tests with socket permissions. No deployment or version change.
+
 ## Continuous local training — November 30
 
 - Diagnosed user run local-f3132cb3cc484d0d91948b30634e6f3f: completed the

@@ -1131,7 +1131,7 @@ test('active membership blocks other rooms including spectators and leave until 
   );
 });
 
-test('bot passes wait five seconds from the turn start even after a deadline extension', async () => {
+test('bot passes wait one second from the turn start even after a deadline extension', async () => {
   const f = await setup();
   const owner = await user(f, 901, 'Owner');
   await msg(f.hub, owner, { type: 'create', name: 'Owner' });
@@ -1151,9 +1151,9 @@ test('bot passes wait five seconds from the turn start even after a deadline ext
   s.passed = [];
   syncDeadline(s, 10000);
   s.deadline += 120000;
-  await f.hub.game.advanceBots(14999);
+  await f.hub.game.advanceBots(10999);
   assert.equal(r.state.turn, 1);
-  await f.hub.game.advanceBots(15000);
+  await f.hub.game.advanceBots(11000);
   assert.ok(r.state.passed.includes(1));
 });
 
