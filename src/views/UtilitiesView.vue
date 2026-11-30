@@ -72,10 +72,29 @@ function persist(next: ScoreBook[]) {
     return false;
   }
 }
+function roundedPoints(value: number) {
+  return Math.max(-25, Math.min(225, Math.round(value / 5) * 5));
+}
+function normalizedRound(): ScoreRound {
+  const value = roundedPoints(draft.value.cards[0]);
+  return { ...draft.value, cards: [value, 200 - value] };
+}
+const canSaveRound = computed(() => validRound(normalizedRound()));
 function setCardPoints(event: Event) {
-  const raw = (event.target as HTMLInputElement).value;
-  const value = raw === '' ? NaN : Number(raw);
+  const input = event.target as HTMLInputElement;
+  const raw = input.value.replace(/(?!^)-|[^0-9-]/g, '');
+  input.value = raw;
+  const value = raw === '' || raw === '-' ? NaN : Number(raw);
   draft.value.cards = [value, 200 - value];
+}
+function finishCardPoints() {
+  if (Number.isFinite(draft.value.cards[0])) draft.value = normalizedRound();
+}
+function toggleSign() {
+  if (!Number.isFinite(draft.value.cards[0])) return;
+  const value = -draft.value.cards[0];
+  draft.value.cards = [value, 200 - value];
+  finishCardPoints();
 }
 function defaultPlayer() {
   const names = new Set(
@@ -140,6 +159,7 @@ function openRound(index: number | null = null) {
   void navigate('round');
 }
 function saveRound() {
+  finishCardPoints();
   if (!book.value || !validRound(draft.value)) return;
   const updated = JSON.parse(JSON.stringify(book.value)) as ScoreBook;
   if (editingRound.value === null) updated.rounds.push(draft.value);
@@ -404,16 +424,25 @@ function removeBook() {
           <label v-for="(name, i) in book.teams" :key="i"
             >{{ name
             }}<input
-              :value="draft.cards[i]"
+              :value="Number.isFinite(draft.cards[i]) ? draft.cards[i] : ''"
               :readonly="i === 1"
-              type="number"
-              min="-25"
-              max="225"
-              step="5"
-              inputmode="text"
+              type="text"
+              inputmode="numeric"
+              enterkeyhint="done"
               required
               @input="setCardPoints($event)"
-          /></label>
+              @blur="finishCardPoints"
+              @keydown.enter.prevent="finishCardPoints"
+            />
+            <button
+              v-if="i === 0"
+              type="button"
+              :aria-label="t('utilities.toggleSign')"
+              @click="toggleSign"
+            >
+              ±
+            </button>
+          </label>
         </div>
         <div v-else class="utility-segment">
           <button
@@ -510,7 +539,7 @@ function removeBook() {
           {{ t('utilities.addDeclaration') }}
         </button>
       </fieldset>
-      <p v-if="!validRound(draft)" role="status" class="utility-alert">
+      <p v-if="!canSaveRound" role="status" class="utility-alert">
         {{ t('utilities.invalidRound') }}
       </p>
       <div class="utility-preview">
@@ -519,7 +548,7 @@ function removeBook() {
           <span>{{ name }}</span><strong>{{ signed(preview[i]!) }}</strong>
         </div>
       </div>
-      <button class="primary utility-wide" :disabled="!validRound(draft)">
+      <button class="primary utility-wide" :disabled="!canSaveRound">
         {{ t('utilities.confirm') }}
       </button>
     </form>

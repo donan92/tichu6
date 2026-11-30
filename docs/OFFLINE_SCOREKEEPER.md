@@ -33,3 +33,8 @@ Implementation: `src/offline-score.ts` owns validation/scoring/loading;
 `src/views/UtilitiesView.vue` owns the local UI and persistence. The view is
 lazy-loaded from App, independently of online session state. All copy is in the
 English/Korean language packs. Game rules/server/storage schemas are unchanged.
+
+Card entry requests a numeric mobile keypad. Typing is left untouched until blur,
+Enter or submission, then rounded to the nearest five and clamped to -25..225.
+A separate ± control supports negative points on keypads without a minus key.
+Empty input stays empty and cannot save. The other team remains read-only.

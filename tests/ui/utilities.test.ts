@@ -77,13 +77,17 @@ it('requires explicit confirmation before deleting a saved game', async () => {
   wrapper.unmount();
 });
 
-it('rejects non-five-point values and suggests unique john names', async () => {
+it('rounds numeric input on completion and suggests unique john names', async () => {
   const wrapper = render();
   await wrapper.get('button.primary').trigger('click');
   await wrapper.get('form').trigger('submit');
   await wrapper.get('.utility-bottom button').trigger('click');
   await wrapper.findAll('input')[0]!.setValue('121');
-  expect(wrapper.get('button.primary').attributes('disabled')).toBeDefined();
+  expect(wrapper.findAll('input')[0]!.attributes('inputmode')).toBe('numeric');
+  await wrapper.findAll('input')[0]!.trigger('blur');
+  expect((wrapper.findAll('input')[0]!.element as HTMLInputElement).value).toBe(
+    '120',
+  );
   await wrapper.findAll('input')[0]!.setValue('-25');
   expect((wrapper.findAll('input')[1]!.element as HTMLInputElement).value).toBe(
     '225',
@@ -98,5 +102,33 @@ it('rejects non-five-point values and suggests unique john names', async () => {
       .findAll('.utility-declaration input')
       .map((i) => (i.element as HTMLInputElement).value),
   ).toEqual(['john', 'john2']);
+  wrapper.unmount();
+});
+
+it('keeps typing intact, rounds on blur/submit, clamps and supports minus without a keyboard key', async () => {
+  const wrapper = render();
+  await wrapper.get('button.primary').trigger('click');
+  await wrapper.get('form').trigger('submit');
+  await wrapper.get('.utility-bottom button').trigger('click');
+  const left = wrapper.findAll('input')[0]!;
+  const right = wrapper.findAll('input')[1]!;
+  await left.setValue('17');
+  expect((left.element as HTMLInputElement).value).toBe('17');
+  await left.trigger('blur');
+  expect((left.element as HTMLInputElement).value).toBe('15');
+  expect((right.element as HTMLInputElement).value).toBe('185');
+  await wrapper
+    .get('[aria-label="Toggle positive or negative score"]')
+    .trigger('click');
+  expect((left.element as HTMLInputElement).value).toBe('-15');
+  await left.setValue('999');
+  await left.trigger('blur');
+  expect((left.element as HTMLInputElement).value).toBe('225');
+  await left.setValue('');
+  await left.trigger('blur');
+  expect(wrapper.get('button.primary').attributes('disabled')).toBeDefined();
+  await left.setValue('18');
+  await wrapper.get('form').trigger('submit');
+  expect(wrapper.get('.utility-score').text()).toContain('20');
   wrapper.unmount();
 });

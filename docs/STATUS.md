@@ -1,5 +1,10 @@
 # Project status / resume point
 
+## Numeric offline score entry — November 30
+
+- Card point input requests numeric mobile keyboard, filters nonnumeric text and provides an explicit ± button. On blur/Enter/save it rounds to the nearest five and clamps to-25..225; typing stays unchanged until completion. Opponent points stay automatic; empty input cannot save.
+- Added UI coverage for17→15,18→20 on submit, negative sign, range cap, blank input and inputmode. Check,374 unit+129 UI tests, format and build passed. Actual iPhone keyboard appearance remains unverified. No release/version change or deployment.
+
 ## v0.8.54 release — November 30
 
 - User approved deployment. Release c4ab1bc includes beginner guide and utility/scorekeeping improvements; package/lock/release notes updated together. Prior374 unit+128 UI passed; release check/lint/types/format/build repeated successfully.
