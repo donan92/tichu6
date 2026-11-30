@@ -1,5 +1,11 @@
 # Project status / resume point
 
+## v0.8.54 release — November 30
+
+- User approved deployment. Release c4ab1bc includes beginner guide and utility/scorekeeping improvements; package/lock/release notes updated together. Prior374 unit+128 UI passed; release check/lint/types/format/build repeated successfully.
+- Worker13103c43-eeca-4465-96cf-3fa8c6768cb8 deployed; uncached health confirms0.8.54 and unchanged bot policy. One owned-room smoke passed4 bot progress snapshots/17 played cards, same-seat reconnect, zero stale retries and cleanup. No production load test or state reset.
+- Pages954292c2-444b-4426-b9c1-d801bad01685 fromc4ab1bc published. Production browser verified0.8.54, collapsible utilities,18-lesson guide lazy loading/dismissal/focus restoration. Physical-device touch testing remains unperformed.
+
 ## Beginner guide and utility cleanup — November 30
 
 - Replaced the large home utility promotion with the shared GuidePanel disclosure. Calculator stores the newest 30 game books for seven days from creation, prunes on load/save and every 30 seconds while open. Legacy undated books receive a persisted migration timestamp. Edits do not renew retention; closed browsers clean up on next calculator visit. Per-book round cap remains200 to preserve score history.
