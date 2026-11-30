@@ -1,5 +1,9 @@
 [
   {
+    "version": "0.8.54",
+    "summary": "patches.beginnerGuideScorekeeping"
+  },
+  {
     "version": "0.8.53",
     "summary": "patches.offlineScorekeeper"
   },

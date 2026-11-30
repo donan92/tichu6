@@ -571,5 +571,6 @@
   "beginner.score.title": "Card points and calls",
   "beginner.score.body": "5 scores 5; 10 and K score 10; Dragon +25; Phoenix −25. Normal rounds total 200. Fifth place gives captured points to the first finisher’s team; sixth gives captured points and remaining hand points to the opposing team. A team finishing 1–2–3 scores 300 instead. Calls are added separately.",
   "beginner.ready.title": "Ready to try?",
-  "beginner.ready.body": "The target is 1,000 team points. Start with bots and revisit any topic from the contents. You do not need to memorize everything now."
+  "beginner.ready.body": "The target is 1,000 team points. Start with bots and revisit any topic from the contents. You do not need to memorize everything now.",
+  "patches.beginnerGuideScorekeeping": "Added a beginner guide and improved offline scoring and saved game management."
 }
