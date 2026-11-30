@@ -2,6 +2,28 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Fresh-policy screen closed; independent replication active:** all45 cells,
+  18,432 full matches+4,608 diagnostic rounds complete. Registered margin ranking
+  selectedindex1,rate3e-6/seed202612051/anchor0/epoch2. Team mean311.32 vs reference
+  306.19; team win80.08% vs80.27%, mixed60.74% vs61.72%, duo72.66% vs74.02%.
+  These screening outcomes establish no improvement. Fixed separate replication
+  compares reference/selected/matched anchor1; no switching to another screen
+  candidate if it fails. Threshold5, sample sizes and gates unchanged. Full report
+  preserves all nine policies. Actual3006 still running, no adoption or final deals.
+  Audit checkpoint33660 check/test/format/build exited0 (366 unit+122 UI); Python
+  331 passed/5 environment skips. Main2cdb3a4 contains MPS fit evidence.
+
+- **Cross-experiment initial-deal separation passed (Nov30,about10:17 KST):**69673
+  actually exited0. Current65,536 TRAIN deals overlap0 with nine explicitly
+  catalogued completed validation datasets totaling67,332 deals (including this
+  run's8,192). Catalogue covers known program validation/engineering roots at
+  dataset depth1/2; not a claim about every historical file or later game state.
+  All compressed shard hashes, counts, unique IDs/deals and existing audit-manifest
+  seals checked. No final population generated/read. Four negative/control tests
+  cover old-validation leakage, same namespace, corrupt/unsealed data and duplicate
+  deals. Full Python32285 exited0:331 passed/5 environment skips, Ruff/format/syntax
+  passed. Actual game screen continues under3006; no extra candidate or changed gate.
+
 - **Fresh-policy fit complete, game screen active (Nov30,10:04 KST):** validation
   8,192 rounds/44,893 choices/158,760 rows completed in508.238s and audited;
   combined TRAIN/validation73,728 rounds/405,771 choices/1,435,127 rows. Every

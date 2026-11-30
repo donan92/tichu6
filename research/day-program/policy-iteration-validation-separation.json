@@ -1,0 +1,68 @@
+{
+  "scope": "Exact initial deals against the supplied completed validation datasets; not all later states or unopened final deals",
+  "train": {
+    "namespace": "day-policy-iteration-TRAIN-20261130-v1",
+    "games": 65536,
+    "manifestSHA256": "aaa5f32d298443428adbaf9cf6a5f6aa9edd61cbeffeb260c1dfc18442d9883d"
+  },
+  "validation": [
+    {
+      "namespace": "day-expanded-parent-validation-20261129-v2",
+      "games": 40960,
+      "manifestSHA256": "55b93396c47ce9232230cb1c8c94d71323d82603d2272e54a521447114876c4b",
+      "overlappingInitialDeals": 0
+    },
+    {
+      "namespace": "day-expanded-engineering-validation-20261129-v1",
+      "games": 512,
+      "manifestSHA256": "e3e958e821ff33b7502305fcae5620e882afbb675a38765824bac5df855586bd",
+      "overlappingInitialDeals": 0
+    },
+    {
+      "namespace": "day-policy-iteration-engineering-validation-20261130-v1",
+      "games": 256,
+      "manifestSHA256": "d885cc2c561714b51db6ceae83ff0413656899d983fb487478864e15c7e3859f",
+      "overlappingInitialDeals": 0
+    },
+    {
+      "namespace": "day-call-validation-20261129",
+      "games": 4096,
+      "manifestSHA256": "2ee697f5861791e79cdcb6ec11577eed9ad9e2add76dfb6d959ee77d3558146a",
+      "overlappingInitialDeals": 0
+    },
+    {
+      "namespace": "day-choice-scale-validation-20261129",
+      "games": 8192,
+      "manifestSHA256": "9508749db09651b5d1a3e53e24b9430994dc4b001cbc0ccfbaec6b35bbad99bb",
+      "overlappingInitialDeals": 0
+    },
+    {
+      "namespace": "day-policy-iteration-validation-20261130-v1",
+      "games": 8192,
+      "manifestSHA256": "a0729d3772e07d6384be1e96e26e001c90d3eae3f22d2a38b20c01fde3e9fa91",
+      "overlappingInitialDeals": 0
+    },
+    {
+      "namespace": "day-parent-validation-20261129-v1",
+      "games": 4096,
+      "manifestSHA256": "c1f74ecb5952bc575de7e37e07159d5f9a2cdebed7c3dc4c3f6c987b1395d221",
+      "overlappingInitialDeals": 0
+    },
+    {
+      "namespace": "day-parent-engineering-validation-20261129-v1",
+      "games": 4,
+      "manifestSHA256": "667542ad3e55161b3022d47f266523a5cf136011572ed5c8a213dd1ab7f30662",
+      "overlappingInitialDeals": 0
+    },
+    {
+      "namespace": "day-choice-pilot-validation-20261129",
+      "games": 1024,
+      "manifestSHA256": "92daea3c96eaa7ce09aa198dca7e20b7afc6c14c6959836a2f1475f388f64ce2",
+      "overlappingInitialDeals": 0
+    }
+  ],
+  "passed": true,
+  "releaseAuthorized": false,
+  "catalogueSHA256": "ce78e426cf3b98cda2a6bc0544af600438408e7a5611f9fa58ba2c1c257e7e28",
+  "auditorSHA256": "9a007ce1a6e6154683b85c6d8357211ebb180052a125774b2436875126acf17f"
+}
