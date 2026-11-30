@@ -1,5 +1,11 @@
 # Project status / resume point
 
+## Responsive table layout audit — November 30
+
+- Reproduced desktop player panel covering the played-combination caption. Replaced absolute seat/pile positioning with three reserved grid rows across desktop, tablet and mobile. Metadata and multi-row plays can increase height without overlap. Replaced height-contained card sizing with inline-width sizing so the pile does not collapse or clip growing content.
+- Local practice browser checks at320/390/600/768/850/851/1024/1440px found zero seat/pile intersections and body scroll width equal to viewport width. Captured desktop, mobile and tablet examples; score dialog opens/closes and restores trigger focus. Screenshots: /tmp/tichu6-ui-audit/. This was a gameplay-layout audit, not complete coverage of every lobby/utility/authorization state or physical Safari devices.
+- Full374 unit +130 UI tests passed. Check, format and build passed. No version change or deployment.
+
 ## Calculator default player name — November 30
 
 - Calculator declaration defaults now use John Doe, John Doe 2, etc., preserving case-insensitive uniqueness. Existing records and game nickname defaults are unchanged, per user clarification.

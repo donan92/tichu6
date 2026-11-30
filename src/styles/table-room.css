@@ -447,13 +447,10 @@ select {
 
 /* Size played cards against the board, without changing hand cards. */
 .game .table-center {
-  container-type: size;
+  container-type: inline-size;
 }
 .game .played-cards {
-  --played-card-limit: min(
-    120px,
-    calc((100cqh - 64px) / var(--played-rows, 1) * 0.7 - 4px)
-  );
+  --played-card-limit: clamp(72px, 10cqw, 120px);
   display: grid;
   grid-template-columns: repeat(var(--played-columns, 1), minmax(0, 1fr));
   width: 100%;
