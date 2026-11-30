@@ -7,6 +7,7 @@ import GameRules from '../components/GameRules.vue';
 import VersionNotes from '../components/VersionNotes.vue';
 import type { Card } from '../types';
 const { t } = useTranslation();
+defineEmits<{ utilities: [] }>();
 const session = useSessionStore();
 const samples: Card[] = [
   { id: 'hero-a', rank: 14, suit: 0 },
@@ -46,6 +47,13 @@ const samples: Card[] = [
         </div>
         <p class="muted">{{ t('home.capacity') }}</p>
       </form>
+    </section>
+    <section class="entry">
+      <h2>{{ t('utilities.title') }}</h2>
+      <p>{{ t('utilities.description') }}</p>
+      <button class="primary" data-utilities-entry @click="$emit('utilities')">
+        {{ t('utilities.calculator') }}
+      </button>
     </section>
     <GameRules />
     <footer class="home-footer">

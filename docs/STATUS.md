@@ -1,5 +1,11 @@
 # Project status / resume point
 
+## Offline scorekeeper — November 30
+
+- Implemented approved navy/gold mobile design: home utility entry, utility list, team/target setup, score board and round editor. Supports settled card totals, triple victories, Small/Large declarations, earlier-round edits, local resume and confirmed deletion. Lazy-loaded, no game server or nickname required.
+- Local-only versioned storage, bounded20 books/200 rounds; malformed data is not overwritten and save failure keeps editor open. All copy uses existing flat English/Korean keys. See docs/OFFLINE_SCOREKEEPER.md for limits (no offline cold-start/PWA guarantee, no cross-tab merge or server backup).
+- Browser checks at360/390px and1024px: entry, creation,120:80 recording, edit with Small success to220:80;360px document width equals scroll width. Not physical iPhone/Galaxy verification. Focus returns to page heading and home entry; drafts/deletion require confirmation. Validation passed: check (ESLint/frontend/server types),373 unit+126 UI tests, format and build. Initial sandbox Unix-socket denial resolved with local-test permissions. No release/version/deployment.
+
 ## Faster bot passes — November 30
 
 - Reduced shared bot pass wait from5s to1s from turn start, including extended deadlines. Server and local practice share the same clock helper. Trick completion and Dragon collection remain5s; ordinary bot actions unchanged.

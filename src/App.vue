@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { onMounted, watchEffect, ref } from 'vue';
+import {
+  onMounted,
+  watchEffect,
+  ref,
+  defineAsyncComponent,
+  nextTick,
+} from 'vue';
 import { useTranslation } from 'i18next-vue';
 import { useSessionStore } from './stores/session';
 import { savedRoom } from './server-room';
@@ -15,6 +21,15 @@ import PracticeLoading from './components/PracticeLoading.vue';
 import TrainingConsent from './components/TrainingConsent.vue';
 import { useGameAudio } from './composables/useGameAudio';
 import PrivateInvite from './components/PrivateInvite.vue';
+const UtilitiesView = defineAsyncComponent(
+  () => import('./views/UtilitiesView.vue'),
+);
+const utilities = ref(false);
+async function closeUtilities() {
+  utilities.value = false;
+  await nextTick();
+  document.querySelector<HTMLButtonElement>('[data-utilities-entry]')?.focus();
+}
 const sharing = ref(false);
 useGameAudio();
 const session = useSessionStore();
@@ -49,7 +64,14 @@ onMounted(() => {
       />
     </div>
     <TrainingConsent v-if="session.mode === 'hall'" />
-    <HomeView v-if="session.mode === 'home'" />
+    <UtilitiesView
+      v-if="session.mode === 'home' && utilities"
+      @close="closeUtilities"
+    />
+    <HomeView
+      v-else-if="session.mode === 'home'"
+      @utilities="utilities = true"
+    />
     <HallView v-else-if="session.mode === 'hall'" />
     <GameView v-else-if="session.round" :game="session.round" />
     <RoomView v-else />
