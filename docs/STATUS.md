@@ -2,6 +2,32 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Finalist preparation (Nov30,10:52 KST):** compact b080c536… and neural
+  c0d2b139…threshold5 remain the two development-qualified finalists. Final deals
+  unopened; fixed cutoff12:46:55 KST and deadline15:46:55 unchanged. Source audit
+  found four obsolete neural-related hashes in the older standalone compact
+  preflight; compact policy itself was unchanged. Repeated the compact local DO
+  preflight with all30 current sources: preparation25992/warm29246/restored25188
+  actually exited0, both Workers6174/49130 stopped143.90 fixtures/2,148 requests
+  passed, ordinary p95 1/1ms, dense5/5ms, overall max8/8ms (local elapsed only).
+  New compact-final-freeze-preflight.json preserves both phases. Private
+  finalist-configuration-v2.json changes only that preflight evidence reference;
+  original config/evidence preserved. Neural preflight source hashes all match.
+  Latest main1f7d248 Verify46334267198/Python46334267185 passed; Pages-skip is not
+  a release. Next: clean main freeze, then original-window final confirmation.
+
+- **Fresh-policy study closed without promotion (Nov30,10:39 KST):** supervisor3006
+  actually exited0; all45 screen/15 replication cells, data/fit/portability and root
+  artifacts sealed. Independent36,864 full matches+3,072 stress rounds: retained
+  student5 team80.47%, selected81.15%, matched preservation81.02%. Selected paired
+  margin+3.74 [−1.43,8.82]99%, win+0.684pp [−0.195,1.526]pp: both required positive
+  lower bounds fail. Mixed61.18% vs61.47%, duo70.65% vs70.36%; preservation-specific
+  benefit unestablished. No extra pairs, alternative model or threshold adjustment.
+  Current student5 remains preferred neural finalist. See POLICY_ITERATION_RESULTS.md.
+  Fixed development experiments are closed; do not open final deals before03:46:55
+  UTC/12:46:55 KST. Next: freeze eligible compact+student5 and complete final
+  confirmation/release within original06:46:55 UTC deadline. Production still0.8.51.
+
 - **Fresh-policy screen closed; independent replication active:** all45 cells,
   18,432 full matches+4,608 diagnostic rounds complete. Registered margin ranking
   selectedindex1,rate3e-6/seed202612051/anchor0/epoch2. Team mean311.32 vs reference
