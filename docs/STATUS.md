@@ -4,7 +4,7 @@
 
 - User approved deployment of offline scorekeeper and faster bot passes. Release notes and package/lock versions updated together. Prior full validation373 unit+126 UI passed; release check/types/lint/format/build repeated successfully.
 - Backend deployed as f5b437a6-2ab9-4332-9faf-209b1cce3abc. Uncached health matches0.8.53 and unchanged neural-choice-c0d2b139ff363bf5-t5-v1 policy. Owned-room smoke passed4 progress snapshots/7 bot cards, same-seat reconnect, zero stale retries and cleanup. No state reset or load test.
-- Frontend publication/verification pending.
+- Pages58d32bab-5e53-4dba-807c-5b57d14fd06c from12806cc published. Production browser shows0.8.53, correct release note, modal focus restoration and lazy-loaded utility screen. Server and frontend verified; physical-phone checks remain unperformed.
 
 ## Offline scorekeeper — November 30
 
