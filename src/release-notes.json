@@ -1,5 +1,9 @@
 [
   {
+    "version": "0.8.56",
+    "summary": "patches.responsiveTableAndScores"
+  },
+  {
     "version": "0.8.55",
     "summary": "patches.numericScoreInput"
   },

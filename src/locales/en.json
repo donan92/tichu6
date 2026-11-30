@@ -575,5 +575,6 @@
   "patches.beginnerGuideScorekeeping": "Added a beginner guide and improved offline scoring and saved game management.",
   "utilities.toggleSign": "Toggle positive or negative score",
   "patches.numericScoreInput": "Enter offline scores with a numeric keypad and automatically round to the nearest five.",
-  "utilities.autoCalculated": "Auto"
+  "utilities.autoCalculated": "Auto",
+  "patches.responsiveTableAndScores": "Improved responsive table and score entry layouts, with each player’s latest combination shown."
 }
