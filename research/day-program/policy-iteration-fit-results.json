@@ -1,0 +1,899 @@
+{
+  "purpose": "Completed fixed fresh-policy MPS fits; game selection pending, not a release",
+  "parentSHA256": "c0d2b139ff363bf53b49eb536824a7910a3a13ced21e3d8f5a8778e21284d9d5",
+  "fitStatusSHA256": "1eb610cf03a93beda8a3a569bbb1e78b4bcfbda597d3265201746275a2b36e83",
+  "verificationSHA256": "11ef3447a28b64fa8fe55074ab7ac3a351574d531c6fedb7364e6b8db6c2b653",
+  "supervisorSession": 3006,
+  "fitExitCode": 0,
+  "supervisorStillRunning": true,
+  "dataAudits": {
+    "train": {
+      "passed": true,
+      "manifestSHA256": "aaa5f32d298443428adbaf9cf6a5f6aa9edd61cbeffeb260c1dfc18442d9883d",
+      "games": 65536,
+      "samples": 360878,
+      "rows": 1276367,
+      "replayed": 4
+    },
+    "validation": {
+      "passed": true,
+      "manifestSHA256": "a0729d3772e07d6384be1e96e26e001c90d3eae3f22d2a38b20c01fde3e9fa91",
+      "games": 8192,
+      "samples": 44893,
+      "rows": 158760,
+      "replayed": 4
+    }
+  },
+  "dataGenerationMs": {
+    "train": 4045944,
+    "validation": 508238
+  },
+  "schedule": {
+    "counts": [65536, 8192],
+    "seeds": [202612051, 202612052],
+    "snapshots": [1, 2],
+    "namespaces": [
+      "day-policy-iteration-TRAIN-20261130-v1",
+      "day-policy-iteration-validation-20261130-v1"
+    ]
+  },
+  "device": "mps",
+  "tensorBytes": 2618034492,
+  "cachedOnMPS": true,
+  "peakRssBytes": 3858939904,
+  "peakMpsBytes": 2664429312,
+  "latestMemory": {
+    "totalBytes": 68719476736,
+    "availableBytes": 57037165690,
+    "freePercent": 83,
+    "swapBytes": 0
+  },
+  "timings": {
+    "load-train": 28.89170420798473,
+    "load-validation": 3.5593202089658007,
+    "benchmark": 0.5504349160473794,
+    "prepare-cache": 0.4161950829438865,
+    "teacher-predictions": 0.039126459043473005,
+    "initial-validation": 0.02776870795059949
+  },
+  "initialParameterEquality": true,
+  "initialValidation": {
+    "loss": 0.0930340588092804,
+    "restrictedChoices": [
+      {
+        "threshold": 0,
+        "meanAdvantage": 1.3151271343231201,
+        "changeRate": 0.24077250350834206
+      },
+      {
+        "threshold": 5,
+        "meanAdvantage": 1.1101953983306885,
+        "changeRate": 0.08567037177288218
+      },
+      {
+        "threshold": 10,
+        "meanAdvantage": 0.812821626663208,
+        "changeRate": 0.04922816474728799
+      },
+      {
+        "threshold": 20,
+        "meanAdvantage": 0.48582184314727783,
+        "changeRate": 0.01973581627425211
+      }
+    ]
+  },
+  "history": [
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 0,
+      "seed": 202612051,
+      "epoch": 1,
+      "trainLoss": 0.09429939806087895,
+      "updateSeconds": 0.7897195830009878,
+      "rssBytes": 3843473408,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09300897270441055,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.3095582723617554,
+            "changeRate": 0.23718619829372062
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1097497940063477,
+            "changeRate": 0.08602677477557748
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8215089440345764,
+            "changeRate": 0.04891631211992961
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.4717884659767151,
+            "changeRate": 0.01940168845922527
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 1.824013590812683,
+        "sampledRankingAgreement": 0.9777470827102661
+      },
+      "evaluationSeconds": 0.03408524999395013
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 0,
+      "seed": 202612051,
+      "epoch": 2,
+      "trainLoss": 0.09427048708383828,
+      "updateSeconds": 0.777115875040181,
+      "rssBytes": 3847421952,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09300024807453156,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.3688102960586548,
+            "changeRate": 0.23890138774419176
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1037355661392212,
+            "changeRate": 0.0868286815316419
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8166083693504333,
+            "changeRate": 0.048715835430913505
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.4646604061126709,
+            "changeRate": 0.018956184705856145
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 2.522402048110962,
+        "sampledRankingAgreement": 0.9683692455291748
+      },
+      "evaluationSeconds": 0.03386700002010912
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 0,
+      "seed": 202612052,
+      "epoch": 1,
+      "trainLoss": 0.09429959536667541,
+      "updateSeconds": 0.7597240000031888,
+      "rssBytes": 3849502720,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.0930076315999031,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.3300514221191406,
+            "changeRate": 0.23899048849486557
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1119773387908936,
+            "changeRate": 0.08645000334127816
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8059163093566895,
+            "changeRate": 0.04896086249526652
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.48025304079055786,
+            "changeRate": 0.019379413271556813
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 1.8313305377960205,
+        "sampledRankingAgreement": 0.9778584837913513
+      },
+      "evaluationSeconds": 0.03408433392178267
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 0,
+      "seed": 202612052,
+      "epoch": 2,
+      "trainLoss": 0.09427057697160261,
+      "updateSeconds": 0.7764040420297533,
+      "rssBytes": 3850928128,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09300145506858826,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.372597098350525,
+            "changeRate": 0.23841133361548572
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1012852191925049,
+            "changeRate": 0.08645000334127816
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8081437945365906,
+            "changeRate": 0.04858218430490277
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.4401577115058899,
+            "changeRate": 0.018800258392176954
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 2.4026472568511963,
+        "sampledRankingAgreement": 0.968035101890564
+      },
+      "evaluationSeconds": 0.03301720798481256
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 1,
+      "seed": 202612051,
+      "epoch": 1,
+      "trainLoss": 0.09430381506854041,
+      "updateSeconds": 0.7776017079595476,
+      "rssBytes": 3851599872,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09301305562257767,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.275254487991333,
+            "changeRate": 0.23789900429911123
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1282382011413574,
+            "changeRate": 0.08595994921257212
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.7970061898231506,
+            "changeRate": 0.04889403693226115
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.47156572341918945,
+            "changeRate": 0.019468514022230637
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 1.2898775339126587,
+        "sampledRankingAgreement": 0.9841400384902954
+      },
+      "evaluationSeconds": 0.03400808305013925
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 1,
+      "seed": 202612051,
+      "epoch": 2,
+      "trainLoss": 0.09428329764611598,
+      "updateSeconds": 0.7755050000268966,
+      "rssBytes": 3852304384,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09300597012042999,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2950794696807861,
+            "changeRate": 0.23994832156460918
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.105963110923767,
+            "changeRate": 0.0860713251509144
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8005702495574951,
+            "changeRate": 0.04855990911723431
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.47512975335121155,
+            "changeRate": 0.019312587708551446
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 1.6742242574691772,
+        "sampledRankingAgreement": 0.9793286323547363
+      },
+      "evaluationSeconds": 0.03392733400687575
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 1,
+      "seed": 202612052,
+      "epoch": 1,
+      "trainLoss": 0.09430395747497206,
+      "updateSeconds": 0.7775473330402747,
+      "rssBytes": 3853025280,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09301205724477768,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2890651226043701,
+            "changeRate": 0.24026017419196757
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1248970031738281,
+            "changeRate": 0.08640545296594124
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8043570518493652,
+            "changeRate": 0.04889403693226115
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.4746842384338379,
+            "changeRate": 0.019468514022230637
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 1.3160650730133057,
+        "sampledRankingAgreement": 0.9841400384902954
+      },
+      "evaluationSeconds": 0.03325149999000132
+    },
+    {
+      "rateIndex": 0,
+      "rate": 3e-6,
+      "anchor": 1,
+      "seed": 202612052,
+      "epoch": 2,
+      "trainLoss": 0.09428337806101166,
+      "updateSeconds": 0.7690939588937908,
+      "rssBytes": 3853795328,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09300751984119415,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2839418649673462,
+            "changeRate": 0.2391241396208763
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1124228239059448,
+            "changeRate": 0.0858708484618983
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.7983427047729492,
+            "changeRate": 0.048448533178892035
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.4688926935195923,
+            "changeRate": 0.019178936582540707
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 1.5964401960372925,
+        "sampledRankingAgreement": 0.978081226348877
+      },
+      "evaluationSeconds": 0.033489499939605594
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 0,
+      "seed": 202612051,
+      "epoch": 1,
+      "trainLoss": 0.09429626842533793,
+      "updateSeconds": 0.7681003750767559,
+      "rssBytes": 3854499840,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09300748258829117,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2950794696807861,
+            "changeRate": 0.23057046755618915
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.083242416381836,
+            "changeRate": 0.08656137927962043
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8633862733840942,
+            "changeRate": 0.04954001737464638
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.49673667550086975,
+            "changeRate": 0.019936292963268216
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 4.9029645919799805,
+        "sampledRankingAgreement": 0.9437551498413086
+      },
+      "evaluationSeconds": 0.03266979206819087
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 0,
+      "seed": 202612051,
+      "epoch": 2,
+      "trainLoss": 0.09419097546305229,
+      "updateSeconds": 0.77957770798821,
+      "rssBytes": 3855368192,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09300703555345535,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.323591709136963,
+            "changeRate": 0.2482124161896064
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1899405717849731,
+            "changeRate": 0.08965763036553583
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.807252824306488,
+            "changeRate": 0.0485153587418974
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.4878266155719757,
+            "changeRate": 0.019245762145546075
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 5.676544189453125,
+        "sampledRankingAgreement": 0.9358697533607483
+      },
+      "evaluationSeconds": 0.04478529095649719
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 0,
+      "seed": 202612052,
+      "epoch": 1,
+      "trainLoss": 0.09429746224937577,
+      "updateSeconds": 0.7801966670667753,
+      "rssBytes": 3856072704,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.0930078849196434,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.3028757572174072,
+            "changeRate": 0.24540574254338093
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.2070924043655396,
+            "changeRate": 0.09061546343527944
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8999176025390625,
+            "changeRate": 0.049851870002004764
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.488272100687027,
+            "changeRate": 0.020225870402958146
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 5.07310152053833,
+        "sampledRankingAgreement": 0.9408593773841858
+      },
+      "evaluationSeconds": 0.03359216696117073
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 0,
+      "seed": 202612052,
+      "epoch": 2,
+      "trainLoss": 0.09418988225424561,
+      "updateSeconds": 0.7748973749112338,
+      "rssBytes": 3856793600,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09301172196865082,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2331544160842896,
+            "changeRate": 0.24680907936649366
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.142271637916565,
+            "changeRate": 0.09005858374356804
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.7546833753585815,
+            "changeRate": 0.048381707615886664
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.4475085139274597,
+            "changeRate": 0.018287929075802463
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 5.593891620635986,
+        "sampledRankingAgreement": 0.9328625798225403
+      },
+      "evaluationSeconds": 0.03391916595865041
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 1,
+      "seed": 202612051,
+      "epoch": 1,
+      "trainLoss": 0.0943167572862881,
+      "updateSeconds": 0.7744484579889104,
+      "rssBytes": 3857514496,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09299857169389725,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2895106077194214,
+            "changeRate": 0.23290936226137704
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1148731708526611,
+            "changeRate": 0.08582629808656138
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8734101057052612,
+            "changeRate": 0.04876038580625042
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.49450916051864624,
+            "changeRate": 0.01957988996057292
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 3.2039389610290527,
+        "sampledRankingAgreement": 0.9634241461753845
+      },
+      "evaluationSeconds": 0.03365512506570667
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 1,
+      "seed": 202612051,
+      "epoch": 2,
+      "trainLoss": 0.09423250152235643,
+      "updateSeconds": 0.7775393340270966,
+      "rssBytes": 3858235392,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09299316257238388,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.2743635177612305,
+            "changeRate": 0.24580669592141313
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1547456979751587,
+            "changeRate": 0.08785334016439089
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8101485967636108,
+            "changeRate": 0.04833715724054975
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.4900541305541992,
+            "changeRate": 0.01926803733321453
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 3.353670358657837,
+        "sampledRankingAgreement": 0.9591473340988159
+      },
+      "evaluationSeconds": 0.033825375023297966
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 1,
+      "seed": 202612052,
+      "epoch": 1,
+      "trainLoss": 0.09431767368226603,
+      "updateSeconds": 0.7408361670095474,
+      "rssBytes": 3858939904,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09300397336483002,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.3135677576065063,
+            "changeRate": 0.24560621923239703
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.1509588956832886,
+            "changeRate": 0.08918985142449826
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8620497584342957,
+            "changeRate": 0.04913906399661417
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.4742387533187866,
+            "changeRate": 0.01991401777559976
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 3.056306838989258,
+        "sampledRankingAgreement": 0.9607065916061401
+      },
+      "evaluationSeconds": 0.03321754198987037
+    },
+    {
+      "rateIndex": 1,
+      "rate": 3e-5,
+      "anchor": 1,
+      "seed": 202612052,
+      "epoch": 2,
+      "trainLoss": 0.09423027576885366,
+      "updateSeconds": 0.7386528749484569,
+      "rssBytes": 3858939904,
+      "mpsBytes": 2664429312,
+      "validation": {
+        "loss": 0.09299426525831223,
+        "restrictedChoices": [
+          {
+            "threshold": 0,
+            "meanAdvantage": 1.356336236000061,
+            "changeRate": 0.24482658766400106
+          },
+          {
+            "threshold": 5,
+            "meanAdvantage": 1.118882656097412,
+            "changeRate": 0.08869979729579222
+          },
+          {
+            "threshold": 10,
+            "meanAdvantage": 0.8375470638275146,
+            "changeRate": 0.04855990911723431
+          },
+          {
+            "threshold": 20,
+            "meanAdvantage": 0.45441383123397827,
+            "changeRate": 0.01922348695787762
+          }
+        ]
+      },
+      "teacherDrift": {
+        "rootMeanSquarePoints": 3.50118350982666,
+        "sampledRankingAgreement": 0.9572984576225281
+      },
+      "evaluationSeconds": 0.032611917005851865
+    }
+  ],
+  "portability": [
+    {
+      "name": "initial",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 1.1368683772161603e-13,
+        "modelSHA256": "81d6b92904d61c3b7f9dae8ea0f5c28fdc7fc205aa7b3c37e86cf17bc0fd4f75"
+      }
+    },
+    {
+      "name": "r0-a0-202612051-01",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 1.1368683772161603e-13,
+        "modelSHA256": "634ad563f44243597e01d9ae370e090efb292444b8e983b6f141021ff25e0bd5"
+      }
+    },
+    {
+      "name": "r0-a0-202612051-02",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 8.526512829121202e-14,
+        "modelSHA256": "b49353f081c5fbb53e84b2728e7e5d128c71dfdcf44d54247e269baff2e7f778"
+      }
+    },
+    {
+      "name": "r0-a0-202612052-01",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 8.526512829121202e-14,
+        "modelSHA256": "0890110dff9cfc49c1a0a4b27adcef30a213ef79cf9615790503c6f345d8755e"
+      }
+    },
+    {
+      "name": "r0-a0-202612052-02",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 8.526512829121202e-14,
+        "modelSHA256": "6bd1602241e85bdff1f2ba9e729442b7396e47d1d14b8e903d782794cd6f80f4"
+      }
+    },
+    {
+      "name": "r0-a1-202612051-01",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 7.105427357601002e-14,
+        "modelSHA256": "123bc5ee13f3845e8fcc51467b639ad8130275a7069a43d6bd8e282d51e64b0c"
+      }
+    },
+    {
+      "name": "r0-a1-202612051-02",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 9.947598300641403e-14,
+        "modelSHA256": "6bdece7c343c3b44693efa11db1199e82bfa12edfe4dad6b4c3a6cb5cc5d9ea9"
+      }
+    },
+    {
+      "name": "r0-a1-202612052-01",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 9.947598300641403e-14,
+        "modelSHA256": "1fe08f80c84f4c209c55edf00afae5b14ee92a6c6b8bd66089a316b418b71ca7"
+      }
+    },
+    {
+      "name": "r0-a1-202612052-02",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 1.1368683772161603e-13,
+        "modelSHA256": "d24fb004e61ecb2cf8c0e7e960d0fa0ecd706084ec8ba7e7dadf6ca159643764"
+      }
+    },
+    {
+      "name": "r1-a0-202612051-01",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 8.526512829121202e-14,
+        "modelSHA256": "0efdc523420987fd419d8b28c74e4f14c255687925372e470a1406431e26d724"
+      }
+    },
+    {
+      "name": "r1-a0-202612051-02",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 9.947598300641403e-14,
+        "modelSHA256": "b4116b81797bd6569f33ab0b22baf0f02e05e5fcfd4bd5c0d85b975a95432345"
+      }
+    },
+    {
+      "name": "r1-a0-202612052-01",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 1.1368683772161603e-13,
+        "modelSHA256": "1959e28233617f181611a24ee8d731800418b66a81fb520b9bbe114372137388"
+      }
+    },
+    {
+      "name": "r1-a0-202612052-02",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 8.526512829121202e-14,
+        "modelSHA256": "1ac2220160b83bc976048cf89e40d434967bd9ebf0215ffe1d2121475fe9f6b7"
+      }
+    },
+    {
+      "name": "r1-a1-202612051-01",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 9.947598300641403e-14,
+        "modelSHA256": "73156e8c97cd63944f06f1dce79f30a4d6e138c2eb55209bd31fe16ed1ffd856"
+      }
+    },
+    {
+      "name": "r1-a1-202612051-02",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 8.526512829121202e-14,
+        "modelSHA256": "4c17a6a0c18440762a55ada83ecc9804f6229d2d48a4af1e75149a26eb4c4eb2"
+      }
+    },
+    {
+      "name": "r1-a1-202612052-01",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 1.4210854715202004e-13,
+        "modelSHA256": "98f3c414a607bb095028b0aa3f791d3b53b11d7045db57de6d7d0a05f8895984"
+      }
+    },
+    {
+      "name": "r1-a1-202612052-02",
+      "result": {
+        "passed": true,
+        "rows": 128,
+        "maxError": 1.2789769243681803e-13,
+        "modelSHA256": "64960fe7d69fc5f7162fccf4791b55b0df640cac2e3a15a2303957ead2c12cc3"
+      }
+    }
+  ],
+  "releaseAuthorized": false
+}

@@ -2,6 +2,20 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Fresh-policy fit complete, game screen active (Nov30,10:04 KST):** validation
+  8,192 rounds/44,893 choices/158,760 rows completed in508.238s and audited;
+  combined TRAIN/validation73,728 rounds/405,771 choices/1,435,127 rows. Every
+  shard/count/finite-row audit passed; exact initial-deal overlap rejected by fit
+  loader, four complete source games per split replayed (not every game).
+  MPS fit child exited0, all17 exports/2,176 JS/Python vectors passed. Useful
+  tensor cache2.44 GiB, peak RSS3.59 GiB/MPS2.48 GiB (unified memory overlaps),
+  no swap.16 snapshots completed; only eight epoch2 candidates enter fixed screen.
+  Initial validation loss0.093034 vs best0.092993 is diagnostic, not win evidence
+  or an adoption decision. Threshold remains5; diagnostic threshold outputs are
+  not extra submitted candidates. CPU16-actor screen now active under3006; parent
+  root phase still saysfit during evaluation, so inspect screen/status.json.
+  Main3e8cdbb contains the completed hour/duplicate-suit evidence; no release.
+
 - **One-hour local bot soak completed (Nov30,09:58 KST):**53134 actually exited0,
   Worker43600 stopped143;3,601.115 active seconds,100 identities/20 rooms/100 bots,
   125 rounds/6 matches,240 same-identity reconnects,4,800 observer reselections,
