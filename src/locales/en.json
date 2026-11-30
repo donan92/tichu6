@@ -528,5 +528,6 @@
   "utilities.confirm": "Confirm score",
   "utilities.roundTitle": "Record round {{count}}",
   "utilities.savedRound": "Round {{count}}",
-  "utilities.bookLimit": "Up to 20 games can be stored. Delete an old game in its settings."
+  "utilities.bookLimit": "Up to 20 games can be stored. Delete an old game in its settings.",
+  "patches.offlineScorekeeper": "Added an offline scorekeeper and faster bot passes."
 }

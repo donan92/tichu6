@@ -1,5 +1,11 @@
 # Project status / resume point
 
+## v0.8.53 release — November 30
+
+- User approved deployment of offline scorekeeper and faster bot passes. Release notes and package/lock versions updated together. Prior full validation373 unit+126 UI passed; release check/types/lint/format/build repeated successfully.
+- Backend deployed as f5b437a6-2ab9-4332-9faf-209b1cce3abc. Uncached health matches0.8.53 and unchanged neural-choice-c0d2b139ff363bf5-t5-v1 policy. Owned-room smoke passed4 progress snapshots/7 bot cards, same-seat reconnect, zero stale retries and cleanup. No state reset or load test.
+- Frontend publication/verification pending.
+
 ## Offline scorekeeper — November 30
 
 - Implemented approved navy/gold mobile design: home utility entry, utility list, team/target setup, score board and round editor. Supports settled card totals, triple victories, Small/Large declarations, earlier-round edits, local resume and confirmed deletion. Lazy-loaded, no game server or nickname required.

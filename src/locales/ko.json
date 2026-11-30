@@ -528,5 +528,6 @@
   "utilities.confirm": "점수 확정",
   "utilities.roundTitle": "{{count}}라운드 기록",
   "utilities.savedRound": "{{count}}라운드",
-  "utilities.bookLimit": "최대 20개 게임을 보관합니다. 기존 기록의 설정에서 삭제할 수 있습니다."
+  "utilities.bookLimit": "최대 20개 게임을 보관합니다. 기존 기록의 설정에서 삭제할 수 있습니다.",
+  "patches.offlineScorekeeper": "오프라인 점수 계산기를 추가하고 봇의 패스를 더 빠르게 개선했습니다."
 }
