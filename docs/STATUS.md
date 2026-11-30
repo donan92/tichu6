@@ -1,5 +1,30 @@
 # Project status / resume point
 
+## Local training CLI — November 30
+
+- Added `npm run bot:train` and `research/local/README.md` (Korean). Fresh UUID
+  TRAIN/validation/test populations, exported bundled starting model, source/lock
+  snapshot, CPU actors, MPS/CPU warm-start, preservation loss, validation early
+  stop, JS portability and fixed held-out full-match comparison. No LLM/API,
+  historical private artifact or date cutoff required. Only ignored output files
+  are written; no source activation/deployment. `--status` reads saved progress.
+- Mixed/duo evaluation compares candidate and parent with the same teammates and
+  opponent, using paired win-rate change rather than a misleading50% threshold.
+  Smoke/quick profiles cannot recommend review. Full results are review candidates,
+  not production approval; repeated-run selection needs new confirmation.
+- Actual MPS end-to-end28677 exited0 (128 TRAIN/64 validation rounds,710/360 choices,
+  JS parity and48 full matches). CPU fallback33003 exited0 (702/359 choices,
+  same stage counts). Both smoke reports correctly declined promotion. No long
+  training was launched. Current production remains0.8.52 unchanged.
+- Check/test/format/build69272 passed370 unit+122 UI; Python70628 passed335 with
+  five environment skips, Ruff/format/syntax. Final6048 passed all5 focused Python
+  tests (including snapshot locks) and repository format; no runtime tests remain
+  pending. Current runner targets macOS memory APIs;
+  CUDA/Linux and interrupted optimizer resume are not implemented. Interrupted
+  data/models remain preserved and reruns create a new directory. Future model
+  research priorities: opponent diversity, legal action coverage, declarations
+  and public-information belief modeling; these are not claimed implemented here.
+
 ## Completed one-day model improvement and production release — November 30
 
 - **Goal completion evidence (Nov30,13:22 KST):**0.8.52 is live. Final selected

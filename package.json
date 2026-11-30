@@ -27,7 +27,8 @@
     "typecheck:server": "npm run types:server && node node_modules/typescript-compiler/bin/tsc -p tsconfig.server.json",
     "types:server": "wrangler types",
     "test:flow": "node scripts/check-flow.mjs",
-    "test:capacity": "node scripts/check-capacity.mjs"
+    "test:capacity": "node scripts/check-capacity.mjs",
+    "bot:train": "uv run --project research/torch --locked python research/torch/train_local.py"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

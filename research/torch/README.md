@@ -1,5 +1,12 @@
 # PyTorch GPU teacher and small-policy distillation
 
+## 직접 실행하는 로컬 학습
+
+`npm run bot:train -- --profile full --device mps --actors 16`으로 현재 모델을
+새 데이터에서 학습·검증할 수 있습니다. LLM/API나 이전 비공개 학습 파일이 필요하지
+않습니다. macOS 지원 범위, 준비·작은 실행·진행 조회·결과 해석은
+[로컬 학습 안내](../local/README.md)를 참고하세요.
+
 New profiles and matched comparison: [IMPROVEMENT.md](IMPROVEMENT.md).
 Decline investigation: [RETROSPECTIVE.md](RETROSPECTIVE.md). New declaration
 coverage experiment: [CALL_SCENARIOS.md](CALL_SCENARIOS.md).

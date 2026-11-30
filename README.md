@@ -110,12 +110,17 @@ Vite 개발·배포 JavaScript 대상은 **ES2026**입니다. 서버는 안정 �
 
 빈 좌석은 게임 시작 시 봇으로 채웁니다. 새 게임의 팀은 사람·봇 수가 양쪽에서 최대 한 명 차이 나도록 균등하게 무작위로 정하고 라운드 사이에는 유지합니다. 봇은 접속자 100명 제한에 포함하지 않으며, 실제 플레이어가 모두 접속을 끊으면 진행을 멈춥니다.
 
+### 로컬 봇 학습
+
+`npm run bot:train -- --profile full --device mps --actors 16`으로 새 데이터 생성,
+GPU 학습, 독립 경기 평가를 자동 실행할 수 있습니다. LLM 호출이나 자동 배포는 없습니다.
+처음 실행할 때는 [설치·작은 실행·진행 조회 안내](research/local/README.md)를 먼저 확인하세요.
+
 ### Bot strategy
 
 Practice, server bots and timeout takeover share the versioned application policy
-in `src/bot-policy.ts`. The current checkout prepares a bundled neural chooser
-for legal card alternatives; production activation remains subject to the final
-confirmation and release evidence in `docs/STATUS.md`. See
+in `src/bot-policy.ts`. Version0.8.52 ships the independently confirmed neural
+chooser for legal card alternatives; release evidence is in `docs/STATUS.md`. See
 `research/day-program/SHIPPING_MODEL.md` for its artifact and limitations.
 `src/game.js` retains the independent incumbent, rule guards and fallback
 heuristics described below. Bots exchange
