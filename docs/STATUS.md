@@ -1,5 +1,10 @@
 # Project status / resume point
 
+## Compact score-entry UI — November 30
+
+- Moved ± into the left input shell with44px touch target. Both score fields now use64px equal-height shells; automatic opponent score has distinct styling and an Auto label. Removed button from input label, shortened hints and reduced declaration spacing.
+- Check,374 unit+129 UI tests, format and build passed. Subsequent CSS-only label specificity/direction fix verified in390px browser: both input tops299px and heights64px. Physical iPhone keyboard remains unverified. No release or deployment.
+
 ## v0.8.55 release — November 30
 
 - Approved release5aada76 updates package/lock/notes together. Prior374 unit+129 UI tests passed; release check/lint/types/format/build repeated successfully.

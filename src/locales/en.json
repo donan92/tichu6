@@ -512,10 +512,10 @@
   "utilities.triple": "Triple victory",
   "utilities.cards": "Card points",
   "utilities.tripleWinner": "Triple-winning team",
-  "utilities.cardsHint": "When you finish, points round to the nearest 5 (17 → 15, 18 → 20), within −25 to 225. The other team is calculated automatically.",
+  "utilities.cardsHint": "Rounds to the nearest 5 when finished · −25 to 225",
   "utilities.tripleHint": "Winning team: 300 · Other team: 0",
   "utilities.declarations": "Tichu declarations",
-  "utilities.declarationHint": "Only the first finisher succeeds. A teammate finishing first does not count as your success.",
+  "utilities.declarationHint": "A call succeeds only if the caller finishes first.",
   "utilities.player": "Player name",
   "utilities.small": "Small 100",
   "utilities.large": "Large 200",
@@ -574,5 +574,6 @@
   "beginner.ready.body": "The target is 1,000 team points. Start with bots and revisit any topic from the contents. You do not need to memorize everything now.",
   "patches.beginnerGuideScorekeeping": "Added a beginner guide and improved offline scoring and saved game management.",
   "utilities.toggleSign": "Toggle positive or negative score",
-  "patches.numericScoreInput": "Enter offline scores with a numeric keypad and automatically round to the nearest five."
+  "patches.numericScoreInput": "Enter offline scores with a numeric keypad and automatically round to the nearest five.",
+  "utilities.autoCalculated": "Auto"
 }

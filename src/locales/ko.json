@@ -512,10 +512,10 @@
   "utilities.triple": "트리플 승리",
   "utilities.cards": "카드 점수",
   "utilities.tripleWinner": "트리플 승리 팀",
-  "utilities.cardsHint": "입력을 마치면 가장 가까운 5점 단위로 보정합니다(17 → 15, 18 → 20). 범위는 −25~225점이며, 상대 팀은 자동 계산합니다.",
+  "utilities.cardsHint": "입력 완료 시 5점 단위로 보정 · −25~225점",
   "utilities.tripleHint": "승리 팀 300점 · 상대 팀 0점",
   "utilities.declarations": "티츄 선언",
-  "utilities.declarationHint": "성공은 1등한 본인만 선택하세요. 같은 팀이 1등이어도 본인의 선언은 실패입니다.",
+  "utilities.declarationHint": "선언한 본인이 1등해야 성공합니다.",
   "utilities.player": "플레이어 이름",
   "utilities.small": "스몰 100",
   "utilities.large": "라지 200",
@@ -574,5 +574,6 @@
   "beginner.ready.body": "목표는 팀 점수 1,000점! 처음에는 봇과 연습해 보세요. 지금 모두 외우지 않아도 괜찮아요. 목차에서 필요한 설명을 다시 찾아볼 수 있습니다.",
   "patches.beginnerGuideScorekeeping": "초보자 가이드를 추가하고 오프라인 점수 계산과 기록 관리를 개선했어요.",
   "utilities.toggleSign": "점수의 양수·음수 바꾸기",
-  "patches.numericScoreInput": "오프라인 점수를 숫자 키패드로 입력하고 가까운 5점 단위로 자동 보정해요."
+  "patches.numericScoreInput": "오프라인 점수를 숫자 키패드로 입력하고 가까운 5점 단위로 자동 보정해요.",
+  "utilities.autoCalculated": "자동"
 }

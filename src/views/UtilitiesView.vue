@@ -420,29 +420,36 @@ function removeBook() {
             )
           }}
         </legend>
-        <div v-if="draft.triple === null" class="utility-columns">
-          <label v-for="(name, i) in book.teams" :key="i"
-            >{{ name
-            }}<input
-              :value="Number.isFinite(draft.cards[i]) ? draft.cards[i] : ''"
-              :readonly="i === 1"
-              type="text"
-              inputmode="numeric"
-              enterkeyhint="done"
-              required
-              @input="setCardPoints($event)"
-              @blur="finishCardPoints"
-              @keydown.enter.prevent="finishCardPoints"
-            />
-            <button
-              v-if="i === 0"
-              type="button"
-              :aria-label="t('utilities.toggleSign')"
-              @click="toggleSign"
-            >
-              ±
-            </button>
-          </label>
+        <div v-if="draft.triple === null" class="utility-columns score-inputs">
+          <div v-for="(name, i) in book.teams" :key="i" class="score-field">
+            <label :for="`offline-card-points-${i}`"
+              >{{ name }}
+              <small v-if="i === 1">{{ t('utilities.autoCalculated') }}</small>
+            </label>
+            <div class="score-input-shell" :class="{ automatic: i === 1 }">
+              <input
+                :id="`offline-card-points-${i}`"
+                :value="Number.isFinite(draft.cards[i]) ? draft.cards[i] : ''"
+                :readonly="i === 1"
+                :tabindex="i === 1 ? -1 : 0"
+                type="text"
+                inputmode="numeric"
+                enterkeyhint="done"
+                required
+                @input="setCardPoints($event)"
+                @blur="finishCardPoints"
+                @keydown.enter.prevent="finishCardPoints"
+              />
+              <button
+                v-if="i === 0"
+                type="button"
+                :aria-label="t('utilities.toggleSign')"
+                @click="toggleSign"
+              >
+                ±
+              </button>
+            </div>
+          </div>
         </div>
         <div v-else class="utility-segment">
           <button
@@ -467,7 +474,9 @@ function removeBook() {
       </fieldset>
       <fieldset>
         <legend>{{ t('utilities.declarations') }}</legend>
-        <p class="muted">{{ t('utilities.declarationHint') }}</p>
+        <p class="muted declaration-hint">
+          {{ t('utilities.declarationHint') }}
+        </p>
         <div
           v-for="(d, i) in draft.declarations"
           :key="i"
@@ -817,5 +826,78 @@ function removeBook() {
   .utilities {
     padding-top: 32px;
   }
+}
+</style>
+
+<style scoped>
+.score-inputs {
+  align-items: start;
+}
+.utility-form .score-field > label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 28px;
+  margin-bottom: 8px;
+}
+.score-field small {
+  font-size: 0.75rem;
+  color: var(--coral);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.score-input-shell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 64px;
+  padding: 6px;
+  border: 1px solid #ffffff55;
+  border-radius: 10px;
+  background: #102539;
+}
+.score-input-shell:focus-within {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+.score-input-shell input {
+  flex: 1;
+  width: 0;
+  height: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 4px;
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  background: transparent;
+  outline: none;
+}
+.score-input-shell button {
+  flex: 0 0 44px;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.2rem;
+  background: var(--panel);
+}
+.score-input-shell.automatic {
+  background: var(--panel);
+  border-color: var(--line);
+}
+.score-input-shell.automatic input {
+  color: var(--coral);
+}
+.utility-form fieldset > .muted {
+  margin: 10px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.utility-form fieldset > .declaration-hint {
+  margin: 0 0 12px;
+}
+.utility-form legend {
+  margin-bottom: 12px;
 }
 </style>
