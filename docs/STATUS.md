@@ -1,5 +1,10 @@
 # Project status / resume point
 
+## Calculator default player name — November 30
+
+- Calculator declaration defaults now use John Doe, John Doe 2, etc., preserving case-insensitive uniqueness. Existing records and game nickname defaults are unchanged, per user clarification.
+- Check, 130 UI tests, format and build passed; the preceding full suite passed 374 unit tests. No version change or deployment.
+
 ## Current-trick player combinations — November 30
 
 - Player panels now show each player's latest public combination in the current trick beside bot/call/starter metadata. Pass badges remain independent; a new trick or preparation phase clears the labels. Uses existing public logs and localized combination descriptions without protocol or persistence changes.

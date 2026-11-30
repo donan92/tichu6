@@ -77,7 +77,7 @@ it('requires explicit confirmation before deleting a saved game', async () => {
   wrapper.unmount();
 });
 
-it('rounds numeric input on completion and suggests unique john names', async () => {
+it('rounds numeric input on completion and suggests unique John Doe names', async () => {
   const wrapper = render();
   await wrapper.get('button.primary').trigger('click');
   await wrapper.get('form').trigger('submit');
@@ -101,7 +101,7 @@ it('rounds numeric input on completion and suggests unique john names', async ()
     wrapper
       .findAll('.utility-declaration input')
       .map((i) => (i.element as HTMLInputElement).value),
-  ).toEqual(['john', 'john2']);
+  ).toEqual(['John Doe', 'John Doe 2']);
   wrapper.unmount();
 });
 

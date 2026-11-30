@@ -100,8 +100,8 @@ function defaultPlayer() {
   const names = new Set(
     draft.value.declarations.map((d) => d.player.toLowerCase()),
   );
-  let name = 'john';
-  for (let i = 2; names.has(name); i++) name = `john${i}`;
+  let name = 'John Doe';
+  for (let i = 2; names.has(name.toLowerCase()); i++) name = `John Doe ${i}`;
   return name;
 }
 let expiryTimer: ReturnType<typeof setInterval> | undefined;
