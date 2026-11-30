@@ -1,5 +1,31 @@
 # Project status / resume point
 
+## Continuous local training — November 30
+
+- Diagnosed user run local-f3132cb3cc484d0d91948b30634e6f3f: completed the
+  fixed65536/8192-round experiment and all8 epochs, not a timeout or early stop.
+  Team win rate49.49% against frozen parent;99% interval48.24–50.68%, so improvement
+  was not established and review eligibility was false. Original output preserved.
+- Added opt-in `--continuous`: fresh data/validation/matches each cycle, frozen
+  source snapshot for the entire series, full-gate-only local champion carryover,
+  explicit series progress/history, bounded wall time/cycles and disk headroom.
+  Failed, interrupted or timed-out partial cycles never promote; completed output
+  is retained. No automatic retry, optimizer resume, deployment or LLM/API calls.
+- Repeated-cycle evaluation is adaptive research selection, not independent final
+  proof. Fresh confirmation remains necessary before release. Smoke/quick cannot
+  promote. The current model/action space is unchanged; more runtime alone does
+  not guarantee improvement. See research/local/README.md for120-hour command.
+- Actual two-cycle MPS smoke30960 exited0; series local-ab5d070977d449a19eb973b97497904f
+  ended at cycle-limit, each cycle completed128/64 generated rounds, GPU fit,
+  JavaScript parity and48 full matches; neither promoted. Parent carryover and
+  source snapshot worked across both real cycles. Champion acceptance/rejection,
+  fresh namespaces, disk/time/error/interrupt exits are covered by focused tests.
+- Check/test/format/build64617 passed370 unit+122 UI (sandbox socket restriction
+  on the first test attempt resolved with local-test permissions). Python full
+  suite83131 passed340 with5 environment skips, Ruff/format/syntax; final focused
+  suite passed10 including the added interrupt case. No120-hour training run or
+  deployment has been launched. Production remains0.8.52.
+
 ## Local training CLI — November 30
 
 - Added `npm run bot:train` and `research/local/README.md` (Korean). Fresh UUID

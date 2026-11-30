@@ -263,6 +263,9 @@ def parser():
     p.add_argument("--learning-rate", type=float, default=0.000003)
     p.add_argument("--batch-size", type=int, default=1024)
     p.add_argument("--hours", type=float, default=24)
+    p.add_argument("--continuous", action="store_true")
+    p.add_argument("--max-cycles", type=int)
+    p.add_argument("--min-free-gib", type=float, default=20)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--status", nargs="?", const="latest")
     return p
@@ -281,6 +284,7 @@ def main(argv=None):
         result = {"directory": str(target)}
         for name in (
             "status.json",
+            "series.json",
             "fit-status.json",
             "report.json",
             "train/manifest.json",
@@ -292,6 +296,9 @@ def main(argv=None):
                 result[name] = {
                     k: value[k]
                     for k in (
+                        "cycles",
+                        "champion",
+                        "deadline",
                         "status",
                         "stage",
                         "error",
@@ -309,6 +316,11 @@ def main(argv=None):
         return
     if (
         not 1 <= args.actors <= 16
+        or not 1 <= args.min_free_gib <= 10000
+        or args.max_cycles is not None
+        and args.max_cycles < 1
+        or args.max_cycles is not None
+        and not args.continuous
         or not 0 < args.hours <= 168
         or not 1 <= args.batch_size <= 8192
         or not 0 < args.learning_rate <= 0.001
@@ -324,10 +336,22 @@ def main(argv=None):
     if args.dry_run:
         print(json.dumps(config, indent=2))
         return
+    if args.continuous:
+        from train_local_series import run_series
+
+        run_series(config)
+    else:
+        run_once(config, time.time() + args.hours * 3600)
+
+
+def run_once(config, deadline, parent=None, frozen=None):
     out = ROOT / ".research-private" / config["namespace"]
     out.mkdir(parents=True, exist_ok=False)
-    runtime = freeze(out)
-    deadline = time.time() + args.hours * 3600
+    if frozen is None:
+        runtime = freeze(out)
+    else:
+        verify_runtime(frozen)
+        runtime = Path(shutil.copytree(frozen, out / "runtime"))
     state = {"status": "running", "stage": "export-parent"}
 
     def run(command_args, name):
@@ -336,10 +360,14 @@ def main(argv=None):
         command(command_args, out / f"{name}.log", deadline, runtime)
 
     try:
-        run(
-            ["node", str(runtime / "research/local/export-parent.mjs"), str(out)],
-            "export",
-        )
+        if parent is None:
+            run(
+                ["node", str(runtime / "research/local/export-parent.mjs"), str(out)],
+                "export",
+            )
+        else:
+            for name, source in parent.items():
+                shutil.copyfile(source, out / name)
         config["threshold"] = json.loads((out / "reference.json").read_text())[
             "threshold"
         ]
@@ -369,7 +397,7 @@ def main(argv=None):
                     "--games",
                     str(config[split]),
                     "--actors",
-                    str(args.actors),
+                    str(config["actors"]),
                     "--deadline",
                     str(deadline),
                     "--fast-history",
@@ -409,6 +437,7 @@ def main(argv=None):
         raise
     finally:
         atomic(out / "status.json", state)
+    return out
 
 
 if __name__ == "__main__":
