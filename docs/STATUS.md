@@ -2,6 +2,16 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Backend0.8.52 deployed and behavior verified:** deployment90733 exited0,
+  Worker version5939f9e9-3a5d-4edf-8c77-525a457e6bac; startup50ms, upload682.33KiB
+  gzip. Live uncached health reports0.8.52/neural-choice-c0d2b139ff363bf5-t5-v1.
+  Owned-room smoke75675 exited0: one identity/five server bots, four progress
+  snapshots/ten bot cards, same-seat reconnect, zero stale retries, cleanup passed.
+  Existing room storage preserved; no production load test. Backend checkpoint
+  d5d4e2abff22c99af0209763ce277ef61be485a4. Pages remains unverified until the
+  following publication and live asset/UI checks. Original rollback Worker
+  version3795eb9c-9bac-42dd-aacb-99638d2b566c retained. Goal still active.
+
 - **0.8.52 release checks complete:**30781 check/release notes,368 unit/122 UI,
   format/build all exited0; actual Worker flow36784, idle63628, lounge77859
   exited0. Lounge covers100/101 identities,20/21 room races, seat/spoof/privacy,
