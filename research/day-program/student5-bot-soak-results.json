@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "version": "0.8.51",
+  "policyVersion": "neural-choice-c0d2b139ff363bf5-t5-v1",
+  "identities": 100,
+  "rooms": 20,
+  "botsPerRoom": 5,
+  "activeSeconds": 3601.115,
+  "submittedActions": 4120,
+  "staleRetries": 0,
+  "snapshots": 106755,
+  "reconnects": 240,
+  "spectatorReselections": 4800,
+  "completedMatches": 6,
+  "completedRounds": 125,
+  "minObservedRevisionsPerRoom": 1026,
+  "elapsedSeconds": 3602.877,
+  "scope": "Local real Worker only. Concurrent broadcasts are not per-action acknowledgements. No production capacity or game strength claim.",
+  "verification": {
+    "verifiedSession": 53134,
+    "exitCode": 0,
+    "reportSHA256": "bc96f57179d42bad3c025c9a4b7ff8b0ccbdbc474a86992ff6b0234d4f136d58",
+    "sourceManifestSHA256": "fc1b6aa4629157a2ec67f78ab1fc3e1dc3eb6cf18a8acde1048e7e48f10456a1",
+    "verifiedSourceFiles": 190,
+    "checkpointContainingTestedSources": "5cc110cc9a88901774a94865696911dc76e8f44a"
+  }
+}

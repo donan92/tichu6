@@ -53,3 +53,21 @@ humans with one human/five bots and forbade a legitimate bot Small declaration
 on the following play phase. Only that fixture was corrected; all captured
 application hashes stayed unchanged. No v2 hour pass is claimed. Fresh v3 run53134
 on Worker43600 remains pending with a new source manifest and persistence.
+
+## Completed one-hour result
+
+V3 runner53134 actually exited0 after3,601.115 active seconds; Worker43600 then
+stopped143. All190 recorded JS/TS/config/network/lock sources still match their
+frozen hashes and are present unchanged in checkpoint5cc110c. Receipt seals the
+original private report and source manifest. See student5-bot-soak-results.json.
+
+The run kept100 identities/20 rooms/five bots per room, with240 owner reconnects,
+4,800 explicit observer reselections,4,120 submitted actions,106,755 snapshots,
+zero stale retries,125 completed rounds and6 completed matches. Each logical
+room group observed at least1,026 revision changes, including replacement rooms
+after completed matches. No server state was erased to restart a match.
+
+This validates the student5 application under actual local Worker transport and
+SQLite Durable Objects with concurrent data generation. It does not establish
+production latency, paid/free quota sufficiency, physical-phone reliability or
+human-team strength. Final independent confirmation and actual release remain.

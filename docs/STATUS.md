@@ -2,6 +2,42 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **One-hour local bot soak completed (Nov30,09:58 KST):**53134 actually exited0,
+  Worker43600 stopped143;3,601.115 active seconds,100 identities/20 rooms/100 bots,
+  125 rounds/6 matches,240 same-identity reconnects,4,800 observer reselections,
+  4,120 submitted actions,106,755 snapshots,0 stale retries,min1,026 observed
+  revisions/group. All190 frozen runtime/config/model sources unchanged and in
+  checkpoint5cc110c; report+manifest hashes and actual exit receipt sealed.
+  Public student5-bot-soak-results.json records full aggregates. Local engineering
+  only, not production capacity/quota or strength proof. Validation generation
+  reached4,160/8,192 while training3006 remains live; no new model ranking yet.
+
+- **Fresh TRAIN audit complete (Nov30,09:55 KST):** supervisor3006 has completed
+  65,536 training rounds in4,045.944s,360,878 choices/1,276,367 candidate rows;
+  manifest/shard audit passed. Separate8,192-round validation generation is active.
+  No full fit or new game-ranking result yet. Duplicate-suit checks76885 actually
+  exited0:check,366 unit+122 UI,format/build passed. One-hour v3 soak still live;
+  no completed report claimed. Main remains5cc110c before evidence checkpoint.
+
+- **Duplicate-suit engineering coverage (Nov30,09:50 KST):**78988 actually exited0;
+  144 legal18-card hands (six8-rank ranges×four suits×six seats, both physical
+  copies plus Mahjong/Phoenix) reconstructed through real deal/exchange. Original
+  frozen unoptimized calibration oracle and bundled student5 matched every action,
+  state purity and legal act passed, all source hashes unchanged.105–115 enumerated
+  legal options/hand; app p9534.19ms/max48.81ms under concurrent16-actor load,
+  not Worker billing or match-strength evidence. Full report/receipt preserved.
+  No additional tuning/selection and no product-source change.
+
+- **18-hour review (Nov30,09:46 KST):** handles3006/53134 confirmed live throughout
+  the44-minute monitored wait. Fresh TRAIN57,472/65,536 rounds at3,546s; validation
+  still queued, no new model score yet. Generator uses1,514% CPU (16 actors),
+  about1.74 GiB RSS; system free88%, swap0, disk617 GiB available. Budget remains
+  viable; original12:46:55 training cutoff/15:46:55 release deadline unchanged.
+  Local100-identity/100-bot soak has actually run48 minutes without reported error,
+  but its exit/report still pending. No final deals or deployment. Best qualified
+  neural remainsstudent5; wider study remains rejected. Main5cc110c pushed;
+  Python46326366644 and Verify46326366653 passed (Pages-skip is not release).
+
 - **Release smoke and preparation-test correction (Nov 30, about08:59 KST):**
   new single-owned-room check68289 actually exited0 on local Worker41028 (stopped143):
   four bot-progress snapshots/ten cards, same-seat reconnect, cleanup and version
