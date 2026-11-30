@@ -1,5 +1,9 @@
 [
   {
+    "version": "0.8.55",
+    "summary": "patches.numericScoreInput"
+  },
+  {
     "version": "0.8.54",
     "summary": "patches.beginnerGuideScorekeeping"
   },

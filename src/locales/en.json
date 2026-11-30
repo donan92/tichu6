@@ -573,5 +573,6 @@
   "beginner.ready.title": "Ready to try?",
   "beginner.ready.body": "The target is 1,000 team points. Start with bots and revisit any topic from the contents. You do not need to memorize everything now.",
   "patches.beginnerGuideScorekeeping": "Added a beginner guide and improved offline scoring and saved game management.",
-  "utilities.toggleSign": "Toggle positive or negative score"
+  "utilities.toggleSign": "Toggle positive or negative score",
+  "patches.numericScoreInput": "Enter offline scores with a numeric keypad and automatically round to the nearest five."
 }

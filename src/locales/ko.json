@@ -573,5 +573,6 @@
   "beginner.ready.title": "이제 직접 해볼까요?",
   "beginner.ready.body": "목표는 팀 점수 1,000점! 처음에는 봇과 연습해 보세요. 지금 모두 외우지 않아도 괜찮아요. 목차에서 필요한 설명을 다시 찾아볼 수 있습니다.",
   "patches.beginnerGuideScorekeeping": "초보자 가이드를 추가하고 오프라인 점수 계산과 기록 관리를 개선했어요.",
-  "utilities.toggleSign": "점수의 양수·음수 바꾸기"
+  "utilities.toggleSign": "점수의 양수·음수 바꾸기",
+  "patches.numericScoreInput": "오프라인 점수를 숫자 키패드로 입력하고 가까운 5점 단위로 자동 보정해요."
 }
