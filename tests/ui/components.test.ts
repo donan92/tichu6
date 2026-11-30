@@ -1373,3 +1373,52 @@ it('keeps Led below counts alongside a name-adjacent Pass and clears it between 
   await wrapper.setProps({ game: { ...game, phase: 'roundEnd' } });
   expect(wrapper.find('.trick-starter-badge').exists()).toBe(false);
 });
+
+it('shows each player’s latest current-trick combination through passes and clears between tricks', async () => {
+  const game: RoundView = {
+    ...round(),
+    phase: 'play',
+    passed: [0],
+    top: {
+      kind: 'single',
+      power: 14,
+      size: 1,
+      bomb: 0,
+      cards: [{ id: 'ace', rank: 14, suit: 0 }],
+    },
+  };
+  const play = (index: number, power: number) => ({
+    code: 'log.play',
+    params: {
+      name: game.names[index],
+      kind: 'single',
+      power,
+      size: 1,
+      bomb: 0,
+    },
+  });
+  game.log = [
+    play(0, 3),
+    play(1, 5),
+    play(0, 14),
+    { code: 'log.pass', params: { name: game.names[0] } },
+  ];
+  const wrapper = mount(GameView, {
+    props: { game },
+    global: { plugins: plugins() },
+  });
+  wrappers.push(wrapper);
+  const players = wrapper.findAll('.player');
+  expect(players[0]!.get('.player-last-play').text()).toBe('A single');
+  expect(players[1]!.get('.player-last-play').text()).toBe('5 single');
+  expect(players[0]!.find('.pass-badge').exists()).toBe(true);
+  expect(players[2]!.find('.player-last-play').exists()).toBe(false);
+  await i18next.changeLanguage('ko');
+  expect(players[0]!.get('.player-last-play').text()).toBe('A 싱글');
+  await wrapper.setProps({ game: { ...game, phase: 'trick' } });
+  expect(wrapper.findAll('.player-last-play')).toHaveLength(2);
+  await wrapper.setProps({ game: { ...game, top: null, log: [] } });
+  expect(wrapper.find('.player-last-play').exists()).toBe(false);
+  await wrapper.setProps({ game: { ...game, phase: 'grand' } });
+  expect(wrapper.find('.player-last-play').exists()).toBe(false);
+});

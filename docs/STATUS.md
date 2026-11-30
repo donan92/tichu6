@@ -1,5 +1,11 @@
 # Project status / resume point
 
+## Current-trick player combinations — November 30
+
+- Player panels now show each player's latest public combination in the current trick beside bot/call/starter metadata. Pass badges remain independent; a new trick or preparation phase clears the labels. Uses existing public logs and localized combination descriptions without protocol or persistence changes.
+- Local 390px browser verified six distinct last-play labels and no panel horizontal overflow (117px client/scroll widths). Physical mobile devices remain unverified. Regression covers repeated plays, passes, translation, trick collection and clearing.
+- Validation: check, 374 unit + 130 UI tests, format and build passed. Initial sandbox Unix-socket denial resolved with local-test permissions. No version change or deployment.
+
 ## Compact score-entry UI — November 30
 
 - Moved ± into the left input shell with44px touch target. Both score fields now use64px equal-height shells; automatic opponent score has distinct styling and an Auto label. Removed button from input label, shortened hints and reduced declaration spacing.

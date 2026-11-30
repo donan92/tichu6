@@ -3,7 +3,7 @@ import { computed, ref, watch, onBeforeUnmount } from 'vue';
 import { useText } from '../composables/useText';
 import { useSessionStore } from '../stores/session';
 import { LABEL, team, sortCards } from '../game.js';
-import type { RoundView } from '../types';
+import type { Card, Message, RoundView } from '../types';
 import { combinationMessage, sortCombinationCards } from '../combinations';
 import ExchangeReview from '../components/ExchangeReview.vue';
 import PlayingCard from '../components/PlayingCard.vue';
@@ -55,6 +55,36 @@ const trickStarter = computed(() =>
     ? props.game.trickStarter
     : null,
 );
+const lastPlays = computed(() => {
+  const plays: (Message | null)[] = props.game.names.map(() => null);
+  if (!props.game.top || !['play', 'trick'].includes(props.game.phase))
+    return plays;
+  for (const entry of props.game.log) {
+    if (typeof entry === 'string' || entry.code !== 'log.play') continue;
+    const params = entry.params;
+    if (!params || typeof params.name !== 'string') continue;
+    const index = props.game.names.indexOf(params.name);
+    // Older public logs identify players by name. Ambiguous names must not
+    // attribute another player's play to this panel.
+    if (index < 0 || props.game.names.lastIndexOf(params.name) !== index)
+      continue;
+    plays[index] =
+      typeof params.power === 'number' &&
+      typeof params.size === 'number' &&
+      typeof params.bomb === 'number'
+        ? combinationMessage(
+            {
+              kind: String(params.kind),
+              power: params.power,
+              size: params.size,
+              bomb: params.bomb,
+            },
+            params.special as Card['special'],
+          )
+        : { code: `kind.${params.kind}` };
+  }
+  return plays;
+});
 const tableNote = computed(() =>
   props.game.phase === 'grand'
     ? 'play.goodLuck'
@@ -162,7 +192,8 @@ const tableNote = computed(() =>
             game.bots?.[index] ||
             game.offline?.[index] ||
             game.calls[index] ||
-            trickStarter === index
+            trickStarter === index ||
+            lastPlays[index]
           "
           class="player-meta"
         >
@@ -176,6 +207,9 @@ const tableNote = computed(() =>
           >
           <span v-if="game.calls[index]">{{
             t(game.calls[index] === 200 ? 'play.grand' : 'play.tichuShort')
+          }}</span>
+          <span v-if="lastPlays[index]" class="player-last-play">{{
+            message(lastPlays[index] ?? null)
           }}</span>
         </small>
         <span

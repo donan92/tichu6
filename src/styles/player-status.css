@@ -133,3 +133,13 @@
 .game .player .player-meta {
   align-items: center;
 }
+
+.game .player .player-last-play {
+  color: #e3edf6;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.game .player.active .player-last-play {
+  color: #243e55;
+}
