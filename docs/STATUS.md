@@ -2,6 +2,22 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Release smoke and preparation-test correction (Nov 30, about08:59 KST):**
+  new single-owned-room check68289 actually exited0 on local Worker41028 (stopped143):
+  four bot-progress snapshots/ten cards, same-seat reconnect, cleanup and version
+  checks passed. Three endpoint/authorization guards reject before connection.
+  Production smoke remains pending. Full66930 failed one existing lounge test:
+  its "all pending humans" fixture actually used one human+five bots; alarm resolves
+  preparation then permits a bot's valid Small call in play. Initial suspicion of
+  human automatic wagering was incorrect; shared botAction never declares during
+  exchange and dueAction disables voluntary play declarations. No product code
+  changed. Fixture now really seats six humans, preserving the zero-call assertion.
+  Targeted preparation/human-timeout tests passed; full75606 actually exited0:
+  check,366 unit+122 UI,format and build passed.
+  Paused v2 soak62599/Worker26033 for investigation, both actual143; no hour-pass
+  claimed. All recorded application hashes unchanged. Fresh v3 hour53134 runs on
+  Worker43600, new local persistence and source manifest. Training3006 unaffected.
+
 - **Operational soak correction (Nov 30, about08:51 KST):** source review showed
   hibernation heartbeat does not renew the intentional30-minute user-idle clock.
   Stopped preliminary hour-run33557 and Worker28958, both actual143, before

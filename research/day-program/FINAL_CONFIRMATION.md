@@ -120,3 +120,25 @@ release by itself.** Complete the release evidence above before deployment.
 
 Runner and analysis unit tests use fabricated outcomes and a fake actor bridge;
 they do not generate, inspect or consume any actual final deck stream.
+
+## Minimal live behavior check
+
+After the actual selected backend is deployed, `scripts/check-live-bot.mjs` checks
+one owned room with one identity and five server bots, observes bot-card progress,
+reconnects the same identity and confirms room cleanup. It checks the deployed
+application/policy health before and after, excludes player-visible opponent
+hands, and opts out of training collection. It reports observed snapshots rather
+than treating every asynchronous state update as an acknowledged client action.
+No load test is run on production.
+
+Production requires the exact existing Worker origin in `TEST_API`, explicit
+`ALLOW_PRODUCTION_SMOKE=true`, and an ignored `SMOKE_REPORT` destination. The
+default target is localhost8795. Unexpected origins, credential-bearing URLs and
+production without explicit opt-in are rejected before connecting. This check
+does not replace final strength confirmation, frontend verification or device
+testing. Preserve its report and actual process exit before claiming success.
+
+Engineering68289 actually exited0 against local Worker41028 (subsequently stopped143): four observed bot
+progress snapshots/ten cards, no stale retries, same-seat reconnect and owned-room
+cleanup passed. Three endpoint/authorization rejection cases also passed. This
+is local evidence only; the production smoke remains pending.

@@ -972,6 +972,13 @@ test('preparation timeout resolves all pending humans in one persisted alarm', a
   const owner = await user(f, 5001, 'Prepare');
   await msg(f.hub, owner, { type: 'create', name: 'Prepare' });
   const r = Object.values(f.hub.data.rooms)[0];
+  // This tests forced human preparation, not a bot's valid Small declaration
+  // on the first play immediately after preparation finishes in the same alarm.
+  for (let i = 1; i < 6; i++) {
+    const name = `Prep${i}`;
+    const guest = await user(f, 5001 + i, name);
+    await msg(f.hub, guest, { type: 'join', roomId: r.id, name, watch: false });
+  }
   await msg(f.hub, owner, {
     type: 'action',
     revision: r.state.revision,
@@ -980,6 +987,7 @@ test('preparation timeout resolves all pending humans in one persisted alarm', a
   r.state.deadline = Date.now() - 1;
   await f.hub.alarm();
   assert.equal(r.state.phase, 'play');
+  assert.ok(r.members.every((member) => !member.bot));
   assert.ok(r.state.calls.every((call) => call === 0));
   assert.ok(r.state.exchanges.every(Boolean));
   assert.equal(last(owner, 'state').value.phase, 'play');

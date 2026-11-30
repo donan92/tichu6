@@ -46,3 +46,10 @@ out. Its Worker28958 also stopped143; no pass claimed. The revised runner models
 explicit observer room reselection, skips it during match recreation and retains
 the actual server idle policy. A fresh one-hour run62599 on Worker26033 is pending;
 its separate source manifest and persistence preserve the aborted run's evidence.
+
+The v2 hour run62599/Worker26033 were also deliberately stopped143 while a full
+suite failure was investigated. The failing test incorrectly represented six
+humans with one human/five bots and forbade a legitimate bot Small declaration
+on the following play phase. Only that fixture was corrected; all captured
+application hashes stayed unchanged. No v2 hour pass is claimed. Fresh v3 run53134
+on Worker43600 remains pending with a new source manifest and persistence.
