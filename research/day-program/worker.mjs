@@ -5,7 +5,7 @@ import { neuralPolicy } from './neural-policy.js';
 import { residualPolicy } from './residual-policy.mjs';
 import { createChooser } from './policy.js';
 import { botAction } from '../../src/game.js';
-import { botAction as legacyAction } from '../bots/baseline.js';
+import { legacyCompatibleAction as legacyAction } from '../bots/legacy-compatible.js';
 
 const policies = new Map();
 function policy(specification) {

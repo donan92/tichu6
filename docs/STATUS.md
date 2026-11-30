@@ -2,6 +2,19 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **Final runner compatibility failure (Nov30,12:52 KST):** actual55631 exited1,
+  frozen legacy opponent selected an illegal Dog recipient in first legacy chunk.
+  Original runtime/output retained; failure receipt seals44 completed chunks,
+  5,632 compact-vs-incumbent mirrored pairs. No scores/partial analysis inspected.
+  Current engine/candidate models unchanged. Research-only legacy adapter changes
+  only currently illegal Dog/Dragon recipient; baseline.js remains byte-identical.
+  All-seat legality/purity test and24 separate synthetic full matches passed65833.
+  See FINAL_COMPATIBILITY_AMENDMENT.md: same config/namespaces/counts/gates in a
+  new frozen runtime/output, with mandatory exact replay of every completed chunk
+  before analysis. Original failure is not a pass or an additional sample.
+  Full checks: check passed; initial43601 hit a sandbox Unix-socket EPERM,
+  corrected environment run29169 exited0 with368 unit/122 UI, format and build.
+
 - **20-hour review / final launch prepared (Nov30,11:46 KST):** clean main
   9fb891598bbad8987b5957164409d2ead03800c6 frozen with737 tracked files.
   Verify46337531668/Python46337531722 passed. Private configuration-v2 SHA256

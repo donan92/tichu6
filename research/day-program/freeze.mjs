@@ -12,6 +12,7 @@ const paths = [
   'research/bots/verify-declarations.mjs',
   'research/bots/paired-statistics.mjs',
   'research/bots/baseline.js',
+  'research/bots/legacy-compatible.js',
   'research/day-program/policy.js',
   'research/day-program/simulation.mjs',
   'research/day-program/simulation-act.js',
