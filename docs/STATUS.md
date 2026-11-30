@@ -2,6 +2,28 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **0.8.52 release checks complete:**30781 check/release notes,368 unit/122 UI,
+  format/build all exited0; actual Worker flow36784, idle63628, lounge77859
+  exited0. Lounge covers100/101 identities,20/21 room races, seat/spoof/privacy,
+  bot progress and full-capacity reconnect. Dependency audit:0 vulnerabilities.
+  Exact release binding matches selected raw model, packed values, coefficients,
+  threshold and policy ID. Practice chunk remains lazy (~649 KiB gzip); build's
+  size warning retained. No production performance or physical-phone claim.
+  Next: save skip release checkpoint, deploy backend and verify live bot/reconnect,
+  then publish Pages and verify its canonical release assets/version.
+
+- **Final confirmation passed (Nov30,13:12 KST):**61071 actually exited0;
+  all27,648 full matches/13,824 mirrored pairs complete, frozen analysis passed.
+  Exact replay of44 earlier chunks/11,264 matches passed before analysis.
+  Both finalists eligible; direct comparison selects neuralc0d2b139…threshold5.
+  Incumbent comparison8,192 matches:80.20% [79.30,81.08]97.5%, margin+308.61
+  [301.34,315.77]. Mixed61.67%, duo73.34%; direct compact72.51%; legacy guard
+  passed. Model/source/threshold unchanged. See FINAL_RESULTS.md, aggregate JSON
+  and compatibility amendment. Final population closed; no further tuning.
+  Preparing0.8.52 with model and practice loading changes. Next: release checks,
+  fresh local Worker suites, skip checkpoint/backend deploy, actual bot/reconnect
+  smoke, then Pages and live asset/version verification. Not yet deployed.
+
 - **Final runner compatibility failure (Nov30,12:52 KST):** actual55631 exited1,
   frozen legacy opponent selected an illegal Dog recipient in first legacy chunk.
   Original runtime/output retained; failure receipt seals44 completed chunks,

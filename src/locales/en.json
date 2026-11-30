@@ -474,5 +474,6 @@
   "practice.loadFailed": "The practice bot could not load",
   "practice.loadFailedDescription": "Check your connection and try again. If this continues, refresh the page. Your saved game has not been deleted.",
   "practice.loadRetry": "Try again",
-  "practice.loadCancel": "Back to home"
+  "practice.loadCancel": "Back to home",
+  "patches.confirmedBotAndPracticeLoading": "Improved bot card choices and practice-game loading."
 }

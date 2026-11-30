@@ -474,5 +474,6 @@
   "practice.loadFailed": "연습게임 봇을 불러오지 못했습니다",
   "practice.loadFailedDescription": "연결을 확인하고 다시 시도해 주세요. 계속 실패하면 새로고침해 주세요. 저장된 게임은 삭제되지 않았습니다.",
   "practice.loadRetry": "다시 시도",
-  "practice.loadCancel": "처음으로"
+  "practice.loadCancel": "처음으로",
+  "patches.confirmedBotAndPracticeLoading": "봇의 카드 선택을 개선하고 연습 게임 불러오기를 안정화했어요."
 }
