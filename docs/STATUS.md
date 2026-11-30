@@ -1,5 +1,11 @@
 # Project status / resume point
 
+## v0.8.55 release — November 30
+
+- Approved release5aada76 updates package/lock/notes together. Prior374 unit+129 UI tests passed; release check/lint/types/format/build repeated successfully.
+- Worker283506f4-fd1d-46cd-bbb6-b17e6fd76e83 deployed; health confirms0.8.55 and unchanged bot policy. Owned-room smoke passed4 bot progress snapshots/17 cards, reconnect, zero stale retries and cleanup.
+- Pages19da924f-b839-4ba9-a99e-7632684ab849 from5aada76 published. Production browser confirms0.8.55, numeric inputmode and17→15 with opponent185 on blur. A transient blank page during rollout resolved on reload. Actual iPhone keypad remains unverified.
+
 ## Numeric offline score entry — November 30
 
 - Card point input requests numeric mobile keyboard, filters nonnumeric text and provides an explicit ± button. On blur/Enter/save it rounds to the nearest five and clamps to-25..225; typing stays unchanged until completion. Opponent points stay automatic; empty input cannot save.
