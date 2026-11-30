@@ -1,5 +1,11 @@
 # Project status / resume point
 
+## v0.8.56 release — November 30
+
+- User approved deployment. Release9b44eb0 includes responsive seat/pile separation, latest per-player combinations, compact score inputs and calculator John Doe defaults. Release notes/package/lock updated together; check/format/build passed after version bump. Prior374 unit +130 UI tests passed.
+- Worker4fa90b6c-ed07-4419-93c8-51c2a89aec89 health confirms0.8.56 with unchanged policy/protocol. One owned-room smoke passed5 progress snapshots/5 cards, reconnect, zero stale retries and cleanup.
+- Pages925ad9ae-9c5f-4917-b5c8-eadade0ede01 from9b44eb0: live browser confirms0.8.56, new note and modal close/focus restoration. Actual phone Safari verification remains outstanding. No production load test.
+
 ## Responsive table layout audit — November 30
 
 - Reproduced desktop player panel covering the played-combination caption. Replaced absolute seat/pile positioning with three reserved grid rows across desktop, tablet and mobile. Metadata and multi-row plays can increase height without overlap. Replaced height-contained card sizing with inline-width sizing so the pile does not collapse or clip growing content.
