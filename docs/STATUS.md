@@ -2,6 +2,24 @@
 
 ## ACTIVE one-day model improvement and production release goal — November 29
 
+- **20-hour review / final launch prepared (Nov30,11:46 KST):** clean main
+  9fb891598bbad8987b5957164409d2ead03800c6 frozen with737 tracked files.
+  Verify46337531668/Python46337531722 passed. Private configuration-v2 SHA256
+  e1befe0f47df390fee7ef52df43995d765bdd7a0aafacdcd8055b0e21190786d and all
+  nested source/evidence hashes verified; fixed13,824 mirrored pairs/27,648
+  matches. One-shot wrapper actual session55631/PID61665 is alive and waiting
+  for03:46:55 UTC; heartbeat final-launch-status.json. It runs frozen confirmation
+  with16 actors, then frozen analysis; never automatically activates or deploys.
+  No final deals opened. Memory free89%, swap0; no artificial resource allocation
+  while awaiting the registered window. Keep private runtime-final-confirmation
+  immutable. Do not start a duplicate or reset final-confirmation output.
+  Fresh provider read corrects an earlier ordering mistake: Worker deployments
+  list is chronological, so current deployment is c96583cc-ba40-4183-b4e6-6348be357254,
+  version3795eb9c-9bac-42dd-aacb-99638d2b566c at100% (Nov28,17:19 UTC), not the
+  first Nov27 list entry. Pages remains466579f7-dd71-44b8-b01b-99ceeba91fc3 from
+  9190e90f…v0.8.51. Health via curl returns ok/protocol6; Python urllib received403,
+  so no outage or authentication failure inferred. Actual release still pending.
+
 - **Finalist preparation (Nov30,10:52 KST):** compact b080c536… and neural
   c0d2b139…threshold5 remain the two development-qualified finalists. Final deals
   unopened; fixed cutoff12:46:55 KST and deadline15:46:55 unchanged. Source audit
