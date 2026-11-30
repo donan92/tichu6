@@ -53,13 +53,21 @@ def device_for(request):
     return "mps" if request == "mps" or request == "auto" and available else "cpu"
 
 
-def command(args, log, deadline, cwd):
+def command(args, log, deadline, cwd, cancel=None):
     with log.open("w") as stream:
         process = subprocess.Popen(args, cwd=cwd, stdout=stream, stderr=stream)
         try:
-            code = process.wait(timeout=max(1, deadline - time.time()))
-            if code:
-                raise RuntimeError(f"Command failed ({code}); see {log}")
+            while process.poll() is None:
+                if cancel is not None and cancel.is_set():
+                    raise InterruptedError("Pipeline cancelled")
+                if time.time() >= deadline:
+                    raise TimeoutError("Command time limit reached")
+                try:
+                    process.wait(timeout=min(0.25, max(0.01, deadline - time.time())))
+                except subprocess.TimeoutExpired:
+                    pass
+            if process.returncode:
+                raise RuntimeError(f"Command failed ({process.returncode}); see {log}")
         finally:
             if process.poll() is None:
                 process.terminate()
@@ -104,98 +112,125 @@ def freeze(out):
     return runtime
 
 
-def fit(out, config, deadline):
+def fit(out, config, deadline, train_roots=None):
+    """Keep network/optimizer across sealed chunks; validation never trains."""
     device = config["device"]
     torch.set_num_threads(2)
     torch.manual_seed(config["seed"])
-    roots = [out / name for name in ("train", "validation")]
-    allocation = tensor_budget(roots, system_memory())
-    data = [load_data(root) for root in roots]
     parent_sha = digest(out / "parent.json")
-    validate_teacher_data(*data, parent_sha, config["threshold"])
     network, mean, scale, _ = load_parent(out / "parent.json", parent_sha)
     teacher = copy.deepcopy(network).to(device).eval().requires_grad_(False)
     network = network.to(device)
-    for item in data:
-        normalize_in_place(item["x"], mean, scale)
-        for key in ("x", "y", "mask"):
-            item[key] = torch.from_numpy(item[key])
-    tensor_bytes = sum(
-        item[k].numel() * item[k].element_size()
-        for item in data
-        for k in ("x", "y", "mask")
-    )
-    cached = device == "mps" and tensor_bytes <= allocation["cacheLimitBytes"]
-    if cached:
-        for item in data:
-            for key in ("x", "y", "mask"):
-                item[key] = item[key].to(device)
-    train, validation = data
     optimizer = torch.optim.AdamW(
         network.parameters(), lr=config["learning_rate"], weight_decay=0.0001
     )
     rng = np.random.default_rng(config["seed"])
-    # Select an epoch only on validation loss; final matches are not opened here.
-    best, stale, history = float("inf"), 0, []
-    for epoch in range(1, config["epochs"] + 1):
-        check_live_memory(allocation["initialMemory"], system_memory())
-        network.train()
-        for start in range(0, len(train["x"]), config["batch_size"]):
-            if time.time() >= deadline:
-                raise TimeoutError("Time limit reached during fit")
-            if start == 0:
-                permutation = rng.permutation(len(train["x"]))
-            index = torch.as_tensor(
-                permutation[start : start + config["batch_size"]],
-                device=device if cached else "cpu",
-            )
-            x, y, mask = [train[k][index].to(device) for k in ("x", "y", "mask")]
-            with torch.no_grad():
-                target = teacher(x).squeeze(-1)
-            optimizer.zero_grad(set_to_none=True)
-            loss = preserving_loss(network(x).squeeze(-1), y, mask, target, 1)
-            if not torch.isfinite(loss):
-                raise ValueError("Nonfinite loss")
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(network.parameters(), 5)
-            optimizer.step()
-        score = evaluate(network, validation, device)["loss"]
-        if not np.isfinite(score):
-            raise ValueError("Nonfinite validation loss")
-        improved = score < best
-        if improved:
-            best, stale = score, 0
-            export(
-                network,
-                mean,
-                scale,
-                out / "candidate.json",
-                {"epoch": epoch, "parentSHA256": parent_sha},
-            )
-            parity_fixtures(
-                network,
-                validation["x"],
-                mean,
-                scale,
-                out / "parity.json",
-                out / "candidate.json",
-            )
-        else:
-            stale += 1
-        history.append({"epoch": epoch, "validationLoss": score, "selected": improved})
-        atomic(
-            out / "fit-status.json",
-            {
-                "history": history,
-                "device": device,
-                "cached": cached,
-                "tensorBytes": tensor_bytes,
-                "bestLoss": best,
-            },
+    best, history, seen = float("inf"), [], set()
+    validation = None
+    for chunk, root in enumerate(
+        train_roots if train_roots is not None else [out / "train"], 1
+    ):
+        roots = [root, out / "validation"]
+        allocation = tensor_budget(roots, system_memory())
+        train = load_data(root)
+        if validation is None:
+            validation = load_data(roots[1])
+            normalize_in_place(validation["x"], mean, scale)
+            for key in ("x", "y", "mask"):
+                validation[key] = torch.from_numpy(validation[key])
+        validate_teacher_data(train, validation, parent_sha, config["threshold"])
+        if seen & train["deals"]:
+            raise ValueError("Repeated training deals across chunks")
+        seen.update(train["deals"])
+        normalize_in_place(train["x"], mean, scale)
+        for key in ("x", "y", "mask"):
+            train[key] = torch.from_numpy(train[key])
+        tensor_bytes = sum(
+            item[k].numel() * item[k].element_size()
+            for item in (train, validation)
+            for k in ("x", "y", "mask")
         )
-        print(f"epoch={epoch} validation_loss={score:.6f} best={best:.6f}", flush=True)
-        if stale >= 3:
-            break
+        cached = device == "mps" and tensor_bytes <= allocation["cacheLimitBytes"]
+        if cached:
+            for item in (train, validation):
+                for key in ("x", "y", "mask"):
+                    item[key] = item[key].to(device)
+        stale = 0
+        for epoch in range(1, config["epochs"] + 1):
+            epoch_started = time.time()
+            check_live_memory(allocation["initialMemory"], system_memory())
+            network.train()
+            permutation = rng.permutation(len(train["x"]))
+            for start in range(0, len(train["x"]), config["batch_size"]):
+                if time.time() >= deadline:
+                    raise TimeoutError("Time limit reached during fit")
+                index = torch.as_tensor(
+                    permutation[start : start + config["batch_size"]],
+                    device=device if cached else "cpu",
+                )
+                x, y, mask = [train[k][index].to(device) for k in ("x", "y", "mask")]
+                with torch.no_grad():
+                    target = teacher(x).squeeze(-1)
+                optimizer.zero_grad(set_to_none=True)
+                loss = preserving_loss(network(x).squeeze(-1), y, mask, target, 1)
+                if not torch.isfinite(loss):
+                    raise ValueError("Nonfinite loss")
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(network.parameters(), 5)
+                optimizer.step()
+            score = evaluate(network, validation, device)["loss"]
+            if not np.isfinite(score):
+                raise ValueError("Nonfinite validation loss")
+            improved = score < best
+            if improved:
+                best, stale = score, 0
+                export(
+                    network,
+                    mean,
+                    scale,
+                    out / "candidate.json",
+                    {"chunk": chunk, "epoch": epoch, "parentSHA256": parent_sha},
+                )
+                parity_fixtures(
+                    network,
+                    validation["x"],
+                    mean,
+                    scale,
+                    out / "parity.json",
+                    out / "candidate.json",
+                )
+            else:
+                stale += 1
+            history.append(
+                {
+                    "chunk": chunk,
+                    "epoch": epoch,
+                    "startedAt": epoch_started,
+                    "finishedAt": time.time(),
+                    "validationLoss": score,
+                    "selected": improved,
+                }
+            )
+            atomic(
+                out / "fit-status.json",
+                {
+                    "history": history,
+                    "device": device,
+                    "cached": cached,
+                    "tensorBytes": tensor_bytes,
+                    "bestLoss": best,
+                },
+            )
+            print(
+                f"chunk={chunk} epoch={epoch} validation_loss={score:.6f}", flush=True
+            )
+            if stale >= 3:
+                break
+        # Release the consumed chunk before waiting for the next producer result.
+        del train, x, y, mask, target, loss, index
+        if device == "mps":
+            torch.mps.synchronize()
+            torch.mps.empty_cache()
 
 
 def evaluate_matches(out, config, runtime, deadline):
@@ -263,6 +298,8 @@ def parser():
     p.add_argument("--learning-rate", type=float, default=0.000003)
     p.add_argument("--batch-size", type=int, default=1024)
     p.add_argument("--hours", type=float, default=24)
+    p.add_argument("--pipeline", action="store_true")
+    p.add_argument("--chunk-games", type=int, default=4096)
     p.add_argument("--continuous", action="store_true")
     p.add_argument("--max-cycles", type=int)
     p.add_argument("--min-free-gib", type=float, default=20)
@@ -316,6 +353,7 @@ def main(argv=None):
         return
     if (
         not 1 <= args.actors <= 16
+        or not 32 <= args.chunk_games <= 65536
         or not 1 <= args.min_free_gib <= 10000
         or args.max_cycles is not None
         and args.max_cycles < 1
@@ -377,45 +415,25 @@ def run_once(config, deadline, parent=None, frozen=None):
         config["deadline"] = deadline
         atomic(out / "manifest.json", config)
         print(f"Run directory: {out}", flush=True)
-        for split in ("train", "validation"):
-            state["stage"] = f"generate-{split}"
+        from train_local_pipeline import generate_data, pipelined_roots
+
+        if config.get("pipeline"):
+            state["stage"] = "pipeline"
             atomic(out / "status.json", state)
-            run(
-                [
-                    "node",
-                    str(runtime / "research/day-program/choice-generator.mjs"),
-                    "--out",
-                    str(out / split),
-                    "--model",
-                    str(out / "reference.json"),
-                    "--parent",
-                    str(out / "parent.json"),
-                    "--parent-threshold",
-                    str(config["threshold"]),
-                    "--namespace",
-                    f"{config['namespace']}:{split}",
-                    "--games",
-                    str(config[split]),
-                    "--actors",
-                    str(config["actors"]),
-                    "--deadline",
-                    str(deadline),
-                    "--fast-history",
-                ],
-                f"generate-{split}",
+            generate_data(
+                out, config, runtime, deadline, "validation", config["validation"]
             )
-            run(
-                [
-                    "node",
-                    str(runtime / "research/day-program/choice-audit.mjs"),
-                    str(out / split),
-                ],
-                f"audit-{split}",
-            )
-        state["stage"] = "fit"
-        atomic(out / "status.json", state)
-        verify_artifacts(out, config["artifacts"])
-        fit(out, config, deadline)
+            with pipelined_roots(out, config, runtime, deadline) as roots:
+                fit(out, config, deadline, roots)
+        else:
+            for split in ("train", "validation"):
+                state["stage"] = f"generate-{split}"
+                atomic(out / "status.json", state)
+                generate_data(out, config, runtime, deadline, split, config[split])
+            state["stage"] = "fit"
+            atomic(out / "status.json", state)
+            verify_artifacts(out, config["artifacts"])
+            fit(out, config, deadline)
         run(
             [
                 "node",

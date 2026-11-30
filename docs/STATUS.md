@@ -1,5 +1,30 @@
 # Project status / resume point
 
+## Semi-batch local training pipeline — December 1
+
+- Added opt-in `--pipeline --chunk-games 4096`, compatible with continuous mode.
+  Validation is generated first; audited TRAIN chunks then use one-chunk CPU
+  lookahead while MPS fits the current chunk. Network and AdamW state persist
+  across chunks; actor parent remains fixed for the cycle. Final matches run
+  only after all chunks, selecting the best validation checkpoint.
+- Dataset integrity/parent/deal-disjointness checks remain active, including
+  cross-chunk duplicate rejection. Memory remains bounded to a current TRAIN
+  chunk plus validation; pending data is on disk. Producer failure propagates;
+  consumer failure/interrupt cancels and joins generation. No incomplete chunk
+  can be selected. Disk headroom checked before each chunk; no existing run edited.
+- Each chunk receives up to the configured epochs, so update order and validation
+  selection frequency differ from whole-dataset fitting. This is not a measured
+  strength/speed improvement. CPU-bound generation can still leave the GPU idle.
+- Actual MPS pipeline80724 exited0: local-4c77eadeebf148b88c82be41344707bd,
+  64 validation rounds + two64-round TRAIN chunks, two GPU epochs, JS parity and
+  48 full matches. Second generation started before first candidate export;
+  timestamp evidence saved in overlap-observation.json. Candidate remained the
+  first chunk's lower-loss checkpoint; smoke correctly declined review.
+- Python full suite347 passed/5 environment skips; final focused suite17 passed
+  including added remainder-partition test. Ruff/format/syntax passed. Full app
+  check/test/format/build27744 passed374 unit+130 UI. No release or long run
+  launched; production policy unchanged. See research/local/README.md for invocation.
+
 ## v0.8.56 release — November 30
 
 - User approved deployment. Release9b44eb0 includes responsive seat/pile separation, latest per-player combinations, compact score inputs and calculator John Doe defaults. Release notes/package/lock updated together; check/format/build passed after version bump. Prior374 unit +130 UI tests passed.
