@@ -1,5 +1,12 @@
 # Project status / resume point
 
+## Beginner guide and utility cleanup — November 30
+
+- Replaced the large home utility promotion with the shared GuidePanel disclosure. Calculator stores the newest 30 game books for seven days from creation, prunes on load/save and every 30 seconds while open. Legacy undated books receive a persisted migration timestamp. Edits do not renew retention; closed browsers clean up on next calculator visit. Per-book round cap remains200 to preserve score history.
+- Left card points automatically derive right points as200 minus left; invalid/non-five-point values cannot save. New nickname defaults to john (saved names preserved); calculator callers default to john/john2/etc. Editable names and existing authorization remain unchanged.
+- Replaced the old rules/connection accordion with an18-lesson beginner guide using actual card assets, EN/KO text, contents, previous/next, touch swipe, native dialog dismissal and focus restoration. Quick combination reference remains. See docs/BEGINNER_GUIDE.md and docs/OFFLINE_SCOREKEEPER.md.
+- Validation: check,374 unit+128 UI tests, format and build passed. Initial unit run hit sandbox Unix-socket EPERM; rerun with local-test permission passed. Local390px browser verified home disclosure, default name, guide contents/rank artwork/navigation/dismissal/focus, calculator creation and125:75 auto-fill. Physical-phone touch checks remain unperformed. Build retains existing large practice-runtime chunk warning. No version bump, server change or deployment.
+
 ## v0.8.53 release — November 30
 
 - User approved deployment of offline scorekeeper and faster bot passes. Release notes and package/lock versions updated together. Prior full validation373 unit+126 UI passed; release check/types/lint/format/build repeated successfully.

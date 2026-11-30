@@ -3,6 +3,7 @@ import { useTranslation } from 'i18next-vue';
 import { useSessionStore } from '../stores/session';
 import NicknameInput from '../components/NicknameInput.vue';
 import PlayingCard from '../components/PlayingCard.vue';
+import GuidePanel from '../components/GuidePanel.vue';
 import GameRules from '../components/GameRules.vue';
 import VersionNotes from '../components/VersionNotes.vue';
 import type { Card } from '../types';
@@ -48,13 +49,11 @@ const samples: Card[] = [
         <p class="muted">{{ t('home.capacity') }}</p>
       </form>
     </section>
-    <section class="entry">
-      <h2>{{ t('utilities.title') }}</h2>
-      <p>{{ t('utilities.description') }}</p>
+    <GuidePanel :title="t('utilities.title')">
       <button class="primary" data-utilities-entry @click="$emit('utilities')">
         {{ t('utilities.calculator') }}
       </button>
-    </section>
+    </GuidePanel>
     <GameRules />
     <footer class="home-footer">
       <div class="footer-brand">6T · <VersionNotes /></div>

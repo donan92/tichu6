@@ -36,7 +36,7 @@ export const useSessionStore = defineStore('session', () => {
   }
   const mode = ref<'home' | 'hall' | 'room' | 'demo'>('home');
   const savedSession = savedRoom();
-  const nickname = ref(savedSession?.name ?? '');
+  const nickname = ref(savedSession?.name ?? 'john');
   const restoring = ref(
     !!savedSession &&
       !savedSession.idle &&

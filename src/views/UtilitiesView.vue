@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { useTranslation } from 'i18next-vue';
 import {
   SCORE_KEY,
   loadBooks,
+  pruneBooks,
   roundScore,
   totals,
   validRound,
@@ -17,6 +18,8 @@ const storageError = ref(false);
 let unreadable = false;
 try {
   books.value = loadBooks(localStorage.getItem(SCORE_KEY));
+  if (localStorage.getItem(SCORE_KEY))
+    localStorage.setItem(SCORE_KEY, JSON.stringify(books.value));
 } catch {
   storageError.value = true;
   unreadable = true;
@@ -59,6 +62,7 @@ async function navigate(page: typeof screen.value) {
 function persist(next: ScoreBook[]) {
   if (unreadable) return false;
   try {
+    next = pruneBooks(next);
     localStorage.setItem(SCORE_KEY, JSON.stringify(next));
     books.value = next;
     storageError.value = false;
@@ -68,6 +72,35 @@ function persist(next: ScoreBook[]) {
     return false;
   }
 }
+function setCardPoints(event: Event) {
+  const raw = (event.target as HTMLInputElement).value;
+  const value = raw === '' ? NaN : Number(raw);
+  draft.value.cards = [value, 200 - value];
+}
+function defaultPlayer() {
+  const names = new Set(
+    draft.value.declarations.map((d) => d.player.toLowerCase()),
+  );
+  let name = 'john';
+  for (let i = 2; names.has(name); i++) name = `john${i}`;
+  return name;
+}
+let expiryTimer: ReturnType<typeof setInterval> | undefined;
+onMounted(() => {
+  expiryTimer = setInterval(() => {
+    const next = pruneBooks(books.value);
+    if (
+      next.length !== books.value.length &&
+      persist(next) &&
+      selected.value &&
+      !book.value
+    ) {
+      selected.value = null;
+      void navigate('list');
+    }
+  }, 30_000);
+});
+onUnmounted(() => clearInterval(expiryTimer));
 function setup(edit = false) {
   editingSettings.value = edit;
   title.value =
@@ -82,6 +115,8 @@ function setup(edit = false) {
 function saveSettings() {
   if (!validSettings.value) return;
   const entry: ScoreBook = {
+    createdAt:
+      editingSettings.value && book.value ? book.value.createdAt : Date.now(),
     id:
       editingSettings.value && book.value ? book.value.id : crypto.randomUUID(),
     title: title.value.trim(),
@@ -92,7 +127,7 @@ function saveSettings() {
   const next = editingSettings.value
     ? books.value.map((b) => (b.id === entry.id ? entry : b))
     : [...books.value, entry];
-  if (next.length > 20 || !persist(next)) return;
+  if (!persist(next)) return;
   selected.value = entry.id;
   void navigate('board');
 }
@@ -187,11 +222,7 @@ function removeBook() {
         </svg>
         <h2>{{ t('utilities.calculator') }}</h2>
         <p>{{ t('utilities.description') }}</p>
-        <button
-          class="primary utility-wide"
-          :disabled="books.length >= 20"
-          @click="setup()"
-        >
+        <button class="primary utility-wide" @click="setup()">
           {{ t('utilities.start') }}
         </button>
       </section>
@@ -213,7 +244,7 @@ function removeBook() {
           ></span
         ><span class="utility-pill">{{ t('utilities.continue') }}</span>
       </button>
-      <p v-if="books.length >= 20" class="muted">
+      <p v-if="books.length >= 30" class="muted">
         {{ t('utilities.bookLimit') }}
       </p>
       <p class="utility-foot">{{ t('utilities.localHint') }}</p>
@@ -373,13 +404,15 @@ function removeBook() {
           <label v-for="(name, i) in book.teams" :key="i"
             >{{ name
             }}<input
-              v-model.number="draft.cards[i]"
+              :value="draft.cards[i]"
+              :readonly="i === 1"
               type="number"
               min="-25"
               max="225"
               step="5"
               inputmode="text"
               required
+              @input="setCardPoints($event)"
           /></label>
         </div>
         <div v-else class="utility-segment">
@@ -467,7 +500,7 @@ function removeBook() {
           :disabled="draft.declarations.length >= 6"
           @click="
             draft.declarations.push({
-              player: '',
+              player: defaultPlayer(),
               team: 0,
               value: 100,
               success: false,

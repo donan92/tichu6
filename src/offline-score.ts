@@ -10,6 +10,7 @@ export interface ScoreRound {
   declarations: Declaration[];
 }
 export interface ScoreBook {
+  createdAt?: number;
   id: string;
   title: string;
   teams: [string, string];
@@ -64,15 +65,26 @@ export function totals(book: ScoreBook): [number, number] {
     [0, 0],
   );
 }
-export function loadBooks(raw: string | null): ScoreBook[] {
+export const SCORE_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
+export const SCORE_MAX_BOOKS = 30;
+export function pruneBooks(books: ScoreBook[], now = Date.now()): ScoreBook[] {
+  return books
+    .map((b) => ({ ...b, createdAt: b.createdAt ?? now }))
+    .filter((b) => b.createdAt <= now && now - b.createdAt < SCORE_RETENTION_MS)
+    .sort((a, b) => a.createdAt - b.createdAt)
+    .slice(-SCORE_MAX_BOOKS);
+}
+export function loadBooks(raw: string | null, now = Date.now()): ScoreBook[] {
   if (!raw) return [];
   const data: unknown = JSON.parse(raw);
-  if (!Array.isArray(data) || data.length > 20)
+  if (!Array.isArray(data) || data.length > 1000)
     throw Error('Invalid score books');
   for (const b of data as ScoreBook[]) {
     if (
       !b ||
       typeof b.id !== 'string' ||
+      (b.createdAt !== undefined &&
+        (!Number.isSafeInteger(b.createdAt) || b.createdAt < 0)) ||
       typeof b.title !== 'string' ||
       b.title.length > 40 ||
       !Array.isArray(b.teams) ||
@@ -89,5 +101,5 @@ export function loadBooks(raw: string | null): ScoreBook[] {
     )
       throw Error('Invalid score book');
   }
-  return data as ScoreBook[];
+  return pruneBooks(data as ScoreBook[], now);
 }

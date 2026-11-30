@@ -18,12 +18,15 @@ it('creates, records, edits and restores a local scorebook without a session', a
   await wrapper.get('.utility-bottom button').trigger('click');
   const inputs = wrapper.findAll('input');
   await inputs[0]!.setValue('120');
-  await inputs[1]!.setValue('80');
+  expect((inputs[1]!.element as HTMLInputElement).value).toBe('80');
+  expect(inputs[1]!.attributes('readonly')).toBeDefined();
   await wrapper.get('form').trigger('submit');
   expect(wrapper.get('.utility-table').text()).toContain('+120');
   await wrapper.get('[aria-label="Edit round 1"]').trigger('click');
   await wrapper.findAll('input')[0]!.setValue('50');
-  await wrapper.findAll('input')[1]!.setValue('150');
+  expect((wrapper.findAll('input')[1]!.element as HTMLInputElement).value).toBe(
+    '150',
+  );
   await wrapper.get('form').trigger('submit');
   expect(wrapper.get('.utility-score').text()).toContain('50');
   expect(JSON.parse(localStorage.getItem(SCORE_KEY)!)[0].rounds).toHaveLength(
@@ -71,5 +74,29 @@ it('requires explicit confirmation before deleting a saved game', async () => {
   await remove.trigger('click');
   await wrapper.findAll('.utility-confirm button')[1]!.trigger('click');
   expect(JSON.parse(localStorage.getItem(SCORE_KEY)!)).toEqual([]);
+  wrapper.unmount();
+});
+
+it('rejects non-five-point values and suggests unique john names', async () => {
+  const wrapper = render();
+  await wrapper.get('button.primary').trigger('click');
+  await wrapper.get('form').trigger('submit');
+  await wrapper.get('.utility-bottom button').trigger('click');
+  await wrapper.findAll('input')[0]!.setValue('121');
+  expect(wrapper.get('button.primary').attributes('disabled')).toBeDefined();
+  await wrapper.findAll('input')[0]!.setValue('-25');
+  expect((wrapper.findAll('input')[1]!.element as HTMLInputElement).value).toBe(
+    '225',
+  );
+  const add = wrapper
+    .findAll('button')
+    .find((b) => b.text() === i18next.t('utilities.addDeclaration'))!;
+  await add.trigger('click');
+  await add.trigger('click');
+  expect(
+    wrapper
+      .findAll('.utility-declaration input')
+      .map((i) => (i.element as HTMLInputElement).value),
+  ).toEqual(['john', 'john2']);
   wrapper.unmount();
 });

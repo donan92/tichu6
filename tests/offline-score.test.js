@@ -5,6 +5,8 @@ import {
   roundScore,
   loadBooks,
   totals,
+  pruneBooks,
+  SCORE_RETENTION_MS,
 } from '../src/offline-score.ts';
 const round = () => ({ cards: [120, 80], triple: null, declarations: [] });
 test('offline scores preserve negative card totals and personal declaration penalties', () => {
@@ -40,6 +42,7 @@ test('invalid totals, repeated callers and multiple winners cannot be recorded',
 });
 test('saved records round-trip and editing earlier rounds recalculates totals', () => {
   const book = {
+    createdAt: Date.now(),
     id: 'one',
     title: 'Friends',
     teams: ['A', 'B'],
@@ -56,4 +59,30 @@ test('saved records round-trip and editing earlier rounds recalculates totals', 
       JSON.stringify([{ ...book, rounds: [{ ...round(), cards: [0, 0] }] }]),
     ),
   );
+});
+
+test('scorebooks expire at seven days and retain only newest thirty', () => {
+  const now = SCORE_RETENTION_MS * 2;
+  const books = Array.from({ length: 32 }, (_, i) => ({
+    id: String(i),
+    createdAt: now - 100 + i,
+    rounds: [],
+  }));
+  assert.deepEqual(
+    pruneBooks(books, now).map((b) => b.id),
+    books.slice(2).map((b) => b.id),
+  );
+  assert.equal(
+    pruneBooks([{ ...books[0], createdAt: now - SCORE_RETENTION_MS }], now)
+      .length,
+    0,
+  );
+  assert.equal(
+    pruneBooks([{ ...books[0], createdAt: now - SCORE_RETENTION_MS + 1 }], now)
+      .length,
+    1,
+  );
+  const legacy = pruneBooks([{ id: 'legacy', rounds: [] }], now);
+  assert.equal(legacy[0].createdAt, now);
+  assert.equal(pruneBooks(legacy, now + SCORE_RETENTION_MS).length, 0);
 });

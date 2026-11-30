@@ -1,13 +1,10 @@
 <script setup lang="ts">
+import { ref, defineAsyncComponent } from 'vue';
+const BeginnerGuide = defineAsyncComponent(() => import('./BeginnerGuide.vue'));
 import GuidePanel from './GuidePanel.vue';
 import { useTranslation } from 'i18next-vue';
 const { t } = useTranslation();
-const sections = [
-  ['deckTitle', 'deck', 'bombs'],
-  ['gameTitle', 'calls', 'scoring'],
-  ['flowTitle', 'timers', 'history'],
-  ['serverTitle', 'server', 'reconnect'],
-];
+const showGuide = ref(false);
 </script>
 <template>
   <GuidePanel :title="t('combinations.title')">
@@ -29,13 +26,10 @@ const sections = [
     </ul>
     <p>{{ t('combinations.compare') }}</p>
   </GuidePanel>
-  <GuidePanel :title="t('rules.title')">
-    <div class="rule-grid">
-      <section v-for="[heading, first, second] in sections" :key="heading">
-        <h3>{{ t(`rules.${heading}`) }}</h3>
-        <p>{{ t(`rules.${first}`) }}</p>
-        <p>{{ t(`rules.${second}`) }}</p>
-      </section>
-    </div>
+  <GuidePanel :title="t('beginner.title')">
+    <button class="primary" @click="showGuide = true">
+      {{ t('beginner.title') }}
+    </button>
   </GuidePanel>
+  <BeginnerGuide v-if="showGuide" @close="showGuide = false" />
 </template>
