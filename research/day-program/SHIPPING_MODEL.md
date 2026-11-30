@@ -1,11 +1,13 @@
-# Selected neural application model — release verification pending
+# Selected neural application model — deployed in0.8.52
 
 Independent final confirmation selected expanded student9 at threshold5:
 80.20% team wins against the incumbent,61.67% mixed,73.34% duo, and72.51%
 against the compact finalist. All registered gates passed; no post-final tuning.
 See FINAL_RESULTS.md and the transparent legacy-recipient compatibility amendment.
 The wider-teacher and fresh-policy studies both remain rejected. Release0.8.52
-is being prepared; actual backend/Pages deployment remains pending.
+is live on Worker5939f9e9… and Pages8395091a…; owned-room bot/reconnect smoke,
+exact public assets, displayed version/patch note and release CI passed. See
+release-0.8.52-verification.json for source commits and verification limits.
 
 - Policy `neural-choice-c0d2b139ff363bf5-t5-v1`.
 - Raw artifact `c0d2b139ff363bf53b49eb536824a7910a3a13ced21e3d8f5a8778e21284d9d5`.

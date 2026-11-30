@@ -1,6 +1,25 @@
 # Project status / resume point
 
-## ACTIVE one-day model improvement and production release goal — November 29
+## Completed one-day model improvement and production release — November 30
+
+- **Goal completion evidence (Nov30,13:22 KST):**0.8.52 is live. Final selected
+  policyneural-choice-c0d2b139ff363bf5-t5-v1 passed all fixed gates; no post-final
+  tuning. Worker5939f9e9-3a5d-4edf-8c77-525a457e6bac from d5d4e2a; Pages
+  8395091a-16de-4054-b3c8-1441675a0c66 from0475bdc61019e4cf5545437c09d0e2202c62c35d.
+  Actual production smoke75675 passed bot progress, same-seat reconnect and
+  owned-room cleanup. Pages verification13214 exited0: all4 JS/CSS assets on
+  each public/canonical origin byte-match the local release, including lazy model.
+  Browser displayedv0.8.52 and correct Korean release note; modal close restored
+  focus, no observed console errors, temporary tab closed. Final health matches.
+  Release CI Verify46352339679/Python46352339693/Pages46352338839 all succeeded;
+  backend checkpoint CI also succeeded. No live state erased or paid service added.
+  Full evidence: FINAL_RESULTS.md, final-confirmation-results.json,
+  release-0.8.52-verification.json. Original failed compatibility run remains
+  sealed; corrected same-deal replay and final61071 actually exited0. All learning
+  and final actors finished. Keep final populations closed. No further automatic
+  tuning planned. Physical-phone/human-team/production-load limits remain explicit.
+  Future improvements need a fresh study; current production does not need a
+  pending merge or deployment. Older entries below are chronological history.
 
 - **Backend0.8.52 deployed and behavior verified:** deployment90733 exited0,
   Worker version5939f9e9-3a5d-4edf-8c77-525a457e6bac; startup50ms, upload682.33KiB

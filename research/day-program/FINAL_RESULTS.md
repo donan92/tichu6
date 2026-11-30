@@ -64,9 +64,12 @@ CPU actors; a start snapshot measured1,532% CPU,~1.48 GiB RSS and zero swap.
 MPS was used for meaningful neural training; memory was not allocated merely
 to increase a utilization percentage.
 
-Release0.8.52 is being prepared with this model and the verified practice-loading
-changes. Statistical eligibility does not itself establish deployment. See
-`docs/STATUS.md` for actual backend/Pages versions and live behavior verification.
+Release0.8.52 was deployed with this exact model and verified practice-loading
+changes. Worker5939f9e9… and Pages8395091a… are live. The owned-room bot/reconnect
+smoke passed and all eight asset checks across public/canonical URLs matched.
+Release-commit Verify/Python/Pages CI passed. See
+[release evidence](release-0.8.52-verification.json) and `docs/STATUS.md` for
+exact versions, checks and rollback identifiers.
 Physical-phone rendering and performance with real human teammates remain
 unverified. Future improvements require fresh independent experiments rather
 than repeatedly selecting against this final population.

@@ -1,0 +1,158 @@
+{
+  "version": "0.8.52",
+  "policy": "neural-choice-c0d2b139ff363bf5-t5-v1",
+  "backendCheckpoint": "d5d4e2abff22c99af0209763ce277ef61be485a4",
+  "workerVersion": "5939f9e9-3a5d-4edf-8c77-525a457e6bac",
+  "backendDeploymentExit": {
+    "session": 90733,
+    "exitCode": 0
+  },
+  "productionSmokeExit": {
+    "session": 75675,
+    "exitCode": 0
+  },
+  "productionSmoke": {
+    "scope": "One owned room, one identity, five server bots. Not a load or strength test.",
+    "botProgressSnapshots": 4,
+    "botCardsPlayed": 10,
+    "staleRetries": 0,
+    "reconnected": true,
+    "health": {
+      "endpoint": "https://tichu6-server.kelp-swaths-7q.workers.dev/health",
+      "appVersion": "0.8.52",
+      "botPolicyVersion": "neural-choice-c0d2b139ff363bf5-t5-v1",
+      "protocolVersion": 6,
+      "passed": true
+    },
+    "cleanedUp": true,
+    "passed": true
+  },
+  "pagesVerificationExit": {
+    "session": 13214,
+    "exitCode": 0
+  },
+  "pages": {
+    "version": "0.8.52",
+    "commit": "0475bdc61019e4cf5545437c09d0e2202c62c35d",
+    "deploymentId": "8395091a-16de-4054-b3c8-1441675a0c66",
+    "deploymentUrl": "https://8395091a.tichu6.pages.dev",
+    "stage": {
+      "name": "deploy",
+      "started_on": "2026-11-30T04:18:57.128042Z",
+      "ended_on": "2026-11-30T04:19:03.40874Z",
+      "status": "success"
+    },
+    "assets": [
+      {
+        "origin": "https://tichu6.pages.dev",
+        "asset": "game-icZilY4i.js",
+        "sha256": "e26c3b302e4f139dd011d2266e0c521075235f92041273857e57c1945c7a6684",
+        "bytes": 18441
+      },
+      {
+        "origin": "https://tichu6.pages.dev",
+        "asset": "index-CitjEIC7.js",
+        "sha256": "1197c63aeaaa0bba42da2708fd772b7044b3e440d9758e9faa1158acb8835a43",
+        "bytes": 326827
+      },
+      {
+        "origin": "https://tichu6.pages.dev",
+        "asset": "index-CnMjsAHq.css",
+        "sha256": "fd5706a29e39f871e7e35347f6a53942725a00794623210da54db81365d9a5be",
+        "bytes": 43903
+      },
+      {
+        "origin": "https://tichu6.pages.dev",
+        "asset": "practice-runtime-DUbiT2Yj.js",
+        "sha256": "2fd6c83162a23225ddaca42f646135743ec732a7e82fc34e1ed5350a956941f4",
+        "bytes": 992096
+      },
+      {
+        "origin": "https://8395091a.tichu6.pages.dev",
+        "asset": "game-icZilY4i.js",
+        "sha256": "e26c3b302e4f139dd011d2266e0c521075235f92041273857e57c1945c7a6684",
+        "bytes": 18441
+      },
+      {
+        "origin": "https://8395091a.tichu6.pages.dev",
+        "asset": "index-CitjEIC7.js",
+        "sha256": "1197c63aeaaa0bba42da2708fd772b7044b3e440d9758e9faa1158acb8835a43",
+        "bytes": 326827
+      },
+      {
+        "origin": "https://8395091a.tichu6.pages.dev",
+        "asset": "index-CnMjsAHq.css",
+        "sha256": "fd5706a29e39f871e7e35347f6a53942725a00794623210da54db81365d9a5be",
+        "bytes": 43903
+      },
+      {
+        "origin": "https://8395091a.tichu6.pages.dev",
+        "asset": "practice-runtime-DUbiT2Yj.js",
+        "sha256": "2fd6c83162a23225ddaca42f646135743ec732a7e82fc34e1ed5350a956941f4",
+        "bytes": 992096
+      }
+    ],
+    "passed": true,
+    "physicalDeviceTested": false
+  },
+  "finalHealth": {
+    "endpoint": "https://tichu6-server.kelp-swaths-7q.workers.dev/health",
+    "appVersion": "0.8.52",
+    "botPolicyVersion": "neural-choice-c0d2b139ff363bf5-t5-v1",
+    "protocolVersion": 6,
+    "passed": true
+  },
+  "browser": {
+    "publicVersion": "0.8.52",
+    "latestLocalizedNoteVisible": true,
+    "modalDismissed": true,
+    "focusRestoredToVersionButton": true,
+    "consoleErrors": [],
+    "physicalPhoneTested": false
+  },
+  "localChecks": {
+    "staticUnitUiBuild": {
+      "session": 30781,
+      "exitCode": 0,
+      "unitTests": 368,
+      "uiTests": 122
+    },
+    "flow": {
+      "session": 36784,
+      "exitCode": 0
+    },
+    "idle": {
+      "session": 63628,
+      "exitCode": 0
+    },
+    "lounge": {
+      "session": 77859,
+      "exitCode": 0
+    },
+    "dependencyVulnerabilities": 0
+  },
+  "releaseCi": {
+    "verify": {
+      "id": 46352339679,
+      "status": "success"
+    },
+    "python": {
+      "id": 46352339693,
+      "status": "success"
+    },
+    "pages": {
+      "id": 46352338839,
+      "status": "success"
+    }
+  },
+  "limitations": [
+    "Synthetic matchup evidence does not establish human teammate performance",
+    "Local elapsed inference timings are not production CPU billing",
+    "No production load or physical-phone test"
+  ],
+  "rollback": {
+    "workerVersion": "3795eb9c-9bac-42dd-aacb-99638d2b566c",
+    "pagesDeployment": "466579f7-dd71-44b8-b01b-99ceeba91fc3",
+    "pagesSource": "9190e90f41cfcc92b676df2b8aa406d2c6855aff"
+  }
+}
