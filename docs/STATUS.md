@@ -1,5 +1,49 @@
 # Project status / resume point
 
+## Bounded autonomous training experiments — December2
+
+- User requested automatic evaluation/iteration without repeated agent review.
+  Added opt-in continuous `--adaptive`: preregister baseline, higher learning
+  rate/no preservation, and lower rate/strong preservation settings; after two
+  consecutive nonpromotions advance, retain successful settings, stop at
+  stagnation after schedule exhaustion. All normal time/disk/failure limits remain.
+- Existing promotion gates stay fixed. Per-cycle gate explanations, next decisions,
+  settings and automatic summary.md/series.json are saved. No LLM/API calls,
+  independent-confirmation reuse or automatic deployment. This controls existing
+  card-ranker training only; pass/bomb expansion fitting remains future work.
+- Real MPS smoke72579 exposed unsupported preservation weight1/3 in historical
+  teacher loss. Preserved the old loss's registration boundary; schedule now uses
+  supported weights0/1/4 and CLI restricts to them. Added actual-loss compatibility
+  regression. Failed run retained; corrected three-setting smoke18828 exited0.
+  Series local-d094cef746b14f9a83e991a3f9362475 actually completed all three MPS
+  settings (weights1/0/4), JS parity and144 full smoke games, then stopped at
+  stagnation. Automatic decision logs and summary.md verified.
+- App check/test/format/build58614 passed379 unit+130 UI. Python62841 passed361
+  with5 environment skips; Ruff/format/syntax and final focused validation passed.
+  Production and user's active training were not modified.
+
+## Pass/bomb opportunity exploration — December2
+
+- Added bot:explore CLI, frozen bundled-model/source export, bounded four-worker
+  counterfactual runner and private per-pair records. Compare legal pass/omitted
+  on-turn bomb against baseline from same state through round end. Public/own
+  information enumerates actions; actual hidden deals supply diagnostic outcomes.
+  No training, policy override or release. See research/local/ACTION_EXPANSION_PLAN.md.
+- Pilot99243 completed24 rounds. Initial2000-round66034 completed but declaration
+  kind/caller seat were coupled; retained and excluded. Corrected36525 completed
+  fresh2000 rounds across all caller seats in each declaration kind:
+  opportunity-9cc836c099974f91ae9d8d77f5738475. Natural pass238/672 beneficial,
+  bombs177/491 beneficial; mean round-margin changes−6.80/−28.47. Stress cases
+  separately reported. No claim of achievable learned improvement.
+- Decision: retain baseline; next phase is separate pass-only/bomb-only public-
+  information learnability experiments with fresh data, not blind overrides.
+  Expanded-policy fitting is not implemented. Full evidence/scope in
+  research/local/ACTION_OPPORTUNITY_RESULTS.md; raw artifacts remain ignored.
+- Python357 passed/5 environment skips, Ruff/format/syntax. Five focused JS tests
+  passed including caller-seat rotation and hidden-card invariance; first full
+  suite377 unit+130 UI passed; final42883 passed379 unit+130 UI, check/format/build.
+  User then requested autonomous evaluation; bounded adaptive schedule work follows.
+
 ## User-run independent model confirmation — December 2
 
 - Added `npm run bot:confirm -- --series <directory>`: snapshots the current

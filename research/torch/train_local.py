@@ -172,7 +172,13 @@ def fit(out, config, deadline, train_roots=None):
                 with torch.no_grad():
                     target = teacher(x).squeeze(-1)
                 optimizer.zero_grad(set_to_none=True)
-                loss = preserving_loss(network(x).squeeze(-1), y, mask, target, 1)
+                loss = preserving_loss(
+                    network(x).squeeze(-1),
+                    y,
+                    mask,
+                    target,
+                    config.get("anchor_weight", 1),
+                )
                 if not torch.isfinite(loss):
                     raise ValueError("Nonfinite loss")
                 loss.backward()
@@ -298,6 +304,9 @@ def parser():
     p.add_argument("--learning-rate", type=float, default=0.000003)
     p.add_argument("--batch-size", type=int, default=1024)
     p.add_argument("--hours", type=float, default=24)
+    p.add_argument("--adaptive", action="store_true")
+    p.add_argument("--stall-cycles", type=int, default=2)
+    p.add_argument("--anchor-weight", type=int, choices=(0, 1, 4), default=1)
     p.add_argument("--pipeline", action="store_true")
     p.add_argument("--chunk-games", type=int, default=4096)
     p.add_argument("--continuous", action="store_true")
@@ -333,6 +342,8 @@ def main(argv=None):
                 result[name] = {
                     k: value[k]
                     for k in (
+                        "nextAction",
+                        "experimentPlan",
                         "cycles",
                         "champion",
                         "deadline",
@@ -353,6 +364,10 @@ def main(argv=None):
         return
     if (
         not 1 <= args.actors <= 16
+        or args.adaptive
+        and not args.continuous
+        or not 1 <= args.stall_cycles <= 10
+        or not 0 <= args.anchor_weight <= 10
         or not 32 <= args.chunk_games <= 65536
         or not 1 <= args.min_free_gib <= 10000
         or args.max_cycles is not None

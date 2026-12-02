@@ -8,6 +8,7 @@ import time
 import uuid
 
 import train_local as local
+from local_schedule import AdaptiveSchedule, explain
 
 
 def run_series(config):
@@ -23,11 +24,40 @@ def run_series(config):
         "deploymentAuthorized": False,
     }
     local.atomic(out / "manifest.json", config)
+    schedule = (
+        AdaptiveSchedule(
+            config["learning_rate"], config["anchor_weight"], config["stall_cycles"]
+        )
+        if config.get("adaptive")
+        else None
+    )
+    if schedule:
+        state["experimentPlan"] = schedule.settings
+        state["nextAction"] = "start-baseline"
     parent = None
     hashes = {}
 
     def save():
         local.atomic(out / "series.json", state)
+        summary = [
+            "# Local research progress",
+            "",
+            f"Status: {state['status']}",
+            f"Completed cycles: {sum(c['status'] == 'complete' for c in state['cycles'])}",
+            f"Next action: {state.get('nextAction', 'fixed-setting')}",
+            f"Champion: {state.get('champion')}",
+            "",
+            "Development evaluation only. Fresh independent confirmation is required.",
+            "No automatic deployment. Expanded pass/bomb learning is not implemented.",
+        ]
+        for index, cycle in enumerate(state["cycles"], 1):
+            summary.append(
+                f"- Cycle {index}: {cycle['status']}; setting={cycle.get('setting')}; "
+                f"promoted={cycle.get('promoted')}; reasons={cycle.get('reasons')}; "
+                f"decision={cycle.get('decision')}"
+            )
+        (out / "summary.md").write_text("\n".join(summary) + "\n")
+
         local.atomic(
             out / "status.json",
             {
@@ -42,6 +72,9 @@ def run_series(config):
     save()
     try:
         while time.time() < deadline:
+            if schedule and schedule.exhausted:
+                state["status"] = "stagnation"
+                break
             if config["max_cycles"] and len(state["cycles"]) >= config["max_cycles"]:
                 state["status"] = "cycle-limit"
                 break
@@ -58,7 +91,11 @@ def run_series(config):
                 "seed": int.from_bytes(os.urandom(4), "big"),
                 "continuous": False,
             }
+            if schedule:
+                setting = schedule.current()
+                cycle.update({k: v for k, v in setting.items() if k != "name"})
             entry = {
+                "setting": schedule.current() if schedule else None,
                 "directory": str(local.ROOT / ".research-private" / cycle["namespace"]),
                 "status": "running",
                 "startedAt": time.time(),
@@ -90,7 +127,11 @@ def run_series(config):
                 promoted=promoted,
                 report=str(result / "report.json"),
                 statistics=report["statistics"],
+                reasons=explain(report),
             )
+            if schedule:
+                entry["decision"] = schedule.observe(promoted)
+                state["nextAction"] = entry["decision"]
             save()
         else:
             state["status"] = "time-limit"

@@ -10,6 +10,8 @@ def test_invalid_budget_and_profile_do_not_start_run(monkeypatch):
     monkeypatch.setattr(train_local, "device_for", lambda _: "cpu")
     for args in (
         ["--actors", "17"],
+        ["--adaptive"],
+        ["--stall-cycles", "0"],
         ["--hours", "nan"],
         ["--epochs", "0"],
         ["--batch-size", "0"],
