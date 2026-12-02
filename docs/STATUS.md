@@ -1,5 +1,28 @@
 # Project status / resume point
 
+## User-run independent model confirmation — December 2
+
+- Added `npm run bot:confirm -- --series <directory>`: snapshots the current
+  completed/promoted champion and the series' original baseline, verifies model/
+  reference/source hashes and uses fresh confirmation namespaces. No fitting,
+  source activation, series mutation or deployment. Default4 actors to limit
+  competition with ongoing16-actor training;24-hour deadline.
+- Full plan fixes8192 team pairs and2048 pairs in each mixed scenario, totaling
+  49152 complete games across candidate/reference and mirrored seats. Existing
+  99% team superiority/mixed noninferiority gates remain unchanged. Reports
+  confirmation.json and terminal verdict; smoke never confirms improvement.
+- One full output directory per candidate/baseline hash pair prevents easy repeated
+  rerolling. Interrupted output is retained without success; automatic resume is
+  not implemented. Repeated different-candidate tests still require multiplicity
+  caution. These synthetic results do not establish human-team strength.
+- Actual48-game smoke11810 exited0 against fe70f9f37263792f candidate and
+  ac97839765f1849c baseline using the frozen series runtime. Production and active
+  training were untouched; no full confirmation launched. Seven focused tests
+  passed for original-baseline selection, integrity, no-write dry run, no reroll,
+  immutable series and incomplete-output rejection. Check/test/format/build21291
+  passed374 unit+130 UI; Python24567 passed355 with5 environment skips, plus
+  Ruff/format/syntax. Final seven focused tests also passed after CLI summary edits.
+
 ## Semi-batch local training pipeline — December 1
 
 - Added opt-in `--pipeline --chunk-games 4096`, compatible with continuous mode.
