@@ -138,7 +138,14 @@ def fit(out, config, deadline, train_roots=None):
             normalize_in_place(validation["x"], mean, scale)
             for key in ("x", "y", "mask"):
                 validation[key] = torch.from_numpy(validation[key])
-        validate_teacher_data(train, validation, parent_sha, config["threshold"])
+        validate_teacher_data(
+            train,
+            validation,
+            parent_sha,
+            config["threshold"],
+            config.get("action_space", "cards"),
+            config.get("artifacts", {}).get("card-base.json"),
+        )
         if seen & train["deals"]:
             raise ValueError("Repeated training deals across chunks")
         seen.update(train["deals"])
@@ -195,7 +202,15 @@ def fit(out, config, deadline, train_roots=None):
                     mean,
                     scale,
                     out / "candidate.json",
-                    {"chunk": chunk, "epoch": epoch, "parentSHA256": parent_sha},
+                    {
+                        "chunk": chunk,
+                        "epoch": epoch,
+                        "parentSHA256": parent_sha,
+                        "actionSpace": config.get("action_space", "cards"),
+                        "cardBaseSHA256": config.get("artifacts", {}).get(
+                            "card-base.json"
+                        ),
+                    },
                 )
                 parity_fixtures(
                     network,
@@ -246,8 +261,21 @@ def evaluate_matches(out, config, runtime, deadline):
         "parameters": reference["parameters"],
         "threshold": reference["threshold"],
     }
-    candidate = {**base, "path": str(out / "candidate.json")}
-    parent = {**base, "path": str(out / "parent.json")}
+    pass_mode = config.get("action_space") == "pass"
+    expanded = {
+        **base,
+        "kind": "neural-pass",
+        "cardBasePath": str(out / "card-base.json"),
+        "passThreshold": 5,
+    }
+    candidate = {
+        **(expanded if pass_mode else base),
+        "path": str(out / "candidate.json"),
+    }
+    parent = {
+        **(expanded if pass_mode and config.get("pass_parent_active") else base),
+        "path": str(out / "parent.json"),
+    }
     # Freeze selection before opening held-out complete matches.
     atomic(
         out / "selection.json",
@@ -262,6 +290,8 @@ def evaluate_matches(out, config, runtime, deadline):
         name: digest(out / name)
         for name in ("candidate.json", "parent.json", "reference.json")
     }
+    if pass_mode:
+        hashes["card-base.json"] = digest(out / "card-base.json")
     bridge = Bridge(runtime, config["actors"], out, deadline)
     results = {}
     try:
@@ -304,6 +334,7 @@ def parser():
     p.add_argument("--learning-rate", type=float, default=0.000003)
     p.add_argument("--batch-size", type=int, default=1024)
     p.add_argument("--hours", type=float, default=24)
+    p.add_argument("--action-space", choices=("cards", "pass"), default="cards")
     p.add_argument("--adaptive", action="store_true")
     p.add_argument("--stall-cycles", type=int, default=2)
     p.add_argument("--anchor-weight", type=int, choices=(0, 1, 4), default=1)
@@ -421,12 +452,19 @@ def run_once(config, deadline, parent=None, frozen=None):
         else:
             for name, source in parent.items():
                 shutil.copyfile(source, out / name)
+        if (
+            config.get("action_space") == "pass"
+            and not (out / "card-base.json").exists()
+        ):
+            shutil.copyfile(out / "parent.json", out / "card-base.json")
         config["threshold"] = json.loads((out / "reference.json").read_text())[
             "threshold"
         ]
         config["artifacts"] = {
             name: digest(out / name) for name in ("parent.json", "reference.json")
         }
+        if config.get("action_space") == "pass":
+            config["artifacts"]["card-base.json"] = digest(out / "card-base.json")
         config["deadline"] = deadline
         atomic(out / "manifest.json", config)
         print(f"Run directory: {out}", flush=True)

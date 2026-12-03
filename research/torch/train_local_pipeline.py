@@ -12,6 +12,11 @@ import train_local as local
 def generate_data(out, config, runtime, deadline, split, games, cancel=None):
     started = time.time()
     root = out / split
+    pass_args = (
+        ["--action-space", "pass", "--card-base", str(out / "card-base.json")]
+        if config.get("action_space") == "pass"
+        else []
+    )
     for name, args in (
         (
             "generate",
@@ -35,6 +40,7 @@ def generate_data(out, config, runtime, deadline, split, games, cancel=None):
                 "--deadline",
                 str(deadline),
                 "--fast-history",
+                *pass_args,
             ],
         ),
         (

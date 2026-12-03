@@ -124,3 +124,33 @@ def test_interrupt_is_recorded_without_retry(monkeypatch, tmp_path):
     assert state["status"] == "interrupted"
     assert state["cycles"][0]["status"] == "interrupted"
     assert state["champion"] is None
+
+
+def test_pass_promotion_carries_fixed_card_base_and_expanded_parent(
+    monkeypatch, tmp_path
+):
+    config = setup(monkeypatch, tmp_path)
+    config["action_space"] = "pass"
+    calls = []
+
+    def run(config, deadline, parent, frozen):
+        calls.append((config.copy(), parent))
+        out = tmp_path / ".research-private" / config["namespace"]
+        out.mkdir()
+        for name in (
+            "parent.json",
+            "candidate.json",
+            "reference.json",
+            "card-base.json",
+        ):
+            (out / name).write_text(name)
+        (out / "report.json").write_text(
+            json.dumps({"eligibleForReview": len(calls) == 1, "statistics": {}})
+        )
+        return out
+
+    monkeypatch.setattr(train_local, "run_once", run)
+    series.run_series(config)
+    assert [c[0]["pass_parent_active"] for c in calls] == [False, True, True]
+    assert calls[1][1]["parent.json"].name == "candidate.json"
+    assert calls[1][1]["card-base.json"] == calls[2][1]["card-base.json"]

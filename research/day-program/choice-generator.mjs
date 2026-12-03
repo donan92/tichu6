@@ -17,8 +17,9 @@ import { gzipSync } from 'node:zlib';
 import { parseArgs } from 'node:util';
 import assert from 'node:assert/strict';
 import { generateChoices } from './choice-data.mjs';
+import { generatePassChoices } from '../local/pass-data.mjs';
 import { FEATURE_COUNT, FEATURE_VERSION } from './neural-features.js';
-import { neuralChooser } from './neural-policy.js';
+import { neuralChooser, neuralPolicy } from './neural-policy.js';
 
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const atomic = (path, object) => {
@@ -27,6 +28,14 @@ const atomic = (path, object) => {
 };
 
 if (!isMainThread) {
+  const policyBase =
+    workerData.actionSpace === 'pass'
+      ? neuralPolicy(
+          workerData.cardBase,
+          workerData.parameters,
+          workerData.threshold,
+        )
+      : null;
   const chooserFactory = workerData?.parent
     ? neuralChooser(
         workerData.parent,
@@ -37,14 +46,21 @@ if (!isMainThread) {
   parentPort.on('message', (task) => {
     const started = performance.now();
     const games = Array.from({ length: task.count }, (_, i) =>
-      generateChoices({
+      (workerData.actionSpace === 'pass'
+        ? generatePassChoices
+        : generateChoices)({
         namespace: task.namespace,
         game: task.start + i,
         parameters: task.parameters,
-        audit: task.start + i < (task.curriculum ? 12 : 4),
+        audit:
+          task.start + i <
+          (workerData.actionSpace === 'pass' ? 54 : task.curriculum ? 12 : 4),
         fastHistory: task.fastHistory,
         curriculum: task.curriculum,
         chooserFactory,
+        cardBase: workerData.cardBase,
+        policyBase,
+        threshold: workerData.threshold,
       }),
     );
     const bytes = gzipSync(JSON.stringify(games), { level: 1 });
@@ -78,9 +94,20 @@ if (!isMainThread) {
       'fast-history': { type: 'boolean', default: false },
       curriculum: { type: 'string' },
       parent: { type: 'string' },
+      'action-space': { type: 'string', default: 'cards' },
+      'card-base': { type: 'string' },
       'parent-threshold': { type: 'string', default: '10' },
     },
   });
+  assert.ok(['cards', 'pass'].includes(values['action-space']));
+  assert.ok(
+    values['action-space'] !== 'pass' ||
+      (values.parent && values['card-base'] && !values.curriculum),
+  );
+  const cardBaseBytes = values['card-base']
+    ? readFileSync(values['card-base'])
+    : null;
+  const cardBase = cardBaseBytes ? JSON.parse(cardBaseBytes) : null;
   const games = Number(values.games),
     actors = Number(values.actors),
     deadline = Number(values.deadline);
@@ -99,7 +126,14 @@ if (!isMainThread) {
   mkdirSync(out, { recursive: false });
   if (parentBytes)
     writeFileSync(resolve(out, 'parent.json'), parentBytes, { flag: 'wx' });
+  if (cardBaseBytes)
+    writeFileSync(resolve(out, 'card-base.json'), cardBaseBytes, {
+      flag: 'wx',
+    });
   const manifest = {
+    ...(values['action-space'] === 'pass'
+      ? { actionSpace: 'pass-v1', cardBaseSHA256: digest(cardBaseBytes) }
+      : {}),
     status: 'running',
     namespace: values.namespace,
     games,
@@ -109,7 +143,10 @@ if (!isMainThread) {
     ...(values.curriculum ? { curriculum: values.curriculum } : {}),
     ...(parentBytes
       ? {
-          continuation: 'neural-parent-v1',
+          continuation:
+            values['action-space'] === 'pass'
+              ? 'pass-base-v1'
+              : 'neural-parent-v1',
           parentSHA256: digest(parentBytes),
           parentThreshold: threshold,
         }
@@ -132,7 +169,13 @@ if (!isMainThread) {
     { length: actors },
     () =>
       new Worker(new URL(import.meta.url), {
-        workerData: { parent, parameters, threshold },
+        workerData: {
+          parent,
+          parameters,
+          threshold,
+          cardBase,
+          actionSpace: values['action-space'],
+        },
       }),
   );
   let next = 0,

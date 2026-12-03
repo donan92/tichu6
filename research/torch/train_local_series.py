@@ -48,7 +48,7 @@ def run_series(config):
             f"Champion: {state.get('champion')}",
             "",
             "Development evaluation only. Fresh independent confirmation is required.",
-            "No automatic deployment. Expanded pass/bomb learning is not implemented.",
+            f"Action space: {config.get('action_space', 'cards')}. No automatic deployment; bomb expansion is not implemented.",
         ]
         for index, cycle in enumerate(state["cycles"], 1):
             summary.append(
@@ -91,6 +91,10 @@ def run_series(config):
                 "seed": int.from_bytes(os.urandom(4), "big"),
                 "continuous": False,
             }
+            if config.get("action_space") == "pass":
+                cycle["pass_parent_active"] = bool(
+                    parent and parent["parent.json"].name == "candidate.json"
+                )
             if schedule:
                 setting = schedule.current()
                 cycle.update({k: v for k, v in setting.items() if k != "name"})
@@ -115,6 +119,8 @@ def run_series(config):
                     / ("candidate.json" if promoted else "parent.json"),
                     "reference.json": result / "reference.json",
                 }
+                if config.get("action_space") == "pass":
+                    parent["card-base.json"] = result / "card-base.json"
                 hashes = {path: local.digest(path) for path in parent.values()}
                 state["champion"] = {
                     "path": str(parent["parent.json"]),

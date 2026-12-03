@@ -112,16 +112,32 @@ def drift_report(network, data, device):
 
 
 def validate_teacher_data(
-    train, validation, expected_sha=PARENT_SHA256, expected_threshold=10
+    train,
+    validation,
+    expected_sha=PARENT_SHA256,
+    expected_threshold=10,
+    action_space="cards",
+    card_base_sha=None,
 ):
+    if action_space not in ("cards", "pass"):
+        raise ValueError("Unknown training action space")
     for data in (train, validation):
         manifest = data["manifest"]
         if (
-            manifest.get("continuation") != "neural-parent-v1"
+            manifest.get("continuation")
+            != ("pass-base-v1" if action_space == "pass" else "neural-parent-v1")
             or manifest.get("parentSHA256") != expected_sha
             or manifest.get("parentThreshold") != expected_threshold
         ):
             raise ValueError("Wrong teacher continuation data")
+        if action_space == "pass" and (
+            manifest.get("actionSpace") != "pass-v1"
+            or not card_base_sha
+            or manifest.get("cardBaseSHA256") != card_base_sha
+        ):
+            raise ValueError("Wrong pass card base")
+        if action_space == "cards" and manifest.get("actionSpace"):
+            raise ValueError("Unexpected action space")
     if (
         train["manifest"]["modelSHA256"] != validation["manifest"]["modelSHA256"]
         or train["deals"] & validation["deals"]

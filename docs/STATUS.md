@@ -1,5 +1,37 @@
 # Project status / resume point
 
+## Learned pass action mode — December3
+
+- Added `--action-space pass` to the existing local pipeline/continuous/adaptive
+  runner. Frozen card-base neural policy selects a play; a separately trained
+  401-feature head compares that play with legal pass, overriding only when its
+  predicted advantage exceeds fixed5 points. Existing automatic passes remain;
+  declarations/exchange/recipients/off-turn bombs and omitted bombs are unchanged.
+  No application policy activation, release or long training launched.
+- Fresh paired round-outcome data includes positive and harmful passes, natural/
+  forced Small/Large contexts crossing six caller seats, neural/incumbent mixtures
+  and valid later-round score contexts. Continuations use fixed card base, not
+  newly learned on-policy self-play. Input features inspect own/public information
+  only; hidden deals are used solely to simulate outcome labels.
+- Added pass-v1 dataset provenance and54-game deterministic replay audits,
+  fixed-card-base hash checking and split/deal checks. Existing cards mode remains
+  default. Keep both candidate.json and card-base.json for expanded inference.
+  Full-match actors now explicitly evaluate neural-pass; promoted head carryover
+  preserves card base. Independent bot:confirm recognizes this composite policy
+  and compares it against original neural baseline, with separate confirmation ID.
+- Actual MPS single pipeline9960 completed128 TRAIN/64 validation rounds, JS parity
+  and48 matches. Updated two-cycle MPS continuous/adaptive79046 exited0 at cycle-limit
+  (local-d0aff429996344c18677f45f886ea9db): each128/64 rounds and48 matches; expanded
+  actor kind, unchanged ac978397 card base and MPS device verified. These functional
+  smoke results do not establish strength; no candidate was promoted.
+- App check and383 unit+130 UI passed59137; its format stage raced with editing the
+  new test file, then final format/build72917 passed. Five final focused JS tests
+  passed including legal actual overrides, neutral-policy trajectory, dataset
+  replay/stress/later rounds, hidden-hand proxy and mandatory wish. Python full
+  364 passed/5 environment skips, plus16 focused tests after adding pass-parent
+  carryover coverage. Final83489 passed365 with5 environment skips, plus
+  Ruff/format/syntax. Production unchanged.
+
 ## Bounded autonomous training experiments — December2
 
 - User requested automatic evaluation/iteration without repeated agent review.

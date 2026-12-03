@@ -68,7 +68,7 @@ def load_data(root):
     ):
         raise ValueError("Unsealed choice data")
     continuation = manifest.get("continuation")
-    if continuation not in (None, "neural-parent-v1"):
+    if continuation not in (None, "neural-parent-v1", "pass-base-v1"):
         raise ValueError("Unknown choice continuation")
     if continuation and (
         digest((root / "parent.json").read_bytes()) != manifest.get("parentSHA256")
@@ -77,6 +77,12 @@ def load_data(root):
         or manifest["parentThreshold"] < 0
     ):
         raise ValueError("Choice continuation artifact differs")
+    if continuation == "pass-base-v1" and (
+        manifest.get("actionSpace") != "pass-v1"
+        or digest((root / "card-base.json").read_bytes())
+        != manifest.get("cardBaseSHA256")
+    ):
+        raise ValueError("Pass card base differs")
     n = manifest["samples"]
     x = np.zeros((n, 4, FEATURES), dtype=np.float32)
     y = np.zeros((n, 4), dtype=np.float32)

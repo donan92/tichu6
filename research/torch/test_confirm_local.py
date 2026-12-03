@@ -106,3 +106,27 @@ def test_incomplete_evaluation_cannot_create_confirmation(series, monkeypatch):
     out = next((series.parent / ".research-private").iterdir())
     assert not (out / "confirmation.json").exists()
     assert json.loads((out / "status.json").read_text())["status"] == "incomplete"
+
+
+def test_pass_confirmation_keeps_fixed_card_base_and_marks_expanded_policy(
+    series, capsys
+):
+    best = series / "best"
+    base = best / "card-base.json"
+    base.write_text((series / "first/parent.json").read_text())
+    (best / "manifest.json").write_text(
+        json.dumps(
+            {
+                "action_space": "pass",
+                "artifacts": {"card-base.json": confirm.local.digest(base)},
+            }
+        )
+    )
+    confirm.main(["--series", str(series), "--dry-run"])
+    config = json.loads(capsys.readouterr().out)
+    assert config["action_space"] == "pass"
+    assert config["pass_parent_active"] is False
+    assert config["namespace"].endswith("-pass-v1")
+    base.write_text("changed")
+    with pytest.raises(ValueError, match="card base"):
+        confirm.select(series)

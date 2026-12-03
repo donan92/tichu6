@@ -58,8 +58,11 @@ strength. Compare old neural, engine heuristic and mixed/duo teammate settings.
 Measure CPU generation, GPU fit, waiting time and peak memory before enlarging
 compute. Abort invalid runs; retain inconclusive or negative results.
 
-Do not promise automatic weight improvements: these training and expanded-policy
-adapters are subsequent work, not implemented by the diagnostic command.
+The diagnostic command does not train. The separate local runner now supports
+`--action-space pass`: fixed card policy plus learned legal play-to-pass override,
+public features, paired outcome data and expanded-policy match evaluation. It does
+not yet learn omitted bombs or convert existing automatic passes into plays.
+No strength improvement has been established by the functional smoke checks.
 
 ## Stage4: one independent confirmation
 

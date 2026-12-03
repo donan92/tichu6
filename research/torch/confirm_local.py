@@ -43,11 +43,24 @@ def select(series):
     if selection["candidateSHA256"] != champion["sha256"]:
         raise ValueError("Candidate differs from its evaluated selection")
     local.verify_runtime(series / "runtime")
-    return {
+    sources = {
         "candidate.json": candidate,
         "parent.json": original / "parent.json",
         "reference.json": reference,
     }
+    owner_manifest = (
+        read(candidate.parent / "manifest.json")
+        if (candidate.parent / "manifest.json").exists()
+        else {}
+    )
+    if owner_manifest.get("action_space") == "pass":
+        card_base = candidate.parent / "card-base.json"
+        if local.digest(card_base) != owner_manifest["artifacts"]["card-base.json"]:
+            raise ValueError("Pass card base changed")
+        if local.digest(card_base) != local.digest(original / "parent.json"):
+            raise ValueError("Pass card base differs from original")
+        sources["card-base.json"] = card_base
+    return sources
 
 
 def main(argv=None):
@@ -66,6 +79,8 @@ def main(argv=None):
     # One full confirmation per candidate/baseline pair. Never keep rerolling
     # independent tests until a candidate happens to pass.
     identity = f"{hashes['candidate.json'][:16]}-{hashes['parent.json'][:16]}"
+    if "card-base.json" in sources:
+        identity += "-pass-v1"
     namespace = (
         f"confirm-smoke-{uuid.uuid4().hex}" if args.smoke else f"confirm-{identity}"
     )
@@ -80,6 +95,8 @@ def main(argv=None):
         "artifacts": hashes,
         "deadline": time.time() + args.hours * 3600,
         "purpose": "independent-confirmation-against-original-baseline",
+        "action_space": "pass" if "card-base.json" in sources else "cards",
+        "pass_parent_active": False,
         "deploymentAuthorized": False,
     }
     if args.dry_run:
