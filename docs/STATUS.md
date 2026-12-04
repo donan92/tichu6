@@ -1,5 +1,12 @@
 # Project status / resume point
 
+## Trick bombs, persistent selection and bot-only pace — December4
+
+- Fixed GameControls hiding the play row during trick collection: rank/straight-flush bombs submit immediately, including from the collector; ordinary plays/pass remain unavailable. Shared engine already supports interrupting collection.
+- Practice retains selected in-hand cards after pass, collect and other actions, like online snapshot reconciliation; removes submitted cards and still clears exchange/new-round drafts.
+- Shared timing detects all non-bot seats having zero cards, not disconnected humans. Bot-only actions and collection (including Dragon) wait at most1s from persisted phase start; active-human trick5s and Dragon30s deadlines remain. Server action/load/reconnect/alarm scheduling and practice use the same condition. No game rules, bot policy, schema, version or deployment changes.
+- Checks:386 unit +135 UI tests passed; focused12 engine/timing tests passed. Final clock adjustment adds elapsed-time gating to prevent scheduling from extending bot-only waits; focused timing passed afterward. Check/format/build passed. Real local Worker flow retry passed preparation, deadline/reconnect, Dragon, Dog cancellation, private admission and isolation checks; first run timed out observing offline pass at check-flow.mjs:241. No production test; physical-device UI not tested.
+
 ## Learned pass action mode — December3
 
 - Added `--action-space pass` to the existing local pipeline/continuous/adaptive

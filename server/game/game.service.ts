@@ -1,7 +1,12 @@
 import { GameExecutor } from './executor.ts';
 import { hostSeat, syncLobby } from '../room/lobby-policy.ts';
 import { syncReconnectClock } from './reconnect-clock.ts';
-import { syncDeadline, dueAction, botDelay } from '../../src/game-clock.ts';
+import {
+  syncDeadline,
+  dueAction,
+  botDelay,
+  onlyBotsRemain,
+} from '../../src/game-clock.ts';
 import {
   prepareTrainingDecision,
   appendTrainingDecision,
@@ -109,7 +114,14 @@ export class GameService {
       r.state = await this.executor.act(r.id, before, seat, action);
       this.record(r, before, seat, action, 'human');
     }
-    syncDeadline(r.state);
+    syncDeadline(
+      r.state,
+      Date.now(),
+      onlyBotsRemain(
+        r.state,
+        r.members.map((m) => Boolean(m?.bot)),
+      ),
+    );
     r.lastActive = Date.now();
     r.lastProgress = Date.now();
   }
@@ -158,7 +170,14 @@ export class GameService {
     }
     r.state = next;
     r.trainingSession = crypto.randomUUID();
-    syncDeadline(r.state);
+    syncDeadline(
+      r.state,
+      Date.now(),
+      onlyBotsRemain(
+        r.state,
+        r.members.map((m) => Boolean(m?.bot)),
+      ),
+    );
     r.lastProgress = Date.now();
   }
   private record(
@@ -311,7 +330,19 @@ export class GameService {
           const action = await this.executor.bot(r.id, s, seat, {
             allowDeclarations: Boolean(r.members[seat]?.bot),
           });
-          if (botDelay(s, action, now, 0) > 0) continue;
+          if (
+            botDelay(
+              s,
+              action,
+              now,
+              0,
+              onlyBotsRemain(
+                s,
+                r.members.map((m) => Boolean(m?.bot)),
+              ),
+            ) > 0
+          )
+            continue;
           r.state = await this.executor.act(r.id, s, seat, action);
           this.record(r, s, seat, action, 'bot');
           syncReconnectClock(r, this.connections.online(r), now);

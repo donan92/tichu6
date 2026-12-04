@@ -1,4 +1,4 @@
-import { botDelay } from '../../src/game-clock.ts';
+import { botDelay, onlyBotsRemain } from '../../src/game-clock.ts';
 import { GameExecutor } from '../game/executor.ts';
 import { syncLobby } from '../room/lobby-policy.ts';
 import { syncReconnectClock } from '../game/reconnect-clock.ts';
@@ -160,6 +160,11 @@ export class LifecycleService {
                   allowDeclarations: Boolean(m.bot),
                 }),
                 now,
+                2000,
+                onlyBotsRemain(
+                  s,
+                  r.members.map((m) => Boolean(m?.bot)),
+                ),
               ),
           );
         } else if (needs)

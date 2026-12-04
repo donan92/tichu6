@@ -1,4 +1,4 @@
-import { syncDeadline, TURN_MS } from '../../src/game-clock.ts';
+import { syncDeadline, TURN_MS, onlyBotsRemain } from '../../src/game-clock.ts';
 import type { Room } from '../types.ts';
 export const RECONNECT_MS = 180_000;
 // One grace allowance per turn: reconnect flapping cannot restart the clock.
@@ -8,7 +8,14 @@ export function syncReconnectClock(
   now = Date.now(),
 ) {
   const s = room.state;
-  syncDeadline(s, now);
+  syncDeadline(
+    s,
+    now,
+    onlyBotsRemain(
+      s,
+      room.members.map((m) => Boolean(m?.bot)),
+    ),
+  );
   if (s.phase !== 'play' || s.turn == null) {
     delete room.reconnectTurn;
     return;

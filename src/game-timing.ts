@@ -4,8 +4,13 @@ export const TURN_MS = 30_000;
 export const OPENING_TURN_MS = 60_000;
 export const TRICK_MS = 5_000;
 export const BOT_PASS_MS = 1_000;
+export const BOTS_ONLY_MS = 1_000;
 // Stable across reconnects, unrelated declarations and Durable Object hibernation.
-export function syncDeadline(state: LobbyState | RoundState, now = Date.now()) {
+export function syncDeadline(
+  state: LobbyState | RoundState,
+  now = Date.now(),
+  botsOnly = false,
+) {
   if (state.phase === 'lobby') return;
   if (state.phase === 'grand' || state.phase === 'exchange') {
     const key = `${state.round}:preparation`;
@@ -35,9 +40,11 @@ export function syncDeadline(state: LobbyState | RoundState, now = Date.now()) {
     state.deadlineStartedAt = now;
     state.deadlineDuration =
       state.phase === 'trick'
-        ? state.top?.cards[0]?.special === 'dragon'
-          ? TURN_MS
-          : TRICK_MS
+        ? botsOnly
+          ? BOTS_ONLY_MS
+          : state.top?.cards[0]?.special === 'dragon'
+            ? TURN_MS
+            : TRICK_MS
         : state.dogPending == null &&
             !state.played.some(Boolean) &&
             state.turn != null &&
@@ -61,13 +68,25 @@ export function botDelay(
   action: GameAction,
   now: number,
   ordinary = 2000,
+  botsOnly = false,
 ) {
-  if (action.type !== 'pass' && state.phase !== 'trick') return ordinary;
   const started =
     state.deadlineStartedAt ??
     (state.deadline ?? now) - (state.deadlineDuration ?? TURN_MS);
+  if (botsOnly) return Math.max(0, started + BOTS_ONLY_MS - now);
+  if (action.type !== 'pass' && state.phase !== 'trick') return ordinary;
   return Math.max(
     0,
     started + (action.type === 'pass' ? BOT_PASS_MS : TRICK_MS) - now,
+  );
+}
+
+export function onlyBotsRemain(
+  state: LobbyState | RoundState,
+  bots: boolean[],
+) {
+  return (
+    state.phase !== 'lobby' &&
+    state.hands.every((hand, seat) => bots[seat] === true || hand.length === 0)
   );
 }

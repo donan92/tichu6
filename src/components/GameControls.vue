@@ -445,7 +445,7 @@ watch(
         </button>
       </div>
     </div>
-    <div v-else-if="collecting" class="action-buttons">
+    <div v-else-if="collecting && !combo?.bomb" class="action-buttons">
       <button class="primary" :disabled="locked" @click="collect">
         {{ t(dragon ? 'play.giveTrick' : 'play.collect') }}
       </button>
@@ -460,13 +460,19 @@ watch(
           </option>
         </select></label
       >
-      <div v-if="game.phase === 'play'" class="hand-play-row">
+      <div v-if="['play', 'trick'].includes(game.phase)" class="hand-play-row">
         <PassAction
-          v-if="game.turn === session.seat && !combo?.bomb"
+          v-if="
+            game.phase === 'play' && game.turn === session.seat && !combo?.bomb
+          "
           :game="game"
         />
         <button
-          v-if="chosen.length && (game.turn === session.seat || combo?.bomb)"
+          v-if="
+            chosen.length &&
+            ((game.phase === 'play' && game.turn === session.seat) ||
+              combo?.bomb)
+          "
           class="primary"
           :disabled="cannotPlay && game.dogPending !== session.seat"
           @click="play"

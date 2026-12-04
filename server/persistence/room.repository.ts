@@ -1,6 +1,6 @@
 import { serializeTrainingArchive } from '../training/bytes.ts';
 import { Alarm } from './alarm.ts';
-import { syncDeadline } from '../../src/game-clock.ts';
+import { syncDeadline, onlyBotsRemain } from '../../src/game-clock.ts';
 import {
   createTrainingArchive,
   loadTrainingArchive,
@@ -38,7 +38,14 @@ export class RoomRepository {
     this.data.activity ||= {};
     for (const room of Object.values(this.data.rooms)) {
       room.lastProgress ??= now;
-      syncDeadline(room.state, now);
+      syncDeadline(
+        room.state,
+        now,
+        onlyBotsRemain(
+          room.state,
+          room.members.map((m) => Boolean(m?.bot)),
+        ),
+      );
     }
   }
   async save() {

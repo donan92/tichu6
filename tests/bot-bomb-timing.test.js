@@ -153,3 +153,15 @@ test('a caller whose first-out opportunity has ended does not block late control
   s.hands[1] = [];
   assert.equal(chosen(s).play.bomb, 1);
 });
+
+test('a bomb interrupts pending trick collection and reopens play', () => {
+  const s = state(rank(10, 4), rank(13));
+  s.phase = 'trick';
+  s.passed = [0, 2, 3, 4, 5];
+  const result = act(s, 0, { type: 'play', ids: s.hands[0].map((c) => c.id) });
+  assert.equal(result.phase, 'play');
+  assert.equal(result.top.bomb, 1);
+  assert.equal(result.last, 0);
+  assert.deepEqual(result.passed, []);
+  assert.equal(s.phase, 'trick');
+});

@@ -268,7 +268,7 @@ export const useSessionStore = defineStore('session', () => {
   }
   function publish() {
     if (!practice) return;
-    syncDeadline(practice);
+    syncDeadline(practice, Date.now(), practice.hands[0].length === 0);
     try {
       savePractice(practice, nickname.value);
     } catch {
@@ -304,7 +304,13 @@ export const useSessionStore = defineStore('session', () => {
     else if (practice.phase === 'trick') next = practice.last ?? -1;
     const action = next > 0 ? botPolicy.action(practice, next) : null;
     const thinking = action
-      ? botDelay(practice, action, Date.now(), 800)
+      ? botDelay(
+          practice,
+          action,
+          Date.now(),
+          800,
+          practice.hands[0].length === 0,
+        )
       : Infinity;
 
     const timed = practice.deadline;
@@ -392,7 +398,8 @@ export const useSessionStore = defineStore('session', () => {
           action.type === 'next'
             ? startRound(practice)
             : act(practice, 0, action);
-        selected.value = [];
+        if (action.type === 'next' || action.type === 'exchange')
+          selected.value = [];
         publish();
         return;
       }

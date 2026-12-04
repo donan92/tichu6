@@ -230,3 +230,33 @@ it('places the remaining-time bar immediately above the turn message', () => {
   );
   expect(w.find('.game > .turn-clock').exists()).toBe(false);
 });
+
+it('keeps practice selection after pass and collection and removes only played cards', async () => {
+  vi.useFakeTimers();
+  const state = startRound(newGame());
+  state.phase = 'play';
+  state.turn = 0;
+  state.last = 0;
+  const cards = deck().filter((c) => !c.special);
+  const top = cards.find((c) => c.rank === 2)!;
+  state.top = { kind: 'single', power: 2, size: 1, bomb: 0, cards: [top] };
+  state.pile = [top];
+  state.hands = Array.from({ length: 6 }, (_, i) =>
+    cards.filter((c) => c.rank === i + 3).slice(0, 2),
+  );
+  state.passed = [1, 2, 3, 4, 5];
+  savePractice(state, 'Tester');
+  const session = useSessionStore();
+  session.restorePractice();
+  await vi.dynamicImportSettled();
+  const ids = session.game!.hand.map((c) => c.id);
+  session.selected = [...ids];
+  session.submit({ type: 'pass' });
+  expect(session.round?.phase).toBe('trick');
+  expect(session.selected).toEqual(ids);
+  session.submit({ type: 'collect' });
+  expect(session.round?.phase).toBe('play');
+  expect(session.selected).toEqual(ids);
+  session.submit({ type: 'play', ids: [ids[0]!] });
+  expect(session.selected).toEqual([ids[1]]);
+});

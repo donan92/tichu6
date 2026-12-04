@@ -116,16 +116,21 @@ describe('Vue interaction regressions', () => {
   });
 
   it.each([
-    ['rank', 0],
-    ['rank', 1],
-    ['straightFlush', 0],
-    ['straightFlush', 1],
+    ['rank', 0, 'play'],
+    ['rank', 1, 'play'],
+    ['straightFlush', 0, 'play'],
+    ['straightFlush', 1, 'play'],
+    ['rank', 0, 'trick'],
+    ['rank', 1, 'trick'],
+    ['straightFlush', 0, 'trick'],
+    ['straightFlush', 1, 'trick'],
   ] as const)(
-    'submits %s bombs immediately on turn %s without confirmation',
-    async (kind, turn) => {
+    'submits %s bombs immediately on turn %s in %s without confirmation',
+    async (kind, turn, phase) => {
       const session = useSessionStore();
       const game = round();
-      game.phase = 'play';
+      game.phase = phase;
+      game.last = turn;
       game.turn = turn;
       game.top = {
         kind: 'single',
