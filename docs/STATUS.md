@@ -1,5 +1,11 @@
 # Project status / resume point
 
+## v0.8.57 release — December4
+
+- GitHub email verification resolved push403. User approved deployment; releasec60331d updates package/lock/notes together. Prior386 unit +135 UI tests and local Worker flow retry passed; release check/lint/types/format/build repeated successfully.
+- Worker a7f23a13-48e5-453f-81ab-094d07938aa4 deployed. Health confirms0.8.57 and unchanged neural-choice policy/protocol6. One owned-room smoke passed4 progress snapshots/4 cards, reconnect, zero stale retries and cleanup; no production load test.
+- Pages eebc9e26-d5f5-4eb8-b799-b7268f933beb fromc60331d published. Live browser confirms0.8.57 header/footer, matching note and dismissal/focus restoration. Physical-phone and all-human-finished live scenario not separately exercised; dedicated local regression covers timing.
+
 ## Trick bombs, persistent selection and bot-only pace — December4
 
 - Fixed GameControls hiding the play row during trick collection: rank/straight-flush bombs submit immediately, including from the collector; ordinary plays/pass remain unavailable. Shared engine already supports interrupting collection.
