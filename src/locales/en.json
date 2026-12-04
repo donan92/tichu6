@@ -576,5 +576,6 @@
   "utilities.toggleSign": "Toggle positive or negative score",
   "patches.numericScoreInput": "Enter offline scores with a numeric keypad and automatically round to the nearest five.",
   "utilities.autoCalculated": "Auto",
-  "patches.responsiveTableAndScores": "Improved responsive table and score entry layouts, with each player’s latest combination shown."
+  "patches.responsiveTableAndScores": "Improved responsive table and score entry layouts, with each player’s latest combination shown.",
+  "patches.trickBombSelection": "Play bombs during trick collection, keep card selections, and speed up bots after all humans finish."
 }

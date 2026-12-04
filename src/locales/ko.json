@@ -576,5 +576,6 @@
   "utilities.toggleSign": "점수의 양수·음수 바꾸기",
   "patches.numericScoreInput": "오프라인 점수를 숫자 키패드로 입력하고 가까운 5점 단위로 자동 보정해요.",
   "utilities.autoCalculated": "자동",
-  "patches.responsiveTableAndScores": "화면 크기에 맞춰 게임판과 점수 입력을 정돈하고 플레이어별 마지막 조합을 표시합니다."
+  "patches.responsiveTableAndScores": "화면 크기에 맞춰 게임판과 점수 입력을 정돈하고 플레이어별 마지막 조합을 표시합니다.",
+  "patches.trickBombSelection": "트릭 확정 중 폭탄을 낼 수 있고 카드 선택을 유지하며, 사람이 모두 완주하면 봇이 빠르게 진행합니다."
 }
