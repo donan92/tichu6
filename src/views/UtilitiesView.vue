@@ -75,9 +75,12 @@ function persist(next: ScoreBook[]) {
 function roundedPoints(value: number) {
   return Math.max(-25, Math.min(225, Math.round(value / 5) * 5));
 }
+function cardPointsFor(value: number): ScoreRound['cards'] {
+  return [value, 200 - value];
+}
 function normalizedRound(): ScoreRound {
   const value = roundedPoints(draft.value.cards[0]);
-  return { ...draft.value, cards: [value, 200 - value] };
+  return { ...draft.value, cards: cardPointsFor(value) };
 }
 const canSaveRound = computed(() => validRound(normalizedRound()));
 function setCardPoints(event: Event) {
@@ -85,7 +88,7 @@ function setCardPoints(event: Event) {
   const raw = input.value.replace(/(?!^)-|[^0-9-]/g, '');
   input.value = raw;
   const value = raw === '' || raw === '-' ? NaN : Number(raw);
-  draft.value.cards = [value, 200 - value];
+  draft.value.cards = cardPointsFor(value);
 }
 function finishCardPoints() {
   if (Number.isFinite(draft.value.cards[0])) draft.value = normalizedRound();
@@ -93,7 +96,7 @@ function finishCardPoints() {
 function toggleSign() {
   if (!Number.isFinite(draft.value.cards[0])) return;
   const value = -draft.value.cards[0];
-  draft.value.cards = [value, 200 - value];
+  draft.value.cards = cardPointsFor(value);
   finishCardPoints();
 }
 function defaultPlayer() {
