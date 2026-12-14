@@ -9,7 +9,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=9", "ruff>=0.14"]
+dev = ["pytest>=9", "ruff>=0.17.7"]
 
 [tool.ruff]
 line-length = 88
