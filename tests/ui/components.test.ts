@@ -268,6 +268,54 @@ describe('Vue interaction regressions', () => {
     expect(submit).toHaveBeenCalledWith({ type: 'chooseSeat', target: 1 });
   });
 
+  it('keeps room actions disabled while disconnected or awaiting a response', async () => {
+    const session = useSessionStore();
+    session.connected = true;
+    session.game = {
+      ...round(),
+      phase: 'lobby',
+      teamMode: 'manual',
+      isHost: true,
+      names: ['Owner', '', '', '', '', ''],
+      assignedSeat: 0,
+      participantCount: 1,
+    };
+    const wrapper = mount(RoomView, { global: { plugins: plugins() } });
+    wrappers.push(wrapper);
+    const enabledActions = () =>
+      wrapper
+        .findAll('.room-setup button:not([disabled])')
+        .map((button) => button.text());
+    const manualActions = enabledActions();
+    expect(manualActions).toEqual(
+      expect.arrayContaining(
+        [
+          'room.randomMode',
+          'room.moveToWaiting',
+          'room.takeSeat',
+          'room.addBot',
+        ].map((key) => i18next.t(key)),
+      ),
+    );
+    session.pending = true;
+    await nextTick();
+    expect(enabledActions()).toEqual([]);
+    session.pending = false;
+    session.connected = false;
+    await nextTick();
+    expect(enabledActions()).toEqual([]);
+    session.connected = true;
+    await nextTick();
+    expect(enabledActions()).toEqual(manualActions);
+
+    session.game = { ...session.game, teamMode: 'random' };
+    await nextTick();
+    expect(enabledActions()).toContain(i18next.t('room.startWithBots'));
+    session.pending = true;
+    await nextTick();
+    expect(enabledActions()).toEqual([]);
+  });
+
   it('shows extension at ten seconds and red progress warning at five', async () => {
     vi.useFakeTimers();
     vi.setSystemTime(1000);

@@ -14,6 +14,9 @@ const isHost = computed(() => {
     (game.isHost ?? (session.seat >= 0 && session.seat === game.leader))
   );
 });
+const roomActionsDisabled = computed(
+  () => session.pending || !session.connected,
+);
 const now = ref(Date.now());
 let timer: ReturnType<typeof setInterval>;
 onMounted(() => {
@@ -58,7 +61,7 @@ onUnmounted(() => clearInterval(timer));
           v-for="mode in ['random', 'manual'] as const"
           :key="mode"
           :aria-pressed="session.game.teamMode === mode"
-          :disabled="!isHost || session.pending || !session.connected"
+          :disabled="!isHost || roomActionsDisabled"
           @click="session.submit({ type: 'teamMode', mode })"
         >
           {{ t(mode === 'random' ? 'room.randomMode' : 'room.manualMode') }}
@@ -81,11 +84,7 @@ onUnmounted(() => clearInterval(timer));
         </p>
         <button
           v-if="!session.game.spectator"
-          :disabled="
-            session.pending ||
-            !session.connected ||
-            session.game.assignedSeat === -1
-          "
+          :disabled="roomActionsDisabled || session.game.assignedSeat === -1"
           @click="session.submit({ type: 'chooseSeat', target: -1 })"
         >
           {{ t('room.moveToWaiting') }}
@@ -117,11 +116,7 @@ onUnmounted(() => clearInterval(timer));
               v-if="
                 session.game.teamMode === 'manual' && !session.game.spectator
               "
-              :disabled="
-                !!session.game.names[index] ||
-                session.pending ||
-                !session.connected
-              "
+              :disabled="!!session.game.names[index] || roomActionsDisabled"
               @click="session.submit({ type: 'chooseSeat', target: index })"
             >
               {{ t('room.takeSeat') }}
@@ -133,8 +128,7 @@ onUnmounted(() => clearInterval(timer));
                 (!session.game.names[index] || session.game.bots?.[index])
               "
               :disabled="
-                session.pending ||
-                !session.connected ||
+                roomActionsDisabled ||
                 (!session.game.bots?.[index] &&
                   (session.game.participantCount ?? 0) >= 6)
               "
@@ -169,7 +163,7 @@ onUnmounted(() => clearInterval(timer));
           !session.game.autoStartAt
         "
         class="primary wide"
-        :disabled="!session.connected || session.pending"
+        :disabled="roomActionsDisabled"
         @click="session.submit({ type: 'start' })"
       >
         {{ t('room.startWithBots') }}
