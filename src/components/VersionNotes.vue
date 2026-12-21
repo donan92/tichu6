@@ -1,27 +1,17 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, useId, useTemplateRef } from 'vue';
+import { useId, useTemplateRef } from 'vue';
 import { useTranslation } from 'i18next-vue';
+import { useTriggeredDialog } from '../composables/useTriggeredDialog';
 import { version } from '../../package.json';
 import releases from '../release-notes.json';
 const { t } = useTranslation();
 const id = useId();
-const opened = ref(false);
 const trigger = useTemplateRef<HTMLButtonElement>('trigger');
 const dialog = useTemplateRef<HTMLDialogElement>('dialog');
-const recent = releases.slice(0, 5);
-function open() {
-  trigger.value?.focus({ preventScroll: true });
-  dialog.value?.showModal();
-  opened.value = true;
-}
-function close() {
-  dialog.value?.close();
-  opened.value = false;
-  trigger.value?.focus({ preventScroll: true });
-}
-onBeforeUnmount(() => {
-  if (opened.value) dialog.value?.close();
+const { opened, open, close } = useTriggeredDialog(trigger, dialog, {
+  focusBeforeOpen: true,
 });
+const recent = releases.slice(0, 5);
 </script>
 <template>
   <button

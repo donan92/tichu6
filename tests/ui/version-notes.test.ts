@@ -51,6 +51,7 @@ it('opens five newest summaries, closes via button/Escape/backdrop, and restores
     await trigger.trigger('click');
     const dialog = document.querySelector<HTMLDialogElement>('.patch-dialog')!;
     expect(dialog.open).toBe(true);
+    expect(trigger.attributes('aria-expanded')).toBe('true');
     expect(dialog.querySelectorAll('li')).toHaveLength(5);
     expect(dialog.querySelector('li')?.textContent).toContain(`v${version}`);
     for (const release of releases.slice(0, 5))
@@ -74,6 +75,8 @@ it('opens five newest summaries, closes via button/Escape/backdrop, and restores
         }),
       );
     expect(dialog.open).toBe(false);
+    await wrapper.vm.$nextTick();
+    expect(trigger.attributes('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(trigger.element);
   }
 });

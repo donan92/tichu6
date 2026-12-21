@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { computed, ref, useId, useTemplateRef, onBeforeUnmount } from 'vue';
+import { computed, useId, useTemplateRef } from 'vue';
 import { useTranslation } from 'i18next-vue';
+import { useTriggeredDialog } from '../composables/useTriggeredDialog';
 import type { RoundView } from '../types';
 const props = defineProps<{ game: RoundView }>();
 const { t } = useTranslation();
 const id = useId();
-const opened = ref(false);
 const trigger = useTemplateRef<HTMLButtonElement>('trigger');
 const dialog = useTemplateRef<HTMLDialogElement>('dialog');
+const { opened, open, close } = useTriggeredDialog(trigger, dialog);
 const history = computed(() => props.game.scoreHistory ?? []);
 const missing = computed(() => {
   const completed =
@@ -16,18 +17,6 @@ const missing = computed(() => {
   return completed > history.value.length;
 });
 const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
-function open() {
-  dialog.value?.showModal();
-  opened.value = true;
-}
-function close() {
-  dialog.value?.close();
-  opened.value = false;
-  trigger.value?.focus({ preventScroll: true });
-}
-onBeforeUnmount(() => {
-  if (opened.value) dialog.value?.close();
-});
 </script>
 <template>
   <button
