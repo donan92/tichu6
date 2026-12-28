@@ -1,17 +1,8 @@
 <script setup lang="ts">
 import { useText } from '../composables/useText';
-import { LABEL } from '../game.js';
-import type { Card, ExchangeReview } from '../types';
+import type { ExchangeReview } from '../types';
 defineProps<{ entries: ExchangeReview[]; names: string[] }>();
-const { t } = useText();
-function cardName(card: Card) {
-  return card.special
-    ? t(`card.${card.special}`)
-    : t('card.label', {
-        suit: t(`card.suit.${card.suit}`),
-        rank: LABEL[card.rank] ?? card.rank,
-      });
-}
+const { t, cardName } = useText();
 </script>
 <template>
   <aside class="exchange-review" :aria-label="t('exchange.reviewTitle')">

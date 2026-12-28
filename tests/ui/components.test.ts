@@ -9,6 +9,7 @@ import { act, newGame, startRound, view } from '../../src/game.js';
 import LeaveDialog from '../../src/components/LeaveDialog.vue';
 import AppHeader from '../../src/components/AppHeader.vue';
 import PlayingCard from '../../src/components/PlayingCard.vue';
+import ExchangeReview from '../../src/components/ExchangeReview.vue';
 import TurnClock from '../../src/components/TurnClock.vue';
 import DeclarationNotice from '../../src/components/DeclarationNotice.vue';
 import PassAction from '../../src/components/PassAction.vue';
@@ -552,6 +553,41 @@ describe('Vue interaction regressions', () => {
     await i18next.changeLanguage('ko');
     await nextTick();
     expect(wrapper.attributes('aria-label')).toBe(i18next.t('card.dragon'));
+  });
+  it('keeps playing-card and exchange names consistent in English and Korean', async () => {
+    const ace = { id: 'ace', rank: 14, suit: 3 };
+    const dragon = {
+      id: 'dragon',
+      rank: 16,
+      suit: -1,
+      special: 'dragon',
+    } as const;
+    for (const [language, aceName, dragonName, positionedName] of [
+      ['en', 'Hearts A', 'Dragon', 'Hearts A (card 1)'],
+      ['ko', '하트 A', '용', '하트 A (1번째 카드)'],
+    ]) {
+      await i18next.changeLanguage(language);
+      const card = mount(PlayingCard, {
+        props: { card: ace, position: 0 },
+        global: { plugins: plugins() },
+      });
+      const review = mount(ExchangeReview, {
+        props: {
+          entries: [{ partner: 2, sent: ace, received: dragon }],
+          names: ['A', 'B', 'C'],
+        },
+        global: { plugins: plugins() },
+      });
+      wrappers.push(card, review);
+      expect(card.attributes('aria-label')).toBe(positionedName);
+      expect(review.text()).toContain(aceName);
+      expect(review.text()).toContain(dragonName);
+      await card.setProps({ card: dragon, position: -1 });
+      expect(card.attributes('aria-label')).toBe(dragonName);
+      await review.setProps({ entries: [{ partner: 2, sent: dragon }] });
+      expect(review.text()).toContain(dragonName);
+      expect(review.text()).toContain(i18next.t('exchange.waiting'));
+    }
   });
   it('keeps special names accessible without printing them, and marks mahjong as one', async () => {
     await i18next.changeLanguage('ko');

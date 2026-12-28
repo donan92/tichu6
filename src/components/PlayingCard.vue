@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useTranslation } from 'i18next-vue';
+import { useText } from '../composables/useText';
 import { LABEL } from '../game.js';
 import type { Card } from '../types';
 import suitsUrl from '../assets/cards/suits.svg?no-inline';
@@ -14,7 +14,7 @@ const props = withDefaults(
   { interactive: false, pick: -1, position: -1 },
 );
 const emit = defineEmits<{ select: [id: string] }>();
-const { t } = useTranslation();
+const { t, cardName } = useText();
 const suits = ['spade', 'club', 'diamond', 'heart'];
 const suitHref = computed(() => `${suitsUrl}#${suits[props.card.suit]}`);
 const isCourt = computed(
@@ -141,12 +141,7 @@ const display = computed(() =>
     : rank.value,
 );
 const label = computed(() => {
-  const card = props.card.special
-    ? t(`card.${props.card.special}`)
-    : t('card.label', {
-        suit: t(`card.suit.${props.card.suit}`),
-        rank: rank.value,
-      });
+  const card = cardName(props.card);
   return props.position >= 0
     ? t('card.position', { card, position: props.position + 1 })
     : card;

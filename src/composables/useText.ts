@@ -1,5 +1,6 @@
 import { useTranslation } from 'i18next-vue';
 import { combinationMessage } from '../combinations';
+import { LABEL } from '../game.js';
 import type { Card, Message, RoomTitle } from '../types';
 export function useText() {
   const { t } = useTranslation();
@@ -37,5 +38,13 @@ export function useText() {
         })
       : '';
   }
-  return { t, message, title };
+  function cardName(card: Card): string {
+    return card.special
+      ? t(`card.${card.special}`)
+      : t('card.label', {
+          suit: t(`card.suit.${card.suit}`),
+          rank: LABEL[card.rank] ?? card.rank,
+        });
+  }
+  return { t, message, title, cardName };
 }
